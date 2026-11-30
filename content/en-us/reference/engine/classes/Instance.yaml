@@ -66,8 +66,14 @@ descendants:
   - AudioStreamWriter
   - AudioTextToSpeech
   - AudioTremolo
+  - AvatarAccessoryRules
+  - AvatarAnimationRules
+  - AvatarBodyRules
+  - AvatarClothingRules
+  - AvatarCollisionRules
   - AvatarCreationService
   - AvatarEditorService
+  - AvatarRules
   - Backpack
   - BadgeService
   - BaseCoreGuiConfiguration
@@ -192,10 +198,12 @@ descendants:
   - PackageService
   - Pages
   - ParticleEmitter
+  - ParticleEmitter2D
   - Path
   - PathfindingLink
   - PathfindingModifier
   - PathfindingService
+  - PlaceSettings
   - Player
   - PlayerScripts
   - PlayerViewService

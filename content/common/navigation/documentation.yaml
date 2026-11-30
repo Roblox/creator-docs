@@ -2,9 +2,6 @@ columns:
   - - title: Learn
       path: /
       items:
-        - title: Learning hub
-          navigation: /learn.yaml
-          path: /learn
         - title: Experiences
           navigation: /engine/guides.yaml
           path: /experiences
@@ -17,6 +14,9 @@ columns:
         - title: Samples and projects
           navigation: /engine/resources.yaml
           path: /samples
+        - title: More
+          navigation: /more.yaml
+          path: /learn/more/
         - title: Engine API
           path: /reference/engine
           navigation: /engine/reference.yaml
@@ -29,15 +29,12 @@ columns:
         - title: Analytics
           path: /production/analytics/
           navigation: analytics.yaml
-        - title: Platform
+        - title: Get started
           path: /get-started/
-          navigation: /platform.yaml
+          navigation: /get-started.yaml
         - title: Tutorials
           navigation: /engine/tutorials.yaml
           path: /tutorials
-        - title: Creator programs
+        - title: Programs and policies
           path: /creator-programs/
           navigation: /programs.yaml
-        - title: Education
-          navigation: /education.yaml
-          path: /education/educator-onboarding/landing
