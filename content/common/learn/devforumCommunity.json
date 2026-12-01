@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21",
+  "generatedAt": "2026-11-30",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -11,7 +11,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/ive-uncopylocked-my-games-asimo3089/4908296",
       "hue": 176,
-      "likes": 189,
+      "likes": 190,
       "replies": 31
     },
     {
@@ -23,7 +23,7 @@
       "date": "2026-10-14",
       "href": "https://devforum.roblox.com/t/get-eclipse-animator-before-it-gets-paid-only/4934601",
       "hue": 80,
-      "likes": 102,
+      "likes": 105,
       "replies": 22,
       "tags": ["animation", "animation-editor"]
     },
@@ -42,18 +42,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4922518",
-      "title": "Imgui-luau: Dear ImGui for Roblox",
-      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
-      "author": "Bug",
-      "date": "2026-10-09",
-      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
-      "hue": 118,
-      "likes": 71,
-      "replies": 29
-    },
-    {
-      "audience": "community",
       "id": "devforum-4918289",
       "title": "[Plugin - FREE] - Apex Animator | Physics/Live Recording, Dynamic Rig/Parenting, Face Animation, IK/FK many more",
       "description": "| Creator Store | Discord | What is Apex Animator? While animating a reload for a weapon in a game I was working on, I kept running into the limits of the tools I had. So I thought…",
@@ -61,22 +49,34 @@
       "date": "2026-10-06",
       "href": "https://devforum.roblox.com/t/plugin-free-apex-animator-physicslive-recording-dynamic-rigparenting-face-animation-ikfk-many-more/4918289",
       "hue": 88,
-      "likes": 90,
+      "likes": 91,
       "replies": 22,
       "tags": ["studio", "plugin", "animation", "tools", "vfx"]
     },
     {
       "audience": "community",
-      "id": "devforum-4835340",
-      "title": "Optimized Raycast Rain Module",
-      "description": "Optimized Raycast Rain Module by @tommc1337 For too long have we been constricted to @buildthomas’ legendary rain script from 2018. This forum post introduces an alternative rain m…",
-      "author": "Tom",
-      "date": "2026-08-28",
-      "href": "https://devforum.roblox.com/t/optimized-raycast-rain-module/4835340",
-      "hue": 180,
-      "likes": 60,
-      "replies": 23,
-      "tags": ["plugin", "raycasting", "module", "effects"]
+      "id": "devforum-4922518",
+      "title": "Imgui-luau: Dear ImGui for Roblox",
+      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
+      "author": "Bug",
+      "date": "2026-10-09",
+      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
+      "hue": 118,
+      "likes": 73,
+      "replies": 29
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4986298",
+      "title": "[FREE] 65+ Custom Folder Icons",
+      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
+      "author": "gameboysix",
+      "date": "2026-11-11",
+      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons/4986298",
+      "hue": 178,
+      "likes": 93,
+      "replies": 27,
+      "tags": ["studio", "icon", "icons"]
     },
     {
       "audience": "community",
@@ -92,6 +92,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4981423",
+      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "author": "cherrypathy",
+      "date": "2026-11-08",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "hue": 344,
+      "likes": 73,
+      "replies": 60,
+      "tags": ["studio", "linux"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4923129",
       "title": "Pixelated Roblox Materials",
       "description": "I’m in the process of making a game right now, and I’ve decided a pixelated look would be far better for it. As such, I decided to start pixelating the Pre-2022 materials, and I do…",
@@ -99,22 +112,9 @@
       "date": "2026-10-09",
       "href": "https://devforum.roblox.com/t/pixelated-roblox-materials/4923129",
       "hue": 128,
-      "likes": 64,
+      "likes": 65,
       "replies": 13,
       "tags": ["materials"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4986298",
-      "title": "[FREE] 65+ Custom Folder Icons",
-      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
-      "author": "gameboysix",
-      "date": "2026-11-11",
-      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons/4986298",
-      "hue": 178,
-      "likes": 90,
-      "replies": 27,
-      "tags": ["studio", "icon", "icons"]
     },
     {
       "audience": "community",
@@ -125,21 +125,34 @@
       "date": "2026-09-27",
       "href": "https://devforum.roblox.com/t/devexplorer-runtime-studio-explorer/4897459",
       "hue": 260,
-      "likes": 50,
+      "likes": 51,
       "replies": 19
     },
     {
       "audience": "community",
-      "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
-      "author": "cherrypathy",
-      "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
-      "hue": 344,
-      "likes": 65,
-      "replies": 42,
-      "tags": ["studio", "linux"]
+      "id": "devforum-4927833",
+      "title": "Pixel Perfect (v2.9.4) | Where UI meets perfection!",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Why Pixel Perfect Most…",
+      "author": "Riot",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v294-where-ui-meets-perfection/4927833",
+      "hue": 152,
+      "likes": 69,
+      "replies": 23,
+      "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4875225",
+      "title": "Roswaal 1.0.3 - Visual Scripting for Luau, Reimagined. Completely Free. Forever",
+      "description": "Roswaal is a free visual scripting tool for Luau. You build scripts as node graphs in your browser or in a local app, and Roswaal compiles them to plain, readable .luau. No plugin…",
+      "author": "Maybelline",
+      "date": "2026-09-16",
+      "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
+      "hue": 104,
+      "likes": 54,
+      "replies": 34,
+      "tags": ["scripting", "tools", "rendering", "open-source", "github"]
     },
     {
       "audience": "community",
@@ -150,35 +163,9 @@
       "date": "2026-09-23",
       "href": "https://devforum.roblox.com/t/v013-bloodfx-%E2%80%94-part-based-blood-for-roblox/4890207",
       "hue": 328,
-      "likes": 51,
+      "likes": 52,
       "replies": 11,
       "tags": ["scripting", "opensource"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4875225",
-      "title": "Roswaal 1.0.0 - Visual Scripting for Luau, Reimagined. Completely Free. Forever",
-      "description": "Roswaal is a free visual scripting tool for Luau. You build scripts as node graphs in your browser or in a local app, and Roswaal compiles them to plain, readable .luau. No plugin…",
-      "author": "Maybelline",
-      "date": "2026-09-16",
-      "href": "https://devforum.roblox.com/t/roswaal-100-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
-      "hue": 104,
-      "likes": 52,
-      "replies": 33,
-      "tags": ["scripting", "tools", "rendering", "open-source", "github"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4837086",
-      "title": "Physgun - physics gun from gmod",
-      "description": "physgun physics gun from gmod, written in clean typed luau :3 scripts and animations made by me!! demo features: lightweight viewmodel animation player custom inverse kinematics an…",
-      "author": "magical",
-      "date": "2026-08-29",
-      "href": "https://devforum.roblox.com/t/physgun-physics-gun-from-gmod/4837086",
-      "hue": 126,
-      "likes": 38,
-      "replies": 9,
-      "tags": ["scripting", "toolbox", "gear"]
     },
     {
       "audience": "community",
@@ -189,22 +176,9 @@
       "date": "2026-10-21",
       "href": "https://devforum.roblox.com/t/svg-icons-in-roblox-rendered-at-runtime/4947402",
       "hue": 282,
-      "likes": 53,
+      "likes": 54,
       "replies": 16,
       "tags": ["gui"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4830864",
-      "title": "[Plugin] Spark2D - Make ParticleEmitter-style effects work inside a ScreenGui",
-      "description": "Spark2D - Particle effects for ScreenGuis Hey everyone, Since Roblox doesn’t let you put actual ParticleEmitters inside a ScreenGui, I made a workaround. Spark2D basically fakes pa…",
-      "author": "Cris",
-      "date": "2026-08-26",
-      "href": "https://devforum.roblox.com/t/plugin-spark2d-make-particleemitter-style-effects-work-inside-a-screengui/4830864",
-      "hue": 24,
-      "likes": 51,
-      "replies": 11,
-      "tags": ["scripting", "gui", "plugin", "plugins"]
     },
     {
       "audience": "community",
@@ -215,7 +189,7 @@
       "date": "2026-09-28",
       "href": "https://devforum.roblox.com/t/zoneservice-v050-4m-zones-at-240-fps-up-to-1000x-faster-than-zoneplus/4901073",
       "hue": 32,
-      "likes": 66,
+      "likes": 67,
       "replies": 29,
       "tags": [
         "scripting",
@@ -229,27 +203,14 @@
       "audience": "community",
       "id": "devforum-4894055",
       "title": "Roblox-brain | A Roblox skill library for AI coding agents",
-      "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: https://github.com/TabooHarmony/roblox-brain If you’ve used an AI coding tool on a Roblox project, yo…",
+      "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: GitHub - TabooHarmony/roblox-brain: The Roblox Studio knowledge your coding agent is missing. Skill l…",
       "author": "一一一一",
       "date": "2026-09-25",
       "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
       "hue": 336,
-      "likes": 60,
-      "replies": 15,
+      "likes": 62,
+      "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.8.5) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Why Pixel Perfect Most…",
-      "author": "Riot",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v285-where-ui-meets-perfection/4927833",
-      "hue": 152,
-      "likes": 57,
-      "replies": 21,
-      "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
       "audience": "community",
@@ -266,10 +227,23 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4998408",
+      "title": "Flux - A reactive UI library for Luau",
+      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
+      "author": "Kohl",
+      "date": "2026-11-21",
+      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
+      "hue": 168,
+      "likes": 45,
+      "replies": 15,
+      "tags": ["scripting", "gui"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4903133",
       "title": "Arc | A VFX Animation Plugin",
       "description": "Arc is a Roblox Studio plugin that lets you animate VFX the same way you animate a character. You move parts, add keyframes, emit particles at exact frames and add screen effects.…",
-      "author": "saer",
+      "author": "seven",
       "date": "2026-09-29",
       "href": "https://devforum.roblox.com/t/arc-a-vfx-animation-plugin/4903133",
       "hue": 52,
@@ -289,19 +263,6 @@
       "likes": 37,
       "replies": 18,
       "tags": ["scripting", "anti-exploit", "optimization", "fps"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4826806",
-      "title": "[v1.3.2] Studio Chat Plus: A New Way to Communicate in Studio",
-      "description": "Get the Plugin https://create.roblox.com/store/asset/115936549365343/Studio-Chat-Plus Hi everyone! Me and my friend @benjin30007 have been working for quite a few months to release…",
-      "author": "speed",
-      "date": "2026-08-23",
-      "href": "https://devforum.roblox.com/t/v132-studio-chat-plus-a-new-way-to-communicate-in-studio/4826806",
-      "hue": 166,
-      "likes": 60,
-      "replies": 35,
-      "tags": ["studio", "plugin", "chat", "collaboration", "ux"]
     },
     {
       "audience": "community",
@@ -325,9 +286,22 @@
       "date": "2026-09-11",
       "href": "https://devforum.roblox.com/t/luauchart-graph-chart-renderer/4864869",
       "hue": 188,
-      "likes": 38,
+      "likes": 39,
       "replies": 13,
       "tags": ["scripting", "studio", "gui"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4989955",
+      "title": "[PLUGIN!] Auto Icon",
+      "description": "VERSION 1.1.0 - Auto assign icons to folder based on name!!! Please thank @C_LRH and @gameboy_six for these icons! They look great =) Any bugs please report it here! Sighhhhhh thes…",
+      "author": "Shucks",
+      "date": "2026-11-14",
+      "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
+      "hue": 236,
+      "likes": 57,
+      "replies": 23,
+      "tags": ["studio", "plugin", "icons"]
     },
     {
       "audience": "community",
@@ -338,7 +312,7 @@
       "date": "2026-10-20",
       "href": "https://devforum.roblox.com/t/how-to-optimize-a-game-for-40-ccu-players-server/4946987",
       "hue": 348,
-      "likes": 32,
+      "likes": 33,
       "replies": 11,
       "tags": ["scripting", "studio", "help"]
     },
@@ -368,16 +342,16 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4989955",
-      "title": "[PLUGIN!] Auto Icon",
-      "description": "VERSION 1.1.0 - Auto assign icons to folder based on name!!! Please thank @C_LRH and @gameboy_six for these icons! They look great =) Any bugs please report it here! Sighhhhhh thes…",
-      "author": "Shucks",
-      "date": "2026-11-14",
-      "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
-      "hue": 236,
-      "likes": 54,
-      "replies": 23,
-      "tags": ["studio", "plugin", "icons"]
+      "id": "devforum-4970170",
+      "title": "AcesBrush - paint foliage, rocks and props onto anything [Plugin]",
+      "description": "Stop placing trees one by one. AcesBrush turns set dressing into painting. Pick your trees, rocks, grass and props, then sweep the brush across your map and watch it fill with natu…",
+      "author": "Ace",
+      "date": "2026-11-01",
+      "href": "https://devforum.roblox.com/t/acesbrush-paint-foliage-rocks-and-props-onto-anything-plugin/4970170",
+      "hue": 250,
+      "likes": 50,
+      "replies": 19,
+      "tags": ["studio", "building", "modeling"]
     },
     {
       "audience": "community",
@@ -396,14 +370,27 @@
       "audience": "community",
       "id": "devforum-4972042",
       "title": "A way to join any game with the Roblox Web Client",
-      "description": "Weblox.zip (125.6 KB) The ROBLOX Web client currently only allows you to play your own games. This resource is just the solution to fix that ! The Problem Right now, the client use…",
+      "description": "The ROBLOX Web client currently only allows you to play your own games. This resource is just the solution to fix that ! The Problem Right now, the client uses the RbxWebTransport…",
       "author": "Chat GPT",
       "date": "2026-11-02",
       "href": "https://devforum.roblox.com/t/a-way-to-join-any-game-with-the-roblox-web-client/4972042",
       "hue": 322,
-      "likes": 29,
-      "replies": 14,
+      "likes": 31,
+      "replies": 15,
       "tags": ["roblox", "client", "player", "web", "raknet"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4980118",
+      "title": "ZCheat — A simple but powerful anti-exploit",
+      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
+      "author": "Nicollas09777",
+      "date": "2026-11-07",
+      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
+      "hue": 118,
+      "likes": 86,
+      "replies": 35,
+      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
       "audience": "community",
@@ -420,19 +407,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4970170",
-      "title": "AcesBrush - paint foliage, rocks and props onto anything [Plugin]",
-      "description": "Stop placing trees one by one. AcesBrush turns set dressing into painting. Pick your trees, rocks, grass and props, then sweep the brush across your map and watch it fill with natu…",
-      "author": "Ace",
-      "date": "2026-11-01",
-      "href": "https://devforum.roblox.com/t/acesbrush-paint-foliage-rocks-and-props-onto-anything-plugin/4970170",
-      "hue": 250,
-      "likes": 48,
-      "replies": 17,
-      "tags": ["studio", "building", "modeling"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4905086",
       "title": "Spray: The High Performance & Easy to Use 2D ParticleEmitter library",
       "description": "GitHub | Wally | Playground | Plugin Spray plays ParticleEmitters on GUI. You make a normal ParticleEmitter, put it inside a Frame, tune it in the Properties panel like any 3D effe…",
@@ -443,6 +417,19 @@
       "likes": 27,
       "replies": 12,
       "tags": ["scripting", "studio", "gui"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4957550",
+      "title": "Sun Animator - Animate Meshes And Export All Natively And More! (IK,FK,Snapping,Lattice Modifier)",
+      "description": "SUN EDITOR Why Sun Editor Many other great animators exist such as Moon And Eclipse yet all of them are quite expensive and with the recent trend of reverse engineering existing st…",
+      "author": "GreenModt",
+      "date": "2026-10-25",
+      "href": "https://devforum.roblox.com/t/sun-animator-animate-meshes-and-export-all-natively-and-more-ikfksnappinglattice-modifier/4957550",
+      "hue": 110,
+      "likes": 88,
+      "replies": 46,
+      "tags": ["studio", "modeling", "animations", "animation", "animator"]
     },
     {
       "audience": "community",
@@ -459,6 +446,38 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4994228",
+      "title": "I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor",
+      "description": "I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor I’ve always wanted to make some fantasy RPG characters, so I decided to try making my own animations for th…",
+      "author": "GAMESBOY",
+      "date": "2026-11-17",
+      "href": "https://devforum.roblox.com/t/i-made-72-r15-fantasy-rpg-animations-using-robloxs-built-in-clip-editor/4994228",
+      "hue": 68,
+      "likes": 52,
+      "replies": 22,
+      "tags": ["studio", "animations", "animation", "animator", "r15"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4898948",
+      "title": "BlinkBlox | Buffer networking that checks everything a client sends",
+      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink. It has h…",
+      "author": "Chipato_BugMaker",
+      "date": "2026-09-27",
+      "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
+      "hue": 188,
+      "likes": 111,
+      "replies": 67,
+      "tags": [
+        "scripting",
+        "optimization",
+        "networking",
+        "open-source",
+        "network"
+      ]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4929093",
       "title": "[Paid] Cat Controller - 7 Playable Cats, Ledge Jumping & Emotes",
       "description": "I’ve released a cat controller for Roblox, with seven playable cats and a movement system built around their animations. Key Features WASD movement with walking, jogging, and runni…",
@@ -471,32 +490,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4957550",
-      "title": "Sun Animator - Animate Meshes And Export All Natively And More! (IK,FK,Snapping,Lattice Modifier)",
-      "description": "SUN EDITOR Why Sun Editor Many other great animators exist such as Moon And Eclipse yet all of them are quite expensive and with the recent trend of reverse engineering existing st…",
-      "author": "GreenModt",
-      "date": "2026-10-25",
-      "href": "https://devforum.roblox.com/t/sun-animator-animate-meshes-and-export-all-natively-and-more-ikfksnappinglattice-modifier/4957550",
-      "hue": 110,
-      "likes": 87,
-      "replies": 46,
-      "tags": ["studio", "modeling", "animations", "animation", "animator"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4980118",
-      "title": "ZCheat — A simple but powerful anti-exploit",
-      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
-      "author": "Nicollas09777",
-      "date": "2026-11-07",
-      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
-      "hue": 118,
-      "likes": 82,
-      "replies": 34,
-      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4922087",
       "title": "G̶c̶v̶i̶e̶w̶e̶r̶ dtcviewer detection",
       "description": "day 3 of being annoying to gatekeepers trying to sell easy detections today on the list of releases is a detection for gcviewer and since i am the weaktable merchant this is anothe…",
@@ -504,7 +497,7 @@
       "date": "2026-10-08",
       "href": "https://devforum.roblox.com/t/g%CC%B6c%CC%B6v%CC%B6i%CC%B6e%CC%B6w%CC%B6e%CC%B6r%CC%B6-dtcviewer-detection/4922087",
       "hue": 288,
-      "likes": 19,
+      "likes": 20,
       "replies": 14
     },
     {
@@ -519,19 +512,6 @@
       "likes": 82,
       "replies": 48,
       "tags": ["building", "plugin", "resources", "water", "stylized"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4898948",
-      "title": "BlinkBlox | Buffer networking that checks everything a client sends",
-      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink. It has h…",
-      "author": "Chipato_BugMaker",
-      "date": "2026-09-27",
-      "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
-      "hue": 188,
-      "likes": 98,
-      "replies": 58,
-      "tags": ["scripting", "studio", "help", "optimization", "networking"]
     },
     {
       "audience": "community",
@@ -573,40 +553,29 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4823594",
-      "title": "Ubuntu, MacOS, and Windows in the browser (Roblox and Roblox Studio)",
-      "description": "I’ve been working on a project for 3/4 months that lets you run WINDOWS, MACOS and UBUNTU in the browser (you can run 20 OSes at the same time, but each one shuts down after 6 hour…",
-      "author": "Chat GPT",
-      "date": "2026-08-21",
-      "href": "https://devforum.roblox.com/t/ubuntu-macos-and-windows-in-the-browser-roblox-and-roblox-studio/4823594",
-      "hue": 74,
-      "likes": 29,
-      "replies": 22,
-      "tags": ["roblox", "macos", "linux", "windows", "inbrowser"]
+      "id": "devforum-4995903",
+      "title": "RbxNative: an open source Roblox editor for Linux, macOS and Windows",
+      "description": "I’ve been working on RbxNative, a Roblox editor written from scratch in Rust. It runs natively on Linux, macOS and Windows, with no Wine (unlike Vinegar) and no VM. Its code is ope…",
+      "author": "Cheeteau",
+      "date": "2026-11-18",
+      "href": "https://devforum.roblox.com/t/rbxnative-an-open-source-roblox-editor-for-linux-macos-and-windows/4995903",
+      "hue": 184,
+      "likes": 18,
+      "replies": 10,
+      "tags": ["scripting", "studio"]
     },
     {
       "audience": "community",
-      "id": "devforum-4825126",
-      "title": "Mod System: A Plug-and-Play Avatar Moderation System",
-      "description": "• The system A plug-and-play moderation engine designed for Roblox games to automatically scan, detect, and manage players wearing explicit, revealing, or inappropriate avatar clot…",
-      "author": "DullerKill7r",
-      "date": "2026-08-22",
-      "href": "https://devforum.roblox.com/t/mod-system-a-plug-and-play-avatar-moderation-system/4825126",
-      "hue": 286,
-      "likes": 22,
-      "replies": 21
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4834047",
-      "title": "I made an MCP server so AI assistants check the DevForum before writing your Luau",
-      "description": "AI assistants are confidently wrong about Roblox. They suggest Humanoid:LoadAnimation (deprecated), or you paste a DataStore 502 and get generic “check your code” advice when Roblo…",
-      "author": "EL4CTEO",
-      "date": "2026-08-27",
-      "href": "https://devforum.roblox.com/t/i-made-an-mcp-server-so-ai-assistants-check-the-devforum-before-writing-your-luau/4834047",
-      "hue": 328,
-      "likes": 29,
-      "replies": 9
+      "id": "devforum-4985352",
+      "title": "LUI - Code in the same language you make games with, but for apps!",
+      "description": "Update Release LUI 0.1.0-preview.5 — Unsigned experimental prerelease · gmoddev/LUI · GitHub Preview 5 moves LUI toward a general-purpose Luau application runtime with expanded fil…",
+      "author": "lowwhy",
+      "date": "2026-11-10",
+      "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
+      "hue": 72,
+      "likes": 24,
+      "replies": 25,
+      "tags": ["scripting", "opensource"]
     },
     {
       "audience": "community",
@@ -633,6 +602,45 @@
       "likes": 27,
       "replies": 22,
       "tags": ["scripting", "opensource", "luau", "guide", "documentation"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4859773",
+      "title": "[Paid] Zenith Anti-Cheat — Detects Xeno, Delta & getcustomasset Injection | ~1.2% CPU",
+      "description": "Overview Zenith is a multi-layered anti-cheat system built for Roblox, combining server-side validation with deep client-side exploit detection. It catches modern executors like Xe…",
+      "author": "M1aresa2l",
+      "date": "2026-09-08",
+      "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
+      "hue": 12,
+      "likes": 134,
+      "replies": 45,
+      "tags": ["scripting", "anti-exploit", "paid"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4992636",
+      "title": "Peek - Quickly Peek on anything",
+      "description": "Peek is a plugin that makes it quick and easy to preview instances and assets directly inside Roblox Studio. To use Peek’s Instance preview, all you have to do is select an instanc…",
+      "author": "Judash399",
+      "date": "2026-11-15",
+      "href": "https://devforum.roblox.com/t/peek-quickly-peek-on-anything/4992636",
+      "hue": 156,
+      "likes": 83,
+      "replies": 20,
+      "tags": ["plugin", "tools", "preview"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4928171",
+      "title": "R15 Ragdoll [AnimationConstraint compatible]",
+      "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
+      "author": "yeIIow",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/r15-ragdoll-animationconstraint-compatible/4928171",
+      "hue": 252,
+      "likes": 19,
+      "replies": 10,
+      "tags": ["physics", "ragdoll"]
     }
   ]
 }

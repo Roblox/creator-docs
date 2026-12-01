@@ -34,6 +34,7 @@ tools/checks/utils/openapi/
 - `server-url-required`: Each server must have a URL
 - `server-url-domain`: URLs must point to roblox.com or localhost
 - `server-url-https`: Recommends HTTPS for security
+- `operation-summary`: Warns when an operation has no `summary`
 
 ### 📊 Rich Error Reporting
 
