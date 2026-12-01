@@ -587,23 +587,27 @@ updateHintImage()
 
 ## Input Action Manager
 
-<BetaAlert betaName="Input Action Manager" leadIn="This tool is currently in beta. Enable it through " leadOut="." components={props.components} />
-
 The **Input Action Manager** tool is a unified, matrix-style interface to design, audit, and scale your input architecture.
 
 To access it, navigate to the **Window** menu in Studio and select **Input**&nbsp;⟩ **Input&nbsp;Action&nbsp;Manager**. If your game already uses input [contexts](#input-contexts), [actions](#input-actions), or [bindings](#input-bindings), the manager will automatically scan the `Class.DataModel` and extract those existing instances into the editor grid. Any new input‑related instances will automatically populate into an `Inputs` folder within `Class.ReplicatedStorage`.
 
 <img src="../assets/studio/explorer/ReplicatedStorage-Folder-Inputs.png" width="320" alt="Folder inside ReplicatedStorage named Inputs" />
 
+<Alert severity='info'>
+If `Class.Workspace.PlayerScriptsUseInputActionSystem` is `Enum.RolloutState|Enabled` (default), the manager window will be pre‑populated with [contexts](#input-contexts) and [actions](#input-actions) from Roblox's built‑in player and camera scripts. To hide them, click the **filter** button and uncheck **PlayerScripts**.
+
+<img src="../assets/studio/input-action-manager/Filter-Menu.png" width="500" style={{marginBottom:0}} />
+</Alert>
+
+### Workflow
+
 To configure an input setup for **character sprint** as outlined in the sections above:
 
-1. <Chip label="RECOMMENDED" size="small" variant="outlined" color="success" /> Select the top-level `Class.Workspace` object in the [Explorer](../studio/explorer.md) and then, in the [Properties](../studio/properties.md) window, set the `Class.Workspace.PlayerScriptsUseInputActionSystem|PlayerScriptsUseInputActionSystem` property to `Enum.RolloutState|Enabled`.
-
-2. Inside a `Class.ScreenGui` container inside `Class.StarterGui`, create an [on-screen button](../ui/buttons.md), rename it to `SprintButton`, and [position/resize](../ui/position-and-size.md) it as desired.
+1. Inside a `Class.ScreenGui` container inside `Class.StarterGui`, create an [on-screen button](../ui/buttons.md), rename it to `SprintButton`, and [position/resize](../ui/position-and-size.md) it as desired.
 
    <img src="../assets/studio/explorer/StarterGui-ScreenGui-SprintButton.png" width="320" />
 
-3. In the **Input Action Manager**, hover over the **Context** column header and click the **＋** button. Enter an appropriate name for the new context such as `PlayContext` and press <kbd>Enter</kbd>. An `Class.InputContext` of the matching name appears in `Class.ReplicatedStorage`.
+1. In the **Input Action Manager**, hover over the **Context** column header and click the **＋** button. Enter an appropriate name for the new context such as `PlayContext` and press <kbd>Enter</kbd>. An `Class.InputContext` of the matching name appears in `Class.ReplicatedStorage`.
 
 	 <Grid container spacing={2} alignItems="top">
 	 <Grid item>
@@ -614,7 +618,7 @@ To configure an input setup for **character sprint** as outlined in the sections
 	 </Grid>
 	 </Grid>
 
-4. Hover over the new context and click the **＋** button. From the popup menu, select `Enum.InputActionType|Bool`, enter `CharacterSprint` for the action's name, and press <kbd>Enter</kbd>. An `Class.InputAction` of the matching name appears under the context.
+1. Hover over the new context and click the **＋** button. From the popup menu, select `Enum.InputActionType|Bool`, enter `CharacterSprint` for the action's name, and press <kbd>Enter</kbd>. An `Class.InputAction` of the matching name appears under the context.
 
 	 <Grid container spacing={2} alignItems="top">
 	 <Grid item>
@@ -625,23 +629,29 @@ To configure an input setup for **character sprint** as outlined in the sections
 	 </Grid>
 	 </Grid>
 
-5. In the new `CharacterSprint` row, assign bindings for each input type:
+1. In the new `CharacterSprint` row, assign bindings for each input type:
 
    1. **Keyboard and Mouse** — Click the arrow button and select `Enum.KeyCode|LeftShift` from the picker menu.
    2. **Touch** — Click the cell and then, in the [Explorer](../studio/explorer.md) hierarchy, click the `SprintButton` object that you previously inserted into the `Class.ScreenGui`.
    3. **Gamepad** — Click the arrow button and select `Enum.KeyCode|ButtonY` from the picker menu.
 
-   <img src="../assets/studio/input-action-manager/Add-Bindings-Sprint.png" width="840" />
+   <img src="../assets/studio/input-action-manager/Add-Bindings-Sprint.png" width="828" />
 
    <Alert severity='info'>
    As you assign bindings, watch for warning/error icons in the UI. Yellow warnings (<span style={{color:'#ffc633', fontSize:'110%', background:'rgba(0,0,0,0.75)', padding:'0px 2px', borderRadius:'100%'}}><b>&#9888;</b></span>) indicate a **missing** binding for [cross‑platform](../projects/cross-platform.md) compatibility, while red warnings (<span style={{color:'#ff3300', fontSize:'110%', background:'rgba(0,0,0,0.75)', padding:'0px 2px', borderRadius:'100%'}}><b>&#9888;</b></span>) indicate a **duplicate** binding for actions within the same context.
    </Alert>
 
-6. Insert a new `Class.Script` into the `CharacterSprint` tree, alongside the various input bindings. Then set its `Class.BaseScript.RunContext|RunContext` to `Enum.RunContext.Client|Client` and rename it to `OnActivate`.
+	 <Alert severity='success'>
+	 Binding properties, such as `Class.InputBinding.PressedThreshold|PressedThreshold` which indicates the numerical value above which to fire a boolean action, can be quickly adjusted by right‑clicking the binding, picking one of the options, and entering a new value. Only the **valid** properties for a binding will appear.
+
+	 To add a **modifier** button to an action, such as `Class.InputBinding.PrimaryModifier|PrimaryModifier` which specifies a primary `Enum.KeyCode` that must be pressed for the binding to activate, click the **＋** button on the action's row or on its subrow.
+	 </Alert>
+
+1. Insert a new `Class.Script` into the `CharacterSprint` tree, alongside the various input bindings. Then set its `Class.BaseScript.RunContext|RunContext` to `Enum.RunContext.Client|Client` and rename it to `OnActivate`.
 
    <img src="../assets/studio/explorer/ReplicatedStorage-InputContext-SprintAction-Script-IAM.png" width="320" />
 
-7. Paste the following code into the `OnActivate` script. Note the `Class.InputAction.Pressed|Pressed` event connection on lines `13`‑`15` which doubles the character's walk speed when a sprint input binding is pressed, and the corresponding `Class.InputAction.Released|Released` event connection on lines `16`‑`18` which resets the walk speed to default when a sprint input binding is released.
+1. Paste the following code into the `OnActivate` script. Note the `Class.InputAction.Pressed|Pressed` event connection on lines `13`‑`15` which doubles the character's walk speed when a sprint input binding is pressed, and the corresponding `Class.InputAction.Released|Released` event connection on lines `16`‑`18` which resets the walk speed to default when a sprint input binding is released.
 
 		```lua title="OnActivate (Client Script)"
 		local Players = game:GetService("Players")
@@ -663,3 +673,9 @@ To configure an input setup for **character sprint** as outlined in the sections
 			humanoid.WalkSpeed = defaultWalkSpeed
 		end)
 		```
+
+### Debugging
+
+When you enter a solo playtest, the **Input Action Manager** replaces its edit mode view with a debug mode that displays the current value of every action in a dedicated column. The value shown depends on the action's type: a `Enum.InputActionType.Direction2D|Direction2D` action displays a `Datatype.Vector2`, a `Enum.InputActionType.Bool|Bool` action displays `true` or `false`, and so on. Activate the associated inputs bound to an action to watch the column update with the value that the action is sending.
+
+<video controls src="../assets/studio/input-action-manager/IAM-Debug.mp4" width="840"></video>

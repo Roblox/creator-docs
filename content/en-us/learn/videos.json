@@ -10,6 +10,11 @@
       "title": "How to Roblox",
       "href": "https://www.youtube.com/playlist?list=PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"
     },
+    "PLFRXvfHXbp_M": {
+      "audience": "staff",
+      "title": "Made on Roblox",
+      "href": "https://www.youtube.com/playlist?list=PLFRXvfHXbp_M"
+    },
     "PLMneGxZNs3ZYC2U8grQFjpYDZjtYxzSeB": {
       "audience": "community",
       "title": "Learn with the Community",
@@ -17,6 +22,15 @@
     }
   },
   "videos": {
+    "lQKUc9jJMr0": {
+      "title": "From SEGA to Starforged...why a veteran game developer is going all in on Roblox | Made on Roblox #3",
+      "description": "What does it look like when a veteran studio builds a high-fidelity RPG on Roblox? JParty sits down with John Welch (CEO of Making Fun, the studio behind Eternium) and Jim Greer (R…",
+      "date": "2026-11-24",
+      "duration": "58:05",
+      "image": "https://img.youtube.com/vi/lQKUc9jJMr0/hq720.jpg",
+      "channel": true,
+      "playlists": ["PLFRXvfHXbp_M"]
+    },
     "3fr_hlMeF4s": {
       "title": "Roblox Incubator - 2027 Applications Open Now",
       "description": "Applications for Roblox Incubator program are open. Big ideas welcome. Learn more:  create.roblox.com/build",
@@ -54,7 +68,8 @@
       "date": "2026-10-30",
       "duration": "44:52",
       "image": "https://img.youtube.com/vi/gy_fAtIkqfo/maxresdefault.jpg",
-      "channel": true
+      "channel": true,
+      "playlists": ["PLFRXvfHXbp_M"]
     },
     "4BDNkXHGBG0": {
       "title": "How to Start Making Roblox Animations in Blender",
@@ -105,7 +120,8 @@
       "date": "2026-09-30",
       "duration": "51:31",
       "image": "https://img.youtube.com/vi/hohwBQGQO7c/maxresdefault.jpg",
-      "channel": true
+      "channel": true,
+      "playlists": ["PLFRXvfHXbp_M"]
     },
     "4684aQ1sOKY": {
       "title": "Series Intro | Made on Roblox #0",
@@ -113,7 +129,8 @@
       "date": "2026-09-30",
       "duration": "0:55",
       "image": "https://img.youtube.com/vi_webp/4684aQ1sOKY/maxresdefault.webp",
-      "channel": true
+      "channel": true,
+      "playlists": ["PLFRXvfHXbp_M"]
     },
     "Zn9u4sTNTag": {
       "title": "Get a sneak peek at Bungie co-founder's new Roblox game",

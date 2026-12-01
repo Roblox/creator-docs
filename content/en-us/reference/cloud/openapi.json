@@ -32983,6 +32983,7 @@
     },
     "/ownership-transfer/v1/transfers/cancel": {
       "post": {
+        "tags": ["Groups", "Universes"],
         "operationId": "Transfer_CancelTransfer",
         "requestBody": {
           "content": {
@@ -33100,11 +33101,15 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#Transfer_CancelTransfer"
+        }
       }
     },
     "/ownership-transfer/v1/transfers/invalidTargets": {
       "post": {
+        "tags": ["Groups", "Universes"],
         "summary": "Returns a list of creators that should be excluded as possible targets for a transfer for the given resource\ndue to having been denied too recently",
         "operationId": "Transfer_ListInvalidTargetsForResource",
         "requestBody": {
@@ -33224,11 +33229,15 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#Transfer_ListInvalidTargetsForResource"
+        }
       }
     },
     "/ownership-transfer/v1/transfers/reject": {
       "post": {
+        "tags": ["Groups", "Universes"],
         "operationId": "Transfer_RejectTransfer",
         "requestBody": {
           "content": {
@@ -33346,11 +33355,15 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#Transfer_RejectTransfer"
+        }
       }
     },
     "/ownership-transfer/v1/transfers/resource": {
       "post": {
+        "tags": ["Groups", "Universes"],
         "operationId": "Transfer_GetLatestTransferForResource",
         "requestBody": {
           "content": {
@@ -33468,11 +33481,15 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#Transfer_GetLatestTransferForResource"
+        }
       }
     },
     "/ownership-transfer/v1/transfers/resource/group/{groupId}/eligibility": {
       "get": {
+        "tags": ["Groups", "Universes"],
         "operationId": "Transfer_GetGroupEligibility",
         "parameters": [
           {
@@ -33564,11 +33581,15 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#Transfer_GetGroupEligibility"
+        }
       }
     },
     "/ownership-transfer/v1/users/permissibleGroups": {
       "get": {
+        "tags": ["Groups", "Universes"],
         "summary": "List of group ids that this user has granular publish for",
         "operationId": "User_ListPermissibleGroupsForExperienceTransfer",
         "responses": {
@@ -33650,7 +33671,10 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/groups#User_ListPermissibleGroupsForExperienceTransfer"
+        }
       }
     },
     "/place-annotations-service/v1/channel-preference": {
@@ -37759,7 +37783,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -37799,7 +37823,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -37835,7 +37859,7 @@
     "/thumbnail-personalization-api/v1/universes/{universeId}/personalization/create": {
       "post": {
         "tags": ["Thumbnail Personalization"],
-        "summary": "Creates a new active thumbnail personalization configuration for a universe.\r\nThis deactivates the current active configuration, and the new configuration starts its own statistics.",
+        "summary": "Creates a new active thumbnail personalization configuration for a universe.\nThis deactivates the current active configuration, and the new configuration starts its own statistics.",
         "operationId": "HomepageThumbnail_CreateThumbnailPersonalization",
         "parameters": [
           {
@@ -37897,7 +37921,7 @@
         },
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -37937,7 +37961,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -37973,7 +37997,7 @@
     "/thumbnail-personalization-api/v1/universes/{universeId}/personalization/update": {
       "post": {
         "tags": ["Thumbnail Personalization"],
-        "summary": "Replaces the homepage thumbnails in an active personalization configuration without changing its identifier\r\nor existing statistics.",
+        "summary": "Replaces the homepage thumbnails in an active personalization configuration without changing its identifier\nor existing statistics.",
         "operationId": "HomepageThumbnail_UpdateThumbnailPersonalization",
         "parameters": [
           {
@@ -38035,7 +38059,7 @@
         },
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -38078,7 +38102,7 @@
             "description": "Not Found"
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -38142,7 +38166,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -38185,7 +38209,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -38252,7 +38276,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -38292,7 +38316,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -38354,7 +38378,8 @@
                     "items": {
                       "type": "string",
                       "format": "binary"
-                    }
+                    },
+                    "description": "The image files to upload."
                   }
                 }
               },
@@ -38369,7 +38394,7 @@
         },
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -38409,7 +38434,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -38473,7 +38498,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -38513,7 +38538,7 @@
             }
           },
           "500": {
-            "description": "Server Error"
+            "description": "Internal Server Error"
           }
         },
         "x-roblox-stability": "EXPERIMENTAL",
@@ -39742,6 +39767,228 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/creator-store#Toolbox_SearchCreatorStoreAssets"
+        }
+      }
+    },
+    "/universe-performance-raqi/v1/events/logging/universe/{universeId}/log-details": {
+      "get": {
+        "tags": ["Analytics"],
+        "summary": "Get logs based on message hash ids, keywords, placeVersions, start/end time.",
+        "operationId": "ErrorLoggingDetail_GetLogs",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "messageHashIds",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "Optional keyword to help highlight matching keyword in the error message",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "description": "Optional query window start; omitted values are defaulted server-side.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "description": "Optional query window end; omitted values are defaulted server-side.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "query",
+            "description": "Optional place id filter.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "placeVersions",
+            "in": "query",
+            "description": "Optional place version filters.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          },
+          {
+            "name": "firstSeenPlaceVersion",
+            "in": "query",
+            "description": "Optional minimum first seen place version filter (inclusive).",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorLogDetailResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorLogDetailResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorLogDetailResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.analytics:read",
+            "targetResourceSpecifier": "universe"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.analytics:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/analytics#ErrorLoggingDetail_GetLogs"
         }
       }
     },
@@ -96383,6 +96630,73 @@
         },
         "additionalProperties": false
       },
+      "ErrorLogDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message hash id for this log detail.",
+            "nullable": true
+          },
+          "logSeverity": {
+            "type": "string",
+            "description": "The logSeverity of the log",
+            "nullable": true
+          },
+          "logSource": {
+            "type": "string",
+            "description": "The source of the log",
+            "nullable": true
+          },
+          "os": {
+            "type": "string",
+            "nullable": true
+          },
+          "platform": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "description": "The message of the error log",
+            "nullable": true
+          },
+          "stacktrace": {
+            "type": "string",
+            "description": "The stack trace of the error log. This might be not available",
+            "nullable": true
+          },
+          "firstSeenUtc": {
+            "type": "string",
+            "description": "UTC timestamp when this error was first observed.\r\nNull when the source document predates this field being populated.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "firstSeenPlaceVersion": {
+            "type": "integer",
+            "description": "First seen place version for the error.\r\nNOTE: This value will only be returned when place id is filtered",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "error log detail"
+      },
+      "ErrorLogDetailResponse": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ErrorLogDetail"
+            },
+            "description": "The analytics data for display.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for top error logs"
+      },
       "ErrorResponse": {
         "type": "object",
         "properties": {
@@ -129622,6 +129936,7 @@
           "patch_analytics_alert_control_plane_v1_resource__resourceType__id__resourceId__alerts__alertId_",
           "delete_analytics_alert_control_plane_v1_resource__resourceType__id__resourceId__alerts__alertId_",
           "get_analytics_alert_control_plane_v1_resource__resourceType__id__resourceId__alerts_incidents",
+          "ErrorLoggingDetail_GetLogs",
           "LogAttributeService_Find",
           "LogAttributeService_Create",
           "LogAttributeService_Update",
@@ -130179,11 +130494,17 @@
     },
     {
       "name": "Groups",
-      "description": "Manage Roblox groups including memberships, roles, and group settings.\n\nCommon use cases include:\n\n- Membership management: [Accept](#Cloud_AcceptGroupJoinRequest) or [decline](#Cloud_DeclineGroupJoinRequest) join requests and [manage member roles](#Cloud_UpdateGroupMembership)\n- Role configuration: [Create](#groups_post_v1_groups__groupId__rolesets_create), [update](#groups_patch_v1_groups__groupId__rolesets__rolesetId_), and [delete](#groups_delete_v1_groups__groupId__rolesets__rolesetId_) group roles with custom permissions\n- Audit logging: [Review group activity](#get_legacy_groups_v1_groups__groupId__audit_log) through audit logs\n",
+      "description": "Manage Roblox groups including memberships, roles, and group settings.\n\nCommon use cases include:\n\n- Membership management: [Accept](#Cloud_AcceptGroupJoinRequest) or [decline](#Cloud_DeclineGroupJoinRequest) join requests and [manage member roles](#Cloud_UpdateGroupMembership)\n- Role configuration: [Create](#groups_post_v1_groups__groupId__rolesets_create), [update](#groups_patch_v1_groups__groupId__rolesets__rolesetId_), and [delete](#groups_delete_v1_groups__groupId__rolesets__rolesetId_) group roles with custom permissions\n- Audit logging: [Review group activity](#get_legacy_groups_v1_groups__groupId__audit_log) through audit logs\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n",
       "x-roblox-tag-info": {
         "path": "groups",
         "content": "HTTP APIs for working with groups on Roblox Cloud.",
         "ordering": [
+          "Transfer_RejectTransfer",
+          "Transfer_CancelTransfer",
+          "Transfer_GetLatestTransferForResource",
+          "Transfer_GetGroupEligibility",
+          "Transfer_ListInvalidTargetsForResource",
+          "User_ListPermissibleGroupsForExperienceTransfer",
           "post_cloud_authentication_v1_canUseApiKeys",
           "ServiceEfficiencyApi_GetAccountForGroup",
           "ServiceEfficiencyApi_UpdateAccountForGroup",
@@ -130902,11 +131223,17 @@
     },
     {
       "name": "Universes",
-      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n",
+      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n",
       "x-roblox-tag-info": {
         "path": "universes",
         "content": "HTTP APIs for working with universes on Roblox Cloud, including subscriptions, place and instance updates, user restrictions, and more.",
         "ordering": [
+          "Transfer_RejectTransfer",
+          "Transfer_CancelTransfer",
+          "Transfer_GetLatestTransferForResource",
+          "Transfer_GetGroupEligibility",
+          "Transfer_ListInvalidTargetsForResource",
+          "User_ListPermissibleGroupsForExperienceTransfer",
           "ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse",
           "ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse",
           "ServiceEfficiencyApi_GetConsumerUsages",

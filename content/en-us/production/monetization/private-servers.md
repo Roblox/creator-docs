@@ -31,8 +31,8 @@ Before you can enable private servers, your game must be [public](../../producti
 To create a private server:
 
 1. Navigate to the game's main page on the [Creator Dashboard](https://create.roblox.com/dashboard/creations).
-1. In the left-hand navigation, expand **Audience** and then click **Access Settings**.
-1. Toggle on **Allow private servers**. Additional settings appear for setting how to monetize private servers:
+1. In the left-hand navigation, expand **Audience** and then click **Advanced Settings**.
+1. In the **Private Servers** section, toggle on **Allow private servers**. Additional settings appear for setting how to monetize private servers:
 
    - Enable **Requires Robux** and enter the amount of Robux you want players to pay to access private servers. The price you enter affects the amount of Robux you earn per sale.
    - Disable **Requires Robux** to make private servers free to all.
@@ -45,4 +45,40 @@ To create a private server:
 
 <Alert severity="warning">
 Changing the price of private servers **cancels all active subscriptions**. Players who had active subscriptions automatically receive a private message in their inbox about this change.
+</Alert>
+
+## Prompt players to set up a private server in-game
+
+Players often want a private server while they're already playing, such as when they want to join friends or get their own space. `Class.MarketplaceService:PromptVIPServerPurchase()` lets you prompt a player to set up and join a private server without leaving your game. You decide when to show the prompt, such as from a button in a lobby or after a round ends.
+
+To add the prompt to your game:
+
+1. [Enable private servers](#enable-private-servers) for your game.
+1. Add a button or other trigger in your game.
+1. From a `LocalScript` or `Script`, call `Class.MarketplaceService:PromptVIPServerPurchase()` and pass in the target player.
+
+The following example calls the prompt from a `LocalScript` when a player clicks a button:
+
+```lua title="Client"
+local MarketplaceService = game:GetService("MarketplaceService")
+local Players = game:GetService("Players")
+
+local localPlayer = Players.LocalPlayer
+local buyButton = script.Parent.BuyPrivateServerButton
+
+buyButton.Activated:Connect(function()
+	local success, errorMessage = pcall(function()
+		MarketplaceService:PromptVIPServerPurchase(localPlayer)
+	end)
+
+	if not success then
+		warn("Failed to open private server purchase prompt:", errorMessage)
+	end
+end)
+```
+
+Every existing way of joining a private server still works alongside the prompt.
+
+<Alert severity="info">
+Players invited to a private server don't get a notification yet. Until that's available, friends can join from the server owner's profile.
 </Alert>
