@@ -7,6 +7,14 @@ rules:
   no-$ref-siblings: warn
   oas3-valid-schema-example: warn
   path-params: warn
+  operation-summary:
+    description: 'Operations should have a summary'
+    message: "Operation is missing a 'summary'. Add a short summary, such as 'List entries', to the operation."
+    given: '$.paths[*][get,put,post,patch,delete]'
+    severity: warn
+    then:
+      field: summary
+      function: truthy
   # Require servers field to be present and non-empty
   servers-required:
     description: "OpenAPI specification must have a 'servers' field with at least one server"

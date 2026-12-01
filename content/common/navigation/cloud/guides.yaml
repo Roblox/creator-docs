@@ -14,6 +14,17 @@ navigation:
         path: /cloud/guides/data-stores/request-handling
       - title: Rate limits and throttling
         path: /cloud/guides/data-stores/throttling
+  - title: Memory stores
+    path: /cloud/guides/memory-stores/
+    section:
+      - title: Overview
+        path: /cloud/guides/memory-stores/
+      - title: Queues
+        path: /cloud/guides/memory-stores/queue
+      - title: Sorted maps
+        path: /cloud/guides/memory-stores/sorted-map
+      - title: Hash maps
+        path: /cloud/guides/memory-stores/hash-map
   - title: Assets
     path: /cloud/guides/usage-assets
   - title: Experience icons and thumbnails

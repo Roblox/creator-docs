@@ -1,0 +1,33 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Operation Without Summary",
+    "description": "An OpenAPI specification whose only operation has no summary",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apis.roblox.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Users",
+      "description": "User operations"
+    }
+  ],
+  "paths": {
+    "/users": {
+      "get": {
+        "tags": ["Users"],
+        "description": "Returns all users.",
+        "operationId": "listUsers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  }
+}
