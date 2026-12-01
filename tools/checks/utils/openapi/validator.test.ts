@@ -1,5 +1,30 @@
 // Jest tests for OpenAPI validation module
+import spectralCore from '@stoplight/spectral-core';
+import Parsers from '@stoplight/spectral-parsers';
+import spectralRuntime from '@stoplight/spectral-runtime';
+import { bundleAndLoadRuleset } from '@stoplight/spectral-ruleset-bundler/with-loader';
+import { DiagnosticSeverity } from '@stoplight/types';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { validateOpenApiSchema, containsOpenApiSchema } from './validator.js';
+
+const { Spectral, Document } = spectralCore;
+const { fetch } = spectralRuntime;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const runRuleset = async (filePath: string) => {
+  const spectral = new Spectral();
+  spectral.setRuleset(
+    await bundleAndLoadRuleset(path.join(__dirname, 'spectral.yml'), {
+      fs,
+      fetch,
+    })
+  );
+  return spectral.run(
+    new Document(fs.readFileSync(filePath, 'utf8'), Parsers.Json, filePath)
+  );
+};
 
 describe('OpenAPI Schema Validation Module', () => {
   // Test the containsOpenApiSchema function logic
@@ -130,6 +155,31 @@ describe('OpenAPI Schema Validation Module', () => {
       expect(result[1].code).toBe('oas3-server-variables');
       expect(result[2].code).toBe('server-url-required');
       expect(result[3].code).toBe('server-url-domain');
+    });
+
+    it('Only warns when an operation has no summary', async () => {
+      const filePath =
+        'tools/checks/utils/openapi/testdata/warn.no-summary.json';
+      const result = await validateOpenApiSchema({
+        config: mockConfig,
+        filePath,
+      });
+      expect(result).toStrictEqual([]);
+
+      const warnings = (await runRuleset(filePath)).filter(
+        (r) => r.code === 'operation-summary'
+      );
+      expect(warnings.map((r) => r.path)).toStrictEqual([
+        ['paths', '/users', 'get'],
+      ]);
+      expect(warnings[0].severity).toBe(DiagnosticSeverity.Warning);
+    });
+
+    it('Does not warn when every operation has a summary', async () => {
+      const results = await runRuleset(
+        'tools/checks/utils/openapi/testdata/valid.json'
+      );
+      expect(results.map((r) => r.code)).not.toContain('operation-summary');
     });
   });
 });
