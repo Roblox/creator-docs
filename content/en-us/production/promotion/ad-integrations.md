@@ -393,7 +393,7 @@ Report data isn't available in real time, and metrics can be delayed by up to 24
 ## Revenue share
 
 <Alert severity="info">
-Starting January 1, 2027, ad integration campaigns will be subject to a revenue share based on qualified visits. This revenue share applies to all campaigns that begin on or after January 1, 2027.
+Ad integration campaigns will be subject to a revenue share based on qualified visits.
 
 Revenue share costs do not apply to:
 

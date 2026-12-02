@@ -170,12 +170,13 @@ For licenses with a perpetual duration, rights holders can reach out and make a 
 ### Standard offers
 
 <Alert severity="error">
-  A standard license offer automatically becomes active after 14 days. **You must dispute the offer to reject it.**
+  A standard license offer becomes active when you accept it or automatically after 14 days. **You must dispute the offer to reject it.**
 </Alert>
 
 After you receive a standard offer, you can:
 
-- Do nothing and wait for the offer to be automatically accepted after 14 days.
+- [Accept the offer](#accept-a-license-offer) to activate the license agreement immediately.
+- Do nothing and wait for the license agreement to become active automatically after 14 days.
 - [Dispute the offer](#dispute-the-offer).
 
 ### Conditional offers
@@ -189,6 +190,20 @@ After you receive a conditional offer or conditional approval, you have **14 day
 - [Cancel the request](#cancel-a-license), if you submitted the original license request.
 
 If you don't respond within 14 days, the conditional offer or request expires and becomes unsuccessful. The rights holder might then pursue other options, such as filing an [IP infringement claim](../production/publishing/ip-guidelines.md).
+
+### Accept a license offer
+
+You can accept a standard license offer before it automatically becomes active. You can't accept a conditional offer. Instead, [respond to the conditional offer](#respond-to-a-conditional-offer).
+
+To accept a standard license offer:
+
+1. Go to **Intellectual Property** ⟩ **Licenses** ⟩ **Offers**.
+2. Select the standard license offer you want to accept.
+3. Click **Accept offer**.
+4. In the **Accept license offer?** dialog, scroll to the end of the License Terms.
+5. Click **Content Standards and Brand Guidelines** and review the details.
+6. Select both checkboxes to confirm that you agree to the terms, are at least 18, and have authority to bind the group if you're accepting on its behalf.
+7. Click **Accept**. The license agreement becomes active immediately.
 
 ### Respond to a conditional offer
 
@@ -219,7 +234,7 @@ To dispute a standard or conditional license offer that a rights holder sent to 
 6. Review and accept the legal agreements.
 7. Click **Dispute**. The rights holder can then accept or reject your offer dispute.
 
-If the rights holder accepts your dispute, you will not enter into an agreement with them. However, if the rights holder rejects your dispute, you will receive their license offer again. For a standard offer, you can either wait 14 days for the offer to automatically become active or dispute it one final time. For a conditional offer, rejecting the dispute re-sends the conditional offer with the original feedback and starts a new 14-day window for you to make changes or dispute again.
+If the rights holder accepts your dispute, you will not enter into an agreement with them. However, if the rights holder rejects your dispute, you will receive their license offer again. For a standard offer, you can accept it to activate the license agreement immediately, wait 14 days for the license agreement to become active automatically, or dispute it one final time. For a conditional offer, rejecting the dispute re-sends the conditional offer with the original feedback and starts a new 14-day window for you to make changes or dispute again.
 
 If you submit a second and final dispute, you will not enter into an agreement with the rights holder. Instead, the offer will be archived, and the rights holder might choose to pursue an [IP infringement claim](../production/publishing/ip-guidelines.md) separately.
 

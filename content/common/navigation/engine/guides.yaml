@@ -468,6 +468,8 @@ navigation:
             path: /ui/3D-drag-detectors
           - title: 2D particle emitters
             path: /ui/2D-particle-emitters
+          - title: Animated images
+            path: /ui/animated-images
       - title: Position and size
         path: /ui/position-and-size
       - title: Layout structures

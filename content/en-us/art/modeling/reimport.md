@@ -3,6 +3,8 @@ title: Reimport
 description: Reimport allows you to update an existing custom mesh and textures without generating a new instance.
 ---
 
+import BetaAlert from '../../includes/beta-features/beta-alert.md'
+
 **Reimport** allows you to update existing custom models and their textures from an external 3D file. Unlike regular [import](../../studio/importer.md#import-files), which creates brand new instances, the reimport function updates existing objects non-destructively to help support the iterative nature of 3D development.
 
 <iframe width="880" height="495" src="https://www.youtube-nocookie.com/embed/HVUO3Dl7qT0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
@@ -110,3 +112,14 @@ If a `Class.Model` has no saved reimport configuration (for example, a model imp
 <Alert severity = 'warning'>
 Since reimport relies on matching mesh paths/names to update a `Class.Model` from a 3D file, it’s important to maintain unique naming of meshes and their paths in your external 3D tools. In Studio, you should also maintain the naming/tree structure of the `Class.MeshPart` objects within your model in order for reimport to update correctly.
 </Alert>
+
+## Auto-reimport
+
+<BetaAlert betaName="Auto-Reimport" leadIn="Auto-reimport is currently in beta. Enable it through " leadOut="." components={props.components} />
+
+With auto-reimport enabled, Studio watches the source 3D file for a configured `Class.Model` and reimports it automatically whenever the file changes on disk, without you triggering **Reimport** manually.
+
+Auto-reimport has the same matching behavior as a manual reimport, with these limits:
+
+- The auto-reimport setting isn't saved with the place. You must re-enable it for a session after reopening the place.
+- Every automatic reimport uploads a new asset, even if the mesh content didn't change, so each reimport creates new asset IDs.

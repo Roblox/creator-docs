@@ -62,6 +62,120 @@ To create an API key:
 The API key string is equivalent to a password for your application. Never share it with untrusted parties, such as anyone outside of your development team.
 </Alert>
 
+### Create API keys from prefill links
+
+A prefill link opens the API key creation form with permissions already selected
+for a tool or task. You can edit these permissions before creating the key,
+which belongs to the account you sign in with.
+
+<Alert severity="warning">
+Only use prefill links from trusted sources. A link can request more permissions
+than your task requires. Before creating the key, review the selected resources
+and operations and remove any you don't need. Never share the generated key with
+third-party app providers.
+</Alert>
+
+To create an API key from a prefill link:
+
+1. Open the link and sign in. For group automation, use a
+   [dedicated account](#create-api-keys-for-managing-group-owned-resources).
+   If the form doesn't open after sign-in, open the original link again.
+1. Enter a unique name for your API key.
+1. If prompted, select one or more experiences or creators for each API system,
+   then click **Done**. Each system can use different resources. Requests left
+   without a selected resource are skipped.
+1. Review **Access Permissions**, including any permissions the form couldn't
+   add. Keep only the resources and operations needed for your task.
+1. Optionally, restrict IP access and set an expiration date as described in
+   [Create API keys](#create-api-keys).
+1. Click **Save & Generate key**, then copy and save the key to a secure location.
+
+The link doesn't create a key automatically or send it to the link's author.
+Use the generated key in the `x-api-key` header for API requests.
+
+### Build prefill links
+
+Do not use prefill links to request API keys from other Roblox users. This
+violates the [Creator Third-Party App Policy](https://en.help.roblox.com/hc/en-us/articles/37924211313044-Creator-Third-Party-App-Policy).
+Use OAuth 2.0 to request access to their resources.
+
+To include a prefill link in your tool's documentation, use this URL format:
+
+```text title="API key prefill link format"
+https://create.roblox.com/dashboard/credentials?prefill=1&scope={scopeType}:{target}:{operations}
+```
+
+- Include `prefill=1` exactly once.
+- Add a `scope` parameter for each scope type and resource target. Use IDs from
+  [Scopes](../reference/scopes.md), such as `universe.place` and `read,write`.
+  Separate operations with commas.
+- URL-encode each complete `scope` value. `URLSearchParams` handles this in the
+  examples below.
+
+Use the target format that matches the scope:
+
+| Target                                | Meaning                                                                                                                          |
+| :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
+| Empty                                 | Let the user select resources for the API system. Each selection receives that system's permissions with empty targets.          |
+| Universe ID                           | Restrict access to one experience. Use its universe ID, not a place ID.                                                          |
+| `U`                                   | Use the signed-in user as the creator target.                                                                                    |
+| `G{groupId}`                          | Use the specified group as the creator target.                                                                                   |
+| `{universeId},{encodedDataStoreName}` | Restrict a data store scope to a named data store. To include all data stores, use only the universe ID, with no trailing comma. |
+| `*`                                   | Request all resources supported by the scope, subject to the key owner's permissions.                                            |
+
+Use positive whole-number universe and group IDs without leading zeros. For a
+scope without a resource target, use an empty target or `*`. An empty data store
+target includes all data stores in each experience the user selects.
+
+Let users select experiences for place read and write access:
+
+```javascript title="Let users select experiences"
+const url = new URL('https://create.roblox.com/dashboard/credentials');
+url.searchParams.set('prefill', '1');
+url.searchParams.append('scope', 'universe.place::read,write');
+const prefillLink = url.toString();
+```
+
+Repeat `scope` for multiple experiences. Replace these sample universe IDs with
+your own. Commas within a target separate its parts, not different experiences.
+
+```javascript title="Specify two experiences"
+const url = new URL('https://create.roblox.com/dashboard/credentials');
+url.searchParams.set('prefill', '1');
+url.searchParams.append('scope', 'universe.place:6123456789:read,write');
+url.searchParams.append('scope', 'universe.place:7000000001:read,write');
+const prefillLink = url.toString();
+```
+
+Encode a data store name before adding the scope to preserve colons and commas:
+
+```javascript title="Specify a named data store"
+const url = new URL('https://create.roblox.com/dashboard/credentials');
+url.searchParams.set('prefill', '1');
+const dataStoreName = encodeURIComponent('my:store,v2');
+url.searchParams.append(
+  'scope',
+  `universe-datastores.objects:6123456789,${dataStoreName}:read,list`
+);
+const prefillLink = url.toString();
+```
+
+A link must contain 1–100 `scope` parameters and be no longer than 4,096 bytes for
+the full URL in UTF-8. Never include an API key or other secret in the link.
+The form rejects links with invalid or repeated `prefill` parameters or links
+that exceed these limits.
+
+Individual invalid or unavailable permissions are skipped and listed. The form
+also skips these unsupported combinations:
+
+- `*` entries combined with specific or empty targets in the same API system.
+- Scopes without resource targets in an API system that also contains targeted
+  scopes.
+- Empty data store names, `*` as a data store name, names equal to the universe
+  ID, or reserved names such as `constructor` and `__proto__`.
+
+Before sharing a link, check that the form includes the intended permissions.
+
 ## Create API keys for managing group-owned resources
 
 An API key grants access to all resources the user account has permissions for, including personal games outside of the group. If you use your personal account's API key for group automation and that key is compromised, other resources you have access to are also at risk.

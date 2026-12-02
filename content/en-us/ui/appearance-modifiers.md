@@ -3,8 +3,6 @@ title: UI appearance modifiers
 description: Explains how to use appearance modifiers to customize basic user interface objects.
 ---
 
-import BetaAlert from '../includes/beta-features/beta-alert.md'
-
 By utilizing **appearance modifiers**, you can further customize the appearance of your `Class.GuiObject|GuiObjects`.
 
 - Apply a [gradient](#gradient) to the background of an object.
@@ -70,8 +68,6 @@ To adjust a gradient's transparency across its range:
    3. If needed, repeat these steps to add/adjust transparency levels across the graph.
 
 ### Type
-
-<BetaAlert betaName="Upgraded UIGradients" leadIn="This gradient feature is currently in beta. Enable it through " leadOut="." components={props.components} />
 
 A gradient's `Class.UIGradient.Type|Type` property sets its type from among `Enum.GradientType.Linear|Linear`, `Enum.GradientType.Radial|Radial`, `Enum.GradientType.Elliptical|Elliptical`, or `Enum.GradientType.Conical|Conical`.
 
@@ -160,8 +156,6 @@ Similarly, when you rotate the gradient, the control points also rotate:
 
 ### Scale
 
-<BetaAlert betaName="Upgraded UIGradients" leadIn="This gradient feature is currently in beta. Enable it through " leadOut="." components={props.components} />
-
 A gradient's `Class.UIGradient.Scale|Scale` multiplies the extent of the gradient, controlling how much of the color/transparency sequence is visible within the element.
 
 - When `Class.UIGradient.Scale|Scale` is less than `1`, the gradient spans less than the full extent. The remaining color/transparency is filled in according to the `Class.UIGradient.TileMode|TileMode` property.
@@ -192,8 +186,6 @@ A gradient's `Class.UIGradient.Scale|Scale` multiplies the extent of the gradien
 </Grid>
 
 ### Tile Mode
-
-<BetaAlert betaName="Upgraded UIGradients" leadIn="This gradient feature is currently in beta. Enable it through " leadOut="." components={props.components} />
 
 The `Class.UIGradient.TileMode|TileMode` property sets how the gradient repeats when the full sequence does not fully cover the parent element.
 
@@ -434,8 +426,6 @@ A `Class.UIPadding` object applies top, bottom, left, and/or right padding to th
 A `Class.UIShadow` object renders a shadow for its parent UI instance. A shadow can follow the parent's rectangular shape or the glyphs of a text object. Shape shadows can appear outside or inside the parent, and mask the area directly behind the parent. Both shape and text shadows can use a color gradient.
 
 If the parent has a `Class.UICorner` or a nonzero `Class.GuiObject.Rotation`, its shape shadow follows the same corners or rotation. `Class.UIShadow` doesn't support `Class.Path2D` or textures.
-
-<BetaAlert betaName="Upgraded UIShadows" leadIn="Some features are currently in beta. Enable them through " leadOut="." components={props.components} />
 
 ### Shape and text shadows
 

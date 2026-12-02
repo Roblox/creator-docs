@@ -9,6 +9,13 @@ summary: |
   Service internally responsible for handling the display of text.
 description: |
   `TextService` is internally responsible for handling the display of text.
+
+  If your game displays player-written text that doesn't go through
+  `Class.TextChatService`, such as sign text or pet names, you must filter it
+  with `Class.TextService:FilterStringAsync()`. See
+  [text filtering](../../../ui/text-filtering.md) for usage guidelines and
+  examples, and [chat system guidelines](../../../chat/guidelines.md) for the
+  rate limits that editable text must also meet.
 code_samples: []
 inherits:
   - Instance

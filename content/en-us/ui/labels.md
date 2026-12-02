@@ -71,3 +71,9 @@ properties:
 - `Class.GuiObject.BackgroundTransparency|BackgroundTransparency`
 
 For example, to display only the image and hide the rectangle, set the `Class.GuiObject.BackgroundTransparency|BackgroundTransparency` property to `1`.
+
+### Display crisp pixel art
+
+By default, Roblox smooths an image when it scales an `Class.ImageLabel` or `Class.ImageButton` to a different size, which blurs low-resolution pixel art. To keep sprite edges crisp at any scale, set the `Class.ImageLabel.ResampleMode|ResampleMode` property to `Enum.ResamplerMode.Pixelated|Pixelated` instead of the default `Enum.ResamplerMode.Default|Default`.
+
+<img src="../assets/ui/button-text-input/ResampleMode-Default-vs-Pixelated.png" width="60%" alt="The same pixel-art smiley face scaled up with ResampleMode set to Default, which looks blurry, and Pixelated, which keeps sharp edges." />
