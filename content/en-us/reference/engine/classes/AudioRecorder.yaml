@@ -45,6 +45,33 @@ properties:
       can_save: true
     capabilities:
       - Audio
+  - name: AudioRecorder.Layout
+    summary: |
+      Controls the channel layout of the recorded audio.
+    description: |
+      Controls the channel layout of the recorded audio. Defaults to
+      `Enum.AudioChannelLayout.Stereo|Stereo`.
+
+      Changing this property clears the current recording and resets
+      `Class.AudioRecorder.TimeLength|TimeLength` to `0`. If recording is in
+      progress, it also stops recording and sets
+      `Class.AudioRecorder.IsRecording|IsRecording` to `false`. Call
+      `Class.AudioRecorder:RecordAsync()|RecordAsync()` to start a new recording
+      with the new layout.
+    code_samples: []
+    type: AudioChannelLayout
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: State
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - Audio
   - name: AudioRecorder.TimeLength
     summary: |
       The current length of the recording in seconds.

@@ -87,6 +87,8 @@ navigation:
                 path: /projects/rojo/partially-managed
               - title: Fully managed
                 path: /projects/rojo/fully-managed
+              - title: Syncback
+                path: /projects/rojo/syncback
           - title: Third-party tools
             path: /projects/external-tools
   - title: 3D workspace
@@ -530,6 +532,8 @@ navigation:
                 path: /animation/expressions
           - title: Inverse kinematics
             path: /animation/inverse-kinematics
+          - title: Procedural animation
+            path: /animation/procedural-animation
       - title: Use animations
         path: /animation/using
   - title: Chat

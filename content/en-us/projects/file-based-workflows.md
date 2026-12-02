@@ -203,7 +203,7 @@ Most setups combine a few tools from Roblox with a few from the community.
   <tbody>
     <tr>
       <td><a href="https://rojo.space/">Rojo</a></td>
-      <td>Syncs files on disk into Studio through a local server and Studio plugin, and builds place and model files from a project file. The `rojo syncback` command, in Rojo 7.7 and later, converts an existing place into project files.</td>
+      <td>Syncs files on disk into Studio through a local server and Studio plugin, and builds place and model files from a project file. The [`rojo syncback`](rojo/syncback.md) command, in Rojo 7.7 and later, converts an existing place into project files.</td>
       <td>Partially managed, fully managed</td>
     </tr>
     <tr>

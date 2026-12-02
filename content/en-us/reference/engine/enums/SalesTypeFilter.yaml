@@ -35,7 +35,10 @@ items:
     deprecation_message: ''
   - name: TimedOptions
     summary: |
-      Returns only items that have timed options available.
+      Previously returned only items that have timed options available.
     value: 4
     tags: []
-    deprecation_message: ''
+    deprecation_message: |
+      Timed options are deprecated.
+      `Class.AvatarEditorService:SearchCatalogAsync()` returns empty results for
+      this filter.

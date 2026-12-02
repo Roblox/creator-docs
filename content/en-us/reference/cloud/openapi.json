@@ -15705,20 +15705,6 @@
             "maxInPeriod": 4
           }
         },
-        "x-roblox-scopes": [
-          {
-            "name": "universe:write",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "asset:read",
-            "targetResourceSpecifier": ""
-          },
-          {
-            "name": "asset:write",
-            "targetResourceSpecifier": ""
-          }
-        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -15727,7 +15713,7 @@
             "roblox-api-key": []
           },
           {
-            "roblox-oauth2": ["universe:write", "asset:read", "asset:write"]
+            "roblox-oauth2": []
           }
         ],
         "externalDocs": {
@@ -32293,6 +32279,7 @@
     "/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries": {
       "get": {
         "tags": ["Data and memory stores"],
+        "summary": "List Ordered Data Store Entries",
         "description": "Returns a list of entries from an ordered data store.",
         "operationId": "OrderedDataStores_ListEntries",
         "x-roblox-cloud-api-operation-name": "List",
@@ -32419,6 +32406,7 @@
       },
       "post": {
         "tags": ["Data and memory stores"],
+        "summary": "Create Ordered Data Store Entry",
         "description": "Creates a new entry with the content value provided.",
         "operationId": "OrderedDataStores_CreateEntry",
         "x-roblox-cloud-api-operation-name": "Create",
@@ -32536,6 +32524,7 @@
     "/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries/{entry}": {
       "delete": {
         "tags": ["Data and memory stores"],
+        "summary": "Delete Ordered Data Store Entry",
         "description": "Deletes the specified entry. Unlike standard data stores, which mark entries for deletion, ordered data store entries are deleted immediately.",
         "operationId": "OrderedDataStores_DeleteEntry",
         "x-roblox-cloud-api-operation-name": "Delete",
@@ -32634,6 +32623,7 @@
       },
       "get": {
         "tags": ["Data and memory stores"],
+        "summary": "Get Ordered Data Store Entry",
         "description": "Gets and returns the specified entry.",
         "operationId": "OrderedDataStores_GetEntry",
         "x-roblox-cloud-api-operation-name": "Get",
@@ -32739,6 +32729,7 @@
       },
       "patch": {
         "tags": ["Data and memory stores"],
+        "summary": "Update Ordered Data Store Entry",
         "description": "Updates an entry value and returns the updated entry.",
         "operationId": "OrderedDataStores_UpdateEntry",
         "x-roblox-cloud-api-operation-name": "Update",
@@ -32867,6 +32858,7 @@
     "/ordered-data-stores/v1/universes/{universeId}/orderedDataStores/{orderedDataStore}/scopes/{scope}/entries/{entry}:increment": {
       "post": {
         "tags": ["Data and memory stores"],
+        "summary": "Increment Ordered Data Store Entry",
         "description": "Increments the value of the key by the provided amount and returns the updated entry.\n\nKnown issue: Entry values can increment past the valid range and this may persist in the backend. Returned values will clamp to the valid range.",
         "operationId": "OrderedDataStores_IncrementEntry",
         "x-roblox-cloud-api-operation-name": "Increment",
@@ -71983,6 +71975,7 @@
             "name": "userId",
             "description": "The user Id.",
             "required": true,
+            "x-roblox-scoped-user": true,
             "schema": {
               "type": "integer",
               "format": "int64"
@@ -72075,6 +72068,7 @@
             "name": "userId",
             "description": "The user Id.",
             "required": true,
+            "x-roblox-scoped-user": true,
             "schema": {
               "type": "integer",
               "format": "int64"
@@ -72156,6 +72150,7 @@
             "name": "userId",
             "description": "User id.",
             "required": true,
+            "x-roblox-scoped-user": true,
             "schema": {
               "type": "integer",
               "format": "int64"
@@ -72174,7 +72169,22 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Badges.Api.BadgeAwardResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Badges.Api.BadgeAwardResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           },
           "404": {
             "description": "4: User is invalid or does not exist."
@@ -75941,63 +75951,6 @@
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#twostepverification_post_v1_users__userId__recovery_codes_regenerate"
         }
-      }
-    },
-    "/v1/users/{userId}/roblox-badges": {
-      "get": {
-        "summary": "Returns a list of Roblox badges belonging to a user.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "userId",
-            "description": "",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Roblox.AccountInformation.Api.RobloxBadgeResponse"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Roblox.AccountInformation.Api.RobloxBadgeResponse"
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "3: This feature is currently disabled. Please try again later."
-          }
-        },
-        "servers": [
-          {
-            "url": "https://accountinformation.roblox.com"
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "security": [
-          {},
-          {
-            "roblox-legacy-cookie": []
-          }
-        ]
       }
     },
     "/v1/users/{userId}/universes": {
@@ -105990,29 +105943,6 @@
         "properties": {
           "code": {
             "description": "Code to verify phone",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Roblox.AccountInformation.Api.RobloxBadgeResponse": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "format": "int32",
-            "description": "The ID belonging to this Roblox badge.",
-            "type": "integer"
-          },
-          "name": {
-            "description": "The name of this Roblox badge.",
-            "type": "string"
-          },
-          "description": {
-            "description": "The description belonging to this Roblox badge.",
-            "type": "string"
-          },
-          "imageUrl": {
-            "description": "The URL corresponding to the image which represents this Roblox badge.",
             "type": "string"
           }
         },

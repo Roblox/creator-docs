@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -36,7 +36,7 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 67,
+      "likes": 68,
       "replies": 36,
       "tags": ["textures", "materials", "2016"]
     },
@@ -67,31 +67,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4986298",
-      "title": "[FREE] 65+ Custom Folder Icons",
-      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
-      "author": "gameboysix",
-      "date": "2026-11-11",
-      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons/4986298",
-      "hue": 178,
-      "likes": 93,
-      "replies": 27,
-      "tags": ["studio", "icon", "icons"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4878064",
-      "title": "How to Color Folders in Roblox Studio",
-      "description": "This is a very recent feature (added a day ago from this post from what I can tell), so I’m just shedding light on it. It’s very simple, every Folder has a “IconTint” property on t…",
-      "author": "auns wife",
-      "date": "2026-09-17",
-      "href": "https://devforum.roblox.com/t/how-to-color-folders-in-roblox-studio/4878064",
-      "hue": 304,
-      "likes": 82,
-      "replies": 17
-    },
-    {
-      "audience": "community",
       "id": "devforum-4981423",
       "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
       "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
@@ -102,6 +77,19 @@
       "likes": 73,
       "replies": 60,
       "tags": ["studio", "linux"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4986298",
+      "title": "[FREE] 65+ Custom Folder Icons",
+      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
+      "author": "gameboysix",
+      "date": "2026-11-11",
+      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons/4986298",
+      "hue": 178,
+      "likes": 93,
+      "replies": 27,
+      "tags": ["studio", "icon", "icons"]
     },
     {
       "audience": "community",
@@ -118,15 +106,15 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4897459",
-      "title": "DevExplorer | Runtime Studio Explorer",
-      "description": "DevExplorer Inspired by runtime explorers like Dex, I wanted to create a tool built for developers, not exploiting. While tools like Dex offered amazing features for inspecting and…",
-      "author": "Triaal",
-      "date": "2026-09-27",
-      "href": "https://devforum.roblox.com/t/devexplorer-runtime-studio-explorer/4897459",
-      "hue": 260,
-      "likes": 51,
-      "replies": 19
+      "id": "devforum-4878064",
+      "title": "How to Color Folders in Roblox Studio",
+      "description": "This is a very recent feature (added a day ago from this post from what I can tell), so I’m just shedding light on it. It’s very simple, every Folder has a “IconTint” property on t…",
+      "author": "auns wife",
+      "date": "2026-09-17",
+      "href": "https://devforum.roblox.com/t/how-to-color-folders-in-roblox-studio/4878064",
+      "hue": 304,
+      "likes": 82,
+      "replies": 17
     },
     {
       "audience": "community",
@@ -137,9 +125,21 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/pixel-perfect-v294-where-ui-meets-perfection/4927833",
       "hue": 152,
-      "likes": 69,
+      "likes": 70,
       "replies": 23,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4897459",
+      "title": "DevExplorer | Runtime Studio Explorer",
+      "description": "DevExplorer Inspired by runtime explorers like Dex, I wanted to create a tool built for developers, not exploiting. While tools like Dex offered amazing features for inspecting and…",
+      "author": "Triaal",
+      "date": "2026-09-27",
+      "href": "https://devforum.roblox.com/t/devexplorer-runtime-studio-explorer/4897459",
+      "hue": 260,
+      "likes": 52,
+      "replies": 19
     },
     {
       "audience": "community",
@@ -208,7 +208,7 @@
       "date": "2026-09-25",
       "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
       "hue": 336,
-      "likes": 62,
+      "likes": 66,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
     },
@@ -299,7 +299,7 @@
       "date": "2026-11-14",
       "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
       "hue": 236,
-      "likes": 57,
+      "likes": 58,
       "replies": 23,
       "tags": ["studio", "plugin", "icons"]
     },
@@ -389,7 +389,7 @@
       "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
       "hue": 118,
       "likes": 86,
-      "replies": 35,
+      "replies": 36,
       "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
@@ -404,6 +404,19 @@
       "likes": 28,
       "replies": 9,
       "tags": ["animation", "physics", "bone"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4964234",
+      "title": "Grass+ | Optimized, streaming-ready grass you can paint",
+      "description": "Grass+ | Optimized, streaming-ready grass you can paint Hi everyone! I’m releasing Grass+, a Studio plugin for painting grass that sways in the wind, works with StreamingEnabled, a…",
+      "author": "Reanex",
+      "date": "2026-10-29",
+      "href": "https://devforum.roblox.com/t/grass-optimized-streaming-ready-grass-you-can-paint/4964234",
+      "hue": 314,
+      "likes": 22,
+      "replies": 9,
+      "tags": ["plugin"]
     },
     {
       "audience": "community",
@@ -433,25 +446,12 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4964234",
-      "title": "Grass+ | Optimized, streaming-ready grass you can paint",
-      "description": "Grass+ | Optimized, streaming-ready grass you can paint Hi everyone! I’m releasing Grass+, a Studio plugin for painting grass that sways in the wind, works with StreamingEnabled, a…",
-      "author": "Reanex",
-      "date": "2026-10-29",
-      "href": "https://devforum.roblox.com/t/grass-optimized-streaming-ready-grass-you-can-paint/4964234",
-      "hue": 314,
-      "likes": 21,
-      "replies": 9,
-      "tags": ["plugin"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4994228",
-      "title": "I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor",
-      "description": "I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor I’ve always wanted to make some fantasy RPG characters, so I decided to try making my own animations for th…",
+      "title": "[70+ R15 Combat Animations] I Made a Fantasy RPG Pack Using Roblox’s Clip Editor",
+      "description": "Want to use these animations in your game? Get 70+ R15 Fantasy RPG Combat Animation Pack – Creator Store I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor I’…",
       "author": "GAMESBOY",
       "date": "2026-11-17",
-      "href": "https://devforum.roblox.com/t/i-made-72-r15-fantasy-rpg-animations-using-robloxs-built-in-clip-editor/4994228",
+      "href": "https://devforum.roblox.com/t/70-r15-combat-animations-i-made-a-fantasy-rpg-pack-using-robloxs-clip-editor/4994228",
       "hue": 68,
       "likes": 52,
       "replies": 22,
@@ -612,8 +612,8 @@
       "date": "2026-09-08",
       "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
       "hue": 12,
-      "likes": 134,
-      "replies": 45,
+      "likes": 142,
+      "replies": 46,
       "tags": ["scripting", "anti-exploit", "paid"]
     },
     {

@@ -52,32 +52,32 @@ flowchart LR
 
 All places are owned by the project **group**.
 
-| Place | Purpose | Who changes it | How | Name |
-| --- | --- | --- | --- | --- |
-| **User** | Your personal workspace, built from your branch | You | `rojo build` + `rojo serve` | `USER / [Name] - [Project] - [Level]` |
-| **Dev** | Latest `main`, used for team testing | CI only | Built and published on every merge | `DEV - [Project]` |
-| **Stable** | A tagged build, used for playtests | CI only | Built and published from a release tag | `STABLE / [Project]` |
-| **Prod** | The public game | Release owner, with approval | CI publishes an approved Stable build | `[Project]` |
+| Place      | Purpose                                         | Who changes it               | How                                    | Name                                  |
+| ---------- | ----------------------------------------------- | ---------------------------- | -------------------------------------- | ------------------------------------- |
+| **User**   | Your personal workspace, built from your branch | You                          | `rojo build` + `rojo serve`            | `USER / [Name] - [Project] - [Level]` |
+| **Dev**    | Latest `main`, used for team testing            | CI only                      | Built and published on every merge     | `DEV - [Project]`                     |
+| **Stable** | A tagged build, used for playtests              | CI only                      | Built and published from a release tag | `STABLE / [Project]`                  |
+| **Prod**   | The public game                                 | Release owner, with approval | CI publishes an approved Stable build  | `[Project]`                           |
 
 **Never edit Dev or Stable by hand.** The next CI publish overwrites them. If something needs changing, change it in Git.
 
 ## Where things go
 
-| What | Where | Format |
-| --- | --- | --- |
-| Code (systems, libraries) | `src/…/Systems`, `src/…/Libraries` | `.luau` |
-| Typed config and definitions | `src/…/ManagedContent/` | `.luau`, `.model.json` |
-| Art assets (props, kit pieces, characters, VFX) | `src/…/ManagedContent/Art/` | `.rbxm`, **one file per asset** |
-| Level layout | `src/Workspace/Areas/` | `.rbxm`, **one file per area** |
-| Lighting, Workspace and service settings | `default.project.json` | `$properties` |
-| Source art (FBX, PSD, textures) | Git LFS or Perforce | Native formats |
+| What                                            | Where                              | Format                          |
+| ----------------------------------------------- | ---------------------------------- | ------------------------------- |
+| Code (systems, libraries)                       | `src/…/Systems`, `src/…/Libraries` | `.luau`                         |
+| Typed config and definitions                    | `src/…/ManagedContent/`            | `.luau`, `.model.json`          |
+| Art assets (props, kit pieces, characters, VFX) | `src/…/ManagedContent/Art/`        | `.rbxm`, **one file per asset** |
+| Level layout                                    | `src/Workspace/Areas/`             | `.rbxm`, **one file per area**  |
+| Lighting, Workspace and service settings        | `default.project.json`             | `$properties`                   |
+| Source art (FBX, PSD, textures)                 | Git LFS or Perforce                | Native formats                  |
 
 Some rules for organising files:
 
 - **One file per asset or area** keeps diffs small and merge conflicts rare. The file name becomes the instance name in the built place.
 - **Use `.rbxm` for art and levels.** Binary files are much smaller than XML when they contain meshes. Use [rbx-merge](https://github.com/kennethloeffler/rbx-merge) to diff and merge them; see below.
 - **Every setting has to be in Git.** A built place only contains what's in the repo. Settings like Lighting, `Workspace.StreamingEnabled` and `Players.CharacterAutoLoads` go in the project file. Anything only set in Studio is lost on the next build.
-- **Terrain is binary**, and Rojo can't live-sync it. Keep it in its own file, owned by one person. Confirm it survives a `rojo build` before you rely on it.
+- **Terrain is binary**, and Rojo can't live-sync it. Keep it in its own file, owned by one person. Confirm it survives a `rojo build` before you rely on it. As of Rojo 7.7.1, [Syncback](./syncback.md) can't decode `Class.Terrain.VoxelGridAssetContentMap|VoxelGridAssetContentMap` and drops it, so don't use Syncback to extract Terrain.
 
 ### Project file
 
@@ -167,10 +167,12 @@ So the rules are:
 5. Commit and open a PR. Reviewers can see what changed with `git diff`, which rbx-merge turns into readable text.
 6. Merge. CI publishes the change to Dev.
 
+For several assets at once, or when porting existing content into this layout, use [Syncback](./syncback.md) instead of saving each asset by hand.
+
 ### Level layout
 
 - Each area is one `.rbxm` under `src/Workspace/Areas/`.
-- Edit the area in your User place, then save it back with **Save to File** over the same file.
+- Edit the area in your User place, then save it back with **Save to File** over the same file, or use [Syncback](./syncback.md) to extract a larger area at once.
 - **Rebuilding throws away any unsaved Studio changes.** Save to file before you rebuild or pull.
 - Agree who owns each area. Two people editing the same area will usually conflict.
 
@@ -193,12 +195,12 @@ So the rules are:
 
 The pipeline needs an [Open Cloud](https://create.roblox.com/docs/cloud/guides/usage-place-publishing) API key with the **universe** permission and the **publish** operation for the game (`universe:publish`), plus each place's ID. Store them as CI secrets. If the pipeline also saves versions without publishing, add **universe-places** with the **write** operation (`universe-places:write`). The key must be owned by a user, not a group, because group-owned keys can't be granted the publish permission.
 
-| Trigger | Steps |
-| --- | --- |
-| **Every PR** | `rojo build`, `stylua --check`, `selene`. Fail the PR if any of them fail. |
-| **Merge to `main`** | `rojo build -o build/place.rbxl`, then publish it to **Dev**. |
-| **Release tag** | Build the tagged commit and publish it to **Stable**. |
-| **Approved release** | Publish the same tagged build to **Prod**. |
+| Trigger              | Steps                                                                      |
+| -------------------- | -------------------------------------------------------------------------- |
+| **Every PR**         | `rojo build`, `stylua --check`, `selene`. Fail the PR if any of them fail. |
+| **Merge to `main`**  | `rojo build -o build/place.rbxl`, then publish it to **Dev**.              |
+| **Release tag**      | Build the tagged commit and publish it to **Stable**.                      |
+| **Approved release** | Publish the same tagged build to **Prod**.                                 |
 
 Every build comes from a commit, so you can rebuild and republish any earlier version, including after a bad release.
 

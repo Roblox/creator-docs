@@ -148,6 +148,66 @@ For sequence node types, the following settings control when the sequence advanc
 
 For state machine transitions, see [Transition properties](./graph-editor-state-machine.md#transition-properties).
 
+## Graph limits
+
+The graph editor enforces limits on graph structure and content. These limits keep the cost of loading and evaluating a graph predictable as graphs grow in complexity. Some limits are **hard limits**, meaning a graph that exceeds them fails to load. Others are **soft limits**, meaning the graph still loads, but exceeding them may disable certain features or cause them to not work as well.
+
+### Hard limits
+
+Exceeding any of the following limits prevents the graph from loading:
+
+<table><thead>
+  <tr>
+    <th>Limit</th>
+    <th>Maximum</th>
+  </tr></thead>
+<tbody>
+  <tr>
+    <td>Nodes per graph</td>
+    <td>256</td>
+  </tr>
+  <tr>
+    <td>Nested evaluation depth</td>
+    <td>16</td>
+  </tr>
+  <tr>
+    <td>Inputs per Blend 2D node</td>
+    <td>32</td>
+  </tr>
+  <tr>
+    <td>Parameter name length</td>
+    <td>50 characters</td>
+  </tr>
+  <tr>
+    <td>String parameter value length</td>
+    <td>50 characters</td>
+  </tr>
+  <tr>
+    <td>States per state machine</td>
+    <td>64</td>
+  </tr>
+  <tr>
+    <td>Outgoing transitions per state</td>
+    <td>8</td>
+  </tr>
+</tbody></table>
+
+### Soft limits
+
+<table><thead>
+  <tr>
+    <th>Limit</th>
+    <th>Maximum</th>
+    <th>Effect when exceeded</th>
+  </tr></thead>
+<tbody>
+  <tr>
+    <td>Parameters per graph</td>
+    <td>16</td>
+    <td>The graph still loads, but some features may not be well supported. Excessive parameter count can lead to higher misprediction rate or exceed the Server Authority budget. See [Reduce replicated data](#reduce-replicated-data).</td>
+  </tr>
+</tbody></table>
+
 ## Replication
 
 Animation graph parameters and internal node state replicate automatically. The replication mode is determined by `Class.Workspace.AuthorityMode` at the time the Animate script is created:
@@ -245,7 +305,15 @@ When `Class.Workspace.AuthorityMode` is **Server**:
 - **Player characters**: The server drives the graph. The owning client's **RunClient** script automatically enables `Enum.PredictionMode` on the `Class.Animator`, so the local player sees smooth, predicted animation that reconciles with the server on mismatch.
 - **NPCs**: The server drives the graph exclusively; clients observe the replicated state with no local simulation.
 
-### Driving parameters
+#### Reduce replicated data
+
+Parameters and internal node state share the same replication budget. To reduce the amount of data a Server Authority graph sends every frame:
+
+- **Prefer numeric or boolean parameters over strings.** String parameter values cost more replication budget than numbers or booleans do. If a parameter must be a string, keep its value short. Parameter names also count against the budget, so avoid unnecessarily long names.
+- **Keep blendspaces synchronized.** A synchronized blendspace only replicates a single playback time for the entire blendspace, as long as every clip underneath it loops, plays at speed 1, isn't reversed, and isn't trimmed. An unsynchronized blendspace, or one with clips that break those rules, replicates playback state for every active clip individually, which gets expensive as the number of inputs grows.
+- **Reuse parameters with Luau Expressions instead of adding new ones.** [Expressions](./expressions.md) compute derived values from parameters that are already replicated, so they don't use any additional replication budget. Use an expression to reuse and combine existing parameters rather than adding a new, overlapping parameter.
+
+### Drive parameters
 
 Use `Class.AnimationTrack:SetParameter` from every script that runs the graph:
 
@@ -254,3 +322,14 @@ Use `Class.AnimationTrack:SetParameter` from every script that runs the graph:
 - **Player character in `Enum.AuthorityMode.Automatic`**: Call `SetParameter` from **RunClient** (or any client `Class.LocalScript` with access to the `Class.AnimationTrack`).
 
 The generated Animate script includes a commented-out `SetParameter` block as a starting point. Uncomment and modify it to drive parameters from gameplay state (movement speed, humanoid state, input direction, etc.).
+
+## Debug Live During Playtest
+
+<img src="../assets/animation/graph-editor/Runtime-Debug.gif" width="80%" alt="Showing runtime debugging of animation graphs." />
+
+The Animation Graph Editor can attach to a running instance of your graph during a playtest and display its live state as the game runs, so you can see how the graph evaluates in gameplay with real user inputs. To enable runtime debugging:
+
+1. Start a playtest (**Play**, **Play Here**, or a client/server test) using a rig that loads your graph.
+2. With the graph still open in the Animation Graph Editor, the editor automatically attaches to a running instance of the graph that matches the current playtest context (server or client). You can't choose which instance to observe, and if the playtest has multiple matching instances, such as several NPCs, the editor picks one of them. The graph itself is read-only while debugging; the **Graph** dropdown is disabled, and you can't edit the graph until you stop the playtest.
+3. As the playtest runs, the graph editor updates to reflect the authoritative state for that instance, such as active nodes, blend weights, and parameter values, following the same [replication](#replication) rules as the running game.
+4. Stop the playtest to return the graph editor to its normal editing state.

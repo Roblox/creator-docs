@@ -567,17 +567,9 @@ methods:
       	</thead>
         <tbody>
         <tr>
-      	  <td><code>TimedOptions</code></td>
+      	  <td><code>TimedOptions</code> <i>(deprecated)</i></td>
       	  <td>array</td>
-      	  <td>Optional. An array of available timed options with durations and prices. Only present for assets that support timed ownership. Do not hardcode duration values; always retrieve them from this API as they may change. Each entry contains:</td>
-        </tr>
-        <tr>
-      	  <td colspan="2"></td>
-      	  <td><code>Duration</code>: number — The duration in seconds (e.g. 259200 for 3 days, 604800 for 7 days).</td>
-        </tr>
-        <tr>
-      	  <td colspan="2"></td>
-      	  <td><code>Price</code>: number — The price in Robux for this duration.</td>
+      	  <td>No longer returned. Timed options are deprecated; scripts that read this field should treat it as absent.</td>
         </tr>
         </tbody>
       </table>
@@ -593,7 +585,6 @@ methods:
     code_samples:
       - MarketplaceService-GetProductInfo1
       - MarketplaceService-GetProductInfo2
-      - MarketplaceService-GetProductInfo-TimedOptions
       - MarketplaceService-GetProductInfo-TransparentBatching
     parameters:
       - name: assetId
@@ -1292,6 +1283,10 @@ methods:
       which purchase option appears in the prompt. If omitted, the user is
       prompted for a permanent purchase only (default behavior).
 
+      Timed options are deprecated. `Enum.PurchaseOption.TimedOption` is no
+      longer accepted, and passing it throws an error. Use
+      `Enum.PurchaseOption.Permanent` or omit `PurchaseOptions`.
+
       `PurchaseOptions` currently supports only one entry. If more than one
       option is provided, the API throws an error.
 
@@ -1309,29 +1304,18 @@ methods:
         <tr>
           <td><code>Type</code></td>
           <td>Enum</td>
-          <td><code>Enum.PurchaseOption.TimedOption</code> for a timed option, or <code>Enum.PurchaseOption.Permanent</code> for standard purchase.</td>
+          <td><code>Enum.PurchaseOption.Permanent</code> for standard purchase. <code>Enum.PurchaseOption.TimedOption</code> is deprecated and throws an error.</td>
         </tr>
         <tr>
-          <td><code>Value</code></td>
+          <td><code>Value</code> <i>(deprecated)</i></td>
           <td>number</td>
-          <td>Required for <code>TimedOption</code>. The duration in seconds.</td>
+          <td>Only used with <code>TimedOption</code>.</td>
         </tr>
         </tbody>
       </table>
-
-      **Do not hardcode duration values.** Available durations and prices are
-      determined by the backend and may change at any time. Always retrieve them
-      from one of the following APIs and pass the values through to
-      `PurchaseOptions`:
-
-      - `Class.MarketplaceService:GetProductInfoAsync()`
-      - `Class.AvatarEditorService:GetItemDetailsAsync()`
-      - `Class.AvatarEditorService:GetBatchItemDetailsAsync()`
-      - `Class.AvatarEditorService:SearchCatalogAsync()`
     code_samples:
       - Prompt-Bulk-Purchase-Local
       - Prompt-Bulk-Purchase-Server
-      - MarketplaceService-PromptBulkPurchase-TimedOptions
     parameters:
       - name: player
         type: Player

@@ -51,6 +51,7 @@ methods:
           Whether the specified player can send a call invite.
     tags:
       - Yields
+      - Deprecated
     deprecation_message: ''
     security: None
     thread_safety: Unsafe
@@ -661,7 +662,8 @@ methods:
     returns:
       - type: ()
         summary: ''
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: ''
     security: None
     thread_safety: Unsafe
@@ -748,7 +750,8 @@ events:
         default:
         summary: |
           The new call invite state.
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: ''
     security: None
     capabilities:
@@ -787,7 +790,8 @@ events:
         default:
         summary: |
           The `Class.Player` instance of the player who closed the phone book.
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: ''
     security: None
     capabilities:
@@ -844,7 +848,8 @@ callbacks:
           whose values are the `Class.DataModel.PlaceId` and the server access
           code returned by `Class.TeleportService:ReserveServerAsync()`,
           respectively.
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: ''
     security: None
     thread_safety: Unsafe

@@ -32,24 +32,24 @@ flowchart LR
 
 All places are owned by the project **group**. Always check the group is selected before you click **Publish As**.
 
-| Place | Purpose | Who changes it | How | Name |
-| --- | --- | --- | --- | --- |
-| **User** | Your personal day-to-day workspace, copied from Dev | You | Rojo connect + Studio | `USER / [Name] - [Project] - [Level]` |
-| **Dev** | Shared, unstable combination of everyone's work | Everyone, after review | Rojo connect for code, [Team Create](https://create.roblox.com/docs/projects/collaboration) for art | `DEV - [Project]` |
-| **Asset** | The original packages: characters, building kits, set dressing | Artists | Edit + Publish to Package | `ASSET / [Project] - [Level]` |
-| **Stable** | Frozen snapshot of Dev, used for playtests | The deploy script only | Automated | `STABLE / [Project]` |
-| **Prod** | The public game | Release owner, with approval | Copied from Stable | `[Project]` |
+| Place      | Purpose                                                        | Who changes it               | How                                                                                                 | Name                                  |
+| ---------- | -------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| **User**   | Your personal day-to-day workspace, copied from Dev            | You                          | Rojo connect + Studio                                                                               | `USER / [Name] - [Project] - [Level]` |
+| **Dev**    | Shared, unstable combination of everyone's work                | Everyone, after review       | Rojo connect for code, [Team Create](https://create.roblox.com/docs/projects/collaboration) for art | `DEV - [Project]`                     |
+| **Asset**  | The original packages: characters, building kits, set dressing | Artists                      | Edit + Publish to Package                                                                           | `ASSET / [Project] - [Level]`         |
+| **Stable** | Frozen snapshot of Dev, used for playtests                     | The deploy script only       | Automated                                                                                           | `STABLE / [Project]`                  |
+| **Prod**   | The public game                                                | Release owner, with approval | Copied from Stable                                                                                  | `[Project]`                           |
 
 ## Where things go
 
 Rojo is set up as **partially managed**: Git owns the code and config, and the place file owns the art and level. Each runtime location (`ReplicatedStorage`, `ServerScriptService`) has two content folders:
 
-| What | Where | Source of truth |
-| --- | --- | --- |
-| Code (systems, libraries) | `src/…` in the repo | Git |
-| Typed config and definitions (items, quests, sounds, mechanisms) | `src/…/ManagedContent/` | Git |
-| Art and anything with MeshParts | `…/Content`, as packages | The place file and the Asset place |
-| Level layout, lighting, terrain | Workspace / Lighting in the Dev place | The place file |
+| What                                                             | Where                                 | Source of truth                    |
+| ---------------------------------------------------------------- | ------------------------------------- | ---------------------------------- |
+| Code (systems, libraries)                                        | `src/…` in the repo                   | Git                                |
+| Typed config and definitions (items, quests, sounds, mechanisms) | `src/…/ManagedContent/`               | Git                                |
+| Art and anything with MeshParts                                  | `…/Content`, as packages              | The place file and the Asset place |
+| Level layout, lighting, terrain                                  | Workspace / Lighting in the Dev place | The place file                     |
 
 ### ManagedContent: Git is the source of truth
 
@@ -179,6 +179,8 @@ The release owner copies Stable to Prod, and only with approval. Prod is live, s
 ## Communication
 
 Give each project a general channel, an engineering channel (PR links, technical discussion), and an art channel (WIPs, reviews).
+
+Moving content from the place file into Git, for example on the way to [fully managed](./fully-managed.md), isn't part of this daily loop. See [Syncback](./syncback.md) for that one-time import.
 
 ## Reference
 

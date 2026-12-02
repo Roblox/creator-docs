@@ -24,7 +24,7 @@ Because it manages your baseline development environment rather than the package
 
 ```toml
 [tools]
-rojo = "rojo-rbx/rojo@7.6.1"
+rojo = "rojo-rbx/rojo@7.7.1"
 wally = "upliftgames/wally@0.3.2"
 lune = "lune-org/lune@0.10.4"
 ```
@@ -51,7 +51,7 @@ cd my-new-experience
 rojo build -o my-new-experience.rbxl
 ```
 
-Alternatively, you can [port an existing game](https://rojo.space/docs/v7/getting-started/existing-game/). Either way, after you have a project, start the Rojo server:
+Alternatively, you can [port an existing game](./syncback.md) by importing a saved place file, or follow [Rojo's own guide](https://rojo.space/docs/v7/getting-started/existing-game/). Either way, after you have a project, start the Rojo server:
 
 ```bash
 rojo serve
