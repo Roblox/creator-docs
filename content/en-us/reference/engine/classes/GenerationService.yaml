@@ -124,7 +124,7 @@ methods:
       - GenerationService-Image-Conditioning
     parameters:
       - name: inputs
-        type: Dictionary
+        type: GenerateModelInputs
         default:
         summary: |
           A table representing conditioning inputs with the following keys:
@@ -145,7 +145,7 @@ methods:
           - `GenerateTextures` — `true` (default) textures the resulting
             generation, while `false` will not generate textures.
       - name: schema
-        type: Dictionary
+        type: GenerateModelSchema
         default:
         summary: |
           Table representing the generation schema. Provide exactly one of the
@@ -244,7 +244,7 @@ methods:
           `Class.EditableMesh` or a published mesh asset the caller has edit
           permission for).
       - name: schema
-        type: Dictionary
+        type: GenerateModelSchema
         default:
         summary: |
           A table specifying how to segment the mesh. Provide exactly one of

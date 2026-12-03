@@ -209,7 +209,7 @@ methods:
     code_samples: []
     parameters:
       - name: function
-        type: Function
+        type: (number) -> ()
         default:
         summary: |
           The function to call. This function will be passed one parameter
@@ -264,7 +264,7 @@ methods:
     code_samples: []
     parameters:
       - name: function
-        type: Function
+        type: (number) -> ()
         default:
         summary: |
           The function to call. This function receives a `deltaTime` parameter
@@ -420,7 +420,7 @@ methods:
       - RunService-BindToSimulation
     parameters:
       - name: function
-        type: Function
+        type: (number) -> ()
         default:
         summary: |
           The function to call. This function will be passed one parameter
@@ -477,7 +477,7 @@ methods:
     code_samples: []
     parameters:
       - name: function
-        type: Function
+        type: (number) -> ()
         default:
         summary: |
           The function to call. This function receives a `deltaTime` parameter

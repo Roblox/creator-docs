@@ -369,7 +369,7 @@ methods:
           with a `Enum.ScreenshotCaptureResult` and, if successful, a
           `Class.ScreenshotCapture`.
       - name: captureParams
-        type: Dictionary
+        type: CaptureParams
         default: nil
         summary: |
           A dictionary that modifies capture behavior.

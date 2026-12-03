@@ -150,7 +150,7 @@ methods:
     code_samples: []
     parameters:
       - name: message
-        type: Variant
+        type: string | buffer
         default:
         summary: |
           The string or buffer to be sent.

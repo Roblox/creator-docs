@@ -1834,7 +1834,7 @@ methods:
       - set-accessories
     parameters:
       - name: accessories
-        type: Array
+        type: List<AccessoriesInfo>
         default:
         summary: |
           Each entry specifies for an individual accessory the AccessoryType,

@@ -1527,7 +1527,7 @@ methods:
         summary: |
           Reserved for future options. Must be empty or omitted.
       - name: outfitType
-        type: Variant
+        type: Enum.OutfitType?
         default:
         summary: |
           Optional `Enum.OutfitType`. Only `Avatar` and `Makeup` values are

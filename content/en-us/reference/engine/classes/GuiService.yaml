@@ -884,7 +884,7 @@ methods:
     code_samples: []
     parameters:
       - name: notificationInfo
-        type: Dictionary
+        type: NotificationInfo
         default:
         summary: |
           A dictionary describing the notification. Recognized fields are

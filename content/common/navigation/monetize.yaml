@@ -104,3 +104,5 @@ navigation:
         path: /production/promotion/rewarded-video-playbook
       - title: Rewarded video optimization
         path: /production/promotion/rewarded-video-optimization
+      - title: Rewarded video HUD beta
+        path: /production/promotion/rewarded-video-huds-preview

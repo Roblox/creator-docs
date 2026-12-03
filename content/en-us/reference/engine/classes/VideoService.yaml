@@ -35,7 +35,7 @@ methods:
         summary: |
           The video content to sample from.
       - name: options
-        type: Dictionary?
+        type: VideoSamplerOptions
         default:
         summary: |
           Options table for creating the `Class.VideoSampler`:

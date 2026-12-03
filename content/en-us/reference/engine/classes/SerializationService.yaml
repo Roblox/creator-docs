@@ -17,9 +17,9 @@ description: |
   `Class.SerializationService:DeserializeInstancesAsync()|DeserializeInstancesAsync()`
   to reconstruct instances from such a buffer.
 
-  Usable only from Studio plugins or Open Cloud Luau Execution Sessions.
-  Attempting to serialize or deserialize non-creatable instances or services
-  throws an error.
+  These two methods are usable only from Studio plugins or Open Cloud Luau
+  Execution Sessions. Attempting to serialize or deserialize non-creatable
+  instances or services throws an error.
 
   No stability contract is offered for the `.rbxm` format; its composition may
   change at any time. Content serialized by the engine can always be

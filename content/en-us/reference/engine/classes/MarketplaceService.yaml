@@ -774,7 +774,7 @@ methods:
       - MarketplaceService-GetUsersPriceLevelAsync
     parameters:
       - name: userIds
-        type: Array
+        type: List<number>
         default:
         summary: |
           An array of user IDs.
@@ -1159,6 +1159,16 @@ methods:
       on the asset ID. This method throws an error if the query fails, so you
       should wrap calls to this method in `pcall()`.
 
+      Calling this method from a `Class.LocalScript` for another player whose
+      inventory visibility isn't **Everyone** can throw an error (HTTP 403), for
+      example if their inventory is visible only to friends and the local player
+      isn't their friend.
+
+      For `Class.Players.LocalPlayer`, this method can be called from a
+      `Class.LocalScript` with any inventory visibility setting. To check
+      ownership for other players without inventory visibility restrictions,
+      call this method from a server `Class.Script`.
+
       - This method should **not** be used for
         [passes](../../../production/monetization/passes.md) since they use a
         separate ID system. Legacy passes that still depend on an asset ID
@@ -1235,6 +1245,16 @@ methods:
       Returns whether the inventory of a specific user contains a bundle, based
       on the bundle ID. This method throws an error if the query fails, so you
       should wrap calls to this method in `pcall()`.
+
+      Calling this method from a `Class.LocalScript` for another player whose
+      inventory visibility isn't **Everyone** can throw an error (HTTP 403), for
+      example if their inventory is visible only to friends and the local player
+      isn't their friend.
+
+      For `Class.Players.LocalPlayer`, this method can be called from a
+      `Class.LocalScript` with any inventory visibility setting. To check
+      ownership for other players without inventory visibility restrictions,
+      call this method from a server `Class.Script`.
     code_samples:
       - MarketplaceService-PlayerOwnsBundle1
     parameters:
@@ -1771,7 +1791,7 @@ methods:
       - MarketplaceService-RankProductsSample
     parameters:
       - name: productIdentifiers
-        type: Array
+        type: List<ProductIdentifier>
         default:
         summary: |
           An array of objects identifying the products you want to rank. This
@@ -1824,7 +1844,7 @@ methods:
       - MarketplaceService-RecommendTopProductsSample
     parameters:
       - name: infoTypes
-        type: Array
+        type: List<Enum.InfoType>
         default:
         summary: |
           An array of `Enum.InfoType` values specifying the types of product to

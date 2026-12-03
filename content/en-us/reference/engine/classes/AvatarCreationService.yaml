@@ -50,7 +50,7 @@ methods:
         summary: |
           The `Class.Player` that the avatar is being set up for.
       - name: autoSetupParams
-        type: Dictionary
+        type: AutoSetupParams
         default:
         summary: |
           A table containing the arguments. Type:

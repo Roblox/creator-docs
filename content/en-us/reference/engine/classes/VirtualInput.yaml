@@ -241,7 +241,7 @@ methods:
         summary: |
           The screen-space position in pixels at which to inject the event.
       - name: pointerAction
-        type: Dictionary
+        type: VirtualInputPointerAction
         default:
         summary: |
           A dictionary describing the pointer action to inject. Accepted keys

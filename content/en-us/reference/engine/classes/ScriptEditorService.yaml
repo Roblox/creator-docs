@@ -419,9 +419,9 @@ methods:
       - `severity` is a `Enum.Severity` value for the diagnostics. This
         determines how the diagnostic is categorized in the Script Analysis tool
         in Studio, as well as how text is highlighted in the Script Editor.
-      - `codeDescription` links to a relevant page on the creator docs. This URL
-        must be an `https` request to `create.roblox.com`; no other URLs display
-        in the editor.
+      - `codeDescription` links to a relevant documentation page. This URL must
+        be an `https` request to `create.roblox.com` or `luau.org`; no other
+        URLs display in the editor.
     code_samples:
       - ScriptEditorService-RegisterScriptAnalysisCallback
     parameters:

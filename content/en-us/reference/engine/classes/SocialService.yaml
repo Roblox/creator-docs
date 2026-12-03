@@ -480,7 +480,7 @@ methods:
       - PromptFeedbackSubmissionAsync-PlayerSupport
     parameters:
       - name: options
-        type: Dictionary?
+        type: PromptFeedbackOptions
         default:
         summary: |
           Optional `Dictionary` configuring the prompt. Supported keys: -
@@ -547,7 +547,7 @@ methods:
           Prompts the given `Class.Player` with a Roblox platform-level share
           sheet with a generated share link.
       - name: options
-        type: Dictionary
+        type: LinkSharingOptions
         default: nil
         summary: |
           `Dictionary` that specifies the configuration for the generated link.
@@ -600,7 +600,7 @@ methods:
           Prompts the given `Class.Player` with a Roblox platform-level share
           sheet with a generated share link.
       - name: options
-        type: Dictionary
+        type: LinkSharingOptions
         default: nil
         summary: |
           `Dictionary` that specifies the configuration for the generated link.

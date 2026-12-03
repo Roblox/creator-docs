@@ -69,7 +69,7 @@ If several users can use developer-set text, or admins use it to chat with each 
 [Quick Words](./quick-words.md) are a limited set of approved phrases that players can use to coordinate gameplay. Players choose a phrase from the list and can't type their own text. By May 2027, any preset phrases that players can use, especially ones that appear in chat, must go through Quick Words and follow the [preset system guidelines](./preset-system-guidelines.md).
 
 1. In [Creator Hub](https://create.roblox.com/dashboard/creations), select your game, then go to **Configure**&nbsp;⟩ **Chat**&nbsp;⟩ **Quick Words**.
-2. Add up to three custom categories, with three to ten phrases in each. Your custom categories replace the default Roblox categories, but the **General** category stays available in every game.
+2. Add up to four custom categories, with three to twelve phrases in each. Your custom categories replace the default Roblox categories, but the **General** category stays available in every game.
 3. Write phrases in English. Roblox translates them automatically based on each player's chat language setting.
 4. Publish your phrases. Roblox reviews them against the content guidelines before they go live. If a phrase isn't approved, revise it and publish again.
 

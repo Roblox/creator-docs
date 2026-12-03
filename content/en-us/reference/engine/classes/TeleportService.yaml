@@ -768,7 +768,7 @@ methods:
         summary: |
           The place ID the player(s) should be teleported to.
       - name: players
-        type: Instances
+        type: List<Player>
         default:
         summary: |
           An array of the player(s) to teleport.

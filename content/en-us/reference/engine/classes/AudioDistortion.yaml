@@ -93,7 +93,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -114,7 +114,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []

@@ -75,7 +75,7 @@ methods:
       - ScriptDocument-AddReadOnlyReasonsAsync
     parameters:
       - name: reasons
-        type: Array
+        type: List<string>
         default:
         summary: |
           An array of non-empty strings naming the reasons to add.
@@ -609,7 +609,7 @@ methods:
       - ScriptDocument-RemoveReadOnlyReasonsAsync
     parameters:
       - name: reasons
-        type: Array
+        type: List<string>
         default:
         summary: |
           An array of non-empty strings naming the reasons to remove.
@@ -701,7 +701,7 @@ methods:
     code_samples: []
     parameters:
       - name: changes
-        type: Array
+        type: '{{Text: string, StartLine: number, EndLine: number?}}'
         default:
         summary: |
           An array of tables, each with a `Text` field (the replacement string),

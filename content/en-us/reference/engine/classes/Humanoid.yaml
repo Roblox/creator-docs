@@ -1457,7 +1457,7 @@ methods:
     code_samples: []
     parameters:
       - name: avatarRules
-        type: Variant
+        type: '(AvatarRules | { [string]: any })?'
         default:
         summary: |
           An `Class.AvatarRules` instance, a table describing one, or `nil` to

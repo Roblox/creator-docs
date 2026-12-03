@@ -56,7 +56,7 @@ methods:
         summary: |
           The `Class.LuaSourceContainer` to place the breakpoint on.
       - name: breakpoint
-        type: Dictionary
+        type: ScriptBreakpoint
         default:
         summary: |
           Dictionary describing the breakpoint configuration through the
@@ -405,7 +405,7 @@ callbacks:
     code_samples: []
     parameters:
       - name: stopped
-        type: Dictionary
+        type: ScriptDebugStopped
         default:
         summary: |
           Dictionary describing why the debugger paused. The following key-value

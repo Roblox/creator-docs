@@ -49,7 +49,8 @@ methods:
 
       Each entry in `frames` is a table with the following fields:
 
-      - `FrameName` — The name of the frame within the `AnimatedImage` content.
+      - `FrameName` — The name of the frame within the
+        `Enum.AssetType.AnimatedImage|AnimatedImage` content.
       - `Duration` — The duration, in seconds, to display this frame.
 
       ```lua
@@ -72,14 +73,15 @@ methods:
         type: Content
         default:
         summary: |
-          The `AnimatedImage` content whose frames the clip uses.
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content whose frames
+          the clip uses.
       - name: clipName
         type: string
         default:
         summary: |
           The name of the clip to create or override.
       - name: frames
-        type: Array
+        type: '{ { FrameName: string, Duration: number } }'
         default:
         summary: |
           An array of frame definitions, each with a `FrameName` and `Duration`
@@ -107,7 +109,7 @@ methods:
         type: Content
         default:
         summary: |
-          The `AnimatedImage` content to query.
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
       - name: clipName
         type: string
         default:
@@ -138,7 +140,7 @@ methods:
         type: Content
         default:
         summary: |
-          The `AnimatedImage` content to query.
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
     returns:
       - type: List<string>
         summary: |
@@ -165,7 +167,7 @@ methods:
         type: Content
         default:
         summary: |
-          The `AnimatedImage` content to observe.
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to observe.
     returns:
       - type: RBXScriptSignal
         summary: |
@@ -189,7 +191,7 @@ methods:
         type: Content
         default:
         summary: |
-          The `AnimatedImage` content to query.
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
       - name: clipName
         type: string
         default:

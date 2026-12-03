@@ -6,11 +6,13 @@ name: AnimationPlayer
 type: class
 memory_category: Animation
 summary: |
-  Plays back `Class.Content` such as an `AnimatedImage`.
+  Plays back `Class.Content` such as an
+  `Enum.AssetType.AnimatedImage|AnimatedImage`.
 description: |
   `AnimationPlayer` plays back animation `Class.Content` assigned to
-  `Class.AnimationPlayer.AnimationContent`, such as an `AnimatedImage` which
-  drives its parent `Class.ImageLabel`.
+  `Class.AnimationPlayer.AnimationContent`, such as an
+  `Enum.AssetType.AnimatedImage|AnimatedImage` which drives its parent
+  `Class.ImageLabel`.
 
   Use `Class.AnimationPlayer:Play()|Play()`,
   `Class.AnimationPlayer:Pause()|Pause()`, and
@@ -22,15 +24,16 @@ description: |
   `Class.AnimationPlayer:SetParameter()|SetParameter()`.
 
   Use `Class.AnimationClipProvider` to inspect or author the clips and frames
-  contained in `AnimatedImage` content.
+  contained in `Enum.AssetType.AnimatedImage|AnimatedImage` content.
 
   #### AnimatedImage assets
 
-  `AnimatedImage` is an asset type for frame-based 2D animation. An
-  `AnimatedImage` asset holds the animation's frames along with the named clips
-  that group them.
+  `Enum.AssetType.AnimatedImage|AnimatedImage` is an asset type for frame-based
+  2D animation. An `Enum.AssetType.AnimatedImage|AnimatedImage` asset holds the
+  animation's frames along with the named clips that group them.
 
-  You can create an `AnimatedImage` from these sources:
+  You can create an `Enum.AssetType.AnimatedImage|AnimatedImage` from these
+  sources:
 
   - **Aseprite file** (`.aseprite` or `.ase`) — Import it in Studio, or upload
     it with the Open Cloud [Assets API](/cloud/guides/usage-assets).
@@ -52,7 +55,8 @@ properties:
     summary: |
       The animation content to play.
     description: |
-      The animation content to play, such as an `AnimatedImage` asset. Use
+      The animation content to play, such as an
+      `Enum.AssetType.AnimatedImage|AnimatedImage` asset. Use
       `Class.AnimationClipProvider` to inspect or author the clips and frames
       contained in this content.
     code_samples: []
@@ -204,10 +208,11 @@ methods:
 
       #### AnimatedImage
 
-      An `AnimatedImage` asset always provides these parameters:
+      An `Enum.AssetType.AnimatedImage|AnimatedImage` asset always provides
+      these parameters:
 
       - `"Clip"` — The name of the active clip. Defaults to the first clip in
-        the `AnimatedImage`.
+        the `Enum.AssetType.AnimatedImage|AnimatedImage`.
       - `"CurrentFrame"` — The `1`-based index of the frame currently displayed.
 
       `"CurrentFrame"` reflects the current playback state. It's not replicated
