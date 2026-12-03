@@ -14,6 +14,20 @@ navigation:
             path: /production/monetization/devex-portal
           - title: Tax information
             path: /production/monetization/tax-information
+      - title: Roblox Wallet
+        section:
+          - title: Overview
+            path: /production/monetization/wallet
+          - title: Wallet transactions and analytics
+            path: /production/monetization/wallet-transactions
+          - title: Manage your creator cash flow
+            path: /production/monetization/wallet-cash-flow
+          - title: Taxes on creator earnings
+            path: /production/monetization/wallet-taxes
+          - title: Keep financial records
+            path: /production/monetization/wallet-records
+          - title: Protect your earnings
+            path: /production/monetization/wallet-security
       - title: Creator Rewards
         path: /creator-rewards
       - title: Roblox Plus
