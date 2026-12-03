@@ -1,25 +1,26 @@
 ---
-title: Get started creating on Roblox
-description: Learn how to create games and avatar items quickly on Roblox.
-hideInPageNavigation: true
+title: Style Studio
+
+
+description: create your own avatar in this game with hairstyles, clothing accessories and more 
 ---
 
 export const sections = [
 
 {
-title: "",
-description: "Getting started on Roblox is easy, and learning about the ecosystem only takes a few minutes. Better yet, you can start creating and sharing your creations in less than an hour with these resources.",
-content: [
-{
+title: style studio
+
+
+description: "make your own avatar in style studio save it and make it yours with accessories, hairstyles, clothing and more 
 title: "1. Learn about what you can do",
 description: "This video goes over some of the things you can build on Roblox and the tools you need to do it.",
-video: "https://www.youtube-nocookie.com/embed/vIiVbFiDbBE",
+video: "https://www.youtube-nocookie.com/embed/vIiVbFiDbBE"
 links: [
 {text: "Watch overview", href: "https://www.youtube.com/watch?v=vIiVbFiDbBE" },
 ]
 },
 {
-title: "2. Get a Roblox account and the app",
+title: "2. Make your own avatar
 description: "The same Roblox account works for playing and creating. Sign up at roblox.com and download the app for your preferred device.",
 image: "../assets/landing/app.jpg",
 links: [
