@@ -9,9 +9,11 @@ Roblox is currently experimenting with automated asset categorization, which may
 
 To ensure a consistent and high-quality experience for all users, creators must categorize their uploads according to the definitions provided below. When uploading avatar assets, use the following guidelines to select your avatar asset category to the best of your ability. It's important to note that intentional [miscategorization](./marketplace-policy.md#miscategorization) is against Marketplace policy.
 
-## Rigid accessories
+## Accessories
 
-See [Rigid accessories](../avatar/rigid-accessories/index.md).
+See [Rigid accessories](../avatar/rigid-accessories/index.md) and [Layered accessories](../avatar/layered-accessories/index.md).
+
+You pick a category in Studio from the set that matches how the item was built. After upload, Roblox assigns the marketplace category automatically. That label can be any category in this table. The item still wears as the type you created.
 
 <table>
   <thead>
@@ -21,6 +23,9 @@ See [Rigid accessories](../avatar/rigid-accessories/index.md).
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td colspan="2"><b>Chosen for a rigid accessory</b></td>
+    </tr>
     <tr>
       <td>Hair</td>
       <td>An accessory representing a hairstyle.</td>
@@ -54,28 +59,8 @@ See [Rigid accessories](../avatar/rigid-accessories/index.md).
       <td>Accessories worn around the avatar's waist or hips, such as belts, holsters, bags.</td>
     </tr>
     <tr>
-      <td>Bodysuits <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>A full-body asset that covers both the upper and lower body in a single piece.</td>
+      <td colspan="2"><b>Chosen for layered clothing</b></td>
     </tr>
-    <tr>
-      <td>Full Masks <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>An accessory or clothing designed to fully enclose or replace the character's head and face.</td>
-    </tr>
-  </tbody>
-</table>
-
-## Layered accessories
-
-See [Layered accessories](../avatar/layered-accessories/index.md).
-
-<table>
-  <thead>
-    <tr>
-      <th>Asset</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
     <tr>
       <td>T-Shirt</td>
       <td>Short-sleeved top characterized by its classic "T" silhouette and collarless neckline. It fits closely to the avatar's torso without the buttons, zippers, or formal collars.</td>
@@ -83,6 +68,10 @@ See [Layered accessories](../avatar/layered-accessories/index.md).
     <tr>
       <td>Shirt</td>
       <td>Upper-body garments, such as dress shirts, tanktops, camisoles.</td>
+    </tr>
+    <tr>
+      <td>Jacket</td>
+      <td>Structured outer upper-body garments worn over other tops, such as coats, blazers, and bombers.</td>
     </tr>
     <tr>
       <td>Sweater</td>
@@ -101,16 +90,23 @@ See [Layered accessories](../avatar/layered-accessories/index.md).
       <td>Lower-body garments covering the waist, hips, and upper legs, typically ending above the knee. Provide less leg coverage compared to pants, usually informal or casual in style.</td>
     </tr>
     <tr>
+      <td colspan="2"><b>Assigned after upload</b></td>
+    </tr>
+    <tr>
       <td>Shoes</td>
       <td>Footwear items that fully enclose the toes and front of the foot, typically designed with structured soles and upper coverage.</td>
     </tr>
     <tr>
-      <td>Bodysuits <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>A full-body layered asset that covers both the upper and lower body in a single piece.</td>
+      <td>Bodysuits</td>
+      <td>A full-body asset that covers both the upper and lower body in a single piece.</td>
     </tr>
     <tr>
-      <td>Full Masks <br /><Typography noWrap>*(auto-detected)*</Typography></td>
+      <td>Full Masks</td>
       <td>An accessory or clothing designed to fully enclose or replace the character's head and face.</td>
+    </tr>
+    <tr>
+      <td>Hand & Arm</td>
+      <td>Items worn on the avatar's hands, wrists, or arms, such as gloves, gauntlets, watches, bracelets, and rings.</td>
     </tr>
   </tbody>
 </table>
