@@ -1,10 +1,10 @@
 ---
-title: Marketplace asset categories
-description: Reference of all supported Marketplace asset categories and a brief description of each.
+title: Marketplace categories
+description: Reference of all supported Marketplace categories and a brief description of each.
 ---
 
 <Alert severity='warning'>
-Roblox is currently experimenting with automated asset categorization, which may impact how your existing and future uploads are categorized. If the system misidentifies your Marketplace asset, [report a bug](https://devforum.roblox.com/c/bug-reports/10).
+Roblox is currently experimenting with automated asset categorization, which may impact how your existing and future uploads are categorized. If the system misidentifies your marketplace asset, [report a bug](https://devforum.roblox.com/c/bug-reports/10).
 </Alert>
 
 To ensure a consistent and high-quality experience for all users, creators must categorize their uploads according to the definitions provided below. When uploading avatar assets, use the following guidelines to select your avatar asset category to the best of your ability. It's important to note that intentional [miscategorization](./marketplace-policy.md#miscategorization) is against Marketplace policy.
@@ -13,19 +13,18 @@ To ensure a consistent and high-quality experience for all users, creators must 
 
 See [Rigid accessories](../avatar/rigid-accessories/index.md) and [Layered accessories](../avatar/layered-accessories/index.md).
 
-You pick a category in Studio from the set that matches how the item was built. After upload, Roblox assigns the marketplace category automatically. That label can be any category in this table. The item still wears as the type you created.
+When you upload an accessory, select the asset type that best matches it. Roblox then automatically assigns a Marketplace category from the categories below. That category can be in a different group from the asset type you selected, including a category you cannot select at upload. The accessory still wears as the asset type you selected.
+
+**Rigid accessories (can be selected at upload)**
 
 <table>
   <thead>
     <tr>
-      <th>Asset</th>
+      <th>Category</th>
       <th>Description</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td colspan="2"><b>Chosen for a rigid accessory</b></td>
-    </tr>
     <tr>
       <td>Hair</td>
       <td>An accessory representing a hairstyle.</td>
@@ -58,9 +57,19 @@ You pick a category in Studio from the set that matches how the item was built. 
       <td>Waist</td>
       <td>Accessories worn around the avatar's waist or hips, such as belts, holsters, bags.</td>
     </tr>
+  </tbody>
+</table>
+
+**Layered accessories (can be selected at upload)**
+
+<table>
+  <thead>
     <tr>
-      <td colspan="2"><b>Chosen for layered clothing</b></td>
+      <th>Category</th>
+      <th>Description</th>
     </tr>
+  </thead>
+  <tbody>
     <tr>
       <td>T-Shirt</td>
       <td>Short-sleeved top characterized by its classic "T" silhouette and collarless neckline. It fits closely to the avatar's torso without the buttons, zippers, or formal collars.</td>
@@ -90,12 +99,22 @@ You pick a category in Studio from the set that matches how the item was built. 
       <td>Lower-body garments covering the waist, hips, and upper legs, typically ending above the knee. Provide less leg coverage compared to pants, usually informal or casual in style.</td>
     </tr>
     <tr>
-      <td colspan="2"><b>Assigned after upload</b></td>
-    </tr>
-    <tr>
       <td>Shoes</td>
       <td>Footwear items that fully enclose the toes and front of the foot, typically designed with structured soles and upper coverage.</td>
     </tr>
+  </tbody>
+</table>
+
+**Additional accessories (cannot be selected at upload)**
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
     <tr>
       <td>Bodysuits</td>
       <td>A full-body asset that covers both the upper and lower body in a single piece.</td>
