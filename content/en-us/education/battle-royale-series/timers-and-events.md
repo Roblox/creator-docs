@@ -1,8 +1,8 @@
 ---
 title: Timers and events
 description: Create a battle royale game in Roblox Studio. Code a timer and use bindable events for a match based game.
-next: /education/battle-royale-series/creating-a-gui
-prev: /education/battle-royale-series/managing-players
+next: /tutorials/curriculums/user-interface-design/implement-designs-in-studio
+prev: /tutorials/curriculums/gameplay-scripting/spawn-respawn
 ---
 
 During the course of a round, the scripts will need to track time and send signals between different scripts. Time will be managed using a time script, while events, a concept in Roblox coding, will signal changes such as the end of a match.

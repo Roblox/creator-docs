@@ -1,7 +1,56 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-03",
   "features": [
+    {
+      "id": "avatar-joint-upgrade",
+      "name": "Avatar Joint Upgrade (AnimationConstraint joints)",
+      "status": "stable",
+      "area": "characters",
+      "releasedAt": "2026-12-01",
+      "summary": "R15 avatars spawn with AnimationConstraint and BallSocketConstraint joints, not Motor6Ds, and from February 18, 2027 every R15 game gets them with no opt-out. Code that looks for Motor6Ds, writes C0 or C1, or moves rig attachments breaks.",
+      "apis": [
+        "AnimationConstraint",
+        "AnimationConstraint.Transform",
+        "RunService.PreSimulation",
+        "Animator.EvaluationThrottled",
+        "StarterPlayer.CharacterBreakJointsOnDeath",
+        "BallSocketConstraint",
+        "IKControl",
+        "StarterPlayer.AvatarJointUpgrade"
+      ],
+      "replaces": [
+        "Motor6D C0/C1 joint edits",
+        "IsA(\"Motor6D\") checks",
+        "Ragdolls that swap Motor6Ds for BallSocketConstraints",
+        "Moving RigAttachment CFrames for poses"
+      ],
+      "guidance": "From Feb 18, 2027 all R15 avatars use AnimationConstraint joints (Neck, Waist...); R6 and saved Motor6D rigs don't change. Find joints by class; writing C0/C1/Part0/Part1 errors. For poses, set joint.Transform = offset * joint.Transform in a client PreSimulation handler unless Animator.EvaluationThrottled; replicate aim as attributes. Use IKControl for look-at. Don't move RigAttachments. Find attachments with FindFirstChild(name, true). Ragdoll deaths: CharacterBreakJointsOnDeath = false.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint.md",
+      "announcementUrl": "https://devforum.roblox.com/t/5011479"
+    },
+    {
+      "id": "non-chat-text-filtering",
+      "name": "TextService filtering for signs and pet names",
+      "status": "stable",
+      "area": "safety",
+      "releasedAt": "2026-11-19",
+      "summary": "Text players write that others see outside chat, such as signs, pet names, titles and boards, must be filtered on the server with TextService and limited to one submission per player per minute. Roblox limits text game-wide when players use such features to chat.",
+      "apis": [
+        "TextService:FilterStringAsync()",
+        "TextFilterResult:GetNonChatStringForBroadcastAsync()",
+        "TextFilterResult:GetNonChatStringForUserAsync()",
+        "TextChatService"
+      ],
+      "replaces": [
+        "Unfiltered player text",
+        "Unlimited sign or name edits",
+        "TextFilterResult:GetChatForUserAsync()",
+        "Chat:FilterStringForBroadcast()"
+      ],
+      "guidance": "On the server, pcall TextService:FilterStringAsync(text, player.UserId) on submit, then GetNonChatStringForBroadcastAsync() for text everyone sees or GetNonChatStringForUserAsync(viewer.UserId) for one viewer; on failure, show nothing. The author must be in the server: refilter saved text on join. Allow one submission per player per 60 s, enforced on the server, or Roblox can limit the game's text or take it down. Your own fixed text needs no filter. Conversations belong in TextChatService.",
+      "docsUrl": "https://create.roblox.com/docs/ui/text-filtering.md"
+    },
     {
       "id": "orthographic-camera",
       "name": "Orthographic camera for 2D, isometric, and top-down views",
@@ -24,68 +73,57 @@
       "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/Camera.md"
     },
     {
-      "id": "textchatservice-for-all-chat",
-      "name": "TextChatService for all player-to-player text",
+      "id": "platform-leaderboards",
+      "name": "Friends/Global leaderboards (OrderedDataStore)",
       "status": "stable",
-      "area": "chat",
-      "releasedAt": "2026-10-21",
-      "summary": "All player-to-player text must go through TextChatService, which applies filtering, privacy settings, and age checks. Legacy Chat is gone, and by May 2027 scripts can't read message text, so build on native channels, commands, and windows.",
+      "area": "social",
+      "releasedAt": "2026-09-16",
+      "summary": "Roblox's player list can show persistent Friends and Global leaderboard tabs read from one OrderedDataStore the creator registers in Creator Hub, with no custom backend or UI. For custom friend boards, GetFriendsWhoPlayedAsync and BatchGetAsync cut data store reads.",
       "apis": [
-        "TextChatService",
-        "TextChannel",
-        "TextChatCommand",
-        "TextChannelWindow",
-        "TextFilterResult:GetNonChatStringForBroadcastAsync()"
-      ],
-      "replaces": [
-        "Chat service and ChatService modules",
-        "Player.Chatted command parsing",
-        "RemoteEvents that relay player messages",
-        "Custom chat UIs that read TextChatMessage.Text"
-      ],
-      "guidance": "Don't relay player text via RemoteEvents or the deprecated Chat service. Make commands with a TextChatCommand under TextChatService (PrimaryAlias, Triggered), not Chatted. For custom UI, use a TextChannelWindow with Target set. On private channels, call SetDirectChatRequester (server) before AddUserAsync. Announce via DisplaySystemMessage on each client. Filter sign text; allow one edit a minute.",
-      "docsUrl": "https://create.roblox.com/docs/chat/in-experience-text-chat.md"
-    },
-    {
-      "id": "packages",
-      "name": "Packages for content reused across places",
-      "status": "stable",
-      "area": "workflow",
-      "releasedAt": "2026-10-15",
-      "summary": "A package is a published model or script tree whose copies, in any place, update from one source. Suggest one when a model or script is reused across places. The Package Overrides beta keeps per-copy edits through updates.",
-      "apis": ["PackageLink", "Instance:GetAttribute"],
-      "replaces": [
-        "Pasting the same model or script into each place",
-        "BaseScript.LinkedSource and ModuleScript.LinkedSource",
-        "Breaking a package link to customize one copy"
-      ],
-      "guidance": "A PackageLink marks a package copy; never delete or move it. When you edit a copy, tell the user that the edit changes only that copy and, without the Package Overrides beta, stops its auto-updates. Other copies change only after the user right-clicks it > Publish to Package. Scripts can't create packages or set AutoUpdate; ask the user. For per-copy settings, have package scripts read root attributes; per-copy values survive updates.",
-      "docsUrl": "https://create.roblox.com/docs/projects/assets/packages.md"
-    },
-    {
-      "id": "data-store-player-saves",
-      "name": "Saving player data with data stores",
-      "status": "stable",
-      "area": "data",
-      "releasedAt": "2026-07-15",
-      "summary": "Save player data with one key per player, an in-memory session copy, UpdateAsync writes, pcall retries with backoff, and saves on leave and shutdown.",
-      "apis": [
+        "DataStoreService:GetOrderedDataStore()",
         "GlobalDataStore:UpdateAsync()",
-        "Players.PlayerRemoving",
-        "DataModel:BindToClose()",
-        "DataStoreService:GetRequestBudgetForRequestType()",
-        "Enum.DataStoreRequestType.StandardWrite",
-        "DataStoreGetOptions.UseCache",
-        "DataStore:GetVersionAtTimeAsync()"
+        "GlobalDataStore:IncrementAsync()",
+        "Player:GetFriendsWhoPlayedAsync()",
+        "GlobalDataStore:BatchGetAsync()",
+        "OrderedDataStore:GetSortedAsync()",
+        "Player.UserId"
       ],
       "replaces": [
-        "SetAsync for read-modify-write saves",
-        "Saving only on PlayerRemoving",
-        "Instant retries or parsing SetAsyncThrottle",
-        "DataStore2 or one key per stat"
+        "Custom global leaderboard boards",
+        "Per-friend GetAsync reads",
+        "Players:GetFriendsAsync paging for friend boards",
+        "Leaderboard backends outside Roblox"
       ],
-      "guidance": "Load once per session into a server table; if loading fails, use defaults but never save them. Write with UpdateAsync (its callback can't yield). Retry in order per key with capped exponential backoff and jitter. Save on PlayerRemoving, in BindToClose (30 s, in parallel), and on a staggered autosave. Add a session lock if players trade. Studio tests need Studio API access and hit live data.",
-      "docsUrl": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices.md"
+      "guidance": "From the server, write one integer score per player to an OrderedDataStore keyed tostring(player.UserId) (or a fixed prefix plus UserId), for every player, with a default on join. Keep a leaderstats stat for the Here tab. Ask the user to register that store in Creator Hub and turn on Active leaderboard (one per game); it needs a published game. For custom friend boards, read GetFriendsWhoPlayedAsync IDs with BatchGetAsync (up to 100 keys), in pcall, and cache.",
+      "docsUrl": "https://create.roblox.com/docs/players/leaderboards.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4832224"
+    },
+    {
+      "id": "animation-graphs",
+      "name": "Animation Graphs (AnimationTrack:SetParameter)",
+      "status": "stable",
+      "area": "animation",
+      "releasedAt": "2026-07-15",
+      "summary": "An animation graph is one animation asset that blends, layers, masks, and switches clips with nodes, state machines, and Luau expressions. Scripts load it like a clip and only set its parameters, and the engine blends and replicates it.",
+      "apis": [
+        "AnimationTrack:SetParameter()",
+        "Animator:LoadAnimation()",
+        "AnimationTrack:GetParameterDefaults()",
+        "AnimationNodeDefinition",
+        "Enum.AnimationNodeType.StateMachineNode",
+        "Enum.AnimationNodeType.Blend1DNode",
+        "Enum.AnimationValueNodeType.Expression",
+        "AnimationValueNodeDefinition"
+      ],
+      "replaces": [
+        "Blending tracks with AdjustWeight",
+        "Animate script edits",
+        "Script state machines that choose which track plays",
+        "Blend weights computed in scripts"
+      ],
+      "guidance": "Even if no graph exists yet, write scripts that drive one with track:SetParameter(name, value), not separate clips: NPCs from the server; players from the owning client, or from both server and client under Server Authority. Prefer number and boolean parameters, 16 at most. Ask the user to build the graph in the Graph Editor (Avatar tab), with transitions in State Machines and math in Expressions, and give them your parameter names. execute_luau can edit an existing graph; inspect it first.",
+      "docsUrl": "https://create.roblox.com/docs/animation/graph-editor.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4739840"
     },
     {
       "id": "server-authority",
@@ -129,6 +167,54 @@
       ],
       "guidance": "Put InputContexts in ReplicatedStorage, each InputAction with one InputBinding per device (a binding with a KeyCode ignores its UIButton). Handle Pressed or StateChanged in a client Script; poll GetState() for analog. To override default controls, or block keys while a menu is open, enable a higher-Priority InputContext with Sink that binds those keys. Ask the user to set Workspace.PlayerScriptsUseInputActionSystem to Enabled; scripts can't. Avoid deprecated InputAction:Fire().",
       "docsUrl": "https://create.roblox.com/docs/input/input-action-system.md"
+    },
+    {
+      "id": "paid-random-items",
+      "name": "Paid random items (PolicyService, odds)",
+      "status": "stable",
+      "area": "monetization",
+      "releasedAt": "2026-05-26",
+      "summary": "Eggs, crates, spins, and luck boosts bought with Robux, or with currency bought with Robux, are regulated. Check ArePaidRandomItemsRestricted from PolicyService for each player, give restricted players a compliant alternative, and show numeric odds before every purchase.",
+      "apis": [
+        "PolicyService:GetPolicyInfoForPlayerAsync()",
+        "PolicyService",
+        "MarketplaceService:PromptProductPurchase()",
+        "MarketplaceService:PromptGamePassPurchase()"
+      ],
+      "replaces": [
+        "Paid eggs with no PolicyService check",
+        "Rarity tiers without % odds",
+        "Hard-coded country lists for loot box laws",
+        "Trading paid items without IsPaidItemTradingAllowed"
+      ],
+      "guidance": "Before showing or selling a paid random item, pcall PolicyService:GetPolicyInfoForPlayerAsync(player) (server, or client for LocalPlayer). If ArePaidRandomItemsRestricted, hide it or offer a direct purchase or free path, and enforce it on the server. Allow trading paid items only if IsPaidItemTradingAllowed. Before purchase, show every outcome's % odds (summing to 100), updated for luck boosts. Ask the user to test in Test > Player Emulator and declare it in the maturity questionnaire.",
+      "docsUrl": "https://create.roblox.com/docs/production/monetization/paid-random-items.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4654622"
+    },
+    {
+      "id": "procedural-models",
+      "name": "Procedural Models (ProceduralModel)",
+      "status": "stable",
+      "area": "building",
+      "releasedAt": "2026-05-18",
+      "summary": "A ProceduralModel reruns its Generator ModuleScript to rebuild its parts whenever its Size or attributes change, in Edit and in live games. Use it for repeatable builds like stairs, fences, and shelves, so the user can resize and retune them later.",
+      "apis": [
+        "ProceduralModel",
+        "ProceduralModel.Generator",
+        "ProceduralModel.Size",
+        "ProceduralModel.GenerationError",
+        "ProceduralModel:WaitForGenerationAsync()",
+        "ProceduralModel:ForceGeneration()",
+        "GeneratedFolder"
+      ],
+      "replaces": [
+        "One-off part-placing loops",
+        "Rebuilding a model for each size",
+        "Scripts that rebuild a model when its attributes change"
+      ],
+      "guidance": "For a repeatable build, parent a new ProceduralModel (no template from Instance.new), set Size, and point Generator at a ModuleScript that returns Attributes (defaults) and OnGenerate(params, targetContainer). Build around the origin from params.Size and params.Attributes, parent parts only to targetContainer, and call params:Pause() in loops. Check GenerationError. Hand edits to generated parts are lost. In live games, changes on the server regenerate it. Not in Actors or packages.",
+      "docsUrl": "https://create.roblox.com/docs/parts/procedural-models.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4642542"
     },
     {
       "id": "slim",
@@ -200,28 +286,80 @@
       "docsUrl": "https://create.roblox.com/docs/characters/character-controller-library.md"
     },
     {
-      "id": "configs-and-experiments",
-      "name": "Configs and experiments (live values, A/B tests)",
+      "id": "ui-styling",
+      "name": "UI Styling (StyleSheet, StyleRule, StyleQuery)",
       "status": "stable",
-      "area": "liveops",
-      "releasedAt": "2025-11-06",
-      "summary": "ConfigService reads game values and feature flags that the creator changes in Creator Hub or Studio, live, without publishing or restarting servers. Experiments A/B test a config's values; conditional configs vary them by player segment.",
+      "area": "ui",
+      "releasedAt": "2026-01-20",
+      "summary": "A StyleSheet holds StyleRules that set properties on every matching GuiObject by class, tag, name, or state, applied through a StyleLink. Rules can tween state changes with transitions and switch by input or screen size with StyleQuery, with no scripts.",
       "apis": [
-        "ConfigService:GetConfigAsync",
-        "ConfigService:GetConfigForPlayerAsync",
-        "ConfigSnapshot:GetValue",
-        "ConfigSnapshot.UpdateAvailable",
-        "ConfigSnapshot:Refresh",
-        "ConfigSnapshot:GetValueChangedSignal",
-        "ConfigService:SetTestingValue"
+        "StyleSheet",
+        "StyleRule",
+        "StyleLink",
+        "StyleRule:SetProperties()",
+        "StyleRule:SetPropertyTransitions()",
+        "StyleQuery",
+        "StyleDerive",
+        "Instance:ResetPropertyToDefault()"
       ],
       "replaces": [
-        "Hard-coded tuning constants that need a publish",
-        "Flags polled from DataStores, MessagingService, or HttpService",
-        "Hand-rolled A/B buckets such as UserId % 2"
+        "Per-GuiObject colors and fonts",
+        "TweenService hover tweens",
+        "Scripts that loop over UI to restyle or theme it",
+        "PreferredInput or AbsoluteSize listeners that swap UI properties"
       ],
-      "guidance": "Server scripts only. pcall GetConfigAsync and keep a code default for when GetValue returns nil. Use GetConfigForPlayerAsync(player) for experiments and targeted values, and call GetValue only when the player reaches the feature, because that enrolls them. Snapshots don't update: connect UpdateAvailable to Refresh. Ask the user to create keys in File > Open Configs; test with SetTestingValue.",
-      "docsUrl": "https://create.roblox.com/docs/production/configs.md"
+      "guidance": "With execute_luau, put a StyleSheet in ReplicatedStorage, add StyleRules (Selector: \"TextButton\", \".Tag\", \"#Name\", \":Hover\", \":Press\", \"::UICorner\", \"@PreferredInputTouch\") and SetProperties, then parent a StyleLink to each ScreenGui; it shows in Edit. One sheet per tree; share with StyleDerive. A property set on the instance beats styles, so leave it unset or call ResetPropertyToDefault. Animate hover and press with SetPropertyTransitions, not TweenService.",
+      "docsUrl": "https://create.roblox.com/docs/ui/styling.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4275082"
+    },
+    {
+      "id": "preferred-input",
+      "name": "UserInputService.PreferredInput for prompts and UI",
+      "status": "stable",
+      "area": "input",
+      "releasedAt": "2025-10-14",
+      "summary": "UserInputService.PreferredInput reports whether a player is mainly using keyboard and mouse, a gamepad, or touch, and updates when they switch. Use it for button prompts and touch or desktop layouts, instead of guessing from TouchEnabled or the last input type.",
+      "apis": [
+        "UserInputService.PreferredInput",
+        "Enum.PreferredInput.KeyboardAndMouse",
+        "Enum.PreferredInput.Gamepad",
+        "Enum.PreferredInput.Touch",
+        "InputAction.PreferredBinding",
+        "UserInputService:GetStringForKeyCode()",
+        "UserInputService:GetImageForKeyCode()"
+      ],
+      "replaces": [
+        "TouchEnabled mobile checks",
+        "LastInputType UI switching",
+        "KeyboardEnabled and GamepadEnabled guesses"
+      ],
+      "guidance": "In a LocalScript, branch on UserInputService.PreferredInput (Enum.PreferredInput.KeyboardAndMouse, Gamepad, Touch, plus an else fallback) and rerun on GetPropertyChangedSignal(\"PreferredInput\"). Don't pick UI from TouchEnabled, KeyboardEnabled or LastInputTypeChanged, which misfire on hybrid devices. Get key labels from GetStringForKeyCode and GetImageForKeyCode; for InputActions, use InputAction.PreferredBinding. Test with Studio's device and controller emulators.",
+      "docsUrl": "https://create.roblox.com/docs/input.md",
+      "announcementUrl": "https://devforum.roblox.com/t/3750890"
+    },
+    {
+      "id": "party-api",
+      "name": "Party API (Player.PartyId, SocialService)",
+      "status": "stable",
+      "area": "social",
+      "releasedAt": "2025-06-03",
+      "summary": "Player.PartyId tells the server which players joined together through Roblox's Party feature. Use it with SocialService to keep a party on one team, spawn, and server, and to teleport it together, so groups who play together aren't split up.",
+      "apis": [
+        "Player.PartyId",
+        "SocialService:GetPlayersByPartyId()",
+        "SocialService:GetPartyAsync()",
+        "TeleportService:TeleportAsync()",
+        "TeleportOptions.ReservedServerId",
+        "HttpService:GenerateGUID()"
+      ],
+      "replaces": [
+        "Deprecated TeleportPartyAsync",
+        "Grouping players by friend lists",
+        "Teleporting each player on their own"
+      ],
+      "guidance": "Read Player.PartyId on the server only; it's \"\" outside a party. SocialService:GetPlayersByPartyId(partyId) returns members in this server; pcall GetPartyAsync only for a non-empty PartyId to find members in other servers. Teleport a party in one TeleportAsync call listing every member, with a ReservedServerId GUID for match servers. Keep members on one team and spawn them together. To test, ask the user to assign parties in Studio's Party Simulator for a Server & Clients playtest.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/SocialService.md",
+      "announcementUrl": "https://devforum.roblox.com/t/3676068"
     },
     {
       "id": "audio-api",

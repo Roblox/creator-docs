@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-03",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
+    {
+      "id": "2_5d",
+      "feedType": "YouTubeVideo",
+      "title": "How to make a 2.5D game",
+      "titleKey": "Heading.Two5D",
+      "description": "Building a 2.5D RPG on Roblox with the AnimatedImage beta.",
+      "descriptionKey": "Description.Two5D",
+      "authorName": "RobloxLearn",
+      "duration": "9:22",
+      "url": "https://www.youtube.com/watch?v=FsLTH64iWPw",
+      "thumbnails": {
+        "default": {
+          "url": "https://prod.docsiteassets.roblox.com/assets/feeds/2_5d.webp"
+        }
+      }
+    },
     {
       "id": "rounded_corners_article",
       "feedType": "Article",
@@ -1205,7 +1221,7 @@
           "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/4/2/6/f/426fae3a91991d9cf850dac11235bda0bfe4ef2a.png"
         }
       },
-      "likeCount": 230,
+      "likeCount": 231,
       "commentCount": 13
     },
     {

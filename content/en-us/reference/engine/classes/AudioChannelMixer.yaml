@@ -4,7 +4,7 @@
 
 name: AudioChannelMixer
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Combines multiple audio streams into a single, multichannel audio stream.
 description: |

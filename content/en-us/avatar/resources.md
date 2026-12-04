@@ -357,7 +357,36 @@ This Auto-Setup template is not compatible with the traditional avatar creation 
 
 ## Project files
 
-The following are base rig, attachment, and cage files for avatar item creation in third-party applications. Choose the appropriate type of project file for your use-case. These assets are not suitable for direct import into Studio.
+### Advanced R15 rigs
+
+The following contains an advanced R15 rig, attachments, fitting maps, and cage files for avatar item creation in third-party applications. Choose the appropriate type of project file for your use-case. These assets are not suitable for direct import into Studio.
+
+<Grid container alignItems='stretch' style={{margin: -6}}>
+
+<Grid item XSmall={12} Medium={6} Large={4} style={{padding: 6}}>
+<Card style={{height: '100%'}}>
+<CardContent style={{marginBottom:'66px'}}>
+
+<center>Advanced R15 Rig and Fitting Maps</center>
+<figure>
+<center> <img src="../assets/art/resources/Advanced-R15-With-Fitting-Maps.png" width="100%" /> </center>
+</figure>
+<figure>
+Template for various software that includes an [advanced R15 rig](../avatar/character-bodies/specifications.md#advanced-r15-rigs), attachments, and optional [fitting maps](../avatar/layered-accessories/fitting-maps.md). Use this template for rigging **bodies** and **clothing** items.
+</figure>
+
+</CardContent>
+<CardActions style={{position: 'absolute', bottom: 0, width: '100%'}}>
+  <Button href="../assets/modeling/meshes/reference-files/Fitting-Maps-Template.zip" fullWidth size='large' color='primary' variant='contained' style={{marginBottom:"4px;"}}>Download (.blend, .ma, .fbx)</Button>
+</CardActions>
+</Card>
+</Grid>
+
+</Grid>
+
+### Standard R15 rigs
+
+The following contains a standard 15 rig, attachment, and cage files for avatar item creation in third-party applications. Choose the appropriate type of project file for your use-case. These assets are not suitable for direct import into Studio.
 
 <Grid container alignItems='stretch' style={{margin: -6}}>
 
@@ -706,7 +735,7 @@ Open-source Blender Studio add-on that allows you to upload assets directly from
 <center> <img src="../assets/art/Generic-Icon.png" width="100%" /> </center>
 </figure>
 <figure>
-Blender add-on for verifying avatar technical compatibility before importing into Studio.
+Blender add-on for verifying avatar technical compatibility before importing into Studio. This tool is no longer in active development.
 </figure>
 </CardContent>
 <CardActions style={{position: 'absolute', bottom: 0, width: '100%'}}>

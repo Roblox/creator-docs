@@ -106,25 +106,23 @@ description: Learn design thinking and world building by creating a multiplayer 
 
 ### Guided tutorial - Design a balanced map
 
-1. Lead students through <a href="../../education/build-it-play-it-create-and-destroy/designing-a-map.md" target="_blank" rel="noopener">Designing a Map</a>.
-
+1. Lead students through <a href="../../tutorials/curriculums/environmental-art/greybox-your-environment.md" target="_blank" rel="noopener">Designing a Map</a>.
    - When publishing the game, save time by having students use placeholder titles and descriptions (My game, my description). Can always change later when finished.
 
 ### Guided tutorial - Build the city
 
 1. To minimize troubleshooting, have students check the following before building:
-
    - Collisions are off.
    - Snap to Grid is on and set to 4 studs.
    - Using the View Selector, camera is set to the Top View.
 
-2. Lead students through <a href="../../education/build-it-play-it-create-and-destroy/build-one-half.md" target="_blank" rel="noopener">Build One Half</a>. Stop at Complete the City.
+2. Lead students through <a href="../../tutorials/curriculums/environmental-art/greybox-your-environment.md" target="_blank" rel="noopener">Build One Half</a>. Stop at Complete the City.
    - To ensure students finish, set strict limits on how many objects to place per section. For example: 3-5 large buildings, 8 medium buildings, 4 props.
    - Remind students to build on half of the map; will duplicate later to create a full map.
 
 ### Guided tutorial - Terrain tools
 
-1. Lead students through <a href="../../education/build-it-play-it-create-and-destroy/terrain-tools.md" target="_blank" rel="noopener">Terrain Tools</a>.
+1. Lead students through <a href="../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md" target="_blank" rel="noopener">Terrain Tools</a>.
 
 ### Independent work - Polish and publish
 

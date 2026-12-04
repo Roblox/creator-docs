@@ -4,7 +4,7 @@
 
 name: AudioEmitter
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Emits audio streams into the world.
 description: |

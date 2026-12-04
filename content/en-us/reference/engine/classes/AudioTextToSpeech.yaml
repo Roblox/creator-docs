@@ -4,7 +4,7 @@
 
 name: AudioTextToSpeech
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Plays text as speech audio.
 description: |

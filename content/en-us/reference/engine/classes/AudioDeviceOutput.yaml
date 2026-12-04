@@ -4,7 +4,7 @@
 
 name: AudioDeviceOutput
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Accepts audio streams to be rendered out to physical hardware devices such as
   speakers or headphones.

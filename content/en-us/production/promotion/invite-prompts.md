@@ -3,7 +3,7 @@ title: Player invite prompts
 description: Invite prompts are prompts sent to the player of a game to invite their friends to join them.
 ---
 
-In addition to common [promotion](../../production/promotion/index.md) methods for increasing your player base, you can implement **invite prompts** directly inside your game, encouraging players to invite their friends and increase co-experience gameplay.
+In addition to common [promotion](../../scale.md) methods for increasing your player base, you can implement **invite prompts** directly inside your game, encouraging players to invite their friends and increase co-experience gameplay.
 
 The invite prompt system features the following:
 
@@ -113,7 +113,6 @@ By default, the invite notification that friends receive contains the sender's `
 1. Fill in an identifier name (only visible to you) and the custom notification text. Note that you must include **\{experienceName\}** as a placeholder to identify the game's name for invited friends, and you can optionally include the sender's `Class.Player.DisplayName|DisplayName` through the **\{displayName\}** placeholder.
 
    Example notification strings:
-
    - <Typography variant="subtitle2" color="primary">\{displayName\} wants you to join their adventure in \{experienceName\}!</Typography>
    - <Typography variant="subtitle2" color="primary">\{displayName\} just cleared the sixth stage of \{experienceName\}. Can you?</Typography>
 
@@ -318,6 +317,5 @@ To further improve in-experience cooperation or to incentivize player invites, y
    </Alert>
 
 1. If the launch data exists, you can use it for a wide variety of design scenarios, including:
-
    - Spawn the incoming friend at the beginning of a challenging obstacle course that the sender just completed, based on a coordinate location passed through the launch data.
    - Check if the **sender** is in the place, based on their `Class.Player.UserId` in the launch data, and teleport the friend's character near their character.

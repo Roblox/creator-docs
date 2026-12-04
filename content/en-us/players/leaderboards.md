@@ -177,13 +177,9 @@ StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
 
 ## Manage persistent leaderboards with an ordered data store
 
-<Alert severity="warning">
-This feature is in **beta**. Functionality and availability might change.
-</Alert>
-
 **Friends** and **Global** read scores from an `Class.OrderedDataStore|ordered data store` that you register in Creator Hub. The ordered data store remains the source of truth, and Roblox displays the configured scores in the PlayerList. This lets you add persistent social and global rankings without building a separate leaderboard interface or ranking service.
 
-The initial beta supports one active persistent leaderboard per experience. Only a registered, active leaderboard appears in the **Friends** and **Global** views.
+You can configure multiple leaderboards, but only one can be active and displayed at a time. Only a registered, active leaderboard appears in the **Friends** and **Global** views.
 
 ### Data requirements
 
@@ -302,14 +298,5 @@ Migrate the scores that you want to display to an ordered data store, then regis
 </AccordionSummary>
 <AccordionDetails>
 You do. The ordered data store remains the source of truth, and your server-side workflow continues to update and moderate scores.
-</AccordionDetails>
-</BaseAccordion>
-
-<BaseAccordion>
-<AccordionSummary>
-<Typography variant="buttonLarge">Can I display multiple leaderboards?</Typography>
-</AccordionSummary>
-<AccordionDetails>
-The initial beta supports one active persistent leaderboard per experience.
 </AccordionDetails>
 </BaseAccordion>

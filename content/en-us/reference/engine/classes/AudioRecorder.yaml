@@ -4,7 +4,7 @@
 
 name: AudioRecorder
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Records audio streams in-experience.
 description: |

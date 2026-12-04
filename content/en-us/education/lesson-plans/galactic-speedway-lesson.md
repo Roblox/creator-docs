@@ -102,12 +102,10 @@ description: Create a spaceship and race it on an alien planet.
 
 ### Guided tutorial - Take a test drive
 
-1. Establish context by leading students through <a href="../../education/build-it-play-it-galactic-speedway/get-off-the-ground.md" target="_blank" rel="noopener">Get Off The Ground</a> through <a href="../../education/build-it-play-it-galactic-speedway/moving-the-body.md" target="_blank" rel="noopener">Moving the Body</a>.
-
+1. Establish context by leading students through <a href="../../tutorials/curriculums/building/get-started.md" target="_blank" rel="noopener">Get Off The Ground</a> through <a href="../../tutorials/curriculums/building/work-with-parts.md" target="_blank" rel="noopener">Moving the Body</a>.
    - Before students test fly a spaceship, set a time limit (such as 2 minutes) to ensure students stay focused.
 
-2. Lead students through <a href="../../education/build-it-play-it-galactic-speedway/save-and-publish.md" target="_blank" rel="noopener">Save and Publish</a>.
-
+2. Lead students through <a href="../../tutorials/curriculums/building/test-and-save.md" target="_blank" rel="noopener">Save and Publish</a>.
    - When publishing the game, save time by having students use placeholder titles and descriptions (My game, my description). Can always change later when finished.
 
 ### Guided work - Design, evaluate, and redesign
@@ -117,13 +115,13 @@ description: Create a spaceship and race it on an alien planet.
    - Read out loud the different possible goals.
    - Give students 1-2 minutes to silently identify a goal in building.
      - _Optional: Have students pair-share or share as a class._
-2. Lead students through <a href="../../education/build-it-play-it-galactic-speedway/adding-wings.md" target="_blank" rel="noopener">Adding Wings</a> to <a href="../../education/build-it-play-it-galactic-speedway/test-the-speeder.md" target="_blank" rel="noopener">Test the Speeder</a>.
+2. Lead students through <a href="../../tutorials/curriculums/building/work-with-parts.md" target="_blank" rel="noopener">Adding Wings</a> to <a href="../../tutorials/curriculums/building/test-and-save.md" target="_blank" rel="noopener">Test the Speeder</a>.
    - To ensure students finish, set time limits on each step (e.g. five minutes for wings).
    - Save at least five minutes for grouping speeders and testing their work.
 
 ### Independent work - Polish and publish
 
-- Lead students through <a href="../../education/build-it-play-it-galactic-speedway/customize-and-share.md" target="_blank" rel="noopener">Customize and Share</a>.
+- Lead students through <a href="../../tutorials/curriculums/building/next-steps.md#share-with-others" target="_blank" rel="noopener">Customize and Share</a>.
 - Have students catch up on their projects. If finished, can always improve their driftspeeder or build another one.
 
 ### Wrap up

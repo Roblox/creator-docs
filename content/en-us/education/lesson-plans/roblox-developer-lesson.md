@@ -142,22 +142,19 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 
 1. Grab student attention by playing an example of the finished
    [adventure game](https://www.roblox.com/games/9544298367/). This is an example of the type of project they'll have by the end of the course.
-
    - Explain the game: Players explore a world to collect items and upgrade their backpack.
    - Call out that students will create and customize the game to their own vision (e.g. collecting cupcakes in a fantasy world or harvesting iron on the moon).
 
 2. Outline the sessions in the course
-
    - First two sessions focus on developing skills in game design and coding by making practice projects. This will include building an obstacle course.
    - Will spend rest of sessions developing an adventure game
 
 3. Point out for this session or day, students will be learning the basics of Roblox Studio by building an obstacle course.
-
    - Note the obstacle course is practice, but the can include parts of it in their adventure game if desired.
 
 #### Guided tutorial - Roblox Studio basics
 
-1. Lead students through the following tutorial: <a href="../../tutorials/first-experience/index.md" target="_blank" rel="noopener">Introduction to Roblox Studio</a>
+1. Lead students through the following tutorial: <a href="../../tutorials/curriculums/core/index.md" target="_blank" rel="noopener">Introduction to Roblox Studio</a>
 
 2. As you teach, keep in mind the following:
    - Remind students to rotate their camera view to get an accurate view of their project.
@@ -254,14 +251,12 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 #### Introduction
 
 1. Explain today's session will be different mini-projects to develop skills in scripting
-
    - Important to understand these concepts since adventure game will have more scripts.
    - Point out these projects, like a trap, can be included in the adventure game project they'll start in Session 3.
 
 #### Guided tutorial - Work with properties
 
 1. Lead students through the following tutorials:
-
    - [Object properties](../../tutorials/fundamentals/coding-1/object-properties.md)
    - [Parents and children](../../tutorials/fundamentals/coding-1/parents-and-children.md)
 
@@ -275,7 +270,6 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 #### Guided tutorial - Code a trap
 
 1. Lead students through the following tutorials:
-
    - [Code a function](../../tutorials/fundamentals/coding-2/code-a-function.md)
    - [Intro to if statements](../../tutorials/fundamentals/coding-3/intro-to-if-statements.md)
    - [Traps with if statements](../../tutorials/fundamentals/coding-3/traps-with-if-statements.md)
@@ -388,7 +382,7 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 #### Guided work - Plan a game
 
 1. Note that students don't need access to computers at the start of this section.
-2. Lead students through the lesson: <a href="../../education/adventure-game-series/create-the-map.md" target="_blank" rel="noopener">Create the Map</a>, stopping before the section: Creating the Environment.
+2. Lead students through the lesson: <a href="../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md" target="_blank" rel="noopener">Create the Map</a>, stopping before the section: Creating the Environment.
 3. As students draw their starting area, keep in mind the following.
    - Areas drawn should be achievable in scale of what a student can do in a week - such as a house with a front lawn or a simple forest vs a detailed city block. This helps focus students and they can always add more when finished.
    - Drawings don't have to be complex - simple symbols like circles and squares are enough.
@@ -396,12 +390,12 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 #### Guided work - Create the world
 
 1. Students should be at their computers for this section.
-2. Lead students through the lesson: <a href="../../education/adventure-game-series/create-the-map.md" target="_blank" rel="noopener">Create the Map</a>, starting at Creating the Environment
+2. Lead students through the lesson: <a href="../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md" target="_blank" rel="noopener">Create the Map</a>, starting at Creating the Environment
    - Briefly show students each terrain tool at once and give at most six minutes to create their starting areas. They can always add more later.
 
 #### Guided tutorial - Set up the game
 
-1. Lead students through the following tutorials: <a href="../../education/adventure-game-series/code-the-leaderboard.md" target="_blank" rel="noopener">Coding the Leaderboard</a>.
+1. Lead students through the following tutorials: <a href="../../tutorials/curriculums/gameplay-scripting/add-rounds.md#track-points" target="_blank" rel="noopener">Coding the Leaderboard</a>.
 
 #### Wrap-up
 
@@ -498,7 +492,7 @@ Teach how to code and create games for the Roblox platform - perfect for educato
 
 1. Make sure all students have access to the <a href="../../assets/education/adventure-game-series/starterTool.rbxm" target="_blank" rel="noopener">starter tool</a>.
 2. Lead students through the following tutorials:
-   - <a href="../../education/adventure-game-series/collect-items.md" target="_blank" rel="noopener">Collecting Items</a>
+   - <a href="../../tutorials/use-case-tutorials/data-storage/save-player-data.md" target="_blank" rel="noopener">Collecting Items</a>
    - <a href="../../education/adventure-game-series/selling-items.md" target="_blank" rel="noopener">Selling Items</a>
    - <a href="../../education/adventure-game-series/buying-upgrades.md" target="_blank" rel="noopener">Buying Upgrades</a>
 

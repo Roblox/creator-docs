@@ -4,7 +4,7 @@
 
 name: AudioCompressor
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Adjusts the dynamic range of input streams.
 description: |

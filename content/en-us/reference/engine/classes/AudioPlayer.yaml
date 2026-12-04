@@ -4,7 +4,7 @@
 
 name: AudioPlayer
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Used to play audio assets.
 description: |

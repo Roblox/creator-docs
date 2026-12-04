@@ -22,6 +22,15 @@
     }
   },
   "videos": {
+    "FsLTH64iWPw": {
+      "title": "How to make a 2.5D game on Roblox",
+      "description": "Learn how to make a 2.5D game on Roblox using billboards, three.js porting, lit quads, and more through an AI accelerated workflow.",
+      "date": "2026-12-02",
+      "duration": "9:22",
+      "image": "https://img.youtube.com/vi/FsLTH64iWPw/hq720_custom_1.jpg",
+      "channel": true,
+      "playlists": ["PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"]
+    },
     "lQKUc9jJMr0": {
       "title": "From SEGA to Starforged...why a veteran game developer is going all in on Roblox | Made on Roblox #3",
       "description": "What does it look like when a veteran studio builds a high-fidelity RPG on Roblox? JParty sits down with John Welch (CEO of Making Fun, the studio behind Eternium) and Jim Greer (R…",

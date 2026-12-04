@@ -202,6 +202,6 @@ fullWidth: true
 <Grid item xs={12}>
 <Button variant="contained" color="primary" href="https://create.roblox.com" style={{ marginRight: 16 }}>Go to Creator Hub</Button>
 <a href="../studio"><Typography variant='buttonLarge'>Studio documentation</Typography></a><br />
-<a href="../tutorials/first-experience"><Typography variant='buttonLarge'>First game tutorial</Typography></a>
+<a href="../tutorials/curriculums/core/index.md"><Typography variant='buttonLarge'>First game tutorial</Typography></a>
 </Grid>
 </Grid>

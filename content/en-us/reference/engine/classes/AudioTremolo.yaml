@@ -4,7 +4,7 @@
 
 name: AudioTremolo
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Creates a trembling effect on a sound by varying the volume of the sound up
   and down.

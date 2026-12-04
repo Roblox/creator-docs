@@ -4,7 +4,7 @@
 
 name: AudioGate
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Mutes audio streams that fall below a certain volume threshold.
 description: |

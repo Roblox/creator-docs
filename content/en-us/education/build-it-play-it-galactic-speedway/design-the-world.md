@@ -1,6 +1,6 @@
 ---
 title: Design the world
-prev: /education/build-it-play-it-galactic-speedway/go-beyond-the-challenge
+prev: /tutorials/curriculums/core
 description: Learn how to use the Roblox Studio terrain tools to customize the racetrack world in the Build It Play It Galactic Speedway challenge.
 ---
 

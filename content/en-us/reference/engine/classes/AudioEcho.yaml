@@ -4,7 +4,7 @@
 
 name: AudioEcho
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Overlays delayed copies of audio streams.
 description: |

@@ -1,7 +1,7 @@
 ---
 title: Create a health pickup
 description: The process for creating a pickup that restores health.
-next: /tutorials/use-case-tutorials/scripting/intermediate-scripting/save-data
+next: /tutorials/use-case-tutorials/data-storage/save-player-data
 ---
 
 Throughout the Basic Scripting tutorials, you have scripted individual parts to create playable scenes. With the previous method, if you were to duplicate the parts you would then also have duplicate scripts. This would make updating the scripts tedious as changes would have to be done script by script.

@@ -32,7 +32,7 @@ platforms until they reach a flare on top of the highest platform.
 
 This course is intended for readers who are familiar
 with general coding concepts but are new to Roblox. If you need help learning
-how to code, try the [absolute basics](../../first-experience/index.md) of working in Studio and
+how to code, try
 [coding fundamentals](../../fundamentals/coding-1/coding-fundamentals.md).
 </Grid>
 

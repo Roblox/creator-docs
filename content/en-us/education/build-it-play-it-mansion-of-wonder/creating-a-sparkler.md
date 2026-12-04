@@ -1,6 +1,6 @@
 ---
 title: Create a sparkler
-prev: /education/build-it-play-it-mansion-of-wonder/next-steps
+prev: /tutorials/curriculums/artist/next-steps
 description: Learn how to attach a particle emitter to a player-carried tool in Roblox Studio. Once you are finished, Earn the fourth set of rewards in Roblox's Build It Play It Mansion of Wonders -- the Head Slime avatar item and Glimmer and Gumption badge.
 ---
 

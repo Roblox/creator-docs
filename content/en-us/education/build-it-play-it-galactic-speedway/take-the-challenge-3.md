@@ -1,7 +1,7 @@
 ---
 title: Take the challenge
-prev: /education/build-it-play-it-galactic-speedway/going-for-a-race
-next: /education/build-it-play-it-galactic-speedway/go-beyond-the-challenge
+prev: /tutorials/curriculums/building/test-and-save
+next: /tutorials/curriculums/core
 description: Take the third challenge of Roblox Build It Play It Galactic Speedway and earn the Alien Friend avatar item and Taking the Victory Lap badge.
 ---
 

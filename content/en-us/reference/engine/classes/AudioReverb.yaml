@@ -4,7 +4,7 @@
 
 name: AudioReverb
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Reverberates audio streams.
 description: |

@@ -24,7 +24,7 @@ While many creators focus on a single area, the following tutorials walk you thr
    <Typography variant='h4'>Create your first game</Typography>
    <Typography variant='body1'>Learn about important concepts for developing on Roblox by recreating a simple 3D platformer game where players collect coins to trade for jump power.</Typography>
    <div style={{marginTop:16}}>
-     <a underline="none" href="./first-experience/index.md">
+     <a underline="none" href="curriculums/core/index.md">
      <Button variant="contained" color="secondary" size='large'
      style={{marginRight:16, alignSelf: 'flex-start'}}>Get started</Button>
      </a>
@@ -205,7 +205,7 @@ While many creators focus on a single area, the following tutorials walk you thr
    <Typography variant='body1' >
      <ul>
      <li>Learn how to script the gameplay logic for player hazards, such as <a href="./use-case-tutorials/scripting/basic-scripting/deadly-lava.md">deadly lava</a> and <a href="./use-case-tutorials/scripting/basic-scripting/fading-trap.md">fading traps</a></li>
-     <li>Learn how to script the gameplay logic for player information, such as their <a href="./use-case-tutorials/scripting/basic-scripting/score-points.md">score</a>, <a href="./use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md">health</a>, and <a href="./use-case-tutorials/scripting/intermediate-scripting/save-data.md">data</a> that needs to persist between sessions</li>
+     <li>Learn how to script the gameplay logic for player information, such as their <a href="./use-case-tutorials/scripting/basic-scripting/score-points.md">score</a>, <a href="./use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md">health</a>, and <a href="use-case-tutorials/data-storage/save-player-data.md">data</a> that needs to persist between sessions</li>
      </ul></Typography>
      <div style={{marginTop:16}}>
      </div>

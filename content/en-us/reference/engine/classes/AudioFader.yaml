@@ -4,7 +4,7 @@
 
 name: AudioFader
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Adjusts the volume of audio streams.
 description: |

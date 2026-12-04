@@ -123,7 +123,7 @@ The rigging armature also defines how layered accessories move and deform as the
 
 Cage meshes set the inner and outer surfaces of a layered accessory. For example, the inner cage of a t-shirt defines how a layered accessory t-shirt stretches and fits over a character body, and the outer cage defines how other layered accessories can stretch and fit over the t-shirt itself.
 
-In Studio, these cages are represented by `Class.WrapLayer` objects.
+In Studio, these cages are represented by `Class.WrapLayer` objects. You can further refine how a layer fits with [fitting maps](fitting-maps.md), which control the fit vertex by vertex.
 
 ### Attachments
 

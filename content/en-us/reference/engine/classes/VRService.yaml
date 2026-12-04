@@ -59,6 +59,16 @@ properties:
       gestures.
 
       This property must be set on the server.
+
+      #### Server Authority
+
+      `AvatarGestures` is not supported when `Class.Workspace.AuthorityMode` is
+      set to `Enum.AuthorityMode.Server|Server`, because it relies on the VR
+      player's client having network ownership of the parts that track their
+      head and hands. Set `AvatarGestures` to `false` in those places. For
+      details and a way to send VR head and hand tracking to the server
+      yourself, see
+      [Server Authority](../../../projects/server-authority/index.md#vr-avatargestures).
     code_samples: []
     type: boolean
     tags: []

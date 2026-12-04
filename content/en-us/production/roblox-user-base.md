@@ -47,7 +47,7 @@ Understanding your audience means understanding the other games your users engag
 
 Roblox allows users to add **Friends**, join them in their game, and invite them to yours. Chat is built directly into every game, so news spreads fast from user to user. In addition to socializing in various user made Groups on-platform, users are often active on platforms like Discord and X (Twitter).
 
-Engaging games will generate a lot of **organic traffic** through word of mouth. Users find a game they like, invite their friends, and then those friends invite more friends. YouTube can also attract a lot of attention, as users want to try out whatever their favorite YouTuber is playing. For more on generating traffic and building a community, see [Promote on Roblox](../production/promotion/index.md).
+Engaging games will generate a lot of **organic traffic** through word of mouth. Users find a game they like, invite their friends, and then those friends invite more friends. YouTube can also attract a lot of attention, as users want to try out whatever their favorite YouTuber is playing. For more on generating traffic and building a community, see [Promote on Roblox](../scale.md).
 
 ## Roblox culture
 

@@ -68,7 +68,7 @@ below. Both are available to download and customize at the end of this course.
     <td>
       <strong>Evaluate skills or a project.</strong>
       <i>
-        This example covers the <a href="../../education/build-it-play-it-story-games/landing.md" target="_blank" rel="noopener">Story Games</a> coding project and evaluates a student's coding project and classroom ethic.
+        This example covers the <a href="../../tutorials/curriculums/coding/index.md" target="_blank" rel="noopener">Story Games</a> coding project and evaluates a student's coding project and classroom ethic.
       </i>
       </td>
   </tr>

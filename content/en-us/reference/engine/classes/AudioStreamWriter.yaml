@@ -4,7 +4,7 @@
 
 name: AudioStreamWriter
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Writes audio samples from Luau buffers into an audio stream for custom
   synthesis.

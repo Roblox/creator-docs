@@ -4,7 +4,7 @@
 
 name: AudioSpeechToText
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Converts spoken audio into text.
 description: |

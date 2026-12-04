@@ -4,7 +4,7 @@
 
 name: AudioLimiter
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Limits how loud audio streams are allowed to be.
 description: |

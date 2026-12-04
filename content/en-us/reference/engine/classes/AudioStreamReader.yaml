@@ -4,7 +4,7 @@
 
 name: AudioStreamReader
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Reads audio samples from a connected audio stream into Luau buffers for custom
   analysis.

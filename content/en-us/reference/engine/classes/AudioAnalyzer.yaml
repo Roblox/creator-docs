@@ -4,7 +4,7 @@
 
 name: AudioAnalyzer
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Takes measurements from audio streams that are connected to it via one or more
   `Class.Wire|Wires`.

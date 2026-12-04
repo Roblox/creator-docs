@@ -4,7 +4,7 @@
 
 name: AudioListener
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Records an audio stream from its surrounding
   `Class.AudioEmitter|AudioEmitters` in the 3D world.

@@ -64,7 +64,7 @@ All Roblox games are developed in Roblox Studio, a professional development engi
     <td>Learn how Roblox offers an all-in-one tool to develop global, multiplayer games for free.</td>
    </tr>
    <tr>
-    <td><a href="../../tutorials/first-experience/index.md" target="_blank" rel="noopener">Start Using Roblox Studio</a></td>
+    <td><a href="../../tutorials/curriculums/core/index.md" target="_blank" rel="noopener">Start Using Roblox Studio</a></td>
     <td>Begin with the basics of building a world in Roblox Studio.</td>
    </tr>
    <tr>

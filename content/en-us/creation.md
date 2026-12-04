@@ -1,7 +1,7 @@
 ---
 title: Creation overview
 description: Learn everything you need to know about creating on Roblox.
-next: /tutorials/first-experience
+next: /tutorials/curriculums/core
 prev: /platform
 ---
 
@@ -166,7 +166,7 @@ and grow your creations.
 
 <h4 style={{marginBottom: 12}}>Promoting on Roblox</h4>
 <Typography color='textSecondary' variant='body2' style={{paddingBottom: '20px'}}>Discover how games are commonly promoted on Roblox and how you can spend your budget most appropriately.</Typography>
-<a href="./production/promotion/index.md">
+<a href="scale.md">
   <Button variant="text">Learn more</Button>
 </a>
 </Grid>

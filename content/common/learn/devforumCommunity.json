@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-03",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -11,7 +11,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/ive-uncopylocked-my-games-asimo3089/4908296",
       "hue": 176,
-      "likes": 190,
+      "likes": 191,
       "replies": 31
     },
     {
@@ -23,7 +23,7 @@
       "date": "2026-10-14",
       "href": "https://devforum.roblox.com/t/get-eclipse-animator-before-it-gets-paid-only/4934601",
       "hue": 80,
-      "likes": 105,
+      "likes": 106,
       "replies": 22,
       "tags": ["animation", "animation-editor"]
     },
@@ -36,7 +36,7 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 68,
+      "likes": 70,
       "replies": 36,
       "tags": ["textures", "materials", "2016"]
     },
@@ -55,6 +55,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4981423",
+      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "author": "cherrypathy",
+      "date": "2026-11-08",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "hue": 344,
+      "likes": 77,
+      "replies": 61,
+      "tags": ["studio", "linux"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4922518",
       "title": "Imgui-luau: Dear ImGui for Roblox",
       "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
@@ -67,28 +80,15 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
-      "author": "cherrypathy",
-      "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
-      "hue": 344,
-      "likes": 73,
-      "replies": 60,
-      "tags": ["studio", "linux"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4986298",
-      "title": "[FREE] 65+ Custom Folder Icons",
+      "title": "[FREE] 65+ Custom Folder Icons (No longer maintained)",
       "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
       "author": "gameboysix",
       "date": "2026-11-11",
-      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons/4986298",
+      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
       "likes": 93,
-      "replies": 27,
+      "replies": 28,
       "tags": ["studio", "icon", "icons"]
     },
     {
@@ -106,18 +106,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4878064",
-      "title": "How to Color Folders in Roblox Studio",
-      "description": "This is a very recent feature (added a day ago from this post from what I can tell), so I’m just shedding light on it. It’s very simple, every Folder has a “IconTint” property on t…",
-      "author": "auns wife",
-      "date": "2026-09-17",
-      "href": "https://devforum.roblox.com/t/how-to-color-folders-in-roblox-studio/4878064",
-      "hue": 304,
-      "likes": 82,
-      "replies": 17
-    },
-    {
-      "audience": "community",
       "id": "devforum-4927833",
       "title": "Pixel Perfect (v2.9.4) | Where UI meets perfection!",
       "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Why Pixel Perfect Most…",
@@ -128,6 +116,18 @@
       "likes": 70,
       "replies": 23,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4878064",
+      "title": "How to Color Folders in Roblox Studio",
+      "description": "This is a very recent feature (added a day ago from this post from what I can tell), so I’m just shedding light on it. It’s very simple, every Folder has a “IconTint” property on t…",
+      "author": "auns wife",
+      "date": "2026-09-17",
+      "href": "https://devforum.roblox.com/t/how-to-color-folders-in-roblox-studio/4878064",
+      "hue": 304,
+      "likes": 82,
+      "replies": 17
     },
     {
       "audience": "community",
@@ -169,6 +169,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4894055",
+      "title": "Roblox-brain | A Roblox skill library for AI coding agents",
+      "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: GitHub - TabooHarmony/roblox-brain: The Roblox Studio knowledge your coding agent is missing. Skill l…",
+      "author": "一一一一",
+      "date": "2026-09-25",
+      "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
+      "hue": 336,
+      "likes": 68,
+      "replies": 16,
+      "tags": ["studio", "roblox", "ai", "skills"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4947402",
       "title": "SVG icons in Roblox, rendered at runtime",
       "description": "I got tired of uploading a PNG for every icon at every size, so I built a thing that renders SVG paths directly into EditableImages at runtime. No uploads. No asset IDs. Any size y…",
@@ -201,16 +214,16 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4894055",
-      "title": "Roblox-brain | A Roblox skill library for AI coding agents",
-      "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: GitHub - TabooHarmony/roblox-brain: The Roblox Studio knowledge your coding agent is missing. Skill l…",
-      "author": "一一一一",
-      "date": "2026-09-25",
-      "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
-      "hue": 336,
-      "likes": 66,
-      "replies": 16,
-      "tags": ["studio", "roblox", "ai", "skills"]
+      "id": "devforum-4998408",
+      "title": "Flux - A reactive UI library for Luau",
+      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
+      "author": "Kohl",
+      "date": "2026-11-21",
+      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
+      "hue": 168,
+      "likes": 46,
+      "replies": 15,
+      "tags": ["scripting", "gui"]
     },
     {
       "audience": "community",
@@ -224,19 +237,6 @@
       "likes": 46,
       "replies": 14,
       "tags": ["anti-exploit", "exploit", "antihack", "detection"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4998408",
-      "title": "Flux - A reactive UI library for Luau",
-      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
-      "author": "Kohl",
-      "date": "2026-11-21",
-      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
-      "hue": 168,
-      "likes": 45,
-      "replies": 15,
-      "tags": ["scripting", "gui"]
     },
     {
       "audience": "community",
@@ -325,7 +325,7 @@
       "date": "2026-09-10",
       "href": "https://devforum.roblox.com/t/claudio-your-claude-in-roblox-studio/4862518",
       "hue": 238,
-      "likes": 27,
+      "likes": 28,
       "replies": 12
     },
     {
@@ -362,7 +362,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/infinite-ocean-v140-an-open-source-endless-scriptable-ocean-module-plus-a-studio-plugin-to-set-it-up/4906646",
       "hue": 326,
-      "likes": 41,
+      "likes": 42,
       "replies": 8,
       "tags": ["scripting", "studio", "building", "opensource", "ocean"]
     },
@@ -388,8 +388,8 @@
       "date": "2026-11-07",
       "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
       "hue": 118,
-      "likes": 86,
-      "replies": 36,
+      "likes": 97,
+      "replies": 41,
       "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
@@ -401,7 +401,7 @@
       "date": "2026-11-01",
       "href": "https://devforum.roblox.com/t/physbone-streamlined-bone-simulation-plugin/4969167",
       "hue": 88,
-      "likes": 28,
+      "likes": 29,
       "replies": 9,
       "tags": ["animation", "physics", "bone"]
     },
@@ -459,9 +459,35 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4859773",
+      "title": "[Paid] Zenith Anti-Cheat — Detects Xeno, Delta & getcustomasset Injection | ~1.2% CPU",
+      "description": "Overview Zenith is a multi-layered anti-cheat system built for Roblox, combining server-side validation with deep client-side exploit detection. It catches modern executors like Xe…",
+      "author": "M1aresa2l",
+      "date": "2026-09-08",
+      "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
+      "hue": 12,
+      "likes": 145,
+      "replies": 48,
+      "tags": ["scripting", "anti-exploit", "paid"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4985352",
+      "title": "LUI - Code in the same language you make games with, but for apps!",
+      "description": "Update (November 28): LUI Preview 5 is now available! Preview 5 moves LUI toward a general-purpose Luau runtime with expanded filesystem access, experimental native FFI bindings, S…",
+      "author": "lowwhy",
+      "date": "2026-11-10",
+      "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
+      "hue": 72,
+      "likes": 29,
+      "replies": 28,
+      "tags": ["scripting", "opensource"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4898948",
       "title": "BlinkBlox | Buffer networking that checks everything a client sends",
-      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink. It has h…",
+      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. Discord · GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink…",
       "author": "Chipato_BugMaker",
       "date": "2026-09-27",
       "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
@@ -566,19 +592,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4985352",
-      "title": "LUI - Code in the same language you make games with, but for apps!",
-      "description": "Update Release LUI 0.1.0-preview.5 — Unsigned experimental prerelease · gmoddev/LUI · GitHub Preview 5 moves LUI toward a general-purpose Luau application runtime with expanded fil…",
-      "author": "lowwhy",
-      "date": "2026-11-10",
-      "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
-      "hue": 72,
-      "likes": 24,
-      "replies": 25,
-      "tags": ["scripting", "opensource"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4973070",
       "title": "[PLUGIN] ProjectComplete - Auto Completer!",
       "description": "NOTE: This plugin is coming to its completion and I have no idea what else I should add! If you think you have an idea then please say it here! =) Hello! I have realised that alot…",
@@ -605,19 +618,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4859773",
-      "title": "[Paid] Zenith Anti-Cheat — Detects Xeno, Delta & getcustomasset Injection | ~1.2% CPU",
-      "description": "Overview Zenith is a multi-layered anti-cheat system built for Roblox, combining server-side validation with deep client-side exploit detection. It catches modern executors like Xe…",
-      "author": "M1aresa2l",
-      "date": "2026-09-08",
-      "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
-      "hue": 12,
-      "likes": 142,
-      "replies": 46,
-      "tags": ["scripting", "anti-exploit", "paid"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4992636",
       "title": "Peek - Quickly Peek on anything",
       "description": "Peek is a plugin that makes it quick and easy to preview instances and assets directly inside Roblox Studio. To use Peek’s Instance preview, all you have to do is select an instanc…",
@@ -631,16 +631,15 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4928171",
-      "title": "R15 Ragdoll [AnimationConstraint compatible]",
-      "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
-      "author": "yeIIow",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/r15-ragdoll-animationconstraint-compatible/4928171",
-      "hue": 252,
-      "likes": 19,
-      "replies": 10,
-      "tags": ["physics", "ragdoll"]
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 28,
+      "replies": 29
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-03",
   "articles": {
-    "devforum-4996848": { "likes": 17, "replies": 2 },
-    "devforum-4974220": { "likes": 85, "replies": 6, "tags": ["scripting"] },
+    "devforum-4996848": { "likes": 20, "replies": 2 },
+    "devforum-4974220": { "likes": 87, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
       "likes": 137,
       "replies": 16,
@@ -35,7 +35,7 @@
     "devforum-3266163": { "likes": 465, "replies": 13, "tags": ["ui"] },
     "devforum-3226801": { "likes": 256, "replies": 8, "tags": ["studio"] },
     "devforum-3215844": {
-      "likes": 186,
+      "likes": 187,
       "replies": 12,
       "tags": ["ai", "generation"]
     },

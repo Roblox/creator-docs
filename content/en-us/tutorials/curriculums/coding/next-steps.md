@@ -25,4 +25,4 @@ It's recommended to continue learning with the [Coding fundamentals](../../funda
 - [Create deadly lava](../../use-case-tutorials/scripting/basic-scripting/deadly-lava.md)
 - [Create fading traps](../../use-case-tutorials/scripting/basic-scripting/fading-trap.md)
 - [Create health pickups](../../use-case-tutorials/scripting/intermediate-scripting/create-a-health-pickup.md)
-- [Save player data](../../use-case-tutorials/scripting/intermediate-scripting/save-data.md)
+- [Save player data](../../use-case-tutorials/data-storage/save-player-data.md)

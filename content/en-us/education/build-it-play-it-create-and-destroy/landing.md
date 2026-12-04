@@ -1,7 +1,7 @@
 ---
 title: Create and destroy
 description: Get started creating games in Roblox. Create a multiplayer game where you destroy buildings for points.
-next: /education/build-it-play-it-create-and-destroy/designing-a-map
+next: /tutorials/curriculums/environmental-art/greybox-your-environment
 prev:
 ---
 

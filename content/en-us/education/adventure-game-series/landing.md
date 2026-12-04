@@ -1,17 +1,17 @@
 ---
 title: Create an adventure game
 description: How to make a game in Roblox Studio. Learn to design and code an adventure game for Roblox as a beginner.
-next: /education/adventure-game-series/create-the-map
+next: /tutorials/curriculums/core/building/create-an-environment-with-terrain
 prev:
 ---
 
-### Series description
+## Series description
 
 Create an adventure game where players explore a world to find items to harvest and sell. Perfect for those who have already have some familiarity with Roblox Studio and basic coding concepts up to if/then statements.
 
 <video controls src="../../assets/education/adventure-game-series/adventure-game-examplevideo.mp4" width="100%"></video>
 
-### Objectives and prerequisites
+## Objectives and prerequisites
 
 <table>
 <tbody>
@@ -36,7 +36,7 @@ Create an adventure game where players explore a world to find items to harvest 
 </tbody>
 </table>
 
-### Series contents
+## Series contents
 
 <table>
 <thead>
@@ -47,15 +47,15 @@ Create an adventure game where players explore a world to find items to harvest 
 </thead>
 <tbody>
    <tr>
-    <td><a href="../../education/adventure-game-series/create-the-map.md">Create the Map</a></td>
+    <td><a href="../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md">Create the Map</a></td>
     <td>Go into pre-planning by creating a game design document, then using it to design a map with Roblox terrain tools.</td>
    </tr>
    <tr>
-    <td><a href="../../education/adventure-game-series/code-the-leaderboard.md">Code the Leaderboard</a></td>
+    <td><a href="../../tutorials/curriculums/gameplay-scripting/add-rounds.md#track-points">Code the Leaderboard</a></td>
     <td>Create a script that manages items players collect in the game.</td>
    </tr>
    <tr>
-   <td><a href="../../education/adventure-game-series/collect-items.md">Making Collecting Items</a></td>
+   <td><a href="../../tutorials/use-case-tutorials/data-storage/save-player-data.md">Making Collecting Items</a></td>
     <td>Design an item for players to gather, then create and code a tool so they can harvest it</td>
    </tr>
    <tr>
@@ -73,7 +73,7 @@ Create an adventure game where players explore a world to find items to harvest 
 </tbody>
 </table>
 
-### Example project
+## Example project
 
 <table>
 <tbody>

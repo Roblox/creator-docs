@@ -1,7 +1,7 @@
 ---
 title: Export and Import Animations
 description: Part of the Roblox Build It, Play It Challenge - Island of Move. Export animations to share with other developers.
-prev: /education/build-it-play-it-island-of-move/go-beyond-the-challenge
+prev: /tutorials/use-case-tutorials/animation/create-an-animation
 ---
 
 <img src="../../assets/education/build-it-play-it-island-of-move/sharing-animations/hero-banner.png" width="100%" />

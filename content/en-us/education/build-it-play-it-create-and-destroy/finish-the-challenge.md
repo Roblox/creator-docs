@@ -20,7 +20,7 @@ Any model can be destroyed for points, but it must be placed into a specific fol
 
 ### Find models
 
-A building can be anything you construct in Studio. You can either learn to [construct models](../../parts/index.md) or sample trusted objects from the [Marketplace](../../tutorials/first-experience/index.md#inserting-assets).
+A building can be anything you construct in Studio. You can either learn to [construct models](../../parts/index.md) or sample trusted objects from the [Marketplace](../../tutorials/curriculums/core/index.md).
 
 ### Add models
 

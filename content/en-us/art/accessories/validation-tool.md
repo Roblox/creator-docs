@@ -7,6 +7,10 @@ keywords:
   - Layered clothing accessories
 ---
 
+<Alert severity="warning">
+This tool is no longer in active development and might not reflect current validation requirements. To check an accessory before you upload it, use the [UGC Validation](../../marketplace/validation-system.md#visualization-checks) tool in Studio.
+</Alert>
+
 The **Layered Accessory Validation Tool** is a supplemental tool you can install in either [Blender](https://www.blender.org/download/releases/3-0/) or [Maya](https://www.autodesk.com/products/maya/overview) to help quickly identify and fix common issues with layered accessories before you [export](../../avatar/layered-accessories/export.md) them.
 
 <GridContainer numColumns="2">

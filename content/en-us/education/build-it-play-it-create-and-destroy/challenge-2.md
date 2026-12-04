@@ -2,7 +2,7 @@
 title: Take the challenge!
 description: Complete the second Create and Destroy challenge to get a free Roblox avatar item.
 next: /education/build-it-play-it-create-and-destroy/change-the-script
-prev: /education/build-it-play-it-create-and-destroy/terrain-tools
+prev: /tutorials/curriculums/core/building/create-an-environment-with-terrain
 ---
 
 <img src="../../assets/education/build-it-play-it-create-and-destroy/avatarItemHeroBanners_backpack.png" width="100%" />

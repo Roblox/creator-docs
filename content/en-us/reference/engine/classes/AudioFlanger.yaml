@@ -4,7 +4,7 @@
 
 name: AudioFlanger
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Imparts a whooshing or sweeping sound on audio streams.
 description: |

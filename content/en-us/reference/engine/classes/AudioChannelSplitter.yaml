@@ -4,7 +4,7 @@
 
 name: AudioChannelSplitter
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Splits an audio stream into component channels so that each can be processed
   independently.

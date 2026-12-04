@@ -1,6 +1,6 @@
 ---
 title: Colors and textures
-prev: /education/build-it-play-it-galactic-speedway/go-beyond-the-challenge
+prev: /tutorials/curriculums/core
 description: Learn how to add custom textures to your spaceship parts in Roblox Studio as part of the Build It Play It Galactic Speedway challenge.
 ---
 
@@ -66,11 +66,8 @@ To use textures, they must be imported into your game. Make sure your game has b
 
 4. Click **Choose File** and pick a downloaded texture.
 
-   <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/choose-file.png" width="75%" />
-
 5. Finish by clicking **Create**.
 
-   <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/choose-create.png" width="75%" />
    You should see the updated texture on the ship. Continue to customize your speeder by adding more textures.
 
 <GridContainer numColumns="2">

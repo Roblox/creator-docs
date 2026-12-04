@@ -556,7 +556,7 @@ Open-source Blender Studio add-on that allows you to upload assets directly from
 <center> <img src="../../assets/art/Generic-Icon.png" width="100%" alt=""/> </center>
 </figure>
 <figure>
-Blender add-on for verifying avatar technical compatibility before importing into Studio.
+Blender add-on for verifying avatar technical compatibility before importing into Studio. This tool is no longer in active development.
 </figure>
 </CardContent>
 <CardActions style={{position: 'absolute', bottom: 0, width: '100%'}}>
