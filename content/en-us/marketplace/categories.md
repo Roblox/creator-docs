@@ -4,7 +4,7 @@ description: Reference of all supported Marketplace categories and a brief descr
 ---
 
 <Alert severity='warning'>
-Roblox is currently experimenting with automated asset categorization, which may impact how your existing and future uploads are categorized. If the system misidentifies your marketplace asset, [report a bug](https://devforum.roblox.com/c/bug-reports/10).
+Roblox is currently experimenting with automated asset categorization, which may impact how your existing and future uploads are categorized. If the system misidentifies your Marketplace asset, [report a bug](https://devforum.roblox.com/c/bug-reports/10).
 </Alert>
 
 To ensure a consistent and high-quality experience for all users, creators must categorize their uploads according to the definitions provided below. When uploading avatar assets, use the following guidelines to select your avatar asset category to the best of your ability. It's important to note that intentional [miscategorization](./marketplace-policy.md#miscategorization) is against Marketplace policy.
