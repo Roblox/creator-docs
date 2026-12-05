@@ -168,6 +168,19 @@ end
 local taxi: Car = {Speed = 30, Drive = drive}
 ```
 
+### Metatables
+
+You can use the type function `setmetatable<T, U>` to define a metatable type.
+
+```lua
+type Vector = setmstatable<{
+	x: number,
+	y: number
+}, {
+	__add: (Vector, Vector|number) -> Vector
+}>
+```
+
 ## Variadics
 
 Here's a function that calculates the sum of an arbitrary amount of numbers:
@@ -231,7 +244,9 @@ local numString1: numberOrString = true  -- Type error
 local numString2: type1and2 = {foo = "hello", bar = 1}
 ```
 
-## Define an inferred type
+## Type functions
+
+### Defining ineferred types
 
 You can use the `typeof` function in a type definition for inferred types:
 
@@ -254,6 +269,64 @@ type Vector = typeof(setmetatable({}::{
 
 -- Vector + Vector would return a Vector type
 ```
+
+### Getting keys of a table type
+
+The function `keyof<T>` returns a union of keys defined in a table type.
+
+```lua
+type DataEntry = {
+	name: string,
+	date: DateTime,
+	value: unknown
+}
+
+type DataEntryKeys = keyof<DataEntry> --> "name" | "date" | "value"
+```
+
+### Custom Type Functions
+
+Custom type functions can be defined by using the statement
+
+```lua
+type function type_function(T)
+
+end
+```
+
+You can use the `types` global inside a type function to handle types as passed to the function.
+For example, a simplified version of the `keyof` type function is as follows.
+
+```lua
+type function simple_keyof(ty)
+    -- Ignoring unions or intersections of tables for simplicity.
+    if not ty:is("table") then
+        error("Can only call keyof on tables.")
+    end
+
+    local union = nil
+
+    for property in ty:properties() do
+        union = if union then types.unionof(union, property) else property
+    end
+
+    return if union then union else types.singleton(nil)
+end
+```
+
+You can then use the function like a type function, for example
+
+```lua
+type keys = keyof<{
+  foo: string,
+  bar: number,
+  baz: vector
+}> --> "foo" | "bar" | "baz"
+```
+
+<Alert severity="info">
+More information on custom type functions can be found [here](https://luau.org/types/type-functions/).
+</Alert>
 
 ## Generics
 
