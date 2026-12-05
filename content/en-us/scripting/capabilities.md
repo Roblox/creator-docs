@@ -170,7 +170,9 @@ When an event is fired or a function is invoked, connections are executed in the
 
 It is important to note that even with the **AccessOutsideWrite** capability, scripts in sandboxed containers cannot invoke events or functions outside their containers if they have a larger capability set than the container itself.
 
-When a sandboxed script tries to fire or invoke an event or function (`Class.BindableEvent`, `Class.BindableFunction`, or `Class.RemoteEvent`) whose ancestor capabilities exceed its own, the error names the property to inspect.
+When a sandboxed script tries to fire or invoke an event or function (`Class.BindableEvent`, `Class.BindableFunction`, `Class.RemoteEvent`, or `Class.RemoteFunction`) whose ancestor capabilities exceed its own, the error names the property to inspect.
+
+Both `Class.RemoteFunction:InvokeServer()` and `Class.RemoteFunction:InvokeClient()` reject the call before the remote callback runs if this check fails.
 
 If the target is not inside any sandboxed container:
 
