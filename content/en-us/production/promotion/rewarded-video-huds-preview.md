@@ -114,7 +114,7 @@ credit: {
 title: 'Earn $100 in Roblox Ads Manager credit',
 steps: [
 { date: 'December 18', label: 'Sign-up deadline', title: 'Join beta and get starter package', body: 'Register to get beta access, a live demo place, and the HUD template with an install guide.' },
-{ date: 'December 31', label: 'Delivery deadline', title: 'Implement the HUD', body: 'Add the HUD to your game, then serve 1,000 Rewarded Video impressions by December 31.' },
+{ date: 'December 31', label: 'Delivery deadline', title: 'Implement the HUD', body: 'To qualify, your game must record at least 1,000 Rewarded Video ad impressions by December 31.' },
 { date: 'January 31', label: 'Ad credit payout', title: 'Receive $100 credit', body: 'After Roblox verifies your December impressions, $100 in Ads Manager credit lands in your account by January 31.' },
 ],
 },
@@ -142,6 +142,7 @@ faq: {
 title: 'Frequently asked questions',
 items: [
 { q: 'How do I qualify for the $100 Ads Manager credit?', a: 'Join the closed beta by December 18 using the registration form, then implement the HUD: drop the `Single_Ad_Reward` `Class.ScreenGui` into `Class.StarterGui` and set your `DevProductId` and `PlacementId`. Serve 1,000 Rewarded Video impressions by December 31, 2026. Once delivery is verified through your `PlacementId` telemetry, you receive $100 in Roblox Ads Manager credit by January 31.' },
+{ q: 'Can I earn multiple credits if I have more than one eligible experience?', a: 'No. The $100 Ads Manager credit is limited to one per creator account. If you run Rewarded HUD placements across multiple universes, they all count toward the same account, which can receive the credit only once.' },
 { q: 'When will Rewarded HUD be available to all creators?', a: 'Joining this limited beta gives you early access to Rewarded HUD ahead of its planned general release to all creators in 2027.' },
 { q: 'Do I need to remove my existing Rewarded Billboards?', a: 'No. Rewarded HUD is a separate system with its own save data (`SingleAdRewardHUDData`), so you can run Rewarded HUD placements and Rewarded Billboards side by side in the same game.' },
 { q: "Why don't claims carry over between sessions in Studio?", a: 'To persist claim limits and cooldowns in Studio, open Game Settings, select Security, and enable Enable Studio Access to API Services. Without data store access enabled in Studio, claims only persist for the current play session.' },

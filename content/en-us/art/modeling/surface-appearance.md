@@ -43,6 +43,10 @@ To enable surface appearance for a `Class.MeshPart`:
 
    When you're ready to add texture maps to the `Class.SurfaceAppearance` object, you can click each map property in the **Properties** window and enter an asset ID.
 
+<Alert severity = 'info'>
+To keep pixel art sharp on a mesh, set the `Class.SurfaceAppearance.ResampleMode|ResampleMode` of its `Class.SurfaceAppearance` to `Enum.ResamplerMode|Pixelated`. This setting doesn't apply to `Class.MeshPart.TextureID`. Every map is sampled on the color map's pixel grid, so make all maps the same size as the color map. See [keep pixel art sharp](../../parts/textures-decals.md#keep-pixel-art-sharp) for details.
+</Alert>
+
 ## Texture maps
 
 Studio currently supports 5 types of PBR texture maps: [color](#color-albedo), [normal](#normal), [roughness](#roughness), [metalness](#metalness), and [emissive](#emissive-mask). Each of these maps corresponds to an important aspect of the object's surface appearance. Texture maps only change visual appearance and don't affect the geometry of the `Class.MeshPart` object.

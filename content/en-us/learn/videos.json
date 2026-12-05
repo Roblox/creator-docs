@@ -22,12 +22,46 @@
     }
   },
   "videos": {
+    "0NXTMil8T3w": {
+      "title": "Get your earnings with Roblox wallet",
+      "description": "A step-by-step guide for creators on how to use Roblox wallet.",
+      "date": "2026-12-03",
+      "duration": "4:54",
+      "image": "https://img.youtube.com/vi/0NXTMil8T3w/hq720.jpg",
+      "links": {
+        "/production/monetization/wallet": {
+          "kind": "docs",
+          "title": "Roblox Wallet"
+        },
+        "/production/monetization/wallet-transactions": {
+          "kind": "docs",
+          "title": "Wallet transactions and analytics"
+        },
+        "/production/monetization/wallet-cash-flow": {
+          "kind": "docs",
+          "title": "Manage your creator cash flow"
+        },
+        "/production/monetization/wallet-taxes": {
+          "kind": "docs",
+          "title": "Taxes on creator earnings"
+        },
+        "/production/monetization/wallet-records": {
+          "kind": "docs",
+          "title": "Keep financial records"
+        },
+        "/production/monetization/wallet-security": {
+          "kind": "docs",
+          "title": "Protect your earnings"
+        }
+      },
+      "channel": true
+    },
     "FsLTH64iWPw": {
       "title": "How to make a 2.5D game on Roblox",
-      "description": "Learn how to make a 2.5D game on Roblox using billboards, three.js porting, lit quads, and more through an AI accelerated workflow.",
+      "description": "Learn how to make a 2.5D game on Roblox using billboards, three.js porting, AnimatedImage, lit quads, and more through an AI accelerated workflow.",
       "date": "2026-12-02",
       "duration": "9:22",
-      "image": "https://img.youtube.com/vi/FsLTH64iWPw/hq720_custom_1.jpg",
+      "image": "https://img.youtube.com/vi/FsLTH64iWPw/hq720.jpg",
       "channel": true,
       "playlists": ["PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"]
     },

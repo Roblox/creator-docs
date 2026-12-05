@@ -100,6 +100,21 @@ To add a texture or decal to a [part](../parts/index.md) or [union](./solid-mode
      </figure>
    </GridContainer>
 
+## Keep pixel art sharp
+
+By default, 3D surfaces blend neighboring pixels, so low-resolution pixel art looks blurry up close. To render each source pixel as a crisp square, set the `Class.Decal.ResampleMode|ResampleMode` property of a `Class.Texture`, `Class.Decal`, or `Class.SurfaceAppearance` to `Enum.ResamplerMode|Pixelated`. The default value is `Enum.ResamplerMode|Default`, so existing surfaces don't change until you opt in.
+
+```lua
+local decal = script.Parent
+decal.ResampleMode = Enum.ResamplerMode.Pixelated
+```
+
+- The setting doesn't apply to `Class.MeshPart.TextureID`, terrain, or `Class.MaterialVariant`. For a mesh, add a `Class.SurfaceAppearance`, `Class.Decal`, or `Class.Texture` to it and set `ResampleMode` there.
+- On a tiled `Class.Texture`, the setting applies to every tile. On a `Class.SurfaceAppearance` or a `Class.Decal` with PBR maps, every map is sampled on the color map's pixel grid, so make every map the same size as the color map to keep them aligned.
+- Upload pixel art at its original size instead of upscaling it. Pixelated textures keep their uploaded size, including sizes that aren't a power of 2.
+- Pixelated textures are stored uncompressed and stay fully loaded instead of [streaming](#texture-streaming) in at lower resolution, so they use more memory per pixel. A small original still uses far less memory than an upscaled copy.
+- Pixelated textures stay sharp up close. At a distance, the engine uses mipmaps, so distant pixel art blends like any other texture.
+
 ## Customize textures
 
 Unlike decals, **textures** provide further functionality to scale, offset, and animate the source image.

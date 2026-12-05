@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "articles": {
     "devforum-4996848": { "likes": 20, "replies": 2 },
     "devforum-4974220": { "likes": 87, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
-      "likes": 137,
+      "likes": 138,
       "replies": 16,
       "tags": ["collectionservice", "collections"]
     },
-    "devforum-4624565": { "likes": 845, "replies": 158 },
+    "devforum-4624565": { "likes": 845, "replies": 159 },
     "devforum-4618365": {
-      "likes": 134,
+      "likes": 135,
       "replies": 45,
       "tags": ["physics", "replication", "game-engine"]
     },
@@ -19,7 +19,7 @@
       "replies": 3,
       "tags": ["streaming", "server-authority", "lod"]
     },
-    "devforum-4554927": { "likes": 55, "replies": 3, "tags": ["updates"] },
+    "devforum-4554927": { "likes": 56, "replies": 3, "tags": ["updates"] },
     "devforum-4549276": { "likes": 68, "replies": 6 },
     "devforum-4164379": {
       "likes": 1669,

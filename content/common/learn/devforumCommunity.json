@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -87,7 +87,7 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 93,
+      "likes": 94,
       "replies": 28,
       "tags": ["studio", "icon", "icons"]
     },
@@ -108,7 +108,7 @@
       "audience": "community",
       "id": "devforum-4927833",
       "title": "Pixel Perfect (v2.9.4) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Why Pixel Perfect Most…",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? try…",
       "author": "Riot",
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/pixel-perfect-v294-where-ui-meets-perfection/4927833",
@@ -150,8 +150,8 @@
       "date": "2026-09-16",
       "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
       "hue": 104,
-      "likes": 54,
-      "replies": 34,
+      "likes": 55,
+      "replies": 37,
       "tags": ["scripting", "tools", "rendering", "open-source", "github"]
     },
     {
@@ -176,7 +176,7 @@
       "date": "2026-09-25",
       "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
       "hue": 336,
-      "likes": 68,
+      "likes": 71,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
     },
@@ -221,7 +221,7 @@
       "date": "2026-11-21",
       "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
       "hue": 168,
-      "likes": 46,
+      "likes": 47,
       "replies": 15,
       "tags": ["scripting", "gui"]
     },
@@ -253,19 +253,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4847936",
-      "title": "Demolishing Wallhacks on Roblox: Potentially Visible Sets & Raycasts",
-      "description": "Let’s talk about wallhacks ( ), and about two of the oldest tricks in the game-server playbook for beating them: raycasting and Potentially Visible Sets (PVS). Individually, both t…",
-      "author": "and9ew",
-      "date": "2026-09-03",
-      "href": "https://devforum.roblox.com/t/demolishing-wallhacks-on-roblox-potentially-visible-sets-raycasts/4847936",
-      "hue": 296,
-      "likes": 37,
-      "replies": 18,
-      "tags": ["scripting", "anti-exploit", "optimization", "fps"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4857494",
       "title": "Meshie - Mesh Editor Plugin for Studio (Preview Release)",
       "description": "Update: The Road to the Alpha Release! I’ve been grinding away behind the scenes on an absolute overhaul for Meshie, and we are officially closing in on the major Alpha release. I’…",
@@ -279,19 +266,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4864869",
-      "title": "LuauChart [Graph & Chart Renderer]",
-      "description": "I’ve been working on this since January 4th (2D Graph Renderer - #16 by ParadoxSoftwork), and this release has been really stressful for me Sorry if there are any spelling mistakes…",
-      "author": "Paradox",
-      "date": "2026-09-11",
-      "href": "https://devforum.roblox.com/t/luauchart-graph-chart-renderer/4864869",
-      "hue": 188,
-      "likes": 39,
-      "replies": 13,
-      "tags": ["scripting", "studio", "gui"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4989955",
       "title": "[PLUGIN!] Auto Icon",
       "description": "VERSION 1.1.0 - Auto assign icons to folder based on name!!! Please thank @C_LRH and @gameboy_six for these icons! They look great =) Any bugs please report it here! Sighhhhhh thes…",
@@ -302,6 +276,32 @@
       "likes": 58,
       "replies": 23,
       "tags": ["studio", "plugin", "icons"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4864869",
+      "title": "LuauChart [Graph & Chart Renderer]",
+      "description": "I’ve been working on this since January 4th (2D Graph Renderer - #16 by ParadoxSoftwork), and this release has been really stressful for me Sorry if there are any spelling mistakes…",
+      "author": "Paradox",
+      "date": "2026-09-11",
+      "href": "https://devforum.roblox.com/t/luauchart-graph-chart-renderer/4864869",
+      "hue": 188,
+      "likes": 41,
+      "replies": 22,
+      "tags": ["scripting", "studio", "gui"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4869105",
+      "title": "How to make an invisible part cast a shadow (2026)",
+      "description": "For those who want to make an invisible part cast a shadow, it is very simple. This method works as of September 13th, 2026. Keep in mind things are always subject to change, and m…",
+      "author": "Ryu",
+      "date": "2026-09-13",
+      "href": "https://devforum.roblox.com/t/how-to-make-an-invisible-part-cast-a-shadow-2026/4869105",
+      "hue": 104,
+      "likes": 29,
+      "replies": 9,
+      "tags": ["scripting", "script", "transparency", "invisible", "baseparts"]
     },
     {
       "audience": "community",
@@ -325,8 +325,21 @@
       "date": "2026-09-10",
       "href": "https://devforum.roblox.com/t/claudio-your-claude-in-roblox-studio/4862518",
       "hue": 238,
-      "likes": 28,
+      "likes": 29,
       "replies": 12
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4906646",
+      "title": "Infinite Ocean v1.4.0 | An open source, endless, scriptable ocean module, plus a Studio plugin to set it up",
+      "description": "Documentation | Module source (MIT) | Showcase place | Studio plugin | Discord v1.4.0 - performance update The waves are now drawn in parallel on Actors, the physics starts before…",
+      "author": "Kash",
+      "date": "2026-10-01",
+      "href": "https://devforum.roblox.com/t/infinite-ocean-v140-an-open-source-endless-scriptable-ocean-module-plus-a-studio-plugin-to-set-it-up/4906646",
+      "hue": 326,
+      "likes": 43,
+      "replies": 8,
+      "tags": ["scripting", "studio", "building", "opensource", "ocean"]
     },
     {
       "audience": "community",
@@ -339,6 +352,19 @@
       "hue": 200,
       "likes": 34,
       "replies": 16
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4980118",
+      "title": "ZCheat — A simple but powerful anti-exploit",
+      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
+      "author": "Nicollas09777",
+      "date": "2026-11-07",
+      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
+      "hue": 118,
+      "likes": 100,
+      "replies": 41,
+      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
       "audience": "community",
@@ -355,19 +381,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4906646",
-      "title": "Infinite Ocean v1.4.0 | An open source, endless, scriptable ocean module, plus a Studio plugin to set it up",
-      "description": "Documentation | Module source (MIT) | Showcase place | Studio plugin | Discord v1.4.0 - performance update The waves are now drawn in parallel on Actors, the physics starts before…",
-      "author": "Kash",
-      "date": "2026-10-01",
-      "href": "https://devforum.roblox.com/t/infinite-ocean-v140-an-open-source-endless-scriptable-ocean-module-plus-a-studio-plugin-to-set-it-up/4906646",
-      "hue": 326,
-      "likes": 42,
-      "replies": 8,
-      "tags": ["scripting", "studio", "building", "opensource", "ocean"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4972042",
       "title": "A way to join any game with the Roblox Web Client",
       "description": "The ROBLOX Web client currently only allows you to play your own games. This resource is just the solution to fix that ! The Problem Right now, the client uses the RbxWebTransport…",
@@ -378,19 +391,6 @@
       "likes": 31,
       "replies": 15,
       "tags": ["roblox", "client", "player", "web", "raknet"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4980118",
-      "title": "ZCheat — A simple but powerful anti-exploit",
-      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
-      "author": "Nicollas09777",
-      "date": "2026-11-07",
-      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
-      "hue": 118,
-      "likes": 97,
-      "replies": 41,
-      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
       "audience": "community",
@@ -466,7 +466,7 @@
       "date": "2026-09-08",
       "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
       "hue": 12,
-      "likes": 145,
+      "likes": 147,
       "replies": 48,
       "tags": ["scripting", "anti-exploit", "paid"]
     },
@@ -479,7 +479,7 @@
       "date": "2026-11-10",
       "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
       "hue": 72,
-      "likes": 29,
+      "likes": 31,
       "replies": 28,
       "tags": ["scripting", "opensource"]
     },
@@ -493,7 +493,7 @@
       "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
       "hue": 188,
       "likes": 111,
-      "replies": 67,
+      "replies": 68,
       "tags": [
         "scripting",
         "optimization",
@@ -516,6 +516,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 43,
+      "replies": 58
+    },
+    {
+      "audience": "community",
       "id": "devforum-4922087",
       "title": "G̶c̶v̶i̶e̶w̶e̶r̶ dtcviewer detection",
       "description": "day 3 of being annoying to gatekeepers trying to sell easy detections today on the list of releases is a detection for gcviewer and since i am the weaktable merchant this is anothe…",
@@ -535,7 +547,7 @@
       "date": "2026-10-17",
       "href": "https://devforum.roblox.com/t/devoted-water-system-animated-stylized-water/4940728",
       "hue": 328,
-      "likes": 82,
+      "likes": 83,
       "replies": 48,
       "tags": ["building", "plugin", "resources", "water", "stylized"]
     },
@@ -628,18 +640,6 @@
       "likes": 83,
       "replies": 20,
       "tags": ["plugin", "tools", "preview"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 28,
-      "replies": 29
     }
   ]
 }

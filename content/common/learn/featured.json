@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
     {
@@ -7,7 +7,7 @@
       "feedType": "YouTubeVideo",
       "title": "How to make a 2.5D game",
       "titleKey": "Heading.Two5D",
-      "description": "Building a 2.5D RPG on Roblox with the AnimatedImage beta.",
+      "description": "Learn how to make a 2.5D game using billboards, three.js porting, AnimatedImage, lit quads, and more.",
       "descriptionKey": "Description.Two5D",
       "authorName": "RobloxLearn",
       "duration": "9:22",

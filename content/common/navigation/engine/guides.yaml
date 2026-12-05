@@ -256,6 +256,8 @@ navigation:
             path: /luau/native-code-gen
           - title: Script capabilities
             path: /scripting/capabilities
+          - title: Ephemeral APIs
+            path: /scripting/ephemeral-apis
       - title: Security
         section:
           - title: General principles
