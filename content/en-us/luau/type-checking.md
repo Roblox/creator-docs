@@ -317,7 +317,7 @@ end
 You can then use the function like a type function, for example
 
 ```lua
-type keys = keyof<{
+type keys = simple_keyof<{
   foo: string,
   bar: number,
   baz: vector
