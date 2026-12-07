@@ -1,8 +1,8 @@
 ---
 title: Animations and feedback
 description: Learn how to make animations in Roblox Studio with step by step tutorials in this one hour challenge. Start by creating an animation.
-next: /education/build-it-play-it-island-of-move/designing-poses
-prev: /education/build-it-play-it-island-of-move/landing
+next: /tutorials/use-case-tutorials/animation/create-an-animation
+prev: /tutorials/curriculums/animator
 ---
 
 Established developer? Just getting started? Create and code a victory animation to celebrate player achievements in this Build It, Play It Challenge! When finished, add this animation into any game, making your work more engaging and attractive to players. These types of animations are perfect for giving feedback when a player wins a match, reaches a checkpoint, or levels up.

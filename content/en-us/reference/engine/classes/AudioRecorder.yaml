@@ -4,7 +4,7 @@
 
 name: AudioRecorder
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Records audio streams in-experience.
 description: |
@@ -38,6 +38,33 @@ properties:
     security:
       read: None
       write: RobloxEngineSecurity
+    thread_safety: ReadSafe
+    category: State
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - Audio
+  - name: AudioRecorder.Layout
+    summary: |
+      Controls the channel layout of the recorded audio.
+    description: |
+      Controls the channel layout of the recorded audio. Defaults to
+      `Enum.AudioChannelLayout.Stereo|Stereo`.
+
+      Changing this property clears the current recording and resets
+      `Class.AudioRecorder.TimeLength|TimeLength` to `0`. If recording is in
+      progress, it also stops recording and sets
+      `Class.AudioRecorder.IsRecording|IsRecording` to `false`. Call
+      `Class.AudioRecorder:RecordAsync()|RecordAsync()` to start a new recording
+      with the new layout.
+    code_samples: []
+    type: AudioChannelLayout
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
     thread_safety: ReadSafe
     category: State
     serialization:
@@ -140,7 +167,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -161,7 +188,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []

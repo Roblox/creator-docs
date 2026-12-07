@@ -76,7 +76,7 @@ methods:
           An array of key name strings to retrieve. The maximum number of keys
           per request is determined by a server-side limit (default 100).
       - name: options
-        type: Dictionary
+        type: BatchDataStoreGetOptions?
         default: nil
         summary: |
           **(Optional)** Unused; has no effect.

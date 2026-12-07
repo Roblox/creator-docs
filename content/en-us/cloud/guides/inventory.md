@@ -10,8 +10,9 @@ Responses from the [Inventory API][1] include items from the following categorie
 - Clothing (accessories, bottoms, classic clothing, shoes, tops)
 - Purchases and rewards (badges, passes, purchased places, private servers)
 - Avatar items (avatar animations, classic heads, emotes, faces, hair, heads)
+- Development items (animations, audio, decals, mesh parts, models, packages, plugins, videos, places you created)
 
-Before using the [Inventory API][1], you must [generate an API key](../auth/api-keys.md) or [configure OAuth 2](../auth/oauth2-overview.md) for your app. The examples on this page use API keys.
+Before using the [Inventory API][1], you must [generate an API key](../auth/api-keys.md) or [configure OAuth 2](../auth/oauth2-overview.md) for your app. The examples on this page use API keys. The `userId` in each request path is the user's numeric ID; `me` isn't accepted.
 
 ## Check item ownership
 
@@ -136,7 +137,7 @@ filter=badgeIds=111111,222222;gamePassIds=777777;privateServerIds=999999
 filter=gamePasses=true;badges=true
 ```
 
-Most calls to the API do not require any specific permissions, but several filters require Inventory read permissions. For more information, see [Filtering](../reference/patterns.md#list-inventory-items).
+Most calls to the API do not require any specific permissions, but several filters require the `user.inventory-item:read` scope. For more information, see [Filtering](../reference/patterns.md#list-inventory-items).
 
 ## Paginate results
 
@@ -156,4 +157,4 @@ GET /cloud/v2/users/{userId}/inventory-items?maxPageSize=25&pageToken=cccDDD
 
 When implementing pagination in your app, best practice is to check not just for a non-empty `nextPageToken`, but also for a non-empty `inventoryItems` array.
 
-[1]: /cloud/reference/InventoryItem
+[1]: /cloud/reference/features/inventories

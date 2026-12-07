@@ -1,7 +1,7 @@
 ---
 title: Add animations
 description: Learn how to make animations in Roblox Studio with step by step tutorials in this one hour challenge. Use scripts to add animations into a game.
-prev: /education/build-it-play-it-island-of-move/designing-poses
+prev: /tutorials/use-case-tutorials/animation/create-an-animation
 ---
 
 To implement animations in-game, use scripts. For this tutorial, you'll implement the previously made victory animation using a pre-made script. Once finished, this animation can be used to celebrate a player's accomplishment, like reaching the end of an obby or finding a secret.

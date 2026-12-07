@@ -34,7 +34,7 @@ style={{position: "relative", paddingBottom: "56.25%", height: 0}}>
 <Typography variant='h4'>Create your first game</Typography>
 <Typography variant='body1'>Create a catapult that launches spheres into blocks to learn important Roblox concepts.</Typography>
 <div style={{marginTop:16}}>
-<a underline="none" href="./tutorials/first-experience/">
+<a underline="none" href="./tutorials/curriculums/core/index.md">
 <Button variant="contained" color="secondary" size='large'
 style={{marginRight:16, alignSelf: 'flex-start'}}>Learn More</Button>
 </a>

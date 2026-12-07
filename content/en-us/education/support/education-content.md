@@ -63,7 +63,7 @@ A comprehensive course covering a variety of topics in Luau, a descendant of Lua
 ![alt](../../assets/education/edu-landingPages/introToStudio_thumbnail.jpg)
 <h4>Introduction to Studio</h4>
 Students learn the basics while designing an obstacle course.
-<a href="../../tutorials/first-experience/index.md">
+<a href="../../tutorials/curriculums/core/index.md">
 <Button variant="text">View</Button>
 </a>
 </Grid>

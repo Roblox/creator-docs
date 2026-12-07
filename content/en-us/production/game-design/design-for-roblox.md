@@ -76,7 +76,7 @@ Though older users' interests overlap more with content on other platforms, don'
 
 Many Roblox users count Roblox and YouTube as their top two content platforms. Users often follow their favorite YouTubers into new games, especially if it looks like a lot of fun.
 
-Consider how your game might work in a streaming context when designing: could a streamer make great, fun content with it? Can they easily involve their friends, or other streamers? Can you make their job easier? For instance, [Brookhaven](https://www.roblox.com/games/4924922222/) has a "Creator Cam" where content creators can hide the UI when they're recording a video. For more about promoting your game, see [Promoting on Roblox](../../production/promotion/index.md).
+Consider how your game might work in a streaming context when designing: could a streamer make great, fun content with it? Can they easily involve their friends, or other streamers? Can you make their job easier? For instance, [Brookhaven](https://www.roblox.com/games/4924922222/) has a "Creator Cam" where content creators can hide the UI when they're recording a video. For more about promoting your game, see [Promoting on Roblox](../../scale.md).
 
 ## Design for the engine
 

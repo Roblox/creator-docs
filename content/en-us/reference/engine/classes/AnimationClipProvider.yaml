@@ -34,6 +34,186 @@ tags:
 deprecation_message: ''
 properties: []
 methods:
+  - name: AnimationClipProvider:AddAnimatedImageClipAsync
+    summary: ''
+    description: |
+      Creates an animation clip at runtime from frames in `content`, or
+      overrides an existing clip with the same `clipName`. The `content` asset
+      itself isn't modified. The created clip isn't saved or replicated, so it
+      only exists in the current session, and only on the client or server that
+      created it.
+
+      After the clip is created, it's listed alongside the clips in `content`,
+      and an `Class.AnimationPlayer` can select it by name through its `"Clip"`
+      parameter.
+
+      Each entry in `frames` is a table with the following fields:
+
+      - `FrameName` — The name of the frame within the
+        `Enum.AssetType.AnimatedImage|AnimatedImage` content.
+      - `Duration` — The duration, in seconds, to display this frame.
+
+      ```lua
+      local AnimationClipProvider = game:GetService("AnimationClipProvider")
+
+      local clip = AnimationClipProvider:GetAnimatedImageClipFramesAsync(content, "ExistingClip")
+
+      local clipFrames = {
+      	{ FrameName = clip[1].FrameName, Duration = 0.4 },
+      	{ FrameName = clip[2].FrameName, Duration = 0.2 },
+      	{ FrameName = clip[3].FrameName, Duration = 0.4 },
+      	{ FrameName = clip[2].FrameName, Duration = 0.2 },
+      }
+
+      AnimationClipProvider:AddAnimatedImageClipAsync(content, "CustomClip", clipFrames)
+      ```
+    code_samples: []
+    parameters:
+      - name: content
+        type: Content
+        default:
+        summary: |
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content whose frames
+          the clip uses.
+      - name: clipName
+        type: string
+        default:
+        summary: |
+          The name of the clip to create or override.
+      - name: frames
+        type: '{ { FrameName: string, Duration: number } }'
+        default:
+        summary: |
+          An array of frame definitions, each with a `FrameName` and `Duration`
+          (in seconds).
+    returns:
+      - type: ()
+        summary: ''
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Animation
+  - name: AnimationClipProvider:GetAnimatedImageClipFramesAsync
+    summary: ''
+    description: |
+      Returns the frames that make up a specific clip within `content`,
+      identified by `clipName`. Use
+      `Class.AnimationClipProvider:GetAnimatedImageClipsAsync()|GetAnimatedImageClipsAsync()`
+      to discover the clip names available on a piece of content.
+    code_samples: []
+    parameters:
+      - name: content
+        type: Content
+        default:
+        summary: |
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
+      - name: clipName
+        type: string
+        default:
+        summary: |
+          The name of the clip to retrieve.
+    returns:
+      - type: '{ { FrameName: string, Duration: number } }'
+        summary: |
+          An array of frame definitions, each with a `FrameName` and `Duration`
+          (in seconds).
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Animation
+  - name: AnimationClipProvider:GetAnimatedImageClipsAsync
+    summary: ''
+    description: |
+      Returns the names of every clip defined in `content`. Pass one of the
+      returned names to
+      `Class.AnimationClipProvider:GetAnimatedImageClipFramesAsync()|GetAnimatedImageClipFramesAsync()`
+      to get that clip's frames.
+    code_samples: []
+    parameters:
+      - name: content
+        type: Content
+        default:
+        summary: |
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
+    returns:
+      - type: List<string>
+        summary: |
+          An array of clip names defined on `content`.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Animation
+  - name: AnimationClipProvider:GetAnimatedImageClipsChangedSignal
+    summary: ''
+    description: |
+      Returns an `Class.EventInstance` that fires whenever the set of clips
+      available for `content` changes. This happens when `content` finishes
+      loading, and when a call to
+      `Class.AnimationClipProvider:AddAnimatedImageClipAsync()|AddAnimatedImageClipAsync()`
+      creates or overrides a clip for `content`. The event passes an array with
+      the names of all clips now available for `content`.
+    code_samples: []
+    parameters:
+      - name: content
+        type: Content
+        default:
+        summary: |
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to observe.
+    returns:
+      - type: RBXScriptSignal
+        summary: |
+          An `Class.EventInstance` that fires when the clips available for
+          `content` change.
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Animation
+  - name: AnimationClipProvider:GetAnimatedImageFrameIndexAtTimeAsync
+    summary: ''
+    description: |
+      Returns the index of the frame that would be displayed at a given time
+      position within a clip. This is useful for determining playback state
+      without advancing an `Class.AnimationPlayer`.
+    code_samples: []
+    parameters:
+      - name: content
+        type: Content
+        default:
+        summary: |
+          The `Enum.AssetType.AnimatedImage|AnimatedImage` content to query.
+      - name: clipName
+        type: string
+        default:
+        summary: |
+          The name of the clip to evaluate.
+      - name: timePosition
+        type: double
+        default:
+        summary: |
+          The playback position, in seconds, within the clip.
+    returns:
+      - type: int
+        summary: |
+          The index of the frame that would be displayed at `timePosition`
+          within the clip.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Animation
   - name: AnimationClipProvider:GetAnimationClip
     summary: |
       Returns a `Class.AnimationClip` from a given asset URL.

@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "features": [
+    {
+      "id": "avatar-joint-upgrade",
+      "name": "Avatar Joint Upgrade (AnimationConstraint joints)",
+      "status": "stable",
+      "area": "characters",
+      "releasedAt": "2026-12-01",
+      "summary": "R15 avatars spawn with AnimationConstraint and BallSocketConstraint joints, not Motor6Ds, and from February 18, 2027 every R15 game gets them with no opt-out. Code that looks for Motor6Ds, writes C0 or C1, or moves rig attachments breaks.",
+      "apis": [
+        "AnimationConstraint",
+        "AnimationConstraint.Transform",
+        "RunService.PreSimulation",
+        "Animator.EvaluationThrottled",
+        "StarterPlayer.CharacterBreakJointsOnDeath",
+        "BallSocketConstraint",
+        "IKControl",
+        "StarterPlayer.AvatarJointUpgrade"
+      ],
+      "replaces": [
+        "Motor6D C0/C1 joint edits",
+        "IsA(\"Motor6D\") checks",
+        "Ragdolls that swap Motor6Ds for BallSocketConstraints",
+        "Moving RigAttachment CFrames for poses"
+      ],
+      "guidance": "From Feb 18, 2027 all R15 avatars use AnimationConstraint joints (Neck, Waist...); R6 and saved Motor6D rigs don't change. Find joints by class; writing C0/C1/Part0/Part1 errors. For poses, set joint.Transform = offset * joint.Transform in a client PreSimulation handler unless Animator.EvaluationThrottled; replicate aim as attributes. Use IKControl for look-at. Don't move RigAttachments. Find attachments with FindFirstChild(name, true). Ragdoll deaths: CharacterBreakJointsOnDeath = false.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint.md",
+      "announcementUrl": "https://devforum.roblox.com/t/5011479"
+    },
+    {
+      "id": "non-chat-text-filtering",
+      "name": "TextService filtering for signs and pet names",
+      "status": "stable",
+      "area": "safety",
+      "releasedAt": "2026-11-19",
+      "summary": "Text players write that others see outside chat, such as signs, pet names, titles and boards, must be filtered on the server with TextService and limited to one submission per player per minute. Roblox limits text game-wide when players use such features to chat.",
+      "apis": [
+        "TextService:FilterStringAsync()",
+        "TextFilterResult:GetNonChatStringForBroadcastAsync()",
+        "TextFilterResult:GetNonChatStringForUserAsync()",
+        "TextChatService"
+      ],
+      "replaces": [
+        "Unfiltered player text",
+        "Unlimited sign or name edits",
+        "TextFilterResult:GetChatForUserAsync()",
+        "Chat:FilterStringForBroadcast()"
+      ],
+      "guidance": "On the server, pcall TextService:FilterStringAsync(text, player.UserId) on submit, then GetNonChatStringForBroadcastAsync() for text everyone sees or GetNonChatStringForUserAsync(viewer.UserId) for one viewer; on failure, show nothing. The author must be in the server: refilter saved text on join. Allow one submission per player per 60 s, enforced on the server, or Roblox can limit the game's text or take it down. Your own fixed text needs no filter. Conversations belong in TextChatService.",
+      "docsUrl": "https://create.roblox.com/docs/ui/text-filtering.md"
+    },
+    {
+      "id": "orthographic-camera",
+      "name": "Orthographic camera for 2D, isometric, and top-down views",
+      "status": "beta",
+      "area": "camera",
+      "releasedAt": "2026-10-30",
+      "summary": "Setting Camera.ProjectionType to Orthographic removes perspective, so objects keep the same size at any distance. Use it for side-scrollers, isometric and top-down games, and fixed-angle views. It's a Studio beta, so published games can't use it yet.",
+      "apis": [
+        "Camera.ProjectionType",
+        "Camera.OrthographicSize",
+        "Camera.OrthographicMode",
+        "Camera.ViewStretch"
+      ],
+      "replaces": [
+        "A FieldOfView of 1 with the camera pushed far away",
+        "Zooming by moving the camera closer or farther",
+        "Custom screen-to-world math for flat views"
+      ],
+      "guidance": "Ask the user to enable File > Beta Features > Orthographic Camera, and tell them published games can't use it yet. Each player has their own camera, so set it in a client script: workspace.CurrentCamera.ProjectionType = Enum.ProjectionType.Orthographic. Zoom with OrthographicSize (studs of view height), not distance. Keep the camera back so the near clip plane doesn't cut the scene. ScreenPointToRay and Mouse.Hit already work. ViewportFrames stay perspective.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/Camera.md"
+    },
+    {
+      "id": "platform-leaderboards",
+      "name": "Friends/Global leaderboards (OrderedDataStore)",
+      "status": "stable",
+      "area": "social",
+      "releasedAt": "2026-09-16",
+      "summary": "Roblox's player list can show persistent Friends and Global leaderboard tabs read from one OrderedDataStore the creator registers in Creator Hub, with no custom backend or UI. For custom friend boards, GetFriendsWhoPlayedAsync and BatchGetAsync cut data store reads.",
+      "apis": [
+        "DataStoreService:GetOrderedDataStore()",
+        "GlobalDataStore:UpdateAsync()",
+        "GlobalDataStore:IncrementAsync()",
+        "Player:GetFriendsWhoPlayedAsync()",
+        "GlobalDataStore:BatchGetAsync()",
+        "OrderedDataStore:GetSortedAsync()",
+        "Player.UserId"
+      ],
+      "replaces": [
+        "Custom global leaderboard boards",
+        "Per-friend GetAsync reads",
+        "Players:GetFriendsAsync paging for friend boards",
+        "Leaderboard backends outside Roblox"
+      ],
+      "guidance": "From the server, write one integer score per player to an OrderedDataStore keyed tostring(player.UserId) (or a fixed prefix plus UserId), for every player, with a default on join. Keep a leaderstats stat for the Here tab. Ask the user to register that store in Creator Hub and turn on Active leaderboard (one per game); it needs a published game. For custom friend boards, read GetFriendsWhoPlayedAsync IDs with BatchGetAsync (up to 100 keys), in pcall, and cache.",
+      "docsUrl": "https://create.roblox.com/docs/players/leaderboards.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4832224"
+    },
+    {
+      "id": "animation-graphs",
+      "name": "Animation Graphs (AnimationTrack:SetParameter)",
+      "status": "stable",
+      "area": "animation",
+      "releasedAt": "2026-07-15",
+      "summary": "An animation graph is one animation asset that blends, layers, masks, and switches clips with nodes, state machines, and Luau expressions. Scripts load it like a clip and only set its parameters, and the engine blends and replicates it.",
+      "apis": [
+        "AnimationTrack:SetParameter()",
+        "Animator:LoadAnimation()",
+        "AnimationTrack:GetParameterDefaults()",
+        "AnimationNodeDefinition",
+        "Enum.AnimationNodeType.StateMachineNode",
+        "Enum.AnimationNodeType.Blend1DNode",
+        "Enum.AnimationValueNodeType.Expression",
+        "AnimationValueNodeDefinition"
+      ],
+      "replaces": [
+        "Blending tracks with AdjustWeight",
+        "Animate script edits",
+        "Script state machines that choose which track plays",
+        "Blend weights computed in scripts"
+      ],
+      "guidance": "Even if no graph exists yet, write scripts that drive one with track:SetParameter(name, value), not separate clips: NPCs from the server; players from the owning client, or from both server and client under Server Authority. Prefer number and boolean parameters, 16 at most. Ask the user to build the graph in the Graph Editor (Avatar tab), with transitions in State Machines and math in Expressions, and give them your parameter names. execute_luau can edit an existing graph; inspect it first.",
+      "docsUrl": "https://create.roblox.com/docs/animation/graph-editor.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4739840"
+    },
+    {
+      "id": "server-authority",
+      "name": "Server Authority (server-run game with client prediction)",
+      "status": "stable",
+      "area": "networking",
+      "releasedAt": "2026-07-09",
+      "summary": "Runs the game authoritatively on the server while clients predict input instantly and roll back on mispredictions. Blocks speed and fly hacks for default characters without custom anti-cheat, and keeps competitive physics fair.",
+      "apis": [
+        "Workspace.AuthorityMode",
+        "RunService:BindToSimulation()",
+        "InputAction:GetState()",
+        "Instance:SetAttribute()",
+        "Animator:GetTrackByAnimationId()",
+        "Player:GetCameraState()",
+        "RunService:SetPredictionMode()",
+        "RunService.PostSimulation"
+      ],
+      "replaces": [
+        "BasePart:SetNetworkOwner() for anti-cheat",
+        "Server-side speed and teleport checks",
+        "Gameplay loops on Heartbeat or RenderStepped",
+        "UserInputService events in gameplay simulation"
+      ],
+      "guidance": "Ask the user to set Workspace AuthorityMode to Server in Properties; it turns on five prerequisites that execute_luau mostly can't write. Put gameplay in a ReplicatedStorage ModuleScript that a Script and a LocalScript both require, bound with BindToSimulation. Keep state in attributes, read InputActions cloned under each Player, use time(), and play effects in RenderStepped.",
+      "docsUrl": "https://create.roblox.com/docs/projects/server-authority.md"
+    },
+    {
+      "id": "input-action-system",
+      "name": "Input Action System (InputContext, InputAction)",
+      "status": "stable",
+      "area": "input",
+      "releasedAt": "2026-06-11",
+      "summary": "Cross-platform input: an InputContext groups InputActions, each with InputBindings for keyboard, gamepad, and touch, so one handler works on every device. Default player scripts now use it, and ContextActionService is being sunset.",
+      "apis": ["InputContext", "InputAction", "InputBinding"],
+      "replaces": [
+        "ContextActionService:BindAction()",
+        "UserInputService.InputBegan for gameplay actions",
+        "Per-device key and touch-button code",
+        "PlayerModule internals such as GetControls()"
+      ],
+      "guidance": "Put InputContexts in ReplicatedStorage, each InputAction with one InputBinding per device (a binding with a KeyCode ignores its UIButton). Handle Pressed or StateChanged in a client Script; poll GetState() for analog. To override default controls, or block keys while a menu is open, enable a higher-Priority InputContext with Sink that binds those keys. Ask the user to set Workspace.PlayerScriptsUseInputActionSystem to Enabled; scripts can't. Avoid deprecated InputAction:Fire().",
+      "docsUrl": "https://create.roblox.com/docs/input/input-action-system.md"
+    },
+    {
+      "id": "paid-random-items",
+      "name": "Paid random items (PolicyService, odds)",
+      "status": "stable",
+      "area": "monetization",
+      "releasedAt": "2026-05-26",
+      "summary": "Eggs, crates, spins, and luck boosts bought with Robux, or with currency bought with Robux, are regulated. Check ArePaidRandomItemsRestricted from PolicyService for each player, give restricted players a compliant alternative, and show numeric odds before every purchase.",
+      "apis": [
+        "PolicyService:GetPolicyInfoForPlayerAsync()",
+        "PolicyService",
+        "MarketplaceService:PromptProductPurchase()",
+        "MarketplaceService:PromptGamePassPurchase()"
+      ],
+      "replaces": [
+        "Paid eggs with no PolicyService check",
+        "Rarity tiers without % odds",
+        "Hard-coded country lists for loot box laws",
+        "Trading paid items without IsPaidItemTradingAllowed"
+      ],
+      "guidance": "Before showing or selling a paid random item, pcall PolicyService:GetPolicyInfoForPlayerAsync(player) (server, or client for LocalPlayer). If ArePaidRandomItemsRestricted, hide it or offer a direct purchase or free path, and enforce it on the server. Allow trading paid items only if IsPaidItemTradingAllowed. Before purchase, show every outcome's % odds (summing to 100), updated for luck boosts. Ask the user to test in Test > Player Emulator and declare it in the maturity questionnaire.",
+      "docsUrl": "https://create.roblox.com/docs/production/monetization/paid-random-items.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4654622"
+    },
+    {
+      "id": "procedural-models",
+      "name": "Procedural Models (ProceduralModel)",
+      "status": "stable",
+      "area": "building",
+      "releasedAt": "2026-05-18",
+      "summary": "A ProceduralModel reruns its Generator ModuleScript to rebuild its parts whenever its Size or attributes change, in Edit and in live games. Use it for repeatable builds like stairs, fences, and shelves, so the user can resize and retune them later.",
+      "apis": [
+        "ProceduralModel",
+        "ProceduralModel.Generator",
+        "ProceduralModel.Size",
+        "ProceduralModel.GenerationError",
+        "ProceduralModel:WaitForGenerationAsync()",
+        "ProceduralModel:ForceGeneration()",
+        "GeneratedFolder"
+      ],
+      "replaces": [
+        "One-off part-placing loops",
+        "Rebuilding a model for each size",
+        "Scripts that rebuild a model when its attributes change"
+      ],
+      "guidance": "For a repeatable build, parent a new ProceduralModel (no template from Instance.new), set Size, and point Generator at a ModuleScript that returns Attributes (defaults) and OnGenerate(params, targetContainer). Build around the origin from params.Size and params.Attributes, parent parts only to targetContainer, and call params:Pause() in loops. Check GenerationError. Hand edits to generated parts are lost. In live games, changes on the server regenerate it. Not in Actors or packages.",
+      "docsUrl": "https://create.roblox.com/docs/parts/procedural-models.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4642542"
+    },
+    {
+      "id": "slim",
+      "name": "SLIM distant models and avatars",
+      "status": "beta",
+      "area": "streaming",
+      "releasedAt": "2026-05-12",
+      "summary": "SLIM renders cloud-built, multi-LOD stand-ins for models and R15 player avatars that have streamed out, so distant scenery and crowds stay visible at a fraction of the cost. It needs StreamingEnabled.",
+      "apis": [
+        "Model.LevelOfDetail",
+        "Enum.ModelLevelOfDetail.SLIM",
+        "Workspace.EnableSLIMAvatars",
+        "Enum.RolloutState.Enabled"
+      ],
+      "replaces": [
+        "Enum.ModelLevelOfDetail.StreamingMesh",
+        "Distant models vanishing when streamed out",
+        "Raising StreamingTargetRadius so scenery stays visible",
+        "Hand-made low-poly LOD swaps in scripts"
+      ],
+      "guidance": "With execute_luau in Edit, set LevelOfDetail = SLIM on Models of static parts (group them in Models, not Folders). Skip models with a Humanoid, animations, or runtime changes; put changing parts in their own Model and add or remove it whole. Set Workspace.EnableSLIMAvatars to Enabled, or ask the user to if that errors. SLIM needs a published place with Team Create on; only the user can do that.",
+      "docsUrl": "https://create.roblox.com/docs/workspace/streaming/slim.md"
+    },
+    {
+      "id": "data-store-rtbf-keys",
+      "name": "User IDs in data store keys for automated RTBF",
+      "status": "beta",
+      "area": "data",
+      "releasedAt": "2026-04-10",
+      "summary": "When a player files a right-to-be-forgotten request, Roblox can delete their data automatically, but only from data stores, scopes, or keys whose names contain the user ID in a fixed pattern, such as User_{UserId}, that the creator registers.",
+      "apis": [
+        "Player.UserId",
+        "GlobalDataStore:SetAsync()",
+        "GlobalDataStore:UpdateAsync()",
+        "DataStoreKeyInfo:GetUserIds()",
+        "GlobalDataStore:IncrementAsync()"
+      ],
+      "replaces": [
+        "Keys built from names or random IDs",
+        "One shared key holding many players' data",
+        "Deleting each requester's keys by hand"
+      ],
+      "guidance": "Key per-player data as a fixed prefix plus the numeric ID, such as \"User_\" .. player.UserId, not names or GUIDs. Pass {player.UserId} as SetAsync's userIds argument and return it as the second value of UpdateAsync callbacks, or they're cleared. Nothing is deleted until the user adds a template, such as User_{UserId} (scope global), in Creator Hub > Data Stores Manager > RTBF Deletion.",
+      "docsUrl": "https://create.roblox.com/docs/cloud-services/data-stores/right-to-be-forgotten.md"
+    },
+    {
+      "id": "character-controller-library",
+      "name": "Character Controller Library (Luau abilities)",
+      "status": "stable",
+      "area": "characters",
+      "releasedAt": "2026-04-08",
+      "summary": "Luau character controller on ControllerManager that replaces Humanoid movement with configurable abilities (run, jump, climb, swim, sit). Roblox recommends it for all new games; custom abilities like a dash plug into the same system.",
+      "apis": [
+        "AvatarAbilities.getAbilityConfigurationForCharacter()",
+        "AvatarAbilities.waitForAbilityManager()",
+        "AbilityManager:AddAbility()",
+        "ControllerManager",
+        "GroundController",
+        "AirController",
+        "Player.DevEnableMouseLock"
+      ],
+      "replaces": [
+        "Humanoid.WalkSpeed and JumpPower tweaks",
+        "Humanoid:ChangeState() movement hacks",
+        "UserInputService sprint, crouch, or dash scripts",
+        "AvatarAbilities.addAbilityForCharacter"
+      ],
+      "guidance": "The user must save, then select Character Controller Library in Avatar Settings > Movement. Tune it with ability attributes (getAbilityConfigurationForCharacter) and controller properties. Custom abilities need the AvatarAbilities Studio beta: write AbilityDefinition modules, add them on the server with waitForAbilityManager, bind input with Input.Mode and ActionSlot, and never yield in callbacks.",
+      "docsUrl": "https://create.roblox.com/docs/characters/character-controller-library.md"
+    },
+    {
+      "id": "ui-styling",
+      "name": "UI Styling (StyleSheet, StyleRule, StyleQuery)",
+      "status": "stable",
+      "area": "ui",
+      "releasedAt": "2026-01-20",
+      "summary": "A StyleSheet holds StyleRules that set properties on every matching GuiObject by class, tag, name, or state, applied through a StyleLink. Rules can tween state changes with transitions and switch by input or screen size with StyleQuery, with no scripts.",
+      "apis": [
+        "StyleSheet",
+        "StyleRule",
+        "StyleLink",
+        "StyleRule:SetProperties()",
+        "StyleRule:SetPropertyTransitions()",
+        "StyleQuery",
+        "StyleDerive",
+        "Instance:ResetPropertyToDefault()"
+      ],
+      "replaces": [
+        "Per-GuiObject colors and fonts",
+        "TweenService hover tweens",
+        "Scripts that loop over UI to restyle or theme it",
+        "PreferredInput or AbsoluteSize listeners that swap UI properties"
+      ],
+      "guidance": "With execute_luau, put a StyleSheet in ReplicatedStorage, add StyleRules (Selector: \"TextButton\", \".Tag\", \"#Name\", \":Hover\", \":Press\", \"::UICorner\", \"@PreferredInputTouch\") and SetProperties, then parent a StyleLink to each ScreenGui; it shows in Edit. One sheet per tree; share with StyleDerive. A property set on the instance beats styles, so leave it unset or call ResetPropertyToDefault. Animate hover and press with SetPropertyTransitions, not TweenService.",
+      "docsUrl": "https://create.roblox.com/docs/ui/styling.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4275082"
+    },
+    {
+      "id": "preferred-input",
+      "name": "UserInputService.PreferredInput for prompts and UI",
+      "status": "stable",
+      "area": "input",
+      "releasedAt": "2025-10-14",
+      "summary": "UserInputService.PreferredInput reports whether a player is mainly using keyboard and mouse, a gamepad, or touch, and updates when they switch. Use it for button prompts and touch or desktop layouts, instead of guessing from TouchEnabled or the last input type.",
+      "apis": [
+        "UserInputService.PreferredInput",
+        "Enum.PreferredInput.KeyboardAndMouse",
+        "Enum.PreferredInput.Gamepad",
+        "Enum.PreferredInput.Touch",
+        "InputAction.PreferredBinding",
+        "UserInputService:GetStringForKeyCode()",
+        "UserInputService:GetImageForKeyCode()"
+      ],
+      "replaces": [
+        "TouchEnabled mobile checks",
+        "LastInputType UI switching",
+        "KeyboardEnabled and GamepadEnabled guesses"
+      ],
+      "guidance": "In a LocalScript, branch on UserInputService.PreferredInput (Enum.PreferredInput.KeyboardAndMouse, Gamepad, Touch, plus an else fallback) and rerun on GetPropertyChangedSignal(\"PreferredInput\"). Don't pick UI from TouchEnabled, KeyboardEnabled or LastInputTypeChanged, which misfire on hybrid devices. Get key labels from GetStringForKeyCode and GetImageForKeyCode; for InputActions, use InputAction.PreferredBinding. Test with Studio's device and controller emulators.",
+      "docsUrl": "https://create.roblox.com/docs/input.md",
+      "announcementUrl": "https://devforum.roblox.com/t/3750890"
+    },
+    {
+      "id": "party-api",
+      "name": "Party API (Player.PartyId, SocialService)",
+      "status": "stable",
+      "area": "social",
+      "releasedAt": "2025-06-03",
+      "summary": "Player.PartyId tells the server which players joined together through Roblox's Party feature. Use it with SocialService to keep a party on one team, spawn, and server, and to teleport it together, so groups who play together aren't split up.",
+      "apis": [
+        "Player.PartyId",
+        "SocialService:GetPlayersByPartyId()",
+        "SocialService:GetPartyAsync()",
+        "TeleportService:TeleportAsync()",
+        "TeleportOptions.ReservedServerId",
+        "HttpService:GenerateGUID()"
+      ],
+      "replaces": [
+        "Deprecated TeleportPartyAsync",
+        "Grouping players by friend lists",
+        "Teleporting each player on their own"
+      ],
+      "guidance": "Read Player.PartyId on the server only; it's \"\" outside a party. SocialService:GetPlayersByPartyId(partyId) returns members in this server; pcall GetPartyAsync only for a non-empty PartyId to find members in other servers. Teleport a party in one TeleportAsync call listing every member, with a ReservedServerId GUID for match servers. Keep members on one team and spawn them together. To test, ask the user to assign parties in Studio's Party Simulator for a Server & Clients playtest.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/SocialService.md",
+      "announcementUrl": "https://devforum.roblox.com/t/3676068"
+    },
+    {
+      "id": "audio-api",
+      "name": "Audio API: AudioPlayer, AudioEmitter, AudioListener, Wire",
+      "status": "stable",
+      "area": "audio",
+      "releasedAt": "2024-09-10",
+      "summary": "Modular audio: an AudioPlayer stream travels over Wires to AudioEmitters (3D), an AudioDeviceOutput (2D), and effects; an AudioListener hears 3D audio. One AudioPlayer can feed many emitters; acoustic simulation and voice routing need these objects.",
+      "apis": [
+        "AudioPlayer",
+        "Wire",
+        "AudioEmitter",
+        "AudioListener",
+        "AudioDeviceOutput",
+        "AudioDeviceInput",
+        "SoundService.DefaultListenerLocation",
+        "VoiceChatService.UseAudioApi"
+      ],
+      "replaces": [
+        "Sound",
+        "SoundGroup and SoundEffect",
+        "Sound.RollOffMinDistance and RollOffMaxDistance",
+        "A duplicate Sound per speaker"
+      ],
+      "guidance": "For new audio, wire an AudioPlayer (set Asset, not AssetId) to an AudioDeviceOutput for 2D or an AudioEmitter for 3D. 3D needs a listener: set SoundService.DefaultListenerLocation to Camera or Character. Set rolloff with AudioEmitter.DistanceAttenuationMode. For voice, set UseAudioApi to Enabled. Sound isn't deprecated, so keep working Sound code unless asked, but it gets no acoustic simulation.",
+      "docsUrl": "https://create.roblox.com/docs/audio/objects.md"
+    }
+  ]
+}

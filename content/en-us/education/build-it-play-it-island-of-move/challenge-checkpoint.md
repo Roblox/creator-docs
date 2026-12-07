@@ -1,8 +1,8 @@
 ---
 title: Challenge checkpoint
 description: Complete the first Island of Move challenge to earn free Roblox avatar items.
-next: /education/build-it-play-it-island-of-move/looping-animations
-prev: /education/build-it-play-it-island-of-move/save-and-publish
+next: /tutorials/curriculums/animator/work-with-the-animation-editor
+prev: /tutorials/curriculums/animator/test-and-save
 ---
 
 You got your animation ready! Celebrate your new skills by getting the **Build It Backpack** and **Setting the Stage** badge.

@@ -74,7 +74,7 @@ methods:
     code_samples: []
     parameters:
       - name: times
-        type: Array
+        type: List<number>
         default:
         summary: |
           An array of requested timestamps in seconds for which to retrieve

@@ -88,7 +88,7 @@ methods:
         summary: |
           The name of the class for which you wish to retrieve information.
       - name: filter
-        type: Dictionary
+        type: ReflectionClassFilter
         default: nil
         summary: |
           An optional filter to restrict or expand the set of classes that this
@@ -131,7 +131,7 @@ methods:
     code_samples: []
     parameters:
       - name: filter
-        type: Dictionary
+        type: ReflectionClassFilter
         default: nil
         summary: |
           An optional filter to restrict or expand the set of classes that this
@@ -208,7 +208,7 @@ methods:
         summary: |
           The name of the class for which you wish to retrieve events.
       - name: filter
-        type: Dictionary
+        type: ReflectionMemberFilter
         default: nil
         summary: |
           An optional filter to restrict or expand the set of events that this
@@ -293,7 +293,7 @@ methods:
         summary: |
           The name of the class for which you wish to retrieve methods.
       - name: filter
-        type: Dictionary
+        type: ReflectionMemberFilter
         default: nil
         summary: |
           An optional filter to restrict or expand the set of methods that this
@@ -376,7 +376,7 @@ methods:
         summary: |
           The name of the class for which you wish to retrieve properties.
       - name: filter
-        type: Dictionary
+        type: ReflectionMemberFilter
         default: nil
         summary: |
           An optional filter to restrict or expand the set of properties that

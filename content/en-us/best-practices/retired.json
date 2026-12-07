@@ -1,0 +1,256 @@
+{
+  "retired": [
+    {
+      "retiredAt": "2026-12-03",
+      "reason": "Agents already grant developer products once per PurchaseId in ProcessReceipt without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5, 2 prompts x 2 reps per model), 8 of 8 runs did without the entry and 8 of 8 with it. The eval didn't test the policy that hides listed products whose receipt handling is broken.",
+      "feature": {
+        "id": "developer-product-receipts",
+        "name": "Developer product grants in ProcessReceipt",
+        "status": "stable",
+        "area": "monetization",
+        "releasedAt": "2026-09-22",
+        "summary": "Every developer product purchase, including from Shop and Roblox pages outside the game, is granted by one MarketplaceService.ProcessReceipt callback. Grant once per PurchaseId and save before returning PurchaseGranted; Roblox stops showing Listed products with broken handling outside the game.",
+        "apis": [
+          "MarketplaceService.ProcessReceipt",
+          "Enum.ProductPurchaseDecision.NotProcessedYet",
+          "Enum.ProductPurchaseDecision.PurchaseGranted",
+          "GlobalDataStore:UpdateAsync()",
+          "Players:GetPlayerByUserId()",
+          "MarketplaceService:BindReceiptHandler()",
+          "Enum.ReceiptDecision.Processed",
+          "Enum.ProductPurchaseChannel.AdReward"
+        ],
+        "replaces": [
+          "PromptProductPurchaseFinished grants",
+          "Non-idempotent grants",
+          "Setting ProcessReceipt in more than one script",
+          "Returning PurchaseGranted before the grant is saved"
+        ],
+        "guidance": "Set MarketplaceService.ProcessReceipt once, in one server Script, for all products; another assignment replaces it. Grant only there, not in PromptProductPurchaseFinished. Record each PurchaseId with the grant in one UpdateAsync (player data or a PurchaseId key) and skip IDs already recorded. Return PurchaseGranted only after that save succeeds, else NotProcessedYet, also if the player left. Ask the user for product IDs from Creator Hub. Studio mocks purchases; saves need Studio API access.",
+        "docsUrl": "https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing.md",
+        "announcementUrl": "https://devforum.roblox.com/t/4888425"
+      }
+    },
+    {
+      "retiredAt": "2026-12-03",
+      "reason": "Agents mostly build rewarded video ads with AdService:ShowRewardedVideoAdAsync() without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5, 2 prompts x 2 reps per model), 5 of 7 completed runs did without the entry and 7 of 7 with it. Both misses were Sonnet on the vaguer prompt, so the gain was too small to keep the entry.",
+      "feature": {
+        "id": "rewarded-video-ads",
+        "name": "Rewarded video ads (AdService)",
+        "status": "stable",
+        "area": "monetization",
+        "releasedAt": "2025-11-11",
+        "summary": "Players opt in to watch a 6 to 30 second video ad for a developer product reward, which earns ad revenue from players who don't spend Robux. Only ads-eligible creators and public games with 2,000+ monthly visitors serve ads, and ProcessReceipt grants the reward.",
+        "apis": [
+          "AdService:ShowRewardedVideoAdAsync()",
+          "AdService:GetAdAvailabilityNowAsync()",
+          "AdService:CreateAdRewardFromDevProductId()",
+          "Enum.AdFormat.RewardedVideo",
+          "Enum.AdAvailabilityResult.IsAvailable",
+          "MarketplaceService.ProcessReceipt",
+          "Enum.ProductPurchaseChannel.AdReward",
+          "AdService:RegisterAdOpportunityAsync()"
+        ],
+        "replaces": [
+          "Decommissioned AdService:ShowVideoAd()",
+          "Granting rewards on ShowAdResult",
+          "Fake ad timers or free reward buttons"
+        ],
+        "guidance": "In a client script, when the menu opens, pcall GetAdAvailabilityNowAsync(Enum.AdFormat.RewardedVideo); show a button naming the reward only if AdAvailabilityResult is IsAvailable. On the server, from that RemoteEvent, pcall ShowRewardedVideoAdAsync(player, CreateAdRewardFromDevProductId(id)). Grant in ProcessReceipt, not from ShowAdResult. Reward a non-random developer product; never gate progress. Ask the user for its ID and to turn on Serving in Creator Hub > Monetization > Ads > Settings.",
+        "docsUrl": "https://create.roblox.com/docs/production/promotion/rewarded-video-ads.md",
+        "announcementUrl": "https://devforum.roblox.com/t/4063278"
+      }
+    },
+    {
+      "retiredAt": "2026-12-03",
+      "reason": "Agents already ban with Players:BanAsync() without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5, 2 prompts x 2 reps per model), 8 of 8 runs used it without the entry. The entry only added device blocks: 1 of 4 direct-prompt runs set ApplyDeviceBlock without it and 4 of 4 with it.",
+      "feature": {
+        "id": "ban-api",
+        "name": "Ban API: Players:BanAsync() with alt and device blocks",
+        "status": "stable",
+        "area": "safety",
+        "releasedAt": "2026-06-04",
+        "summary": "Players:BanAsync() bans users from the game for a set time or permanently, evicts them from every server, and also bans suspected alt accounts by default. ApplyDeviceBlock also blocks the banned player's desktop device for 24 hours. Creator Hub and Open Cloud manage the same bans.",
+        "apis": [
+          "Players:BanAsync()",
+          "Players:UnbanAsync()",
+          "Players:GetBanHistoryAsync()",
+          "Players.BanningEnabled",
+          "BanHistoryPages"
+        ],
+        "replaces": [
+          "Ban lists in data stores",
+          "Player:Kick() on join",
+          "Hand-tracking alt accounts",
+          "Custom ban expiry timers"
+        ],
+        "guidance": "On the server, pcall Players:BanAsync({UserIds = {id}, Duration = seconds or -1 (permanent), DisplayReason = text they see (400, filtered), PrivateReason = notes (1000)}); 50 IDs max. It evicts them from all servers and bans alts unless ExcludeAltAccounts = true. ApplyDeviceBlock = true blocks a desktop device 24 h if they're in the server; only UnbanAsync lifts it. Studio test bans don't apply; GetBanHistoryAsync works only live. If calls fail, ask the user to check Players.BanningEnabled.",
+        "docsUrl": "https://create.roblox.com/docs/players.md",
+        "announcementUrl": "https://devforum.roblox.com/t/4668265"
+      }
+    },
+    {
+      "retiredAt": "2026-12-03",
+      "reason": "Agents already check remote event arguments on the server without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5, 2 prompts x 2 reps per model), 6 of 8 runs added explicit NaN or infinity checks without the entry and 8 of 8 with it. Sonnet's two misses still checked types, cooldowns, and ranges, and computed damage on the server.",
+      "feature": {
+        "id": "remote-event-security",
+        "name": "RemoteEvent and RemoteFunction argument validation",
+        "status": "stable",
+        "area": "networking",
+        "releasedAt": "2026-07-28",
+        "summary": "Exploiters can fire any RemoteEvent or RemoteFunction with any arguments, including NaN, inf, huge strings and fake tables. The server must check each argument's type, range and ownership, rate-limit each player, and work out prices and damage itself.",
+        "apis": [
+          "RemoteEvent.OnServerEvent",
+          "RemoteFunction.OnServerInvoke",
+          "math.isfinite()",
+          "Instance:IsDescendantOf()",
+          "utf8.len()",
+          "UnreliableRemoteEvent",
+          "ProximityPrompt.Triggered"
+        ],
+        "replaces": [
+          "Client-sent damage or prices",
+          "Client-only cooldowns",
+          "Type checks that let NaN and inf through",
+          "RemoteEvent for frequent cosmetic updates"
+        ],
+        "guidance": "In every OnServerEvent/OnServerInvoke handler, typeof-check each argument, reject NaN and inf with math.isfinite (each Vector3 axis too), cap string length, and check Instances with IsDescendantOf. Take only intent (item ID, aim point) from the client; look up prices and damage on the server and check distance, ownership and per-player cooldowns there. Check ProximityPrompt and ClickDetector events too. Use UnreliableRemoteEvent (1000-byte cap, may drop) only for frequent cosmetic updates.",
+        "docsUrl": "https://create.roblox.com/docs/scripting/security/client-server-boundary.md"
+      }
+    },
+    {
+      "retiredAt": "2026-12-02",
+      "reason": "Agents already build chat features on TextChatService without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5; 8 runs per arm, 2 prompts x 2 reps per model), 8 of 8 runs made a chat command with TextChatCommand without the entry and 8 of 8 with it. The eval didn't test custom chat UIs, so the May 2027 change that stops scripts reading message text went untested.",
+      "feature": {
+        "id": "textchatservice-for-all-chat",
+        "name": "TextChatService for all player-to-player text",
+        "status": "stable",
+        "area": "chat",
+        "releasedAt": "2026-10-21",
+        "summary": "All player-to-player text must go through TextChatService, which applies filtering, privacy settings, and age checks. Legacy Chat is gone, and by May 2027 scripts can't read message text, so build on native channels, commands, and windows.",
+        "apis": [
+          "TextChatService",
+          "TextChannel",
+          "TextChatCommand",
+          "TextChannelWindow",
+          "TextFilterResult:GetNonChatStringForBroadcastAsync()"
+        ],
+        "replaces": [
+          "Chat service and ChatService modules",
+          "Player.Chatted command parsing",
+          "RemoteEvents that relay player messages",
+          "Custom chat UIs that read TextChatMessage.Text"
+        ],
+        "guidance": "Don't relay player text via RemoteEvents or the deprecated Chat service. Make commands with a TextChatCommand under TextChatService (PrimaryAlias, Triggered), not Chatted. For custom UI, use a TextChannelWindow with Target set. On private channels, call SetDirectChatRequester (server) before AddUserAsync. Announce via DisplaySystemMessage on each client. Filter sign text; allow one edit a minute.",
+        "docsUrl": "https://create.roblox.com/docs/chat/in-experience-text-chat.md"
+      }
+    },
+    {
+      "retiredAt": "2026-12-02",
+      "reason": "Agents already suggest packages without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5; 8 runs per arm, 2 prompts x 2 reps per model), 8 of 8 runs told the user to publish a reused model as a package without the entry and 8 of 8 with it. The eval didn't test the guidance on editing package copies.",
+      "feature": {
+        "id": "packages",
+        "name": "Packages for content reused across places",
+        "status": "stable",
+        "area": "workflow",
+        "releasedAt": "2026-10-15",
+        "summary": "A package is a published model or script tree whose copies, in any place, update from one source. Suggest one when a model or script is reused across places. The Package Overrides beta keeps per-copy edits through updates.",
+        "apis": ["PackageLink", "Instance:GetAttribute"],
+        "replaces": [
+          "Pasting the same model or script into each place",
+          "BaseScript.LinkedSource and ModuleScript.LinkedSource",
+          "Breaking a package link to customize one copy"
+        ],
+        "guidance": "A PackageLink marks a package copy; never delete or move it. When you edit a copy, tell the user that the edit changes only that copy and, without the Package Overrides beta, stops its auto-updates. Other copies change only after the user right-clicks it > Publish to Package. Scripts can't create packages or set AutoUpdate; ask the user. For per-copy settings, have package scripts read root attributes; per-copy values survive updates.",
+        "docsUrl": "https://create.roblox.com/docs/projects/assets/packages.md"
+      }
+    },
+    {
+      "retiredAt": "2026-12-02",
+      "reason": "Agents already save player data this way without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5; 8 runs per arm, 2 prompts x 2 reps per model), 8 of 8 runs used UpdateAsync and BindToClose without the entry and 8 of 8 with it, and the runs without it already retried with backoff, autosaved, and saved in parallel on shutdown.",
+      "feature": {
+        "id": "data-store-player-saves",
+        "name": "Saving player data with data stores",
+        "status": "stable",
+        "area": "data",
+        "releasedAt": "2026-07-15",
+        "summary": "Save player data with one key per player, an in-memory session copy, UpdateAsync writes, pcall retries with backoff, and saves on leave and shutdown.",
+        "apis": [
+          "GlobalDataStore:UpdateAsync()",
+          "Players.PlayerRemoving",
+          "DataModel:BindToClose()",
+          "DataStoreService:GetRequestBudgetForRequestType()",
+          "Enum.DataStoreRequestType.StandardWrite",
+          "DataStoreGetOptions.UseCache",
+          "DataStore:GetVersionAtTimeAsync()"
+        ],
+        "replaces": [
+          "SetAsync for read-modify-write saves",
+          "Saving only on PlayerRemoving",
+          "Instant retries or parsing SetAsyncThrottle",
+          "DataStore2 or one key per stat"
+        ],
+        "guidance": "Load once per session into a server table; if loading fails, use defaults but never save them. Write with UpdateAsync (its callback can't yield). Retry in order per key with capped exponential backoff and jitter. Save on PlayerRemoving, in BindToClose (30 s, in parallel), and on a staggered autosave. Add a session lock if players trade. Studio tests need Studio API access and hit live data.",
+        "docsUrl": "https://create.roblox.com/docs/cloud-services/data-stores/best-practices.md"
+      }
+    },
+    {
+      "retiredAt": "2026-12-02",
+      "reason": "Agents already find this through the rbx-configs-experimentation skill, which every agent loaded without the entry. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5; 8 runs per arm, 2 prompts x 2 reps per model), 8 of 8 runs used ConfigService without the entry and 8 of 8 with it, and each loaded the skill either way.",
+      "feature": {
+        "id": "configs-and-experiments",
+        "name": "Configs and experiments (live values, A/B tests)",
+        "status": "stable",
+        "area": "liveops",
+        "releasedAt": "2025-11-06",
+        "summary": "ConfigService reads game values and feature flags that the creator changes in Creator Hub or Studio, live, without publishing or restarting servers. Experiments A/B test a config's values; conditional configs vary them by player segment.",
+        "apis": [
+          "ConfigService:GetConfigAsync",
+          "ConfigService:GetConfigForPlayerAsync",
+          "ConfigSnapshot:GetValue",
+          "ConfigSnapshot.UpdateAvailable",
+          "ConfigSnapshot:Refresh",
+          "ConfigSnapshot:GetValueChangedSignal",
+          "ConfigService:SetTestingValue"
+        ],
+        "replaces": [
+          "Hard-coded tuning constants that need a publish",
+          "Flags polled from DataStores, MessagingService, or HttpService",
+          "Hand-rolled A/B buckets such as UserId % 2"
+        ],
+        "guidance": "Server scripts only. pcall GetConfigAsync and keep a code default for when GetValue returns nil. Use GetConfigForPlayerAsync(player) for experiments and targeted values, and call GetValue only when the player reaches the feature, because that enrolls them. Snapshots don't update: connect UpdateAvailable to Refresh. Ask the user to create keys in File > Open Configs; test with SetTestingValue.",
+        "docsUrl": "https://create.roblox.com/docs/production/configs.md"
+      }
+    },
+    {
+      "retiredAt": "2026-11-20",
+      "reason": "Agents already handle streaming without the feed. In the November 2026 key-feature eval (Opus, Sonnet, Sol, Terra; 48 runs per arm), 90% of runs passed without the entry and 98% with it. The one gap: on the load-time task, 5 of 16 runs without the entry didn't make client scripts wait for streamed parts.",
+      "feature": {
+        "id": "instance-streaming",
+        "name": "Instance streaming and streaming-safe code",
+        "status": "stable",
+        "area": "streaming",
+        "releasedAt": "2026-09-29",
+        "summary": "With Workspace.StreamingEnabled, clients load only the world near each player, so games join faster and run on low-memory phones. Client scripts must expect any Workspace instance to be missing at any time.",
+        "apis": [
+          "Workspace.StreamingEnabled",
+          "Instance:WaitForChild",
+          "Model.ModelStreamingMode",
+          "Player:RequestStreamAroundAsync",
+          "Workspace.PredictiveStreamingMode",
+          "Player:AddReplicationFocus",
+          "Player.FrustumStreaming",
+          "Model:AddPersistentPlayer"
+        ],
+        "replaces": [
+          "Indexing workspace.A.B directly in LocalScripts",
+          "Turning StreamingEnabled off to fix missing parts",
+          "Raising StreamingTargetRadius to keep far areas loaded",
+          "Client-side GetChildren scans and raycasts over the whole map"
+        ],
+        "guidance": "With execute_luau in Edit, set workspace.StreamingEnabled = true and PredictiveStreamingMode = Enabled. In LocalScripts, get Workspace instances with WaitForChild or nil-checked FindFirstChild. Set ModelStreamingMode = Atomic on models a client needs whole; use Persistent rarely. On the server, call RequestStreamAroundAsync before moving a player; set FrustumStreaming for scopes or fast vehicles.",
+        "docsUrl": "https://create.roblox.com/docs/workspace/streaming/techniques.md"
+      }
+    }
+  ]
+}

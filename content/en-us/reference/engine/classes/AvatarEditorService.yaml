@@ -90,13 +90,7 @@ description: |
     "CreatorName": "string",
     "CreatorHasVerifiedBadge": false,
 
-    "SupportsHeadShapes": false,
-
-    "TimedOptions": [
-      { "Duration": 259200, "Price": 30 },
-      { "Duration": 604800, "Price": 40 },
-      { "Duration": 1209600, "Price": 50 }
-    ]
+    "SupportsHeadShapes": false
   }
   ```
 
@@ -364,17 +358,9 @@ description: |
     </thead>
     <tbody>
     <tr>
-      <td><code>TimedOptions</code></td>
+      <td><code>TimedOptions</code> <i>(deprecated)</i></td>
       <td>array</td>
-      <td>Optional. An array of available timed options with durations and prices. Only present for assets that support timed ownership. Do not hardcode duration values; always retrieve them from the API as available options may change. Each entry contains:</td>
-    </tr>
-    <tr>
-      <td colspan="2"></td>
-      <td><code>Duration</code>: The duration in seconds (e.g. 259200 for 3 days, 604800 for 7 days).</td>
-    </tr>
-    <tr>
-      <td colspan="2"></td>
-      <td><code>Price</code>: The price in Robux for this duration.</td>
+      <td>No longer returned. Timed options are deprecated; scripts that read this field should treat it as absent.</td>
     </tr>
     </tbody>
   </table>
@@ -707,8 +693,8 @@ methods:
       than 100 IDs, this method raises an error.
 
       Returns an array of items (see Item Details Response above in summary).
-      Each item includes the `TimedOptions` field when the asset supports timed
-      ownership.
+      Timed options are deprecated, so items no longer include the
+      `TimedOptions` field.
     code_samples: []
     parameters:
       - name: itemIds
@@ -914,7 +900,6 @@ methods:
             "Created": "string",
             "Name": "string",
             "CreatedTime": DateTime,
-            "ExpirationTime": DateTime,
           }
       ]
       ```
@@ -954,14 +939,13 @@ methods:
           <td>When the item was acquired, as a <code>Datatype.DateTime</code> value.</td>
         </tr>
         <tr>
-          <td><code>ExpirationTime</code></td>
+          <td><code>ExpirationTime</code> <i>(deprecated)</i></td>
           <td>DateTime</td>
-          <td>Optional. The absolute time when the item's timed ownership expires. Only present for items acquired via a timed option. Absent for permanently owned items.</td>
+          <td>No longer returned. Timed options are deprecated, and items acquired via a timed option are removed from the inventory when they expire.</td>
         </tr>
         </tbody>
       </table>
-    code_samples:
-      - AvatarEditorService-GetInventoryAsync-TimedOptions
+    code_samples: []
     parameters:
       - name: assetTypes
         type: Array
@@ -1058,14 +1042,13 @@ methods:
           <td>If this asset was created in an experience via the In-Experience Creation (IEC) pipeline, this is the universe ID of the creating experience. <code>nil</code> for standard catalog items. Use this to display attribution (e.g., "Created in [experience]") in your avatar editor UI.</td>
         </tr>
         <tr>
-          <td><code>ExpirationTime</code></td>
+          <td><code>ExpirationTime</code> <i>(deprecated)</i></td>
           <td>DateTime</td>
-          <td>Optional. The absolute time when the item's timed ownership expires. Only present when the item is owned by the current user via a timed option. Absent for permanently owned items.</td>
+          <td>No longer returned. Timed options are deprecated, and items acquired via a timed option are removed from the inventory when they expire.</td>
         </tr>
         </tbody>
       </table>
-    code_samples:
-      - AvatarEditorService-GetItemDetailsAsync-TimedOptions
+    code_samples: []
     parameters:
       - name: itemId
         type: int64
@@ -1544,7 +1527,7 @@ methods:
         summary: |
           Reserved for future options. Must be empty or omitted.
       - name: outfitType
-        type: Variant
+        type: Enum.OutfitType?
         default:
         summary: |
           Optional `Enum.OutfitType`. Only `Avatar` and `Makeup` values are
@@ -1746,13 +1729,12 @@ methods:
       of the given search.
 
       Each item in the returned pages uses the Item Details Response format (see
-      above in summary), including the `TimedOptions` field for assets that
-      support timed ownership.
+      above in summary). Timed options are deprecated, so items no longer
+      include the `TimedOptions` field.
 
-      Use `Enum.SalesTypeFilter.TimedOptions` in `Datatype.CatalogSearchParams`
-      to filter results to only items with timed options available.
-    code_samples:
-      - AvatarEditorService-SearchCatalogAsync-TimedOptions
+      If `Datatype.CatalogSearchParams.SalesTypeFilter` is set to the deprecated
+      `Enum.SalesTypeFilter.TimedOptions`, no results are returned.
+    code_samples: []
     parameters:
       - name: searchParameters
         type: CatalogSearchParams

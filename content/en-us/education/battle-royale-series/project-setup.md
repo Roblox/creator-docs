@@ -1,7 +1,7 @@
 ---
 title: Battle Royale
 description: Create a Battle Royale game in Roblox Studio. Learn coding in Roblox and how to make a game.
-next: /education/battle-royale-series/coding-the-game-loop
+next: /tutorials/curriculums/gameplay-scripting/add-rounds
 prev: /education/battle-royale-series/landing
 ---
 

@@ -107,7 +107,7 @@ methods:
     code_samples: []
     parameters:
       - name: config
-        type: Dictionary
+        type: CreateReviewableContentParams
         default:
         summary: |
           A table of parameters describing the content to review, including an

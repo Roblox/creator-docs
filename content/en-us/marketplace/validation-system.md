@@ -1598,12 +1598,12 @@ The validation service will run in the background and report back results in the
   </thead>
 <tbody>
   <tr>
-    <td>`The outer cage has too many irrelevant modified vertices. {outer_cage_face_irrelevant_percent}% of the modified outer cage vertices do not cover the accessory.`</td>
-    <td>This error triggers when fewer than `40%` of cage face modifications are relevant to the accessory, meaning that over `60%` of edits are irrelevant.<br /><br />To fix it, reset cage vertices that are far from your layered accessory back to default and only modify vertices directly covering the accessory area.</td>
+    <td>`{outer_cage_face_irrelevant_percent}% of the modified outer cage vertices do not cover the accessory. Make sure you are moving the outer cage only where needed. To fix this, move the outer cage vertices that are far from the accessory back to exactly the same positions as the inner cage. You usually don't need to change the accessory itself. The Visualization Plugin outlines the cage faces that don't cover the accessory in red.`</td>
+    <td>This error triggers when fewer than `10%` of the modified outer cage faces cover the accessory, meaning that more than `90%` of the edits are irrelevant.<br /><br />To fix it, move outer cage vertices that are far from your layered accessory back to the same positions as the inner cage, and only modify vertices directly covering the accessory area.</td>
     <td>This check measures what percentage of [outer cage](../avatar/layered-accessories/specifications.md#outer-cage) vertex modifications actually correspond to the layered accessory shape versus unnecessary edits elsewhere on the cage. Irrelevant cage edits waste deformation budget and can cause unexpected clothing behavior in areas far from the accessory.</td>
   </tr>
   <tr>
-    <td>`Asset quality warning: Cage relevancy score is {score}. {irrelevant_percent}% of the modified outer cage vertices do not cover the accessory.`</td>
+    <td>`{irrelevant_percent}% of the modified outer cage vertices do not cover the accessory. Please adjust the cage to better fit the accessory shape.`</td>
     <td>This warning triggers when the cage relevancy score is below `100`, meaning some cage edits are not directly serving the layered accessory's shape.<br /><br />To address it, consider reducing cage modifications in areas far from your accessory geometry.</td>
     <td>This check evaluates how well the [outer cage](../avatar/layered-accessories/specifications.md#outer-cage) modifications target the actual layered accessory region and produces a relevancy score. Focused cage edits produce better layered accessory behavior because only the relevant area deforms for the accessory.</td>
   </tr>
@@ -1936,8 +1936,8 @@ The validation service will run in the background and report back results in the
   </thead>
 <tbody>
   <tr>
-    <td>`Asset quality: {partName} has {intersecting_tri_face_percent}% intersecting triangle faces (score: {score}).`</td>
-    <td>This warning triggers when any `Class.MeshPart` contains intersecting triangles that lower its score below `100`.<br /><br />To address it, identify overlapping faces in your 3D modeling software and resolve them by repositioning vertices, removing duplicate geometry, or restructuring the mesh topology to eliminate penetrations.</td>
+    <td>`{partName} has {intersecting_tri_face_percent}% self-intersecting faces, which exceeds the allowed {threshold}%. The Visualization Plugin outlines these faces in red. Move their vertices so the surface no longer passes through itself. In a cage, this is usually a spot where the cage folds over itself.`</td>
+    <td>This check triggers when more than `20%` of the faces in a mesh or cage pass through other faces of the same mesh. It blocks upload for character bodies and dynamic heads, and it's a warning for accessories. In a render mesh, only faces in the same connected piece count, so separate pieces that pass through each other, such as layered muscles or fur, don't trigger it. In a cage, every crossing counts.<br /><br />To address it, identify overlapping faces in your 3D modeling software and resolve them by repositioning vertices, removing duplicate geometry, or restructuring the mesh topology to eliminate penetrations.</td>
     <td>This check measures the percentage of triangle faces that intersect (overlap/penetrate) other triangles within the same mesh part. Self-intersecting triangles cause z-fighting artifacts, incorrect normals, and problems with physics collision and cage-based deformation.</td>
   </tr>
 </tbody>

@@ -20,7 +20,7 @@ Using Roblox Studio, you'll learn to create **special effects**, whether it's a 
 </Grid>
 
 <Grid item XSmall={4} XLarge={4}>
-<a href="../../education/build-it-play-it-mansion-of-wonder/landing-page.md">
+<a href="../../tutorials/curriculums/artist/index.md">
 <Button variant="text">View series</Button>
 </a>
 </Grid>
@@ -38,7 +38,7 @@ Using Roblox Studio, learn how <b>animation</b> and create your own simulator ga
 </Grid>
 
 <Grid item XSmall={4} XLarge={4}>
-<a href="../../education/build-it-play-it-island-of-move/landing.md">
+<a href="../../tutorials/curriculums/animator/index.md">
 <Button variant="button">View series</Button>
 </a>
 <a href="../../education/lesson-plans/animate-in-roblox-lesson.md">
@@ -59,7 +59,7 @@ Learn <b>3D modeling</b> while building a spaceship to race in a multiplayer gam
 </Grid>
 
 <Grid item XSmall={4} XLarge={4}>
-<a href="../../education/build-it-play-it-galactic-speedway/main-page.md">
+<a href="../../tutorials/curriculums/building/index.md">
 <Button variant="button">View series</Button>
 </a> <a href="../../education/lesson-plans/galactic-speedway-lesson.md">
 <Button variant="text">Lesson plan</Button>
@@ -99,7 +99,7 @@ Build an entire city and then with your friends, destroy it as rampaging monster
 </Grid>
 
 <Grid item XSmall={4} XLarge={4}>
-<a href="../../education/build-it-play-it-story-games/landing.md">
+<a href="../../tutorials/curriculums/coding/index.md">
 <Button variant="button">View series</Button>
 </a> <a href="../../education/lesson-plans/story-games-lesson.md">
 <Button variant="text">Lesson plan</Button>

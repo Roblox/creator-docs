@@ -87,6 +87,8 @@ navigation:
                 path: /projects/rojo/partially-managed
               - title: Fully managed
                 path: /projects/rojo/fully-managed
+              - title: Syncback
+                path: /projects/rojo/syncback
           - title: Third-party tools
             path: /projects/external-tools
   - title: 3D workspace
@@ -254,6 +256,8 @@ navigation:
             path: /luau/native-code-gen
           - title: Script capabilities
             path: /scripting/capabilities
+          - title: Ephemeral APIs
+            path: /scripting/ephemeral-apis
       - title: Security
         section:
           - title: General principles
@@ -466,6 +470,8 @@ navigation:
             path: /ui/3D-drag-detectors
           - title: 2D particle emitters
             path: /ui/2D-particle-emitters
+          - title: Animated images
+            path: /ui/animated-images
       - title: Position and size
         path: /ui/position-and-size
       - title: Layout structures
@@ -530,6 +536,8 @@ navigation:
                 path: /animation/expressions
           - title: Inverse kinematics
             path: /animation/inverse-kinematics
+          - title: Procedural animation
+            path: /animation/procedural-animation
       - title: Use animations
         path: /animation/using
   - title: Chat

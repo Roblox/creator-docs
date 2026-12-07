@@ -633,7 +633,7 @@ methods:
     code_samples: []
     parameters:
       - name: target
-        type: Instance
+        type: Instance?
         default: nil
         summary: |
           Optional. The window to send input to instead of the main viewport,

@@ -1,7 +1,7 @@
 ---
 title: Take the challenge
-prev: /education/build-it-play-it-galactic-speedway/test-the-speeder
-next: /education/build-it-play-it-galactic-speedway/customize-and-share
+prev: /tutorials/curriculums/building/test-and-save
+next: /tutorials/curriculums/building/next-steps#share-with-others
 description: Take the second challenge of Roblox Build It Play It Galactic Speedway and earn the Scrap Metal Hard Hat avatar item and Galactic Mechanic badge.
 ---
 

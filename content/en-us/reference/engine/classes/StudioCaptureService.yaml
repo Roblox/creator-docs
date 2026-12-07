@@ -83,7 +83,7 @@ methods:
     code_samples: []
     parameters:
       - name: screenshotOptions
-        type: Dictionary
+        type: StudioScreenshotOptions
         default:
         summary: |
           A dictionary of options controlling the capture, such as `Position`,

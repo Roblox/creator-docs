@@ -1,6 +1,6 @@
 ---
 title: Add new models
-prev: /education/build-it-play-it-galactic-speedway/go-beyond-the-challenge
+prev: /tutorials/curriculums/core
 description: Learn how to import more parts into Roblox Studio to customize the spaceship you built in the Build It Play It Galactic Speedway challenge.
 ---
 

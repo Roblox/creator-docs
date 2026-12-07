@@ -4,7 +4,7 @@
 
 name: AudioTextToSpeech
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Plays text as speech audio.
 description: |
@@ -349,7 +349,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -372,7 +372,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -401,7 +401,7 @@ methods:
         summary: |
           The number of samples to return for the specified range.
     returns:
-      - type: Array
+      - type: List<number>
         summary: |
           A table of `samples` numbers ranging between -1 and 1 representing the
           sampled waveform,

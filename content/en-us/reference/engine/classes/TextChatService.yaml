@@ -15,6 +15,12 @@ description: |
   To learn more, see
   [text chat overview](../../../chat/in-experience-text-chat.md).
 
+  `TextChatService` filters chat messages automatically. To learn which text
+  surfaces count as chat and must use `TextChatService`, see
+  [chat system guidelines](../../../chat/guidelines.md). For player-written text
+  that isn't chat, such as sign text or pet names, see
+  [text filtering](../../../ui/text-filtering.md).
+
   For further customization, `TextChatService` has the following singleton
   children:
 

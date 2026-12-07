@@ -30,7 +30,7 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-3
 </tbody>
 </table>
 
-### Overview
+## Overview
 
 <table>
   <thead>
@@ -59,29 +59,29 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-3
   </tbody>
 </table>
 
-### Lesson plan
+## Lesson plan
 
-#### Introduction
+### Introduction
 
 1. Explain that students will be adding the core gameplay mechanics of the adventure game today: using a tool to collect items, selling items, and upgrading their spaces to collect more items.
 2. Point out that this session will be heavy on guided tutorials. The next session will be more free-form, so students can work on their own or catch up.
 
-#### Guided tutorial - Script game mechanics
+### Guided tutorial - Script game mechanics
 
 1. Make sure all students have access to the <a href="../../../assets/education/adventure-game-series/starterTool.rbxm" target="_blank" rel="noopener">starter tool</a>.
 2. Lead students through the following tutorials:
-   - <a href="../../../education/adventure-game-series/collect-items.md" target="_blank" rel="noopener">Collecting Items</a>
+   - <a href="../../../tutorials/use-case-tutorials/data-storage/save-player-data.md" target="_blank" rel="noopener">Collecting Items</a>
    - <a href="../../../education/adventure-game-series/selling-items.md" target="_blank" rel="noopener">Selling Items</a>
    - <a href="../../../education/adventure-game-series/buying-upgrades.md" target="_blank" rel="noopener">Buying Upgrades</a>
 
-#### Wrap-up
+### Wrap-up
 
 1. Recap what students have created.
 2. Optional - Ask students what feature they're excited to work on or add tomorrow as they finish their games.
 
-### Appendix
+## Appendix
 
-#### Troubleshooting and classroom tips
+### Troubleshooting and classroom tips
 
 **General troubleshooting**
 
@@ -98,7 +98,7 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-3
 - To keep students on track, set a strict time limit for playtesting, like one minute.
 - Encourage students to remember a specific goal whenever playtesting, such as check if a tool harvests an item as intended. This helps them stay focused.
 
-#### Customize the lesson
+### Customize the lesson
 
 **Expand the lesson**
 

@@ -116,10 +116,12 @@ methods:
 
       This method throws a runtime error if the specified position overlaps an
       interactive `Class.CoreGui` element such as a button or an active overlay
-      in the top bar, chat window, or escape menu. It also throws if the
-      specified button is already in the requested state, for example pressing a
-      button that is already pressed. Neither check applies when this
-      `Class.VirtualInput` targets a plugin window.
+      in the top bar, chat window, or escape menu. While the cursor is locked to
+      the center of the screen, pressing a button also throws if the center
+      overlaps such an element, since the press lands there. It also throws if
+      the specified button is already in the requested state, for example
+      pressing a button that is already pressed. None of these checks apply when
+      this `Class.VirtualInput` targets a plugin window.
     code_samples: []
     parameters:
       - name: position
@@ -194,7 +196,9 @@ methods:
 
       This method throws a runtime error when the specified position overlaps an
       interactive Roblox UI element (such as a button or active overlay in the
-      top bar, chat window, or escape menu). This check doesn't apply when this
+      top bar, chat window, or escape menu). While the cursor is locked to the
+      center of the screen, it also throws if the center overlaps such an
+      element, since the event lands there. Neither check applies when this
       `Class.VirtualInput` targets a plugin window.
 
       To inject relative mouse movement while the cursor is locked, use
@@ -230,9 +234,11 @@ methods:
 
       This method throws a runtime error if the specified position overlaps an
       interactive Roblox UI element (such as a button or active overlay in the
-      top bar, chat window, or escape menu). This check doesn't apply when this
-      `Class.VirtualInput` targets a plugin window. If all values in
-      `pointerAction` are zero, the call returns without injecting any event.
+      top bar, chat window, or escape menu). If all values in `pointerAction`
+      are zero, the call returns without injecting any event. Otherwise, while
+      the cursor is locked to the center of the screen, it also throws if the
+      center overlaps such an element, since the event lands there. Neither
+      check applies when this `Class.VirtualInput` targets a plugin window.
     code_samples: []
     parameters:
       - name: position
@@ -241,7 +247,7 @@ methods:
         summary: |
           The screen-space position in pixels at which to inject the event.
       - name: pointerAction
-        type: Dictionary
+        type: VirtualInputPointerAction
         default:
         summary: |
           A dictionary describing the pointer action to inject. Accepted keys

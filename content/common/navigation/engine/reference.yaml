@@ -130,6 +130,11 @@ navigation:
                 type: engineapi
                 source: /reference/engine/classes/AnimationNodeDefinition.yaml
                 ignoreTranslation: true
+              - title: AnimationPlayer
+                path: /reference/engine/classes/AnimationPlayer
+                type: engineapi
+                source: /reference/engine/classes/AnimationPlayer.yaml
+                ignoreTranslation: true
               - title: AnimationRigData
                 path: /reference/engine/classes/AnimationRigData
                 type: engineapi

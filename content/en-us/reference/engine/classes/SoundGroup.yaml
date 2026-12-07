@@ -4,7 +4,7 @@
 
 name: SoundGroup
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   A `Class.SoundGroup` is used to manage the volume and sound effects on
   multiple `Class.Sound|Sounds` at once. `Class.Sound|Sounds` in the SoundGroup

@@ -291,6 +291,112 @@ Animations that affect gameplay, such as character movement or attack animations
 
 Animation state is part of the predicted simulation. When a [rollback](#rollback-and-resimulation) occurs during an animation, the client rewinds the animation to the authoritative state and replays it along with the rest of the simulation, so client and server animations stay in sync. Because the client may replace animation tracks during a rollback, don't cache `Class.AnimationTrack` references across frames. Instead, look up the live track each frame with `Class.Animator:GetTrackByAnimationId()`. For a full example, see [writing animation code](./techniques.md#writing-animation-code).
 
+### VR AvatarGestures
+
+`Class.VRService.AvatarGestures` isn't supported under server authority. Gestures work by giving the VR player's client network ownership of the parts that track their head and hands, so the client's controller and headset movement replicates to the server and other players. Server authority doesn't allow client [network ownership](#network-ownership-and-prediction), so the movement of those parts doesn't replicate, and other players won't see the VR avatar's head and hand movement.
+
+In server-authoritative places, set `Class.VRService.AvatarGestures|AvatarGestures` to `false` in Studio or from a server `Class.Script`. VR avatars then use their regular character animations.
+
+If your experience needs tracked VR head and hand movement, you can send it to the server yourself with a [remote event](#remote-events):
+
+1. On the VR player's client, read the head and hand positions with `Class.VRService:GetUserCFrame()`.
+1. Send the head's rotation relative to the character's `HumanoidRootPart`, and each hand's `Datatype.CFrame` relative to the head, to the server through an `Class.UnreliableRemoteEvent` at a limited rate such as 20–30 times per second. Values relative to the character and the head stay meaningful on the server, which doesn't know where the client's camera is.
+1. On the server, validate each update before using it: rate-limit it, reject NaN or out-of-range values, and limit how far the hands can reach from the head. Unreliable events can arrive out of order, so an occasional update may be older than the previous one. Then use it to pose the character, for example by moving the targets of `Class.IKControl|IKControls`, so the pose replicates to everyone else.
+
+The following sample covers these steps except posing the character, which depends on your experience's avatars. Place the first script in a `Class.LocalScript` inside `Class.StarterPlayerScripts`:
+
+```lua title="VRPoseSender"
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local VRService = game:GetService("VRService")
+
+local SEND_INTERVAL = 1 / 20
+
+local player = Players.LocalPlayer
+local poseEvent = ReplicatedStorage:WaitForChild("VRPoseEvent")
+
+local elapsed = 0
+RunService.Heartbeat:Connect(function(deltaTime)
+	elapsed += deltaTime
+	if elapsed < SEND_INTERVAL or not VRService.VREnabled then
+		return
+	end
+	elapsed %= SEND_INTERVAL
+
+	local camera = workspace.CurrentCamera
+	local rootPart = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if not camera or not rootPart then
+		return
+	end
+
+	-- GetUserCFrame() is relative to the camera, which VR turning rotates independently of the character
+	local head = VRService:GetUserCFrame(Enum.UserCFrame.Head)
+	local headWorldRotation = (camera.CFrame * head).Rotation
+	poseEvent:FireServer(
+		rootPart.CFrame.Rotation:ToObjectSpace(headWorldRotation),
+		head:ToObjectSpace(VRService:GetUserCFrame(Enum.UserCFrame.LeftHand)),
+		head:ToObjectSpace(VRService:GetUserCFrame(Enum.UserCFrame.RightHand))
+	)
+end)
+```
+
+Place the second script in a `Class.Script` inside `Class.ServerScriptService`:
+
+```lua title="VRPoseReceiver"
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- Well under the send interval, so network jitter doesn't drop normal updates
+local MIN_UPDATE_INTERVAL = 1 / 60
+-- In studs at real-world scale, like the GetUserCFrame() values; a generous arm's length
+local MAX_HAND_DISTANCE_FROM_HEAD = 5
+
+local poseEvent = Instance.new("UnreliableRemoteEvent")
+poseEvent.Name = "VRPoseEvent"
+poseEvent.Parent = ReplicatedStorage
+
+local lastUpdateTimes = {}
+
+local function isFiniteCFrame(value)
+	if typeof(value) ~= "CFrame" then
+		return false
+	end
+	for _, component in { value:GetComponents() } do
+		if component ~= component or math.abs(component) == math.huge then
+			return false
+		end
+	end
+	return true
+end
+
+poseEvent.OnServerEvent:Connect(function(player, headRotation, leftHand, rightHand)
+	local now = os.clock()
+	if now - (lastUpdateTimes[player] or 0) < MIN_UPDATE_INTERVAL then
+		return
+	end
+	lastUpdateTimes[player] = now
+
+	if not (isFiniteCFrame(headRotation) and isFiniteCFrame(leftHand) and isFiniteCFrame(rightHand)) then
+		return
+	end
+	if
+		leftHand.Position.Magnitude > MAX_HAND_DISTANCE_FROM_HEAD
+		or rightHand.Position.Magnitude > MAX_HAND_DISTANCE_FROM_HEAD
+	then
+		return
+	end
+	headRotation = headRotation.Rotation
+
+	-- Pose player.Character here. headRotation is the headset's orientation relative to the
+	-- HumanoidRootPart; leftHand and rightHand are relative to the headset, at real-world scale.
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	lastUpdateTimes[player] = nil
+end)
+```
+
 ### Sounds and effects
 
 Client-side effects like sounds and particles must be written knowing that the client simulation is merely a prediction of the authoritative server state. `Class.RunService:BindToSimulation()|BindToSimulation()` limits what properties and methods can be called from within bound functions to help guide you in writing only to the synchronized simulation state. Displaying the results of this simulation, triggering effects and sounds, etc. should be done in a separate function connected to `Class.RunService.RenderStepped|RenderStepped` that reads the results of the simulation and triggers the desired effects.

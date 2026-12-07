@@ -4,7 +4,7 @@
 
 name: AudioFlanger
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Imparts a whooshing or sweeping sound on audio streams.
 description: |
@@ -137,7 +137,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -158,7 +158,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []

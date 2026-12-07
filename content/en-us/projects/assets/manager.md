@@ -274,6 +274,12 @@ Quick actions are accessible by right‑clicking an asset name/tile and selectin
 </TabItem>
 </Tabs>
 
+## Search assets
+
+The search bar at the top of the Asset Manager searches across all asset types at once, including models, meshes, images, audio, and more. You don't need to pick an asset type before you search. Results include assets shared with your [groups](../../projects/groups.md).
+
+To narrow your results, apply the same [filters](#asset-type-filters) you use while browsing. For example, you can limit results to a single **Asset Type**, a specific **Creator**, or assets with the **Creator Store** source. Active filters appear as chips above the results, and you can remove each chip individually.
+
 ## Search query language
 
 Use the search query language to refine how you find assets in your Asset Manager inventory. You can combine keywords, operators, and tags to filter, prioritize, or exclude results.

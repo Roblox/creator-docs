@@ -50,7 +50,7 @@ methods:
         summary: |
           The `Class.Player` that the avatar is being set up for.
       - name: autoSetupParams
-        type: Dictionary
+        type: AutoSetupParams
         default:
         summary: |
           A table containing the arguments. Type:
@@ -941,17 +941,17 @@ methods:
     parameters:
       - name: player
         type: Player?
-        default:
+        default: nil
         summary: |
           The `Class.Player` validation is completed for.
       - name: accessory
         type: Instance
-        default:
+        default: nil
         summary: |
           The instance validation is run on.
       - name: accessoryType
         type: AccessoryType
-        default:
+        default: Unknown
         summary: |
           The `Enum.AccessoryType` the instance is expected to be.
     returns:
@@ -990,17 +990,17 @@ methods:
     parameters:
       - name: player
         type: Player?
-        default:
+        default: nil
         summary: |
           The `Class.Player` validation is completed for.
       - name: instance
         type: Instance
-        default:
+        default: nil
         summary: |
           The instance validation is run on.
       - name: bodyPart
         type: BodyPart
-        default:
+        default: Head
         summary: |
           `Enum.BodyPart` the instance is expected to be.
     returns:
@@ -1034,12 +1034,12 @@ methods:
     parameters:
       - name: player
         type: Player?
-        default:
+        default: nil
         summary: |
           The `Class.Player` validation is completed for.
       - name: humanoidDescription
         type: HumanoidDescription
-        default:
+        default: nil
         summary: |
           `Class.HumanoidDescription` representing the body that validation is
           run on.

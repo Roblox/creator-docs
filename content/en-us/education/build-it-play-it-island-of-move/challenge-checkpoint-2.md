@@ -1,8 +1,8 @@
 ---
 title: Challenge checkpoint
 description: Complete the second Island of Move challenge to earn free Roblox avatar items.
-next: /education/build-it-play-it-island-of-move/exporting-animations
-prev: /education/build-it-play-it-island-of-move/adding-the-second-pose
+next: /tutorials/curriculums/animator/play-your-animation
+prev: /tutorials/curriculums/animator/work-with-the-animation-editor
 ---
 
 You got your animation ready! Celebrate your new skills by getting the **Hustle Hat** and the **Strike a Pose** badge.

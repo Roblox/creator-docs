@@ -156,7 +156,7 @@ description: Learn to code a story game as part of the Hour of Code™ initiativ
 
 **Expand the lesson**
 
-- Have students include at least one technique from <a href="../../education/build-it-play-it-story-games/finish-and-add.md" target="_blank" rel="noopener">Tips and Tricks</a>.
+- Have students include at least one technique from <a href="../../tutorials/curriculums/coding/customize-strings.md" target="_blank" rel="noopener">Tips and Tricks</a>.
 - Allow students to trade places to play each other games when finished.
 
 ### Miscellaneous resources

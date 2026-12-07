@@ -4,7 +4,7 @@
 
 name: AudioChannelMixer
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Combines multiple audio streams into a single, multichannel audio stream.
 description: |
@@ -114,7 +114,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -135,7 +135,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []

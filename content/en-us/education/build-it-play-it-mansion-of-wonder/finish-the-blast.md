@@ -1,7 +1,7 @@
 ---
 title: Finish the blast
-prev: /education/build-it-play-it-mansion-of-wonder/using-textures
-next: /education/build-it-play-it-mansion-of-wonder/making-an-explosion
+prev: /tutorials/curriculums/artist/work-with-particle-emitters
+next: /tutorials/curriculums/artist/work-with-particle-emitters
 description: Learn how to change the size and movement style of particles from particle emitters in Roblox Studio as part of the Build It Play It Mansion of Wonders.
 ---
 
@@ -29,7 +29,7 @@ A particle can either be a **trail** or a **single blast** by toggling the **Loc
 
 ### Make trailing blasts
 
-1. [Skip](../../education/build-it-play-it-mansion-of-wonder/making-an-explosion.md) to the next section. To have a trailing blast, don't do anything.
+1. [Skip](../../tutorials/curriculums/artist/work-with-particle-emitters.md) to the next section. To have a trailing blast, don't do anything.
 
 ### Make single blasts
 

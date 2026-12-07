@@ -299,11 +299,12 @@ properties:
   - name: Stats.PhysicsStepTime
     summary: |
       A measurement of how long it takes for the physics engine to update its
-      current state.
+      current state, in seconds.
     description: |
       This property is a measurement of how long it takes for the physics engine
-      to update its current state. If this value is high, it means the game
-      instance is under stress from the physics simulations taking place.
+      to update its current state, in seconds. If this value is high, it means
+      the game instance is under stress from the physics simulations taking
+      place.
     code_samples: []
     type: float
     tags:
@@ -328,6 +329,8 @@ properties:
       A measurement of how long it takes for the physics engine to update its
       current state, in milliseconds. If this value is high, then it means the
       game instance is under stress from the physics simulations taking place.
+      `Class.Stats.PhysicsStepTime` reports the same duration in seconds.
+      Multiply by 1000 to convert that value to milliseconds.
     code_samples: []
     type: float
     tags:
@@ -335,7 +338,9 @@ properties:
       - NotReplicated
       - Deprecated
     deprecation_message: |
-      Use `Class.Stats.PhysicsStepTime` instead.
+      Use `Class.Stats.PhysicsStepTime` instead. That property reports the same
+      duration in seconds rather than milliseconds. Multiply by 1000 to convert
+      to milliseconds.
     security:
       read: None
       write: None

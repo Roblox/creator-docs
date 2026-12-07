@@ -1,8 +1,8 @@
 ---
 title: Challenge checkpoint
 description: Complete the third Island of Move challenge to earn free Roblox avatar items.
-next: /education/build-it-play-it-island-of-move/go-beyond-the-challenge
-prev: /education/build-it-play-it-island-of-move/invite-friends-to-play
+next: /tutorials/use-case-tutorials/animation/create-an-animation
+prev: /tutorials/curriculums/animator/next-steps#share-with-others
 ---
 
 You got your animation ready! Celebrate your new skills by getting the **Speedy Shades** and **Get Moving** badge.

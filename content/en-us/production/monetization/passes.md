@@ -219,7 +219,7 @@ Players.PlayerAdded:Connect(onPlayerAdded)
 
 Starting December 2, 2026, free trials are available to players for any pass that has them enabled. New passes have free trials disabled by default.
 
-You can also configure free trials with the [Open Cloud game passes API](../../cloud/api/game-passes.md).
+You can also configure free trials with the [Open Cloud game passes API](/cloud/reference/features/game-passes).
 
 ### Enable free trials
 

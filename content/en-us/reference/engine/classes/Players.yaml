@@ -450,7 +450,7 @@ methods:
       - Players-Ban
     parameters:
       - name: config
-        type: Dictionary
+        type: BanConfigType
         default:
         summary: |
           - `UserIds` (required; array) — Array of `Class.Player.UserId|UserIds`
@@ -1608,7 +1608,7 @@ methods:
       - Players-Unban
     parameters:
       - name: config
-        type: Dictionary
+        type: UnbanConfigType
         default:
         summary: |
           <table><thead>

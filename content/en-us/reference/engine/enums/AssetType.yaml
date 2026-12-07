@@ -405,3 +405,10 @@ items:
     value: 93
     tags: []
     deprecation_message: ''
+  - name: AnimatedImage
+    summary: |
+      The asset is an animated image, a sequence of image frames grouped into
+      clips that an `Class.AnimationPlayer` can play.
+    value: 95
+    tags: []
+    deprecation_message: ''

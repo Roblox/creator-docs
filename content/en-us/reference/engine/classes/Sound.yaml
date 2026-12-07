@@ -4,7 +4,7 @@
 
 name: Sound
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   An object that emits sound. This object can be placed within a
   `Class.BasePart` or `Class.Attachment` to emit a sound from a particular

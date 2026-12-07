@@ -19,7 +19,7 @@ By default, `Class.GuiObject` containers **clip** their content (descendant `Cla
 </Grid>
 </Grid>
 
-Importantly, `Class.StarterGui.ClipsDescendantsSupportsRotation` must be `true` for clipping to work on **rotated** descendants (non‑zero `Class.GuiObject.Rotation|Rotation`) within the container. However, clipping **by** a rotated container (clipping container itself is rotated) or by rounded corners (`Class.UICorner`) is not supported. If you need clipping on rotated or rounded containers, consider `Class.CanvasGroup`.
+Clipping supports **rotated** descendants (non‑zero `Class.GuiObject.Rotation|Rotation`) and `Class.Path2D` descendants within the container. `Class.StarterGui.ClipsDescendantsSupportsRotation` enabled this for rotated descendants and defaults to `true`; the property is scheduled for removal in November 2026. However, clipping **by** a rotated container (clipping container itself is rotated) or by rounded corners (`Class.UICorner`) is not supported. If you need clipping on rotated or rounded containers, consider `Class.CanvasGroup`.
 
 <Grid container spacing={5}>
 <Grid item>

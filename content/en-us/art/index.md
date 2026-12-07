@@ -245,7 +245,7 @@ The following is a list of common 3D art resources ordered by subject, as well a
 <a href="./overview-studio.md"><Typography variant='body1' style={{marginBottom: 12}}>Get started in Studio</Typography></a>
 <a href="./overview-dcc.md"><Typography variant='body1' style={{marginBottom: 12}}>Get started with third-party software</Typography></a>
 <a href="../avatar/index.md"><Typography variant='body1' style={{marginBottom: 12}}>Get started with avatar items</Typography></a>
-<a href="../tutorials/first-experience/index.md"><Typography variant='body1' style={{marginBottom: 12}}>Create your first game</Typography></a>
+<a href="../tutorials/curriculums/core/index.md"><Typography variant='body1' style={{marginBottom: 12}}>Create your first game</Typography></a>
 <a href="../production/creator-store.md"><Typography variant='body1' style={{marginBottom: 12}}>Creator Store overview</Typography></a>
 <a href="../marketplace/index.md"><Typography variant='body1' style={{marginBottom: 12}}>Marketplace overview</Typography></a>
 </Grid>

@@ -4,7 +4,7 @@ description: The process for creating a basic script that makes a platform disap
 next: /tutorials/use-case-tutorials/scripting/basic-scripting/deadly-lava
 ---
 
-In [Introduction to Roblox Studio](../../../first-experience/index.md), you learned how to create and manipulate parts in Roblox Studio. In this tutorial, you'll learn how to apply a **script** to parts to make a platform appear and disappear. You can use this in a platforming game to span a gap, challenging users to time their jumps carefully to get to the other side.
+In [Introduction to Roblox Studio](../../../curriculums/core/index.md), you learned how to create and manipulate parts in Roblox Studio. In this tutorial, you'll learn how to apply a **script** to parts to make a platform appear and disappear. You can use this in a platforming game to span a gap, challenging users to time their jumps carefully to get to the other side.
 
 <video controls loop muted>
     <source src="../../../../assets/tutorials/intro-to-scripting/finishedSinglePlatformShort.mp4" />
@@ -12,7 +12,7 @@ In [Introduction to Roblox Studio](../../../first-experience/index.md), you lear
 
 ## Set the scene
 
-First off, you need a **Part** to act as the platform. Making and moving parts should be familiar to you from [Introduction to Roblox Studio](../../../first-experience/index.md). You don't need a complicated world aside from the platform — you just need a gap that your users can't easily jump across.
+First off, you need a **Part** to act as the platform. Making and moving parts should be familiar to you from [Introduction to Roblox Studio](../../../curriculums/core/index.md). You don't need a complicated world aside from the platform — you just need a gap that your users can't easily jump across.
 
 1. Insert a **Part** and rename it to `DisappearingPlatform`.
 2. Resize it to large enough for a user to jump on.

@@ -1,8 +1,8 @@
 ---
 title: Take the challenge!
 description: Complete the first Create and Destroy challenge to get a free Roblox avatar item.
-next: /education/build-it-play-it-create-and-destroy/build-one-half
-prev: /education/build-it-play-it-create-and-destroy/snap-to-grid
+next: /tutorials/curriculums/environmental-art/greybox-your-environment
+prev: /tutorials/curriculums/environmental-art/greybox-your-environment
 ---
 
 <img src="../../assets/education/build-it-play-it-create-and-destroy/avatarItemHeroBanners_head.jpg" width="100%" />

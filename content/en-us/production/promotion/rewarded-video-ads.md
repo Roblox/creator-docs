@@ -258,7 +258,7 @@ To create a rewarded video ad placement:
 3. Click **Create placement**.
 4. Enter a name for the placement and click **Create**.
 
-The new placement populates on the Placement table with a unique **Placement ID**. You can use this Placement ID in the `Class.AdService.ShowRewardedVideoAsync|ShowRewardedVideoAsync` method to differentiate between and track metrics for the individual video ads inside your game.
+The new placement populates on the Placement table with a unique **Placement ID**. You can use this Placement ID in the `Class.AdService.ShowRewardedVideoAdAsync|ShowRewardedVideoAdAsync` method to differentiate between and track metrics for the individual video ads inside your game.
 
 ## Ad opportunities
 

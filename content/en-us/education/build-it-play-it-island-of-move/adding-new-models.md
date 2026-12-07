@@ -1,7 +1,7 @@
 ---
 title: Add new models
 description: Part of the Roblox Build It, Play It Challenge - Island of Move. Decorate the template.
-prev: /education/build-it-play-it-island-of-move/go-beyond-the-challenge
+prev: /tutorials/use-case-tutorials/animation/create-an-animation
 ---
 
 Create new buildings or expand the current ruins with this kit of extra parts. Once you finish designing a more visually impressive world, get a new avatar item.

@@ -150,6 +150,45 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: WrapLayer.NonUniformScaleContent
+    summary: |
+      A fitting map that, per vertex, allows the layer's fit to move and scale
+      along the avatar root's X, Y, and Z axes independently, without rotating.
+    description: |
+      A fitting map that, per vertex, allows the layer's fit to move and scale
+      along the avatar root's X, Y, and Z axes independently (non-uniform
+      scale), without rotating.
+
+      The map is a single-channel 8-bit image read in UV space; only the red
+      channel is used. For each garment vertex, the red value at that vertex's
+      UV coordinate, divided by 255, controls how much the vertex may deviate
+      from the layer's default fit toward this transform: `0` keeps the vertex
+      on its default fit, `255` allows full translation and per-axis scaling
+      along the avatar root's axes, and intermediate values blend between the
+      two. Where a vertex has nonzero values in more than one fitting map on the
+      same `Class.WrapLayer`
+      (`Class.WrapLayer.RotateUniformScaleContent|RotateUniformScaleContent`,
+      `Class.WrapLayer.UniformScaleContent|UniformScaleContent`,
+      `NonUniformScaleContent`), only the map with the largest value at that
+      vertex applies, at its own value.
+
+      Defaults to an empty `Datatype.Content`, which applies no
+      non-uniform-scale constraint to the layer.
+    code_samples:
+      - WrapLayer-FittingMaps
+    type: Content
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: FittingMaps
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: WrapLayer.Order
     summary: |
       Controls the composition order for layered clothing.
@@ -312,6 +351,43 @@ properties:
       can_save: false
     capabilities:
       - AvatarAppearance
+  - name: WrapLayer.RotateUniformScaleContent
+    summary: |
+      A fitting map that, per vertex, allows the layer's fit to move, rotate,
+      and uniformly scale.
+    description: |
+      A fitting map that, per vertex, allows the layer's fit to move, rotate,
+      and uniformly scale.
+
+      The map is a single-channel 8-bit image read in UV space; only the red
+      channel is used. For each garment vertex, the red value at that vertex's
+      UV coordinate, divided by 255, controls how much the vertex may deviate
+      from the layer's default fit toward this transform: `0` keeps the vertex
+      on its default fit, `255` allows full translation, rotation, and uniform
+      scaling, and intermediate values blend between the two. Where a vertex has
+      nonzero values in more than one fitting map on the same `Class.WrapLayer`
+      (`RotateUniformScaleContent`,
+      `Class.WrapLayer.UniformScaleContent|UniformScaleContent`,
+      `Class.WrapLayer.NonUniformScaleContent|NonUniformScaleContent`), only the
+      map with the largest value at that vertex applies, at its own value.
+
+      Defaults to an empty `Datatype.Content`, which applies no
+      rotate-and-uniform-scale constraint to the layer.
+    code_samples:
+      - WrapLayer-FittingMaps
+    type: Content
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: FittingMaps
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: WrapLayer.ShrinkFactor
     summary: |
       Allows slight shrinking/expanding of the resulting render mesh, without
@@ -339,6 +415,77 @@ properties:
       write: PluginSecurity
     thread_safety: ReadSafe
     category: Tuning
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: WrapLayer.TargetShaping
+    summary: |
+      Controls how strongly this layer's inner cage is held to the underlying
+      body or clothing it wraps, versus being allowed to reshape to fit this
+      layer.
+    description: |
+      Controls how strongly this layer's inner cage is held to the underlying
+      body or clothing it wraps, versus being allowed to reshape to fit this
+      layer.
+
+      Valid range is `0` to `1`. A value of `0` (default) holds the inner cage
+      to the underlying target most strongly. A value of `1` removes that
+      penalty entirely, allowing the inner cage to reshape freely to fit the
+      layer. Intermediate values blend between the two. This property only
+      affects layers that have at least one fitting map set
+      (`Class.WrapLayer.RotateUniformScaleContent|RotateUniformScaleContent`,
+      `Class.WrapLayer.UniformScaleContent|UniformScaleContent`,
+      `Class.WrapLayer.NonUniformScaleContent|NonUniformScaleContent`); it has
+      no effect on a layer with no fitting maps set.
+    code_samples:
+      - WrapLayer-FittingMaps
+    type: float
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: FittingMaps
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: WrapLayer.UniformScaleContent
+    summary: |
+      A fitting map that, per vertex, allows the layer's fit to move and
+      uniformly scale, without rotating.
+    description: |
+      A fitting map that, per vertex, allows the layer's fit to move and
+      uniformly scale, without rotating.
+
+      The map is a single-channel 8-bit image read in UV space; only the red
+      channel is used. For each garment vertex, the red value at that vertex's
+      UV coordinate, divided by 255, controls how much the vertex may deviate
+      from the layer's default fit toward this transform: `0` keeps the vertex
+      on its default fit, `255` allows full translation and uniform scaling, and
+      intermediate values blend between the two. Where a vertex has nonzero
+      values in more than one fitting map on the same `Class.WrapLayer`
+      (`Class.WrapLayer.RotateUniformScaleContent|RotateUniformScaleContent`,
+      `UniformScaleContent`,
+      `Class.WrapLayer.NonUniformScaleContent|NonUniformScaleContent`), only the
+      map with the largest value at that vertex applies, at its own value.
+
+      Defaults to an empty `Datatype.Content`, which applies no uniform-scale
+      constraint to the layer.
+    code_samples:
+      - WrapLayer-FittingMaps
+    type: Content
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: FittingMaps
     serialization:
       can_load: true
       can_save: true

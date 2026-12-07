@@ -3,7 +3,7 @@ title: Experience events and updates
 description: Explore how to create and promote time-based events for your experience, as well as announce experience updates to opted-in users.
 ---
 
-As part of your [promotional](../../production/promotion/index.md) initiatives, the integrated **events** system lets you create time‑based events for your experience. Players can discover your events on the experience's detail page and through an [event details page](#event-details-page), and they can opt into [notifications](#streampush-notifications) that they'll receive when your event begins.
+As part of your [promotional](../../scale.md) initiatives, the integrated **events** system lets you create time‑based events for your experience. Players can discover your events on the experience's detail page and through an [event details page](#event-details-page), and they can opt into [notifications](#streampush-notifications) that they'll receive when your event begins.
 
 <img src="../../assets/promotion/experience-events/Dedicated-Event-Page-Live.jpg" alt="Example event page on the Roblox website" />
 
@@ -22,12 +22,11 @@ To create an event, you must have the <Translation keyName='Group.UniverseEvents
 
    <Alert severity="success">
    Using a unique event thumbnail that is different from your experience thumbnails will help to increase player engagement with the event.
-	 </Alert>
+    </Alert>
 
 1. Select an event **category** that most accurately describes your event. The category may be shown alongside your event thumbnail in certain places on Roblox.
 
 1. Enter the event title, subtitle, and description. The description is optional but it can help provide additional information about the details of your event. If you supply a description, it should follow general [best practices](../../production/publishing/publish-games-and-places.md#publish-games) and accurately portray the event, including:
-
    - A summary of the event and how it relates to the overall experience. If you're using the event to promote a major experience update, summarize the key updates.
 
    - Incentives for players to join such as exclusive event‑specific merch or [badges](../../production/publishing/badges.md) that may be earned during the event.
@@ -166,11 +165,11 @@ The integrated announcements system lets you notify [opted‑in](https://en.help
 Updates have a limit of 60 characters and you can only announce an update once every three days. When drafting your update, consider the following best practices:
 
 - Focus on announcing new, exciting, and accessible information, such
-	as new areas, skills, and achievements.
+  as new areas, skills, and achievements.
 - Be descriptive in your updates. Updates like "bug fixes" are vague
-	and don't inform the reader of what was actually fixed.
+  and don't inform the reader of what was actually fixed.
 - Avoid overwhelming players with too many updates in a short time
-	period.
+  period.
 
 To announce an update:
 
@@ -182,30 +181,30 @@ To announce an update:
 6. In the input field, describe what has been updated in your experience, then click the **Preview** button to see how the update will display for desktop, tablet, and phone users.
 7. When ready, click the **Send** button. The update is sent to everyone who enabled notifications for your experience and it immediately displays in the **History** section of your **Updates** page with the sent date, the update message, and statistics related to the update's performance.
 
-	 <img src="../../assets/promotion/misc/Updates-Listing.png" width="780" />
+    <img src="../../assets/promotion/misc/Updates-Listing.png" width="780" />
 
-	 <table size="small">
-	 <thead>
-	 <tr>
-	 <th>Statistic</th>
-	 <th>Description</th>
-	 </tr>
-	 </thead>
-	 <tbody>
-	 <tr>
-	 <td>**Views**</td>
-	 <td>Number of people who have viewed the update.</td>
-	 </tr>
-	 <tr>
-	 <td>**Visit rate**</td>
-	 <td>Percentage of people who have visited the experience from the notification.</td>
-	 </tr>
-	 <tr>
-	 <td>**Unfollow rate**</td>
-	 <td>Percentage of people who have unfollowed the experience from the notification.</td>
-	 </tr>
-	 </tbody>
-	 </table>
+    <table size="small">
+    <thead>
+    <tr>
+    <th>Statistic</th>
+    <th>Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>**Views**</td>
+    <td>Number of people who have viewed the update.</td>
+    </tr>
+    <tr>
+    <td>**Visit rate**</td>
+    <td>Percentage of people who have visited the experience from the notification.</td>
+    </tr>
+    <tr>
+    <td>**Unfollow rate**</td>
+    <td>Percentage of people who have unfollowed the experience from the notification.</td>
+    </tr>
+    </tbody>
+    </table>
 
 [creatordashboard]: https://create.roblox.com/dashboard/creations
 
@@ -235,7 +234,6 @@ To be considered for the program, submitted events must meet the following crite
    <img src="../../assets/promotion/experience-events/submit-for-featuring.png" width="700" alt="Submit for Featuring toggle." />
 
 1. Roblox's marketing teams review eligible submissions.
-
    - The best events run for 7-30 days and highlight something new or time-limited for players.
    - High-quality visuals and clear metadata improve the odds of selection.
    - Avoid making changes to your event after submitting it. Changes might affect eligibility or delay the review.

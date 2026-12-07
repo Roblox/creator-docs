@@ -36,7 +36,6 @@ To create a game:
 
 1. Open Studio.
 1. In the **Open a Template** section, select a template with the objects you want to start working with for your game, such as:
-
    - **Baseplate** — Starts with a `Class.SpawnLocation` and a baseplate.
    - **Platformer** — Starts with customizable platforms, coin pickups, and double-jump, dashing, rolling, and long jump character mechanics!
    - **Racing** — Starts with a working racecar and customizable track objects.
@@ -60,7 +59,6 @@ To publish a game for the first time:
    <img src="../../assets/publishing/Games-Details.png" width="60%" />
 
 1. In the window:
-
    1. Upload an [icon](./experience-icons.md) and [thumbnail](./thumbnails.md) to display on your game's main details page.
    1. In the **Name** field, input the name of your game.
    1. In the **Promotional Text** field, set optional text to display brief secondary information. This is a [beta feature](https://devforum.roblox.com/t/beta-promotional-text/4973915). During the beta, promotional text placements in the product may change.
@@ -229,7 +227,6 @@ To invite early testers to preview your game:
 
 1. If you have not already completed an [age check](https://about.roblox.com/age-estimation) or [age verification](./account-verification.md), Roblox prompts you to complete an age check.
 1. <Chip label="OPTIONAL" size="small" variant="outlined" /> You can manage your early testers by clicking the **Manage Collaborators** button at the top-right corner of Studio. A list of your current early testers displays with the date that you invited them to preview your game. From here, you can:
-
    - Add additional early testers by using the search bar.
    - Remove early testers by clicking the X button in their row.
 
@@ -239,13 +236,12 @@ By default, the games that you publish are only accessible to you as the creator
 
 1. In the top-left corner of your computer, navigate to **File** > **Publish**. The **Publish** window displays.
 1. To invite early testers before you release your game, click the **Invite** button, otherwise click the **Continue** button. The window updates with the first question of the [Content Ratings Questionnaire](../promotion/content-ratings.md) to see if your game contains [age-restricted content](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy).
-
    1. If your game does not contain age-restricted content, answer **No**, then click the **Publish** button. Your game receives a **Content May Vary** content maturity rating, and it releases only to age-checked Roblox users ages 16+. You can later fill out the entirety of the questionnaire on the Creator Hub if you want to expand reach into Roblox Kids, Select, or specific regions requiring more precise content ratings.
    1. If your game contains age-restricted content, answer **Yes**, then complete the entirety of the questionnaire. When you're done, click the **Publish** button. Your game receives appropriate content ratings, and it releases only to [age-checked](https://about.roblox.com/age-estimation) Roblox users ages 16+ or [age-verified](../../production/publishing/account-verification.md) Roblox users ages 18+, depending on the content within your game.
 
    <img src="../../assets/publishing/Publish-Rating.png" width="60%" />
 
-1. <Chip label="OPTIONAL" size="small" variant="outlined" /> Grow your audience by either [promoting your game with ads](../promotion/advertise-on-roblox.md) or completing [age verification](./account-verification.md) to start the process of reaching users under the age of 16 years old.
+1. <Chip label="OPTIONAL" size="small" variant="outlined" /> Grow your audience by either [promoting your game with ads](../promotion/advertise.md) or completing [age verification](./account-verification.md) to start the process of reaching users under the age of 16 years old.
 
    <img src="../../assets/publishing/Publish-Grow.png" width="60%" />
 
@@ -282,7 +278,6 @@ You can set a game's target audience on the Creator Hub:
 
 1. Click **Save Changes**.
 1. <Chip label="OPTIONAL" size="small" variant="outlined" /> For **Public** games, you can choose to omit your game from the **Recommended For You** category on Roblox for more limited reach and exposure.
-
    1. In the [Creator Dashboard](https://create.roblox.com/dashboard/creations), select your game.
    1. Navigate to **Audience** > **Advanced Settings**.
    1. In the **Recommendations** section, toggle **Exclude from recommendations**.

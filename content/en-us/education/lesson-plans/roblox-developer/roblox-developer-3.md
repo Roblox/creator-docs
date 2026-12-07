@@ -43,7 +43,7 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-2
 </tbody>
 </table>
 
-### Overview
+## Overview
 
 <table>
   <thead>
@@ -82,34 +82,34 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-2
   </tbody>
 </table>
 
-### Lesson plan
+## Lesson plan
 
-#### Introduction
+### Introduction
 
 1. Explain that students will be using skills learned in previous sessions to build a game over the next three sessions. They will:
    - Plan out their unique world using a game design document.
    - Create a world in Roblox referencing their plans in the game design document.
    - Create and code items for players to gather in-game.
 
-#### Guided work - Plan a game
+### Guided work - Plan a game
 
 1. Note that students don't need access to computers at the start of this section.
-2. Lead students through the lesson: <a href="../../../education/adventure-game-series/create-the-map.md" target="_blank" rel="noopener">Create the Map</a>, stopping before the section: Creating the Environment.
+2. Lead students through the lesson: <a href="../../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md" target="_blank" rel="noopener">Create the Map</a>, stopping before the section: Creating the Environment.
 3. As students draw their starting area, keep in mind the following.
    - Areas drawn should be achievable in scale of what a student can do in a week - such as a house with a front lawn or a simple forest vs a detailed city block. This helps focus students and they can always add more when finished.
    - Drawings don't have to be complex - simple symbols like circles and squares are enough.
 
-#### Guided work - Create the world
+### Guided work - Create the world
 
 1. Students should be at their computers for this section.
-2. Lead students through the lesson: <a href="../../../education/adventure-game-series/create-the-map.md" target="_blank" rel="noopener">Create the Map</a>, starting at Creating the Environment
+2. Lead students through the lesson: <a href="../../../tutorials/curriculums/core/building/create-an-environment-with-terrain.md" target="_blank" rel="noopener">Create the Map</a>, starting at Creating the Environment
    - Briefly show students each terrain tool at once and give at most six minutes to create their starting areas. They can always add more later.
 
-#### Guided tutorial - Set up the game
+### Guided tutorial - Set up the game
 
-1. Lead students through the following tutorials: <a href="../../../education/adventure-game-series/code-the-leaderboard.md" target="_blank" rel="noopener">Coding the Leaderboard</a>.
+1. Lead students through the following tutorials: <a href="../../../tutorials/curriculums/gameplay-scripting/add-rounds.md#track-points" target="_blank" rel="noopener">Coding the Leaderboard</a>.
 
-#### Wrap-up
+### Wrap-up
 
 1. Recap what students have created and vocabulary: game mechanic and pre-production.
 2. Optional: Have students to reflect on the mid-point of their sessions by asking one or more of the following questions:
@@ -117,21 +117,21 @@ prev: /education/lesson-plans/roblox-developer/roblox-developer-2
    - One skill you're looking to improve over the next two sessions (e.g. better at troubleshooting, making more interesting worlds, etc).
    - What was the most exciting thing you accomplished today. How did you do that and why was it exciting?
 
-### Appendix
+## Appendix
 
-#### Troubleshooting tips
+### Troubleshooting tips
 
 - The name of the `leaderstats` variable must be `"leaderstats"`. Without this, the script won't know to create a new leaderboard.
 - <a href="../../../assets/education/lesson-plans/adventureGameReferenceHandout.pdf" target="_blank" rel="noopener">Handout: Adventure Game Reference</a> helps students keep track of variable names. This is especially useful if they replaced default variable names, like `"Gold"` with something of their own, like `"Rubies"`.
 - Remind students to build everything using parts, not by using the Toolbox. Using the Toolbox may introduce unexpected issues into their games.
 
-#### Classroom management
+### Classroom management
 
 - As students work on their project, help them keep in mind a reasonable scale of what they can accomplish by the end of the sessions.
 - If students have ambitious goals (<em>I want to build three different worlds in my game)</em>, remind them to focus on their goals for today's current session. Have them write down their additional ideas on the game design document.
 - Set strict expectations as to how much time students can spend working on their starting area. They can always continue in later sessions.
 
-#### Customize the lesson
+### Customize the lesson
 
 - Students can spend more time building out their starting area using the terrain tools or adding decorative parts.
 - If students are unclear what to add, ask questions about what objects they'd expect to find in that themed world (E.g. <em>If you were on a moonbase, what would you see? How can you build that using parts?</em>)

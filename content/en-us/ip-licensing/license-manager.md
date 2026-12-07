@@ -72,7 +72,6 @@ To add a license to your listing:
    - For **Marketplace**, set **Resale preference** to **Yes** to allow creators to enable resale.
 3. Under **License details**, enter a title and a description. If you make your license public, the title and description will become public-facing and be visible to creators.
 4. Under **Duration**:
-
    1. Set a **Duration type**, either **Time-limited** or **Perpetual**:
       - **Time-limited** licenses grant the use of your IP within defined date boundaries and will auto-terminate an active agreement on the end date. Marketplace items are automatically taken off sale.
       - **Perpetual** licenses grant the use of your IP from the date an agreement is active until termination of that agreement is actively sought.
@@ -87,7 +86,6 @@ To add a license to your listing:
    2. Set a **Duration range** (Time-limited only), a defined date boundary you expect your IP usage to be active for. The creator will specify a start and end date within this boundary. Start and end times for time-limited licenses are based on midnight UTC.
 
 5. Under **Monetization**:
-
    1. Set a **revenue share rate** between 0% and 95%. This is the revenue percentage you want to receive from creations using your IP, and is shown to creators when they request to use your IP through a license listing.
    2. Select one of the following for the **default revenue share timing**:
       - **Monetize on activation**, which means the revenue share is applied beginning at the moment the agreement between the rights holder and the creator of the licensed creation becomes active.
@@ -109,7 +107,6 @@ To add a license to your listing:
    2. Under **Content standards**, set the rules that creators must follow when using your IP.
    3. <Chip label="OPTIONAL" size="small" variant="outlined" /> Under **Brand guidelines**, upload a file to provide creators with creative direction.
 8. Under **Privacy**, select one of the following:
-
    - **Public** to make the license listing public and visible to all creators. This option also allows all eligible creators to request to use the license.
    - **Private** to make the license only available to creators that you reach out to directly and that have games that match your IP.
 
@@ -205,9 +202,7 @@ If you believe a game is using a significant amount of content related to your I
 </Alert>
 
 <Alert severity="warning">
-  After you send a **standard** license offer, the creator gets access to the license agreement details. The activation date for the license agreement is **14 days from when the creator has received the offer**.
-
-If the creator doesn't dispute the offer by the activation date, **the agreement automatically becomes active**.
+  After you send a **standard** license offer, the creator gets access to the license agreement details. The creator can accept the offer to activate the agreement immediately. If the creator doesn't accept or dispute the offer, **the agreement automatically becomes active 14 days after the creator receives it**.
 </Alert>
 
 <Alert severity="info">

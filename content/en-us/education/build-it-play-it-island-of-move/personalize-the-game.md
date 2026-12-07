@@ -1,7 +1,7 @@
 ---
 title: Personalize the game
 description: Part of the Roblox Build It, Play It Challenge - Island of Move. Customize the template script.
-prev: /education/build-it-play-it-island-of-move/go-beyond-the-challenge
+prev: /tutorials/use-case-tutorials/animation/create-an-animation
 ---
 
 Make the Move It Simulator into your own unique vision by changing the rewards a player earns, the name of the game, and settings like player speed. Making these changes can change the mood of your game. In a few minutes, go from just a template to a unique game based off your vision.

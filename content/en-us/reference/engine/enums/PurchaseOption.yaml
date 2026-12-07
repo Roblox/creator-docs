@@ -11,24 +11,23 @@ description: |
   building the `PurchaseOptions` array for
   `Class.MarketplaceService:PromptBulkPurchase()`.
 
-  Use `TimedOption` for timed option durations and `Permanent` for standard
-  full-price purchase. Only one entry is allowed in `PurchaseOptions`; providing
-  more than one throws an error.
-
-  Do not hardcode duration values when using `TimedOption`. Always retrieve
-  available durations from the backend APIs and pass them through, as they may
-  change at any time.
+  Use `Permanent` for standard full-price purchase. `TimedOption` is deprecated.
+  Only one entry is allowed in `PurchaseOptions`; providing more than one throws
+  an error.
 code_samples: []
 tags: []
 deprecation_message: ''
 items:
   - name: TimedOption
     summary: |
-      A timed ownership option. The `Value` field specifies the duration in
+      A timed ownership option. The `Value` field specified the duration in
       seconds.
     value: 1
     tags: []
-    deprecation_message: ''
+    deprecation_message: |
+      Timed options are deprecated.
+      `Class.MarketplaceService:PromptBulkPurchase()` throws an error when a
+      line item uses this option.
   - name: Permanent
     summary: |
       A permanent ownership purchase option.

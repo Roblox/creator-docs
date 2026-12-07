@@ -80,7 +80,7 @@ methods:
       - GenerateItemListAsync-example
     parameters:
       - name: generateRecommendationItemListRequest
-        type: Dictionary
+        type: GenerateRecommendationItemListRequest
         default:
         summary: |
           A dictionary containing the following fields:
@@ -195,7 +195,7 @@ methods:
           `Class.RecommendationService.GenerateItemListAsync|GenerateItemListAsync`
           response. Each item has a `TracingId`.
       - name: actionEventDetails
-        type: Dictionary
+        type: RecommendationActionEventDetails
         default: nil
         summary: |
           A dictionary containing the following fields:
@@ -261,7 +261,7 @@ methods:
           `Class.RecommendationService.GenerateItemListAsync|GenerateItemListAsync`
           response. Each item has a `TracingId`.
       - name: impressionEventDetails
-        type: Dictionary
+        type: RecommendationImpressionEventDetails
         default: nil
         summary: |
           A dictionary containing the following fields:
@@ -421,7 +421,7 @@ methods:
         summary: |
           The player who created the item.
       - name: registerRecommendationItemsRequest
-        type: Dictionary
+        type: RegisterRecommendationItemRequest
         default:
         summary: |
           A dictionary containing the following fields:
@@ -510,7 +510,7 @@ methods:
       - UpdateItemAsync-example
     parameters:
       - name: updateRecommendationItemRequest
-        type: Dictionary
+        type: UpdateRecommendationItemRequest
         default:
         summary: |
           A dictionary containing the following fields:

@@ -53,6 +53,8 @@ navigation:
         path: /cloud/guides/alerts/
       - title: Supported metrics and dimensions
         path: /cloud/guides/alerts/metrics
+  - title: Play session query
+    path: /cloud/guides/play-sessions
   - title: Error reporting
     path: /cloud/guides/error-reporting/
   - title: User inventories

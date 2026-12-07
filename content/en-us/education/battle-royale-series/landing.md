@@ -4,13 +4,13 @@ description: How to make a game in Roblox Studio. Learn to design and code a bat
 next: /education/battle-royale-series/project-setup
 ---
 
-### Series description
+## Series description
 
 Create a round-based multiplayer game where users compete to be the last player left! A great next lesson after the adventure game, this series expands on core concepts in game design and computer science. Once finished, the game can be easily customized with unique gameplay elements and monetized.
 
 <video controls src="../../assets/education/battle-royale-series/battleRoyal_webFinal.mp4" width="100%"></video>
 
-### Objectives and prerequisites
+## Objectives and prerequisites
 
 <table>
 <tbody>
@@ -40,7 +40,7 @@ Create a round-based multiplayer game where users compete to be the last player 
 </tbody>
 </table>
 
-### Series contents
+## Series contents
 
 <table>
 <thead>
@@ -55,11 +55,11 @@ Create a round-based multiplayer game where users compete to be the last player 
     <td>Plan out a vision for the game and build out a map to test gameplay and movement with.</td>
    </tr>
    <tr>
-    <td><a href="../../education/battle-royale-series/coding-the-game-loop.md">Coding the Game Loop</a></td>
+    <td><a href="../../tutorials/curriculums/gameplay-scripting/add-rounds.md">Coding the Game Loop</a></td>
     <td>Use module scripts to code a game loop that will run in the background of the game.</td>
    </tr>
    <tr>
-   <td><a href="../../education/battle-royale-series/managing-players.md">Managing Players</a></td>
+   <td><a href="../../tutorials/curriculums/gameplay-scripting/spawn-respawn.md">Managing Players</a></td>
     <td>Continue to use module scripts to manage an array of players and perform functions such as teleporting them to a match.</td>
    </tr>
    <tr>
@@ -67,15 +67,15 @@ Create a round-based multiplayer game where users compete to be the last player 
     <td>Use events to track different states of the game and signal whenever a state changes, such as the end of a timer.</td>
    </tr>
    <tr>
-   <td><a href="../../education/battle-royale-series/creating-a-gui.md">Creating a GUI</a></td>
+   <td><a href="../../tutorials/curriculums/user-interface-design/implement-designs-in-studio.md">Creating a GUI</a></td>
     <td>Display the current game state and other information to players using a graphical user interface.</td>
    </tr>
     <tr>
-   <td><a href="../../education/battle-royale-series/ending-matches.md">Ending Matches</a></td>
+   <td><a href="../../tutorials/curriculums/gameplay-scripting/add-rounds.md#reset-teams">Ending Matches</a></td>
     <td>Track the current player count in matches and use that information to send events that trigger the game's end.</td>
      </tr>
      <tr>
-    <td><a href="../../education/battle-royale-series/cleanup-and-reset.md">Clean Up and Reset</a></td>
+    <td><a href="../../tutorials/curriculums/gameplay-scripting/add-rounds.md">Clean Up and Reset</a></td>
     <td>Learn how code is cleaned up to ensure that each player experiences a continuous gameplay loop after a match.</td>
     </tr>
      <tr>
@@ -85,7 +85,7 @@ Create a round-based multiplayer game where users compete to be the last player 
 </tbody>
 </table>
 
-### Example project
+## Example project
 
 <table>
 <tbody>

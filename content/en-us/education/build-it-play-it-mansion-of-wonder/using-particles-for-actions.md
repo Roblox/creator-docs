@@ -1,6 +1,6 @@
 ---
 title: Use particles for actions
-prev: /education/build-it-play-it-mansion-of-wonder/connect-the-beam
+prev: /tutorials/use-case-tutorials/vfx/laser-traps-with-beams
 next: /education/build-it-play-it-mansion-of-wonder/adding-scripts
 description: Learn how to use particle effects to give players feedback to their actions, and learn several techniques to further customize your particles in Roblox Studio. Part of the Build It Play It Mansion of Wonder series.
 ---

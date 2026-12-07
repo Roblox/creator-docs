@@ -59,6 +59,8 @@ navigation:
             path: /avatar/layered-accessories/project-files
           - title: Caging best practices
             path: /avatar/layered-accessories/caging-best-practices
+          - title: Fitting maps
+            path: /avatar/layered-accessories/fitting-maps
           - title: Export settings
             path: /avatar/layered-accessories/export
           - title: Import into Studio

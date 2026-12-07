@@ -603,7 +603,7 @@ methods:
       - DataModel-BindToClose1
     parameters:
       - name: function
-        type: Function
+        type: (Enum.CloseReason) -> ()
         default:
         summary: |
           A function called before the experience server shuts down. If the

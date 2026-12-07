@@ -11,6 +11,11 @@ description: |
 
   In all combine operations, **source** refers to the new pixels being drawn and
   **destination** refers to the existing pixels in the image being drawn onto.
+
+  The following graphic shows the resulting image of each combine operation on a
+  sample pair of source and destination images.
+
+  <img src="../../../assets/engine-api/enums/ImageCombineType/Combine-Types-All.png" width="808" alt="A checkerboard destination image and a rainbow gradient source image, followed by the result of drawing the source onto the destination with each ImageCombineType." />
 code_samples: []
 tags: []
 deprecation_message: ''
@@ -48,9 +53,9 @@ items:
   - name: AlphaBlend
     summary: |
       Blends pixels from the source with pixels from the destination based on
-      the alpha of the source pixels. Unlike **BlendSourceOver**, the
-      destination color in **AlphaBlend** affects the resulting color of the
-      image, regardless of the destination color's alpha.
+      the alpha of the source pixels. Unlike `BlendSourceOver`, the destination
+      color in `AlphaBlend` affects the resulting color of the image, regardless
+      of the destination color's alpha.
     value: 5
     tags: []
     deprecation_message: ''
@@ -68,5 +73,66 @@ items:
       values are scaled by the source alpha, while source alpha is subtracted
       directly from destination alpha.
     value: 7
+    tags: []
+    deprecation_message: ''
+  - name: Darken
+    summary: |
+      Keeps the darker of the source and destination values for each channel,
+      including alpha. The source alpha controls how strongly the result
+      replaces the destination color.
+    value: 8
+    tags: []
+    deprecation_message: ''
+  - name: Lighten
+    summary: |
+      Keeps the lighter of the source and destination values for each channel,
+      including alpha. The source alpha controls how strongly the result
+      replaces the destination color.
+    value: 9
+    tags: []
+    deprecation_message: ''
+  - name: Screen
+    summary: |
+      Inverts the source and destination, multiplies them together, and inverts
+      the result. This applies for each channel, including alpha. The source
+      alpha controls how strongly the result replaces the destination color.
+    value: 10
+    tags: []
+    deprecation_message: ''
+  - name: Overlay
+    summary: |
+      Multiplies or screens each channel, including alpha, depending on the
+      destination. Where the destination is darker than 50% gray, it is darkened
+      as with `Multiply`. Where it is lighter, it is lightened as with `Screen`.
+      The source alpha controls how strongly the result replaces the destination
+      color.
+    value: 11
+    tags: []
+    deprecation_message: ''
+  - name: SoftLight
+    summary: |
+      Darkens or lightens each channel, including alpha, depending on the
+      source. Where the source is darker than 50% gray, the destination is
+      darkened. Where it is lighter, the destination is lightened. The source
+      alpha controls how strongly the result replaces the destination color.
+    value: 12
+    tags: []
+    deprecation_message: ''
+  - name: HardLight
+    summary: |
+      Multiplies or screens each channel, including alpha, depending on the
+      source. Where the source is darker than 50% gray, the destination is
+      darkened as with `Multiply`. Where it is lighter, the destination is
+      lightened as with `Screen`. The source alpha controls how strongly the
+      result replaces the destination color.
+    value: 13
+    tags: []
+    deprecation_message: ''
+  - name: Difference
+    summary: |
+      Subtracts the darker of the source and destination values from the lighter
+      one for each channel, including alpha. The source alpha controls how
+      strongly the result replaces the destination color.
+    value: 14
     tags: []
     deprecation_message: ''

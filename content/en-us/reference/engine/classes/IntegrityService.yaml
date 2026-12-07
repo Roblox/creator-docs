@@ -89,7 +89,7 @@ callbacks:
           The `Class.Player` being evaluated. Their trust level is already set
           in `Class.Player.DeviceTrustLevel` when this callback runs.
       - name: measures
-        type: Dictionary
+        type: PlayerDeviceTrustMeasures
         default:
         summary: |
           A table of key-value pairs explaining the trust level of the player's

@@ -4,7 +4,7 @@
 
 name: AudioDeviceInput
 type: class
-memory_category: Internal
+memory_category: Instances
 summary: |
   Produces audio streams from physical devices, such as microphones.
 description: |
@@ -211,7 +211,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -233,7 +233,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<string>
         summary: |
           An array of strings representing valid pin names.
     tags: []
@@ -254,7 +254,7 @@ methods:
     code_samples: []
     parameters: []
     returns:
-      - type: Array
+      - type: List<number>
         summary: |
           An array of user IDs that are either in the allow-list or the
           deny-list.
@@ -279,7 +279,7 @@ methods:
     code_samples: []
     parameters:
       - name: userIds
-        type: Array
+        type: List<number>
         default:
         summary: |
           An array of user IDs to apply to this `Class.AudioDeviceInput`.

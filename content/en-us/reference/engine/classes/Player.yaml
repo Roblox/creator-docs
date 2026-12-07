@@ -2413,7 +2413,7 @@ methods:
     code_samples: []
     parameters:
       - name: avatarRules
-        type: Variant
+        type: 'AvatarRules | { [string]: any }'
         default:
         summary: |
           An `Class.AvatarRules` instance or a table describing one.

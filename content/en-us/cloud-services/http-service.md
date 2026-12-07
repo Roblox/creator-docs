@@ -168,7 +168,7 @@ Ordered data stores:
 
 #### Inventories
 
-- [ListInventoryItems](/cloud/reference/InventoryItem#Cloud_ListInventoryItems)
+- [ListInventoryItems](/cloud/reference/features/inventories#Cloud_ListInventoryItems)
 
 #### Luau execution
 

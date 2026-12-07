@@ -2,7 +2,7 @@
 title: Sell items
 description: Part of the Adventure Game Series in Roblox. Code how to sell items in a Roblox game.
 next: /education/adventure-game-series/buying-upgrades
-prev: /education/adventure-game-series/collect-items
+prev: /tutorials/use-case-tutorials/data-storage/save-player-data
 ---
 
 <img src="../../assets/education/adventure-game-series/adventure-sellingItemsHero.jpg" width="100%" />

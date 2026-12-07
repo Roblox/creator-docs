@@ -1,7 +1,7 @@
 ---
 title: Finish the project
 description: Create a battle royale game in Roblox Studio. Wrap up the project with map improvements.
-prev: /education/battle-royale-series/ending-matches
+prev: /tutorials/curriculums/gameplay-scripting/add-rounds#reset-teams
 ---
 
 Congrats! You've just created a multiplayer battle royale! Over this series, you have:

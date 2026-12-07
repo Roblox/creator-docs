@@ -252,13 +252,13 @@ methods:
     code_samples: []
     parameters:
       - name: projectionSource
-        type: Object
+        type: EditableMesh | WrapTextureTransfer
         default:
         summary: |
           The `Class.EditableMesh` or prepared `Class.WrapTextureTransfer` that
           provides the geometry and UV mapping for projection.
       - name: projection
-        type: Dictionary
+        type: ProjectionParams
         default:
         summary: |
           Projection configuration dictionary including the following key-value
@@ -271,16 +271,18 @@ methods:
           - `Up` (`Datatype.Vector3`) as the up vector of the projector in local
             space with respect to the mesh.
       - name: brushConfig
-        type: Dictionary
+        type: BrushConfig
         default:
         summary: |
           Brush configuration dictionary including the following key-value
           pairs:
 
           - `AlphaBlendType` (`Enum.ImageAlphaType`) which determines how this
-            projection will blend alpha values.
+            projection will blend alpha values. Default is
+            `Enum.ImageAlphaType.Default`.
           - `ColorBlendType` (`Enum.ImageCombineType`) which determines how this
-            projection will blend color values.
+            projection will blend color values. Default is
+            `Enum.ImageCombineType.AlphaBlend`.
           - `Decal` (`EditableImage`) as the image used for projection.
           - `FadeAngle` (number) as the angle in degrees for the projection
             edges to start to fall off. The projection will be fully faded out
@@ -326,7 +328,7 @@ methods:
     code_samples: []
     parameters:
       - name: projectionSource
-        type: Object
+        type: EditableMesh | WrapTextureTransfer
         default:
         summary: |
           The `Class.EditableMesh` or prepared `Class.WrapTextureTransfer` that
@@ -337,7 +339,7 @@ methods:
         summary: |
           The `EditableImage` from which pixels are sampled.
       - name: projectionConfig
-        type: Dictionary
+        type: ProjectionParams
         default:
         summary: |
           Projection configuration dictionary containing the following key-value
@@ -352,7 +354,7 @@ methods:
           - `Up` (`Datatype.Vector3`) as the up vector of the projector in local
             space with respect to the mesh.
       - name: brushConfig
-        type: Dictionary
+        type: SampleImageProjectedBrushConfig
         default:
         summary: |
           Brush configuration dictionary containing the following key-value
