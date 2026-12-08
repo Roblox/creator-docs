@@ -12,7 +12,7 @@ Your game's **genre** and optional **subgenre** are displayed on the game's main
 You can update your game's genre and optional subgenre in the Creator Dashboard.
 
 <Alert severity = 'warning'>
-You can only change genres once every three months. When creating a new game, you should only select a genre once you're confident what genre your game is.
+You can only change genres once every 30 days. When creating a new game, you should only select a genre once you're confident what genre your game is.
 </Alert>
 
 To update your genre:
