@@ -195,7 +195,7 @@ Your content must always adhere to Roblox's [Community Standards](https://en.hel
 
 - **Be accurate** - Avoid using irrelevant keywords in your metadata and follow the [metadata best practices](./production/publishing/publish-games-and-places.md#publish-games).
 - **Build trust** - You should not rely on promotional monetary rewards to drive engagement. Instead, your metadata should reflect what your game is about.
-- **Use unique metadata** - Focus on using original imagery and naming that you or your teammates created to help your game stand out. Avoid publishing content with repetitive titles and images that have been previously published. When using [thumbnail personalization](./production/publishing/thumbnails.md#thumbnail-personalization-for-the-home-page), make sure all thumbnails accurately reflect your game.
+- **Use unique metadata** - Focus on using original imagery and naming that you or your teammates created to help your game stand out. Avoid publishing content with repetitive titles and images that have been previously published. When using [thumbnail personalization](./production/publishing/thumbnails.md#home-page-personalization), make sure all thumbnails accurately reflect your game.
 - **Add your own spin to existing trends in the title, images, description, and in-game content** - When you follow trends, unique updates add value and differentiate your game from other games following the same trend.
 - **Use a custom thumbnail** - A custom thumbnail is required for your game to receive impressions from homepage recommendations. If your game only has a default thumbnail, it is not eligible.
 
@@ -233,7 +233,7 @@ Home is a user's personalized view of Roblox. Outside of the Recommended for You
 
 - **Standout Games** has novel games that are hand curated by Roblox that often include unique and in-depth gameplay mechanics, distinctive visual styles, or are in an underrepresented genre on the platform. For more information, see [Standout Games](./creator-programs/standout-games.md).
 - **Live Events** has games that are part of a limited time event that you can complete quests for to unlock rewards.
-- **Sponsored** lets you invest directly in getting your games discovered by a specific audience segment. For more information, see [Ads Manager](./production/promotion/ads-manager.md#sponsored-experiences).
+- **Sponsored** lets you invest directly in getting your games discovered by a specific audience segment. For more information, see [Ads Manager](./production/promotion/ads-manager.md).
 
 ### Game details page
 

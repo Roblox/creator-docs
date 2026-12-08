@@ -14,7 +14,7 @@ Before you start, [generate an API key](../auth/api-keys.md) or [configure an OA
 
 All endpoints use your universe ID, which you can find on the [Creator Dashboard](https://create.roblox.com/dashboard/creations). Click the experience tile overflow menu and **Copy Universe ID**.
 
-For the full endpoint reference, request and response schemas, and error codes, see the [Cloud API reference](/cloud/reference).
+For the full endpoint reference, request and response schemas, and error codes, see the [Cloud API reference](/cloud/reference/features/experiments).
 
 ## Async operations
 
@@ -265,4 +265,4 @@ For full descriptions of how each metric is computed, see [Metrics](../../produc
 | **Variants per in-experience experiment** | 1 baseline + up to 2 treatment variants       |
 | **Concurrent matchmaking experiments**    | 1 running matchmaking experiment per universe |
 
-For full details on all the endpoints in this guide, see the [Cloud API reference](/cloud/reference).
+For full details on all the endpoints in this guide, see the [Cloud API reference](/cloud/reference/features/experiments).

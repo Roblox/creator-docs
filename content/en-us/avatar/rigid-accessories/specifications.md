@@ -27,7 +27,7 @@ When you're ready to export your rigid accessory, reference all [export setting 
 
 Roblox supports 3 types of character body scales: `Normal`, `Slender`, and `Classic`. When designing a rigid accessory, the size of the accessory cannot exceed the following sizes based on body scale and rigid accessory asset type. A rigid accessory's size is measured based attachment orientation.
 
-When modeling rigid accessories, it's important to use a [mannequin](../resources.md#mannequin-models) to help ensure your proportions fit. When using the [Importer](../../studio/importer.md#avatar-general) to import a mannequin:
+When modeling rigid accessories, it's important to use a [mannequin](../resources.md#mannequin-models) to help ensure your proportions fit. When using the [Importer](../../studio/importer.md#rig-general) to import a mannequin:
 
 - Use **Rig Scale** > **Rthro** to import your model as a `Normal` body scale.
 - Use **Rig Scale** > **Rthro Narrow** to import your model as a `Slender` body scale.

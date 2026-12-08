@@ -364,7 +364,7 @@ When `Class.SurfaceAppearance.AlphaMode` is set to `Enum.AlphaMode|TintMask` and
 
 ### Normal
 
-The **normal**, or **surface**, map adds texture depth to your surface and behaves similarly to a [height map](../../parts/terrain.md#heightmaps). As a result, the effect may fade or intensify depending on the viewing angle and lighting environment.
+The **normal**, or **surface**, map adds texture depth to your surface and behaves similarly to a [height map](../../parts/terrain.md#heightmaps-and-colormaps). As a result, the effect may fade or intensify depending on the viewing angle and lighting environment.
 
 In the following figure, you can switch between the mesh reference and the map reference for comparisons of normal map values:
 

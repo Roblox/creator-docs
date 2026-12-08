@@ -65,19 +65,19 @@ The following endpoints are supported. Due to current limitations on `Class.Http
 
 #### Assets
 
-- [GetAsset](/cloud/features/assets#/default/Assets_GetAsset)
-- [ListAssetVersions](/cloud/features/assets#/default/listAssetVersions)
-- [GetAssetVersion](/cloud/features/assets#/default/Assets_GetAssetVersion)
+- [GetAsset](/cloud/reference/features/assets#Assets_GetAsset)
+- [ListAssetVersions](/cloud/reference/features/assets#Assets_ListAssetVersions)
+- [GetAssetVersion](/cloud/reference/features/assets#Assets_GetAssetVersion)
 
 #### Bans and blocks
 
-- [ListUserRestrictions (Place)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_ListUserRestrictions__Using_Universes)
-- [GetUserRestriction (Place)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_GetUserRestriction__Using_Universes_Places)
-- [UpdateUserRestriction (Place)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_UpdateUserRestriction__Using_Universes_Places)
-- [ListUserRestrictions (Universe)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_ListUserRestrictions)
-- [GetUserRestriction (Universe)](/docs/cloud/features/bans-and-blocks#/UserRestriction/Cloud_GetUserRestriction__Using_Universes)
-- [UpdateUserRestriction (Universe)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_UpdateUserRestriction__Using_Universes)
-- [ListUserRestrictionLogs (Universe)](/cloud/features/bans-and-blocks#/UserRestriction/Cloud_ListUserRestrictionLogs)
+- [ListUserRestrictions (Place)](/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions__Using_Universes)
+- [GetUserRestriction (Place)](/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes_Places)
+- [UpdateUserRestriction (Place)](/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes_Places)
+- [ListUserRestrictions (Universe)](/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions)
+- [GetUserRestriction (Universe)](/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes)
+- [UpdateUserRestriction (Universe)](/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes)
+- [ListUserRestrictionLogs (Universe)](/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictionLogs)
 
 #### Configs
 
@@ -93,10 +93,10 @@ The following endpoints are supported. Due to current limitations on `Class.Http
 
 #### Creator Store
 
-- [CreateCreatorStoreProduct](/cloud/features/creator-store#/CreatorStoreProduct/Cloud_CreateCreatorStoreProduct)
-- [GetCreatorStoreProduct](/cloud/features/creator-store#/CreatorStoreProduct/Cloud_GetCreatorStoreProduct)
-- [UpdateCreatorStoreProduct](/cloud/features/creator-store#/CreatorStoreProduct/Cloud_UpdateCreatorStoreProduct)
-- [CreatorStoreAssetsSearch](/cloud/features/creator-store#toolbox-service)
+- [CreateCreatorStoreProduct](/cloud/reference/features/creator-store#Cloud_CreateCreatorStoreProduct)
+- [GetCreatorStoreProduct](/cloud/reference/features/creator-store#Cloud_GetCreatorStoreProduct)
+- [UpdateCreatorStoreProduct](/cloud/reference/features/creator-store#Cloud_UpdateCreatorStoreProduct)
+- [CreatorStoreAssetsSearch](/cloud/reference/features/creator-store#Toolbox_SearchCreatorStoreAssets)
 
 #### Developer products
 
@@ -116,55 +116,55 @@ The following endpoints are supported. Due to current limitations on `Class.Http
 
 Data stores:
 
-- [ListDataStores](/cloud/reference/DataStore#Cloud_ListDataStores)
-- [SnapshotDataStores](/cloud/features/storage#/DataStore/Cloud_SnapshotDataStores)
-- [ListDataStoreEntries](/cloud/reference/DataStoreEntry#Cloud_ListDataStoreEntries__Using_Universes)
-- [CreateDataStoreEntry](/cloud/reference/DataStoreEntry#Cloud_CreateDataStoreEntry__Using_Universes)
-- [GetDataStoreEntry](/cloud/reference/DataStoreEntry#Cloud_GetDataStoreEntry__Using_Universes_DataStores)
-- [DeleteDataStoreEntry](/cloud/reference/DataStoreEntry#Cloud_DeleteDataStoreEntry__Using_Universes_DataStores)
-- [UpdateDataStoreEntry](/cloud/reference/DataStoreEntry#Cloud_UpdateDataStoreEntry__Using_Universes_DataStores)
-- [IncrementDataStoreEntry](/cloud/reference/DataStoreEntry#Cloud_IncrementDataStoreEntry__Using_Universes_DataStores)
-- [ListDataStoreEntryRevisions](/cloud/features/storage#/DataStoreEntry/Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores)
-- [ListDataStoreEntries (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_ListDataStoreEntries__Using_Universes_DataStores)
-- [CreateDataStoreEntry (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_CreateDataStoreEntry__Using_Universes_DataStores)
-- [GetDataStoreEntry (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_GetDataStoreEntry__Using_Universes_DataStores_Scopes)
-- [DeleteDataStoreEntry (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_DeleteDataStoreEntry__Using_Universes_DataStores_Scopes)
-- [UpdateDataStoreEntry (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_UpdateDataStoreEntry__Using_Universes_DataStores_Scopes)
-- [IncrementDataStoreEntry (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_IncrementDataStoreEntry__Using_Universes_DataStores_Scopes)
-- [ListDataStoreEntryRevisions (With Scope)](/cloud/features/storage#/DataStoreEntry/Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores_Scopes)
+- [ListDataStores](/cloud/reference/features/storage#Cloud_ListDataStores)
+- [SnapshotDataStores](/cloud/reference/features/storage#Cloud_SnapshotDataStores)
+- [ListDataStoreEntries](/cloud/reference/features/storage#Cloud_ListDataStoreEntries__Using_Universes)
+- [CreateDataStoreEntry](/cloud/reference/features/storage#Cloud_CreateDataStoreEntry__Using_Universes)
+- [GetDataStoreEntry](/cloud/reference/features/storage#Cloud_GetDataStoreEntry__Using_Universes_DataStores)
+- [DeleteDataStoreEntry](/cloud/reference/features/storage#Cloud_DeleteDataStoreEntry__Using_Universes_DataStores)
+- [UpdateDataStoreEntry](/cloud/reference/features/storage#Cloud_UpdateDataStoreEntry__Using_Universes_DataStores)
+- [IncrementDataStoreEntry](/cloud/reference/features/storage#Cloud_IncrementDataStoreEntry__Using_Universes_DataStores)
+- [ListDataStoreEntryRevisions](/cloud/reference/features/storage#Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores)
+- [ListDataStoreEntries (With Scope)](/cloud/reference/features/storage#Cloud_ListDataStoreEntries__Using_Universes_DataStores)
+- [CreateDataStoreEntry (With Scope)](/cloud/reference/features/storage#Cloud_CreateDataStoreEntry__Using_Universes_DataStores)
+- [GetDataStoreEntry (With Scope)](/cloud/reference/features/storage#Cloud_GetDataStoreEntry__Using_Universes_DataStores_Scopes)
+- [DeleteDataStoreEntry (With Scope)](/cloud/reference/features/storage#Cloud_DeleteDataStoreEntry__Using_Universes_DataStores_Scopes)
+- [UpdateDataStoreEntry (With Scope)](/cloud/reference/features/storage#Cloud_UpdateDataStoreEntry__Using_Universes_DataStores_Scopes)
+- [IncrementDataStoreEntry (With Scope)](/cloud/reference/features/storage#Cloud_IncrementDataStoreEntry__Using_Universes_DataStores_Scopes)
+- [ListDataStoreEntryRevisions (With Scope)](/cloud/reference/features/storage#Cloud_ListDataStoreEntryRevisions__Using_Universes_DataStores_Scopes)
 
 Memory stores:
 
-- [CreateMemoryStoreQueueItem](/cloud/features/storage#/MemoryStoreQueueItem/Cloud_CreateMemoryStoreQueueItem)
-- [DiscardMemoryStoreQueueItems](/cloud/features/storage#/MemoryStoreQueueItem/Cloud_DiscardMemoryStoreQueueItems)
-- [ReadMemoryStoreQueueItems](/cloud/features/storage#/MemoryStoreQueueItem/Cloud_ReadMemoryStoreQueueItems)
-- [ListMemoryStoreSortedMapItems](/cloud/features/storage#/MemoryStoreSortedMapItem/Cloud_ListMemoryStoreSortedMapItems)
-- [CreateMemoryStoreSortedMapItem](/cloud/features/storage#/MemoryStoreSortedMapItem/Cloud_CreateMemoryStoreSortedMapItem)
-- [GetMemoryStoreSortedMapItem](/cloud/features/storage#/MemoryStoreSortedMapItem/Cloud_GetMemoryStoreSortedMapItem)
-- [DeleteMemoryStoreSortedMapItem](/cloud/features/storage#/MemoryStoreSortedMapItem/Cloud_DeleteMemoryStoreSortedMapItem)
-- [UpdateMemoryStoreSortedMapItem](/cloud/features/storage#/MemoryStoreSortedMapItem/Cloud_UpdateMemoryStoreSortedMapItem)
-- [FlushMemoryStore](/cloud/features/storage#/MemoryStore/Cloud_FlushMemoryStore)
+- [CreateMemoryStoreQueueItem](/cloud/reference/features/storage#Cloud_CreateMemoryStoreQueueItem)
+- [DiscardMemoryStoreQueueItems](/cloud/reference/features/storage#Cloud_DiscardMemoryStoreQueueItems)
+- [ReadMemoryStoreQueueItems](/cloud/reference/features/storage#Cloud_ReadMemoryStoreQueueItems)
+- [ListMemoryStoreSortedMapItems](/cloud/reference/features/storage#Cloud_ListMemoryStoreSortedMapItems)
+- [CreateMemoryStoreSortedMapItem](/cloud/reference/features/storage#Cloud_CreateMemoryStoreSortedMapItem)
+- [GetMemoryStoreSortedMapItem](/cloud/reference/features/storage#Cloud_GetMemoryStoreSortedMapItem)
+- [DeleteMemoryStoreSortedMapItem](/cloud/reference/features/storage#Cloud_DeleteMemoryStoreSortedMapItem)
+- [UpdateMemoryStoreSortedMapItem](/cloud/reference/features/storage#Cloud_UpdateMemoryStoreSortedMapItem)
+- [FlushMemoryStore](/cloud/reference/features/storage#Cloud_FlushMemoryStore)
 
 Ordered data stores:
 
-- [ListOrderedDataStoreEntries](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_ListOrderedDataStoreEntries)
-- [CreateOrderedDataStoreEntry](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_CreateOrderedDataStoreEntry)
-- [GetOrderedDataStoreEntry](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_GetOrderedDataStoreEntry)
-- [DeleteOrderedDataStoreEntry](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_DeleteOrderedDataStoreEntry)
-- [UpdateOrderedDataStoreEntry](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_UpdateOrderedDataStoreEntry)
-- [IncrementOrderedDataStoreEntry](/cloud/features/storage#/OrderedDataStoreEntry/Cloud_IncrementOrderedDataStoreEntry)
+- [ListOrderedDataStoreEntries](/cloud/reference/features/storage#Cloud_ListOrderedDataStoreEntries)
+- [CreateOrderedDataStoreEntry](/cloud/reference/features/storage#Cloud_CreateOrderedDataStoreEntry)
+- [GetOrderedDataStoreEntry](/cloud/reference/features/storage#Cloud_GetOrderedDataStoreEntry)
+- [DeleteOrderedDataStoreEntry](/cloud/reference/features/storage#Cloud_DeleteOrderedDataStoreEntry)
+- [UpdateOrderedDataStoreEntry](/cloud/reference/features/storage#Cloud_UpdateOrderedDataStoreEntry)
+- [IncrementOrderedDataStoreEntry](/cloud/reference/features/storage#Cloud_IncrementOrderedDataStoreEntry)
 
 #### Groups
 
-- [GetGroup](/cloud/reference/Group#Cloud_GetGroup)
-- [ListGroupJoinRequests](/cloud/reference/GroupJoinRequest#Cloud_ListGroupJoinRequests)
-- [AcceptGroupJoinRequest](/cloud/reference/GroupJoinRequest#Cloud_AcceptGroupJoinRequest)
-- [DeclineGroupJoinRequest](/cloud/reference/GroupJoinRequest#Cloud_DeclineGroupJoinRequest)
-- [ListGroupMemberships](/cloud/reference/GroupMembership#Cloud_ListGroupMemberships)
-- [UpdateGroupMembership](/cloud/reference/GroupMembership#Cloud_UpdateGroupMembership)
-- [ListGroupRoles](/cloud/reference/GroupRole#Cloud_ListGroupRoles)
-- [GetGroupRole](/cloud/reference/GroupRole#Cloud_GetGroupRole)
-- [GetGroupShout](/cloud/reference/GroupShout#Cloud_GetGroupShout)
+- [GetGroup](/cloud/reference/features/groups#Cloud_GetGroup)
+- [ListGroupJoinRequests](/cloud/reference/features/groups#Cloud_ListGroupJoinRequests)
+- [AcceptGroupJoinRequest](/cloud/reference/features/groups#Cloud_AcceptGroupJoinRequest)
+- [DeclineGroupJoinRequest](/cloud/reference/features/groups#Cloud_DeclineGroupJoinRequest)
+- [ListGroupMemberships](/cloud/reference/features/groups#Cloud_ListGroupMemberships)
+- [UpdateGroupMembership](/cloud/reference/features/groups#Cloud_UpdateGroupMembership)
+- [ListGroupRoles](/cloud/reference/features/groups#Cloud_ListGroupRoles)
+- [GetGroupRole](/cloud/reference/features/groups#Cloud_GetGroupRole)
+- [GetGroupShout](/cloud/reference/features/groups)
 
 #### Inventories
 
@@ -172,34 +172,34 @@ Ordered data stores:
 
 #### Luau execution
 
-- [CreateLuauExecutionSessionTaskBinaryInput](/cloud/features/luau-execution#/LuauExecutionSessionTaskBinaryInput/Cloud_CreateLuauExecutionSessionTaskBinaryInput)
-- [CreateLuauExecutionSessionTask](/cloud/features/luau-execution#/LuauExecutionSessionTask/Cloud_CreateLuauExecutionSessionTask__Using_Universes)
-- [CreateLuauExecutionSessionTask (with version)](/cloud/features/luau-execution#/LuauExecutionSessionTask/Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places)
-- [GetLuauExecutionSessionTask](/cloud/features/luau-execution#/LuauExecutionSessionTask/Cloud_GetLuauExecutionSessionTask)
-- [ListLuauExecutionSessionTaskLogs](/cloud/features/luau-execution#/LuauExecutionSessionTaskLog/Cloud_ListLuauExecutionSessionTaskLogs)
+- [CreateLuauExecutionSessionTaskBinaryInput](/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTaskBinaryInput)
+- [CreateLuauExecutionSessionTask](/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes)
+- [CreateLuauExecutionSessionTask (with version)](/cloud/reference/features/luau-execution#Cloud_CreateLuauExecutionSessionTask__Using_Universes_Places)
+- [GetLuauExecutionSessionTask](/cloud/reference/features/luau-execution#Cloud_GetLuauExecutionSessionTask)
+- [ListLuauExecutionSessionTaskLogs](/cloud/reference/features/luau-execution#Cloud_ListLuauExecutionSessionTaskLogs)
 
 #### Notifications
 
-- [CreateUserNotification](/cloud/features/notifications#/UserNotification/Cloud_CreateUserNotification)
+- [CreateUserNotification](/cloud/reference/features/notifications#Cloud_CreateUserNotification)
 
 #### Places
 
-- [GetPlace](/cloud/features/places#/Place/Cloud_GetPlace)
-- [UpdatePlace](/cloud/features/places#/Place/Cloud_UpdatePlace)
-- [GetInstance](/cloud/features/places#/Instance/Cloud_GetInstance)
-- [UpdateInstance](/cloud/features/places#/Instance/Cloud_UpdateInstance)
+- [GetPlace](/cloud/reference/features/places#Cloud_GetPlace)
+- [UpdatePlace](/cloud/reference/features/places#Cloud_UpdatePlace)
+- [GetInstance](/cloud/reference/features/places#Cloud_GetInstance)
+- [UpdateInstance](/cloud/reference/features/places#Cloud_UpdateInstance)
 
 #### Universes
 
-- [UpdateUniverse](/cloud/features/universes#/Universe/Cloud_UpdateUniverse)
-- [GetUniverse](/cloud/features/universes#/Universe/Cloud_GetUniverse)
-- [PublishUniverseMessage](/cloud/features/universes#/Universe/Cloud_PublishUniverseMessage)
-- [RestartUniverseServers](/cloud/features/universes#/Universe/Cloud_RestartUniverseServers)
+- [UpdateUniverse](/cloud/reference/features/universes#Cloud_UpdateUniverse)
+- [GetUniverse](/cloud/reference/features/universes#Cloud_GetUniverse)
+- [PublishUniverseMessage](/cloud/reference/features/universes#Cloud_PublishUniverseMessage)
+- [RestartUniverseServers](/cloud/reference/features/universes#Cloud_RestartUniverseServers)
 
 #### Users
 
-- [GetUser](/cloud/features/users#/User/Cloud_GetUser)
-- [GenerateUserThumbnail](/cloud/features/users#/User/Cloud_GenerateUserThumbnail)
+- [GetUser](/cloud/reference/features/users#Cloud_GetUser)
+- [GenerateUserThumbnail](/cloud/reference/features/avatars#Cloud_GenerateUserThumbnail)
 
 ## Limitations
 

@@ -216,6 +216,39 @@ properties:
       can_save: true
     capabilities:
       - Chat
+  - name: ChatWindowConfiguration.TextChannelDisplayMode
+    summary: |
+      Determines which text channels the default chat window displays.
+    description: |
+      Determines which `Class.TextChannel|TextChannels` the default chat window
+      displays. The default is `Enum.TextChannelDisplayMode.AllTextChannels`,
+      which shows messages from every `Class.TextChannel` in the experience.
+
+      Set this to `Enum.TextChannelDisplayMode.DefaultTextChannels` to show only
+      the channels `Class.TextChatService` creates when
+      `Class.TextChatService.CreateDefaultTextChannels` is enabled, including
+      general, system, team, and whisper channels. Custom channel messages are
+      then omitted from the default window, so a `Class.TextChannelWindow` can
+      display them without also showing them here. When
+      `Class.TextChatService.CreateDefaultTextChannels` is `false`, no default
+      channels exist, so the default window shows no channel messages.
+
+      Experience scripts can read this property, but they cannot change it at
+      runtime.
+    code_samples: []
+    type: TextChannelDisplayMode
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Behavior
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - Chat
   - name: ChatWindowConfiguration.TextColor3
     summary: |
       Color of the text in default chat window.

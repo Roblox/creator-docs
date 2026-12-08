@@ -88,7 +88,7 @@ end
 
 ### Snapshots
 
-The [Snapshot Data Stores Open Cloud API](/cloud/reference/DataStore#Cloud_SnapshotDataStores) lets you take a snapshot of all data stores in a game once a day. Before you publish any game update that changes your data storage logic, make sure to take a snapshot. Taking a snapshot guarantees that you have the most recent data available from the previous version of the game.
+The [Snapshot Data Stores Open Cloud API](/cloud/reference/features/storage#Cloud_SnapshotDataStores) lets you take a snapshot of all data stores in a game once a day. Before you publish any game update that changes your data storage logic, make sure to take a snapshot. Taking a snapshot guarantees that you have the most recent data available from the previous version of the game.
 
 For example, without a snapshot, if you publish an update at 3:30 UTC that causes data corruption, the corrupted data overwrites any data written between 3:00-3:30 UTC. If you take a snapshot at 3:29 UTC, though, the corrupted data doesn't overwrite anything written before 3:29 UTC, and the latest data for all keys written between 3:00-3:29 UTC is preserved.
 
@@ -170,7 +170,7 @@ end)
 
 ### AllScopes property
 
-`Class.DataStoreOptions` contains an `Class.DataStoreOptions.AllScopes|AllScopes` property that lets you return keys from all [scopes](#scopes) in a list. You can then use the `Class.DataStoreKey.KeyName|KeyName` property of a list item for common data store operations like [reading data](./index.md#reading-data) with `Class.GlobalDataStore:GetAsync()|GetAsync()` and [removing data](./index.md#removing-data) with `Class.GlobalDataStore:RemoveAsync()|RemoveAsync()`.
+`Class.DataStoreOptions` contains an `Class.DataStoreOptions.AllScopes|AllScopes` property that lets you return keys from all [scopes](#scopes) in a list. You can then use the `Class.DataStoreKey.KeyName|KeyName` property of a list item for common data store operations like [reading data](./index.md#read-data) with `Class.GlobalDataStore:GetAsync()|GetAsync()` and [removing data](./index.md#remove-data) with `Class.GlobalDataStore:RemoveAsync()|RemoveAsync()`.
 
 When you use the `AllScopes` property, the second parameter of `Class.DataStoreService:GetDataStore()|GetDataStore()` must be an empty string (`""`).
 
@@ -212,15 +212,15 @@ Use caching to temporarily store data from data stores to improve performance an
 
 Caching applies to modifications you make to data store keys using:
 
-- `Class.GlobalDataStore:GetAsync()|GetAsync()` to [read data](./index.md#reading-data).
-- `Class.GlobalDataStore:SetAsync()|SetAsync()` to [create data](./index.md#creating-data).
-- `Class.GlobalDataStore:UpdateAsync()|UpdateAsync()` to [update data](./index.md#updating-data).
-- `Class.GlobalDataStore:IncrementAsync()|IncrementAsync()` to [increment data](./index.md#incrementing-data).
-- `Class.GlobalDataStore:RemoveAsync()|RemoveAsync()` to [remove data](./index.md#removing-data).
+- `Class.GlobalDataStore:GetAsync()|GetAsync()` to [read data](./index.md#read-data).
+- `Class.GlobalDataStore:SetAsync()|SetAsync()` to [create data](./index.md#create-data).
+- `Class.GlobalDataStore:UpdateAsync()|UpdateAsync()` to [update data](./index.md#update-data).
+- `Class.GlobalDataStore:IncrementAsync()|IncrementAsync()` to [increment data](./index.md#increment-data).
+- `Class.GlobalDataStore:RemoveAsync()|RemoveAsync()` to [remove data](./index.md#remove-data).
 
 `Class.DataStore:GetVersionAsync()|GetVersionAsync()`, `Class.DataStore:ListVersionsAsync()|ListVersionsAsync()`, `Class.DataStore:ListKeysAsync()|ListKeysAsync()`, and `Class.DataStoreService:ListDataStoresAsync()|ListDataStoresAsync()` don't implement caching and always fetch the latest data from the service backend.
 
-By default, the engine uses `Class.GlobalDataStore:GetAsync()|GetAsync()` to store values you retrieve from the backend in a local cache for four seconds. Also by default, `Class.GlobalDataStore:GetAsync()|GetAsync()` requests for cached keys return the cached value instead of continuing to the backend. Your `Class.GlobalDataStore:GetAsync()|GetAsync()` requests that return a cached value don't count towards your [server limits](../../cloud-services/data-stores/error-codes-and-limits.md#server-limits) and [throughput limits](../../cloud-services/data-stores/error-codes-and-limits.md#throughput-limits).
+By default, the engine uses `Class.GlobalDataStore:GetAsync()|GetAsync()` to store values you retrieve from the backend in a local cache for four seconds. Also by default, `Class.GlobalDataStore:GetAsync()|GetAsync()` requests for cached keys return the cached value instead of continuing to the backend. Your `Class.GlobalDataStore:GetAsync()|GetAsync()` requests that return a cached value don't count towards your [server limits](../../cloud-services/data-stores/error-codes-and-limits.md#throughput-limits) and [throughput limits](../../cloud-services/data-stores/error-codes-and-limits.md#throughput-limits).
 
 All `Class.GlobalDataStore:GetAsync()|GetAsync()` calls that retrieve a value not being cached from the backend update the cache immediately and restart the four second timer.
 
@@ -283,5 +283,5 @@ If you try to store a data type that serialization doesn't support, you either:
 To debug why your data type is being stored as `nil`, you can use the `Class.HttpService.JSONEncode|JSONEncode` function. When you pass your Luau data type into this function, you receive it back in the format Roblox would have stored it with data stores, which lets you preview and investigate the returned data.
 
 <Alert severity="info">
-  Serialization doesn't happen when you use the [DataStore Open Cloud API](/cloud/reference/DataStore) because that data is already sent to Roblox in JSON format and doesn't need to be converted.
+  Serialization doesn't happen when you use the [DataStore Open Cloud API](/cloud/reference/features/storage) because that data is already sent to Roblox in JSON format and doesn't need to be converted.
 </Alert>

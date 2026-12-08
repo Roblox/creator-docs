@@ -28,7 +28,7 @@ Before enabling an avatar item sale in your game, the creator of the item must a
 1. Open the [Creations](https://create.roblox.com/dashboard/creations) page on **Creator Dashboard**.
 2. Click the **&ctdot;** in the corner of the game's thumbnail and select **Copy Start Place ID**.
 
-3. As the item creator, [update your item's marketplace settings](../../marketplace/publish-to-marketplace.md#marketplace-settings) and add the Place ID to the item's Sale Location field.
+3. As the item creator, [update your item's marketplace settings](../../marketplace/publish-to-marketplace.md) and add the Place ID to the item's Sale Location field.
 
 ### Add items to game
 

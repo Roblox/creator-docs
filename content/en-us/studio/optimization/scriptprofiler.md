@@ -51,7 +51,7 @@ You can also set the following recording options:
 
 To record a new profiling session:
 
-1. Open [Developer Console](../../studio/developer-console.md#opening-the-developer-console).
+1. Open [Developer Console](../../studio/developer-console.md).
 2. Expand the tools dropdown to select **ScriptProfiler**.
 
    <img src="../../assets/studio/console/ScriptProfiler-Open.png" width="200" alt="Dropdown menu of all Developer Console tools with the ScriptProfiler option highlighted for selection." />

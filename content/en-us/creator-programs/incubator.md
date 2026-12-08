@@ -42,7 +42,7 @@ Roblox employees, contractors, and their immediate family members aren't eligibl
 
 Applications for the 2027 Roblox Incubator cohort are open until **December 7, 2026**. The cohort follows this timeline:
 
-- **Applications deadline:** December 7, 2026
+- **Application deadline:** December 7, 2026 (Applications are still open while we review. Submit yours soon.)
 - **Candidate selections:** December 16, 2026
 - **Program kickoff:** January 11, 2027 (targeted)
 

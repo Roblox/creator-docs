@@ -186,7 +186,7 @@ per frame on both the server and the client.
   - You can render collision geometry for debug purposes in Studio by toggling
     on **Collision fidelity** from the [Visualization&nbsp;Options](../studio/overview.md#visualization-options) widget in the upper‑right corner of the 3D viewport.
 
-    Alternatively, you can apply the `CollisionFidelity=PreciseConvexDecomposition` filter to the [Explorer](../studio/explorer.md#property-filters) which shows a count of all mesh parts with the precise fidelity and allows you to easily select them.
+    Alternatively, you can apply the `CollisionFidelity=PreciseConvexDecomposition` filter to the [Explorer](../studio/explorer.md#property-search) which shows a count of all mesh parts with the precise fidelity and allows you to easily select them.
 
   - For an in-depth walkthrough on how to choose a collision fidelity option that balances your precision and performance requirements, see [Set physics and rendering parameters](../tutorials/curriculums/environmental-art/assemble-an-asset-library.md#collisionfidelity).
 
@@ -406,8 +406,8 @@ same `Class.MeshPart.MeshContent|MeshContent` are handled in a single draw call 
   environments, you might be able to implement a room or portal system and
   manually cull objects to further reduce draw calls or overall computational
   load.
-- **Reducing level of detail for models** - Enable [instance streaming](../workspace/streaming/index.md) and set your world models' `Class.Model.LevelOfDetail|LevelOfDetail` property to `Enum.ModelLevelOfDetail.SLIM|SLIM` to render [optimized lightweight SLIM meshes](../workspace/streaming/slim.md#enabling-slim-for-models) for models as distance from the camera increases.
-- **Reducing level of detail for avatars** - Enable instance streaming and set `Class.Workspace.EnableSLIMAvatars` to render platform avatars as [optimized lightweight SLIM representations](../workspace/streaming/slim.md#enabling-slim-for-avatars) with full animation support as distance from the camera increases.
+- **Reducing level of detail for models** - Enable [instance streaming](../workspace/streaming/index.md) and set your world models' `Class.Model.LevelOfDetail|LevelOfDetail` property to `Enum.ModelLevelOfDetail.SLIM|SLIM` to render [optimized lightweight SLIM meshes](../workspace/streaming/slim.md#slim-for-models) for models as distance from the camera increases.
+- **Reducing level of detail for avatars** - Enable instance streaming and set `Class.Workspace.EnableSLIMAvatars` to render platform avatars as [optimized lightweight SLIM representations](../workspace/streaming/slim.md#slim-for-avatars) with full animation support as distance from the camera increases.
 - **Reducing render fidelity** - Set `Class.MeshPart.RenderFidelity` to `Enum.RenderFidelity.Automatic|Automatic` or `Enum.RenderFidelity.Performance|Performance`. This allows meshes to fall back to less complex
   alternatives, which can reduce the number of polygons that need to be drawn.
 - **Disabling shadow casting on appropriate parts and light objects** - The

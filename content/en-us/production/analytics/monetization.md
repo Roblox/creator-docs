@@ -14,7 +14,7 @@ To view your game's monetization analytics:
 2. In the **Monetization** menu, select **Overview**.
     <img src="../../assets/analytics/monetization/monetization-overview.png" width="50%"/>
 
-You can view analytics for individual or group-owned games. To view the latter, you need to have [group permissions for analytics](../../production/analytics/analytics-dashboard.md#grant-group-permission).
+You can view analytics for individual or group-owned games. To view the latter, you need to have [group permissions for analytics](../../production/analytics/analytics-dashboard.md#set-up-analytics-dashboard).
 
 On the monetization page, you can see the following metrics:
 
@@ -22,14 +22,14 @@ On the monetization page, you can see the following metrics:
 | --------------- | ------------------------------------------------------------------------------ |
 | Revenue         | Hourly and daily revenue split by developer products, passes, and commissions. |
 | Conversion rate | Percent of daily active users who are also paying users.                       |
-| Paying users    | Number of daily active users who purchased a game-related item.         |
+| Paying users    | Number of daily active users who purchased a game-related item.                |
 | ARPPU           | Average revenue per paying user.                                               |
 | ARPDAU          | Average revenue per daily active user.                                         |
 
 From there, you can explore data for each monetization product:
 
 - [Developer Products](../monetization/developer-products.md#developer-product-analytics)
-- [Passes](../monetization/passes.md#passes-analytics)
+- [Passes](../monetization/passes.md#pass-analytics)
 - [Avatar items](../monetization/avatar-items.md#avatar-items-analytics)
 - [Subscriptions](../monetization/subscriptions.md#subscription-analytics)
 - [Immersive ads](../monetization/immersive-ads.md#view-immersive-ad-metrics)

@@ -8,6 +8,8 @@ navigation:
   - heading: Monitor
   - title: Insights
     path: /production/analytics/insights
+  - title: Observability
+    path: /production/analytics/observability
   - title: Error report
     path: /production/analytics/error-report
   - title: Crashes

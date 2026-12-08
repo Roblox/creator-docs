@@ -217,6 +217,34 @@ methods:
       - datatype-UDim2-Lerp
     tags: []
     deprecation_message: ''
+  - name: UDim2:lerp
+    summary: |
+      Returns a `Datatype.UDim2` interpolated linearly between the value and the
+      given goal.
+    description: |
+      Returns a `Datatype.UDim2` interpolated linearly between the value and the
+      given goal.
+    parameters:
+      - name: goal
+        type: UDim2
+        default:
+        summary: |
+          The target `Datatype.UDim2` to interpolate toward.
+      - name: alpha
+        type: number
+        default:
+        summary: |
+          A value between `0` (returns this UDim2) and `1` (returns `goal`)
+          controlling the interpolation.
+    returns:
+      - type: UDim2
+        summary: |
+          A `Datatype.UDim2` where each axis is independently interpolated
+          between this value and `goal` by the fraction `alpha`.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.UDim2:Lerp()`.
 functions: []
 math_operations:
   - name: +

@@ -17,7 +17,7 @@ Center attachment points at their respective locations. Each attachment should o
 
 This tutorial only changes the head of your model, so you only need to adjust the **Hat**, **Hair** and **FaceFront** attachments. To enable visibility and verify your head attachment point:
 
-1. If you haven't already, enable [disabled objects](../../../art/characters/creating/index.md#disabled-objects) in your Outliner.
+1. If you haven't already, enable [disabled objects](../../../art/characters/creating/blender-configurations.md#disabled-objects) in your Outliner.
 1. In the Outliner, find the `Joints` parent object.
 1. Hold <kbd>Shift</kbd> and click the **Hide** icon for the `Joints` object to hide everything.
 1. Expand the `Joints` object's hierarchy and unhide `Head_Geo`, `Hat_Att`, `Hair_Att`, and `FaceFront_Att`.

@@ -7,7 +7,7 @@ The memory stores observability dashboard provides real-time charts on your memo
 
 ## Access the dashboard
 
-The memory stores observability dashboard is available for any game using `Class.MemoryStoreService`, but you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#grant-group-permission) to access the dashboard.
+The memory stores observability dashboard is available for any game using `Class.MemoryStoreService`, but you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#set-up-analytics-dashboard) to access the dashboard.
 
 To access the dashboard:
 

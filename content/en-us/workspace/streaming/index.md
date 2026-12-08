@@ -100,7 +100,7 @@ The following properties control how instance streaming applies to your game. Al
 <tbody>
   <tr>
     <td>`Class.Workspace.EnableSLIMAvatars|EnableSLIMAvatars`</td>
-    <td>Controls whether a [SLIM](./slim.md#enabling-slim-for-avatars) model is generated for avatar characters in the game. When enabled, avatars render using SLIM in the same way that setting `Class.Model.LevelOfDetail` to `Enum.ModelLevelOfDetail.SLIM|SLIM` works for other models. See [SLIM](./slim.md) for details.</td>
+    <td>Controls whether a [SLIM](./slim.md#slim-for-avatars) model is generated for avatar characters in the game. When enabled, avatars render using SLIM in the same way that setting `Class.Model.LevelOfDetail` to `Enum.ModelLevelOfDetail.SLIM|SLIM` works for other models. See [SLIM](./slim.md) for details.</td>
   </tr>
   <tr>
     <td>`Class.Workspace.ModelStreamingBehavior|ModelStreamingBehavior`</td>

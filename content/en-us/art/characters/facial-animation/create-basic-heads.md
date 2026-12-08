@@ -79,7 +79,7 @@ Many character body models that include a head with distinct facial features req
 - **Lip vertices** - If you want your character to use its mouth, separate the lip vertices so that the mouth can open.
 - **Inner components** - If your character has inner mouth components, such as a tongue and teeth, model a mouth bag within the head mesh to contain these features. If your character uses eye sockets, model a similar eye bag to contain these features.
 - **No extra data** - Ensure that all children face parts of the `Head_Geo` don't contain history or frozen transformations.
-- **Outer cage** - Make sure the character model has an outer cage to support face accessories and layered accessories. For more information, see [Character body specifications - Inner and outer cages](../../../avatar/character-bodies/specifications.md#inner-and-outer-cages).
+- **Outer cage** - Make sure the character model has an outer cage to support face accessories and layered accessories. For more information, see [Character body specifications - Inner and outer cages](../../../avatar/character-bodies/specifications.md#outer-cages).
 
 You can follow along the rest of this head creation process using a rigged Cubie character that meets these modeling requirements. This version doesn't include any facial rigging or pose data so you can use it as starting point for this tutorial.
 

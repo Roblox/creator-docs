@@ -84,7 +84,7 @@ You can preview the accessory on your imported model by making the `Class.Access
   </figure>
 </GridContainer>
 
-You can also save the `Class.Accessory` instance to your toolbox and use the asset ID at any time in your games. For information on equipping accessories by applying a `Class.HumanoidDescription`, see [Customize characters with humanoid description](../../characters/appearance.md#set-multiple-accessories).
+You can also save the `Class.Accessory` instance to your toolbox and use the asset ID at any time in your games. For information on equipping accessories by applying a `Class.HumanoidDescription`, see [Customize characters with humanoid description](../../characters/appearance.md).
 
 ### AutoSkin property
 

@@ -15,7 +15,7 @@ When a server detects it is running out of memory, the engine automatically capt
 
 ## Access the chart
 
-To access the server crashes chart, you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#grant-group-permission).
+To access the server crashes chart, you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#set-up-analytics-dashboard).
 
 1. Navigate to the [Creations](https://create.roblox.com/dashboard/creations) page on the **Creator Hub**.
 2. Under the **Creator Hub** dropdown, select your account or the group that owns the game.

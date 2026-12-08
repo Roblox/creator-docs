@@ -134,7 +134,7 @@ You have several options for working with bans:
 
 - Each game page on the [Creator Hub](https://create.roblox.com/) has a [Bans](../production/bans.md) dashboard.
 - For programmatic usage with the engine API, see `Class.Players:BanAsync()`.
-- For Open Cloud, see [bans and blocks](/cloud/features/bans-and-blocks).
+- For Open Cloud, see [bans and blocks](/cloud/reference/features/bans-and-blocks).
 
 ### Device blocking
 

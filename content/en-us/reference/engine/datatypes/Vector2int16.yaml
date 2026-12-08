@@ -144,6 +144,28 @@ properties:
     code_samples: []
     tags: []
     deprecation_message: ''
+  - name: Vector2int16.x
+    type: number
+    summary: |
+      The x-coordinate of the `Datatype.Vector2int16`.
+    description: |
+      The x-coordinate of the `Datatype.Vector2int16`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2int16.X`.
+  - name: Vector2int16.y
+    type: number
+    summary: |
+      The y-coordinate of the `Datatype.Vector2int16`.
+    description: |
+      The y-coordinate of the `Datatype.Vector2int16`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2int16.Y`.
 methods: []
 functions: []
 math_operations:

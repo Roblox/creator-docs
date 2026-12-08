@@ -38,7 +38,7 @@ Teach how to code and create games for the Roblox platform - perfect for educato
     <td>After learning the basics of using Roblox Studio and scripting, students take their skills further by starting a more complex project, the adventure game. They'll plan out elements of their game, create a virtual world, and setup basic gameplay components like keeping track of player items.</td>
    </tr>
    <tr>
-    <td><a href="#4---adventure-game-pt-2">Adventure Game Pt. 2</a></td>
+    <td><a href="#4---adventure-game-part-2">Adventure Game Pt. 2</a></td>
     <td>Students continue developing the adventure game. They'll create scripts for using tools, selling items, and upgrading their spaces.</td>
    </tr>
    <tr>

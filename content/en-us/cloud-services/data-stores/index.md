@@ -6,7 +6,7 @@ comments: The Creator Hub links to some of the anchors on this page, so if you m
 
 The `Class.DataStoreService` lets you store data that needs to persist between sessions, like items in a player's inventory or skill points. Data stores are consistent per game, so any place in a game can access and change the same data, including places on different servers.
 
-If you want to add granular permission control to your data stores and access them outside of Studio or Roblox servers, you can use [Open Cloud APIs for data stores](/cloud/reference/DataStore).
+If you want to add granular permission control to your data stores and access them outside of Studio or Roblox servers, you can use [Open Cloud APIs for data stores](/cloud/reference/features/storage).
 
 To view and monitor all the data stores in a game through the Creator Hub, use the [Data Stores Manager](./data-stores-manager.md).
 

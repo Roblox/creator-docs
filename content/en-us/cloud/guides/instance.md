@@ -25,12 +25,12 @@ These APIs are currently in beta and have the following restrictions:
 
 - You must have a [collaborative](../../projects/collaboration.md) session enabled for the game that you want to access.
 
-- Request bodies, such as to [Update Instance](/cloud/reference/Instance#Cloud_UpdateInstance), are limited to 200 KB.
+- Request bodies, such as to [Update Instance](/cloud/reference/features/places#Cloud_UpdateInstance), are limited to 200 KB.
 
 ## List children
 
 List all children of a specific instance by specifying an instance ID and
-calling the [List Instance Children](/cloud/reference/Instance#Cloud_ListInstanceChildren)
+calling the [List Instance Children](/cloud/reference/features/places#Cloud_ListInstanceChildren)
 method.
 
 <Alert severity="info">
@@ -183,7 +183,7 @@ Scripts contain some additional information in the `Details` object, such as the
 
 ## Get an instance
 
-This method returns a single [Instance](/cloud/reference/Instance).
+This method returns a single [Instance](/cloud/reference/features/places).
 
 <Tabs>
   <TabItem key = "1" label="Python">
@@ -303,7 +303,7 @@ If you receive a `TypeError` when attempting to update a script, verify that the
 
 ## Poll for results
 
-All current [Instance](/cloud/reference/Instance) methods return an
+All current [Instance](/cloud/reference/features/places) methods return an
 `Operation` object instead of the resource you requested. This object lets you
 asynchronously perform the original operation. Use the `Operation` object's
 path (included in the initial response) to poll for when the resource is ready.

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-07",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -29,6 +29,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4986298",
+      "title": "[FREE] 65+ Custom Folder Icons (No longer maintained)",
+      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
+      "author": "gameboysix",
+      "date": "2026-11-11",
+      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
+      "hue": 178,
+      "likes": 104,
+      "replies": 28,
+      "tags": ["studio", "icon", "icons"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4927003",
       "title": "Accurate 2016 Roblox Materials",
       "description": "What is this? I wanted the legacy 2016 materials but with actually accurate PBR, so I ripped the original textures from the December 2016 client and converted them into MaterialVar…",
@@ -36,9 +49,22 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 70,
+      "likes": 71,
       "replies": 36,
       "tags": ["textures", "materials", "2016"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4981423",
+      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "author": "cherrypathy",
+      "date": "2026-11-08",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "hue": 344,
+      "likes": 81,
+      "replies": 63,
+      "tags": ["studio", "linux"]
     },
     {
       "audience": "community",
@@ -55,19 +81,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
-      "author": "cherrypathy",
-      "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
-      "hue": 344,
-      "likes": 77,
-      "replies": 61,
-      "tags": ["studio", "linux"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4922518",
       "title": "Imgui-luau: Dear ImGui for Roblox",
       "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
@@ -77,19 +90,6 @@
       "hue": 118,
       "likes": 73,
       "replies": 29
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4986298",
-      "title": "[FREE] 65+ Custom Folder Icons (No longer maintained)",
-      "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
-      "author": "gameboysix",
-      "date": "2026-11-11",
-      "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
-      "hue": 178,
-      "likes": 94,
-      "replies": 28,
-      "tags": ["studio", "icon", "icons"]
     },
     {
       "audience": "community",
@@ -107,14 +107,14 @@
     {
       "audience": "community",
       "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.4) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? try…",
+      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
       "author": "Riot",
       "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v294-where-ui-meets-perfection/4927833",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
       "hue": 152,
-      "likes": 70,
-      "replies": 23,
+      "likes": 72,
+      "replies": 24,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
@@ -150,8 +150,8 @@
       "date": "2026-09-16",
       "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
       "hue": 104,
-      "likes": 55,
-      "replies": 37,
+      "likes": 57,
+      "replies": 38,
       "tags": ["scripting", "tools", "rendering", "open-source", "github"]
     },
     {
@@ -176,7 +176,7 @@
       "date": "2026-09-25",
       "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
       "hue": 336,
-      "likes": 71,
+      "likes": 72,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
     },
@@ -253,6 +253,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4869105",
+      "title": "How to make an invisible part cast a shadow (2026)",
+      "description": "For those who want to make an invisible part cast a shadow, it is very simple. This method works as of September 13th, 2026. Keep in mind things are always subject to change, and m…",
+      "author": "Ryu",
+      "date": "2026-09-13",
+      "href": "https://devforum.roblox.com/t/how-to-make-an-invisible-part-cast-a-shadow-2026/4869105",
+      "hue": 104,
+      "likes": 31,
+      "replies": 9,
+      "tags": ["scripting", "script", "transparency", "invisible", "baseparts"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4857494",
       "title": "Meshie - Mesh Editor Plugin for Studio (Preview Release)",
       "description": "Update: The Road to the Alpha Release! I’ve been grinding away behind the scenes on an absolute overhaul for Meshie, and we are officially closing in on the major Alpha release. I’…",
@@ -263,6 +276,18 @@
       "likes": 80,
       "replies": 66,
       "tags": ["studio", "building", "modeling", "plugin", "mesh"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 83,
+      "replies": 132
     },
     {
       "audience": "community",
@@ -292,19 +317,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4869105",
-      "title": "How to make an invisible part cast a shadow (2026)",
-      "description": "For those who want to make an invisible part cast a shadow, it is very simple. This method works as of September 13th, 2026. Keep in mind things are always subject to change, and m…",
-      "author": "Ryu",
-      "date": "2026-09-13",
-      "href": "https://devforum.roblox.com/t/how-to-make-an-invisible-part-cast-a-shadow-2026/4869105",
-      "hue": 104,
-      "likes": 29,
-      "replies": 9,
-      "tags": ["scripting", "script", "transparency", "invisible", "baseparts"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4946987",
       "title": "How to optimize a game for 40+ CCU (Players) server",
       "description": "こんにちは! As the world progresses, I have seen many games with over 40 players - often with lag and server crashes. But why? As we strip away the same repeated words about optimizatio…",
@@ -327,6 +339,19 @@
       "hue": 238,
       "likes": 29,
       "replies": 12
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4972042",
+      "title": "Weblox - the Roblox Web Client running natively on all platforms",
+      "description": "Showcases (Working on fixing some problems) The Problem Many platforms do not support Roblox, and a popular one is Linux. There have been many options, such as Sober for example .…",
+      "author": "Chat GPT",
+      "date": "2026-11-02",
+      "href": "https://devforum.roblox.com/t/weblox-the-roblox-web-client-running-natively-on-all-platforms/4972042",
+      "hue": 322,
+      "likes": 37,
+      "replies": 22,
+      "tags": ["roblox", "client", "web", "curatedengine", "curated-engine"]
     },
     {
       "audience": "community",
@@ -378,19 +403,6 @@
       "likes": 50,
       "replies": 19,
       "tags": ["studio", "building", "modeling"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4972042",
-      "title": "A way to join any game with the Roblox Web Client",
-      "description": "The ROBLOX Web client currently only allows you to play your own games. This resource is just the solution to fix that ! The Problem Right now, the client uses the RbxWebTransport…",
-      "author": "Chat GPT",
-      "date": "2026-11-02",
-      "href": "https://devforum.roblox.com/t/a-way-to-join-any-game-with-the-roblox-web-client/4972042",
-      "hue": 322,
-      "likes": 31,
-      "replies": 15,
-      "tags": ["roblox", "client", "player", "web", "raknet"]
     },
     {
       "audience": "community",
@@ -447,14 +459,14 @@
     {
       "audience": "community",
       "id": "devforum-4994228",
-      "title": "[70+ R15 Combat Animations] I Made a Fantasy RPG Pack Using Roblox’s Clip Editor",
-      "description": "Want to use these animations in your game? Get 70+ R15 Fantasy RPG Combat Animation Pack – Creator Store I Made 72 R15 Fantasy RPG Animations Using Roblox’s Built-in Clip Editor I’…",
+      "title": "[117 R15 Combat Animations] I Made Two Fantasy RPG Packs Using Roblox’s Clip Editor",
+      "description": "Want to use these animations in your game? 70+ R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99) 45+ R15 Fantasy RPG Combat Animation Pack — Vol. 2 ($8.99 $7.99 USD)…",
       "author": "GAMESBOY",
       "date": "2026-11-17",
-      "href": "https://devforum.roblox.com/t/70-r15-combat-animations-i-made-a-fantasy-rpg-pack-using-robloxs-clip-editor/4994228",
+      "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
       "hue": 68,
-      "likes": 52,
-      "replies": 22,
+      "likes": 54,
+      "replies": 23,
       "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
@@ -479,7 +491,7 @@
       "date": "2026-11-10",
       "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
       "hue": 72,
-      "likes": 31,
+      "likes": 33,
       "replies": 28,
       "tags": ["scripting", "opensource"]
     },
@@ -492,7 +504,7 @@
       "date": "2026-09-27",
       "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
       "hue": 188,
-      "likes": 111,
+      "likes": 113,
       "replies": 68,
       "tags": [
         "scripting",
@@ -516,15 +528,29 @@
     },
     {
       "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 43,
-      "replies": 58
+      "id": "devforum-4995903",
+      "title": "RbxNative: an open source Roblox editor for Linux, macOS and Windows",
+      "description": "I’ve been working on RbxNative, a Roblox editor written from scratch in Rust. It runs natively on Linux, macOS and Windows, with no Wine (unlike Vinegar) and no VM. Its code is ope…",
+      "author": "Cheeteau",
+      "date": "2026-11-18",
+      "href": "https://devforum.roblox.com/t/rbxnative-an-open-source-roblox-editor-for-linux-macos-and-windows/4995903",
+      "hue": 184,
+      "likes": 19,
+      "replies": 10,
+      "tags": ["scripting", "studio"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4940728",
+      "title": "Devoted Water System | Animated Stylized Water",
+      "description": "Devoted Water System Stylized, animated water for Roblox Studio. Lakes, rivers, pools and whole seas in a few clicks. Showcase CLIP via Medal Get it on the Creator Store $5…",
+      "author": "DEVOTED",
+      "date": "2026-10-17",
+      "href": "https://devforum.roblox.com/t/devoted-water-system-animated-stylized-water/4940728",
+      "hue": 328,
+      "likes": 83,
+      "replies": 49,
+      "tags": ["building", "plugin", "resources", "water", "stylized"]
     },
     {
       "audience": "community",
@@ -537,19 +563,6 @@
       "hue": 288,
       "likes": 20,
       "replies": 14
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4940728",
-      "title": "Devoted Water System | Animated Stylized Water",
-      "description": "Devoted Water System Stylized, animated water for Roblox Studio. Lakes, rivers, pools and whole seas in a few clicks. Showcase CLIP via Medal Get it on the Creator Store $5…",
-      "author": "DEVOTED",
-      "date": "2026-10-17",
-      "href": "https://devforum.roblox.com/t/devoted-water-system-animated-stylized-water/4940728",
-      "hue": 328,
-      "likes": 83,
-      "replies": 48,
-      "tags": ["building", "plugin", "resources", "water", "stylized"]
     },
     {
       "audience": "community",
@@ -591,19 +604,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4995903",
-      "title": "RbxNative: an open source Roblox editor for Linux, macOS and Windows",
-      "description": "I’ve been working on RbxNative, a Roblox editor written from scratch in Rust. It runs natively on Linux, macOS and Windows, with no Wine (unlike Vinegar) and no VM. Its code is ope…",
-      "author": "Cheeteau",
-      "date": "2026-11-18",
-      "href": "https://devforum.roblox.com/t/rbxnative-an-open-source-roblox-editor-for-linux-macos-and-windows/4995903",
-      "hue": 184,
-      "likes": 18,
-      "replies": 10,
-      "tags": ["scripting", "studio"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4973070",
       "title": "[PLUGIN] ProjectComplete - Auto Completer!",
       "description": "NOTE: This plugin is coming to its completion and I have no idea what else I should add! If you think you have an idea then please say it here! =) Hello! I have realised that alot…",
@@ -630,16 +630,15 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4992636",
-      "title": "Peek - Quickly Peek on anything",
-      "description": "Peek is a plugin that makes it quick and easy to preview instances and assets directly inside Roblox Studio. To use Peek’s Instance preview, all you have to do is select an instanc…",
-      "author": "Judash399",
-      "date": "2026-11-15",
-      "href": "https://devforum.roblox.com/t/peek-quickly-peek-on-anything/4992636",
-      "hue": 156,
-      "likes": 83,
-      "replies": 20,
-      "tags": ["plugin", "tools", "preview"]
+      "id": "devforum-4896808",
+      "title": "Server Authority: Best Practices!",
+      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
+      "author": "Noctua",
+      "date": "2026-09-26",
+      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
+      "hue": 328,
+      "likes": 33,
+      "replies": 3
     }
   ]
 }

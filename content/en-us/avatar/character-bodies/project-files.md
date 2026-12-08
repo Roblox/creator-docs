@@ -57,7 +57,7 @@ The following [standard R15 rigs](../../avatar/character-bodies/specifications.m
 <tbody>
   <tr>
     <td><a href="../../assets/modeling/skinned-meshes/Lola.fbx" download>Lola.fbx</a></td>
-    <td>A skinned character with a [standard R15 rig](specifications.md#standard-r15-rigs) created from the <a href="../../art/modeling/skin-a-humanoid-model.md">Skin a humanoid model</a> guide. Since this reference model doesn't yet have [inner and outer cage mesh data](../../avatar/character-bodies/specifications.md#inner-and-outer-cages), this model can't equip layered accessories.</td>
+    <td>A skinned character with a [standard R15 rig](specifications.md#standard-r15-rigs) created from the <a href="../../art/modeling/skin-a-humanoid-model.md">Skin a humanoid model</a> guide. Since this reference model doesn't yet have [inner and outer cage mesh data](../../avatar/character-bodies/specifications.md#outer-cages), this model can't equip layered accessories.</td>
   </tr>
   <tr>
     <td><a href="../../assets/avatar/dynamic-heads/reference-files/Fish-Person.zip" download>Fish-Person.zip</a></td>
@@ -178,7 +178,7 @@ The following [standard R15 rigs](../../avatar/character-bodies/specifications.m
 
 ## Templates
 
-If you are creating custom character body models, you can choose from a variety of starting templates that best match your final design to save time on creating the [avatar components](./index.md#character-body-components). For important information on using these template files, see [Create with templates](../../art/characters/creating/index.md#template-files).
+If you are creating custom character body models, you can choose from a variety of starting templates that best match your final design to save time on creating the [avatar components](./index.md#character-body-components). For important information on using these template files, see [Create with templates](../../art/characters/creating/template-files.md).
 
 Each `.zip` contains a `.blend`, `.fbx`, and PBR texture `.png` files for that template model. If using Blender or following the [template creation guides](../../art/characters/creating/index.md), use the `.blend` project.
 

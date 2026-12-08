@@ -64,7 +64,7 @@ When your project has the appropriate `Class.Model` object in your workspace, yo
   </tr>
   <tr>
     <td>Layered accessory</td>
-    <td>`Class.Model` containing one or more `Class.MeshPart` objects that meet Avatar Setup's supported [accessory inputs](./auto-setup-requirements.md#accessories-and-clothing). <br /> <br />Can optionally [bundle](./auto-setup-requirements.md#bundle-multiple-assets) with an avatar body `Class.Model` for Avatar Setup.</td>
+    <td>`Class.Model` containing one or more `Class.MeshPart` objects that meet Avatar Setup's supported [accessory inputs](./auto-setup-requirements.md). <br /> <br />Can optionally [bundle](./auto-setup-requirements.md#bundle-multiple-assets) with an avatar body `Class.Model` for Avatar Setup.</td>
     <td>`Class.Accessory` that includes all expected [layered accessory components](../avatar/layered-accessories/index.md#layered-accessory-components).</td>
   </tr>
   <tr>

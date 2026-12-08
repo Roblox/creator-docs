@@ -44,14 +44,14 @@ https://apis.roblox.com/cloud/v2/universes/{universe_id}/memory-store/hash-maps/
 
 Each hash map item has the following fields:
 
-| Field        | Description                                                                                                                                              |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`       | The resource path of the item, such as `cloud/v2/universes/123/memory-store/hash-maps/Sessions/items/session-42`. Output only.                           |
-| `id`         | The item key. Keys are 1–128 characters and case-sensitive. URL-encode keys that contain special characters when you use them in a path.                 |
-| `value`      | Any JSON value: `null`, number, string, boolean, object, or array. The value size limit matches the Engine API limit of 32 KB.                           |
-| `ttl`        | The time to live, such as `"3600s"`. Required when you create or update an item. Must be greater than zero and at most `3888000s` (45 days). Input only. |
-| `etag`       | A server-generated tag that identifies the current version of the item. Output only, except when you send it in an update for compare-and-set.           |
-| `expireTime` | The time the item expires, as an RFC 3339 timestamp. Responses return `expireTime` instead of `ttl`. Output only.                                        |
+| Field        | Description                                                                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `path`       | The resource path of the item, such as `cloud/v2/universes/123/memory-store/hash-maps/Sessions/items/session-42`. Output only.                                                                |
+| `id`         | The item key. Keys are 1–128 characters and case-sensitive. URL-encode keys that contain special characters when you use them in a path.                                                      |
+| `value`      | Any JSON value except `null`: a number, string, boolean, object, or array. The value size limit matches the Engine API limit of 32 KB.                                                        |
+| `ttl`        | The time to live, such as `"3600s"`. Required when you create or update an item. Must be greater than zero and at most `3888000s` (45 days). Input only.                                      |
+| `etag`       | A server-generated tag that identifies the current version of the item. Output only, except when you send it in an update for compare-and-set.                                                |
+| `expireTime` | The time the item expires, as an RFC 3339 timestamp. Create, Get, and Update responses return `expireTime` instead of `ttl`. Batch Get and List Keys responses don't include it. Output only. |
 
 ## Create an item
 

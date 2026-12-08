@@ -13,8 +13,8 @@ Assets are sorted by various **inventories** as selected through the collapsible
 
 - **\<Experience Name>** — The open game's inventory, displayed by its name, with assets [shared with the game](../../projects/assets/privacy.md#to-games) listed under **Project**.
 - **Places In Experience** — The game's [places](../../production/publishing/publish-games-and-places.md).
-- **My Inventory** — Assets imported to your own user account, [shared with you](../../projects/assets/privacy.md#to-creators), or acquired from the [Creator Store](../../production/creator-store.md).
-- **Group Inventories** — Assets imported into [groups](../../projects/groups.md) you own or groups you belong to (assuming you have sufficient [permissions](../../projects/groups.md#roles-and-permissions) within the group), or assets [shared with the groups](../../projects/assets/privacy.md#to-groups). Right‑clicking over a group reveals a context menu with the following options:
+- **My Inventory** — Assets imported to your own user account, [shared with you](../../projects/assets/privacy.md#to-collaborators), or acquired from the [Creator Store](../../production/creator-store.md).
+- **Group Inventories** — Assets imported into [groups](../../projects/groups.md) you own or groups you belong to (assuming you have sufficient [permissions](../../projects/groups.md#roles-and-permissions) within the group), or assets [shared with the groups](../../projects/assets/privacy.md#to-collaborators). Right‑clicking over a group reveals a context menu with the following options:
 
   <table size="small">
   <tbody>

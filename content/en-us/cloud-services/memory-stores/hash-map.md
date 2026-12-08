@@ -12,7 +12,7 @@ keywords:
 
 Hash maps have a key size limit of 128 characters and a value size limit of 32 KB.
 
-Otherwise, hash maps use the same [API request](../../cloud-services/memory-stores/index.md#api-requests-limits) and [memory quota](../../cloud-services/memory-stores/index.md#memory-size-quota) limits as the other memory store data structures.
+Otherwise, hash maps use the same [API request](../../cloud-services/memory-stores/index.md#api-request-limits) and [memory quota](../../cloud-services/memory-stores/index.md#memory-size-quota) limits as the other memory store data structures.
 
 ## Get a hash map
 

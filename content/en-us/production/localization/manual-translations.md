@@ -56,7 +56,7 @@ The localization table has the following columns:
   <tr>
     <td>Location</td>
     <td>
-    A field that is auto-filled by the [Automatic Text Capture](#automatic-text-capture) system. It contains a reference to the in-game object containing the source text which can help you or a translator identify where the string is being encountered in your game. This field is either blank or populated by the Automatic Text Capture System. To manually add your own object reference, use the **Context** field.
+    A field that is auto-filled by the [Automatic Text Capture](./add-source-content.md#automatic-text-capture) system. It contains a reference to the in-game object containing the source text which can help you or a translator identify where the string is being encountered in your game. This field is either blank or populated by the Automatic Text Capture System. To manually add your own object reference, use the **Context** field.
     </td>
   </tr>
 </tbody>

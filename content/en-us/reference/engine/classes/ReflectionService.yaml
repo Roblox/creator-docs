@@ -243,6 +243,8 @@ methods:
       	ExcludeInherited: boolean?, -- default: false
       	-- Whether to exclude Studio display information about the methods
       	ExcludeDisplay: boolean?, -- default: false
+      	-- Whether to exclude ephemeral methods
+      	ExcludeEphemeral: boolean?, -- default: false
       }
       ```
 
@@ -283,8 +285,20 @@ methods:
       		-- The security permissions required to call the method in a parallel context
       		CallParallel: SecurityCapabilities?,
       	},
+      	-- "Ephemeral" if the method is temporary; otherwise "Stable"
+      	ReleaseState: string,
+      	-- For an ephemeral method, a note on what the method is for
+      	Context: string?,
       }
       ```
+
+      An ephemeral method is temporary: it may change or be removed in any
+      release, without a deprecation period. Plugins and tools that call one
+      should check that the method still exists, for example by looking it up
+      with this method, and shouldn't store its name for later sessions. Game
+      scripts can't call ephemeral methods. Set `ExcludeEphemeral` to `true` to
+      leave them out of the result. For more information, see
+      [Ephemeral APIs](/scripting/ephemeral-apis.md).
     code_samples: []
     parameters:
       - name: className

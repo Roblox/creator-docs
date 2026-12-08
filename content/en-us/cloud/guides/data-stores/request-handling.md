@@ -16,7 +16,7 @@ If a request includes a body, such as a create or update request, include the `C
 
 ## Pagination
 
-Data stores often contain many entries, which means your code, particularly when calling [List Data Store Entries](/cloud/reference/DataStoreEntry#Cloud_ListDataStoreEntries__Using_Universes), must deal with a maximum number of results and pages. To learn more, see [Pagination](../../reference/patterns.md#pagination).
+Data stores often contain many entries, which means your code, particularly when calling [List Data Store Entries](/cloud/reference/features/storage#Cloud_ListDataStoreEntries__Using_Universes), must deal with a maximum number of results and pages. To learn more, see [Pagination](../../reference/patterns.md#pagination).
 
 ## Filters
 
@@ -29,7 +29,7 @@ def list_entries(universe, data_store, filter):
     return requests.get(url, params={'filter': f'id.startsWith("global/{filter}")'}, headers={apiHeaderKey: apiKey})
 ```
 
-Filter syntax is extremely limited. See the reference documentation for available filters for [standard](/cloud/reference/DataStoreEntry#Cloud_ListDataStoreEntries__Using_Universes) and [ordered](/cloud/reference/OrderedDataStoreEntry#Cloud_ListOrderedDataStoreEntries) data stores.
+Filter syntax is extremely limited. See the reference documentation for available filters for [standard](/cloud/reference/features/storage#Cloud_ListDataStoreEntries__Using_Universes) and [ordered](/cloud/reference/features/storage#Cloud_ListOrderedDataStoreEntries) data stores.
 
 ## Allow missing flags
 

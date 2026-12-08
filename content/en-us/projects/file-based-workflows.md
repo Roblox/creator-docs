@@ -178,7 +178,7 @@ Most setups combine a few tools from Roblox with a few from the community.
       <td>Partially managed, fully managed</td>
     </tr>
     <tr>
-      <td><a href="/cloud/reference/LuauExecutionSessionTask">Luau execution API</a></td>
+      <td><a href="/cloud/reference/features/luau-execution">Luau execution API</a></td>
       <td>Open Cloud API that runs Luau in a place on Roblox servers. Use it to run tests from CI.</td>
       <td>Partially managed, fully managed</td>
     </tr>

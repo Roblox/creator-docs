@@ -77,4 +77,4 @@ To download a translation report:
 
 You can work with translators who do not have Roblox accounts by downloading your game's localization table as a `.csv` and having your translators add directly to the spreadsheet file. Once your translators have added their contributions, you can re-upload the `.csv` file through Studio. When adding translations through this workflow, translation analytics does not capture translator contributions and detailed history.
 
-See [Add translations with file upload](../../production/localization/manual-translations.md#add-translations-with-file-upload) for more information on downloading your game's localization spreadsheet.
+See [Add translations with file upload](../../production/localization/manual-translations.md) for more information on downloading your game's localization spreadsheet.

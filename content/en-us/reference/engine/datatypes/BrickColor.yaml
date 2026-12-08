@@ -1893,6 +1893,91 @@ constructors:
       - datatype-BrickColor-Blue
     tags: []
     deprecation_message: ''
+  - name: BrickColor.New
+    summary: |
+      Constructs a `Datatype.BrickColor` from its numerical index.
+    description: |
+      Constructs a `Datatype.BrickColor` from its numerical index.
+    parameters:
+      - name: val
+        type: number
+        default:
+        summary: |
+          The unique numerical index that identifies a brick color.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.BrickColor.new()`.
+  - name: BrickColor.New
+    summary: |
+      Constructs the closest `Datatype.BrickColor` that can be matched to the
+      specified RGB components.
+    description: |
+      Constructs the closest `Datatype.BrickColor` that can be matched to the
+      specified RGB components.
+    parameters:
+      - name: r
+        type: number
+        default:
+        summary: |
+          The red component of the desired color, between `0` and `1`.
+      - name: g
+        type: number
+        default:
+        summary: |
+          The green component of the desired color, between `0` and `1`.
+      - name: b
+        type: number
+        default:
+        summary: |
+          The blue component of the desired color, between `0` and `1`.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.BrickColor.new()`.
+  - name: BrickColor.New
+    summary: |
+      Constructs a `Datatype.BrickColor` from its name.
+    description: |
+      Constructs a `Datatype.BrickColor` from its name.
+    parameters:
+      - name: name
+        type: string
+        default:
+        summary: |
+          The exact name of the brick color as listed in the color table.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.BrickColor.new()`.
+  - name: BrickColor.New
+    summary: |
+      Constructs the closest `Datatype.BrickColor` that can be matched to the
+      specified `Datatype.Color3`.
+    description: |
+      Constructs the closest `Datatype.BrickColor` that can be matched to the
+      specified `Datatype.Color3`.
+    parameters:
+      - name: color
+        type: Color3
+        default:
+        summary: |
+          The `Datatype.Color3` to match against all known brick colors.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.BrickColor.new()`.
+  - name: BrickColor.Random
+    summary: |
+      Returns a random `Datatype.BrickColor`.
+    description: |
+      Returns a random `Datatype.BrickColor`.
+    parameters: []
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to
+      `Datatype.BrickColor.random()`.
 constants: []
 properties:
   - name: BrickColor.Number
@@ -1971,6 +2056,28 @@ properties:
       - datatype-BrickColor-Color
     tags: []
     deprecation_message: ''
+  - name: BrickColor.name
+    type: string
+    summary: |
+      The name associated with the `Datatype.BrickColor`.
+    description: |
+      The name associated with the `Datatype.BrickColor`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.BrickColor.Name`.
+  - name: BrickColor.number
+    type: number
+    summary: |
+      The unique number that identifies the `Datatype.BrickColor`.
+    description: |
+      The unique number that identifies the `Datatype.BrickColor`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.BrickColor.Number`.
 methods: []
 functions: []
 math_operations: []

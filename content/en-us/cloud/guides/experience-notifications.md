@@ -13,7 +13,7 @@ For more information on features, eligibility requirements, usage guidelines, an
 
 ## Implementation
 
-The [UserNotification](/cloud/reference/UserNotification) resource lets you send experience notifications to users. Before using it, you must [generate an API key](../../cloud/auth/api-keys.md) or [configure OAuth 2.0](../../cloud/auth/oauth2-overview.md) for your app. The examples on this page use API keys.
+The [UserNotification](/cloud/reference/features/notifications#Cloud_CreateUserNotification) resource lets you send experience notifications to users. Before using it, you must [generate an API key](../../cloud/auth/api-keys.md) or [configure OAuth 2.0](../../cloud/auth/oauth2-overview.md) for your app. The examples on this page use API keys.
 
 To send an experience notification to a user:
 

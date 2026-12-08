@@ -78,7 +78,7 @@ properly. Altering any filter parameter results in a 400 error.
 
 ### Multiple paths
 
-Some resources have multiple path patterns, visible under the **Resource Paths** header in the API reference. For example, the URL for [List User Restrictions](/cloud/reference/UserRestriction#Cloud_ListUserRestrictions__Using_Universes) can be either of the following:
+Some resources have multiple path patterns, visible under the **Resource Paths** header in the API reference. For example, the URL for [List User Restrictions](/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions__Using_Universes) can be either of the following:
 
 - `https://apis.roblox.com/cloud/cloud/v2/universes/{universe_id}/user-restrictions`
 - `https://apis.roblox.com/cloud/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions`

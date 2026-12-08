@@ -162,6 +162,39 @@ properties:
     code_samples: []
     tags: []
     deprecation_message: ''
+  - name: Vector3int16.x
+    type: number
+    summary: |
+      The x-coordinate of the `Datatype.Vector3int16`.
+    description: |
+      The x-coordinate of the `Datatype.Vector3int16`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3int16.X`.
+  - name: Vector3int16.y
+    type: number
+    summary: |
+      The y-coordinate of the `Datatype.Vector3int16`.
+    description: |
+      The y-coordinate of the `Datatype.Vector3int16`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3int16.Y`.
+  - name: Vector3int16.z
+    type: number
+    summary: |
+      The z-coordinate of the `Datatype.Vector3int16`.
+    description: |
+      The z-coordinate of the `Datatype.Vector3int16`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3int16.Z`.
 methods: []
 functions: []
 math_operations:

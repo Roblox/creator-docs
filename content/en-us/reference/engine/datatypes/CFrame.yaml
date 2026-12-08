@@ -816,6 +816,89 @@ properties:
     code_samples: []
     tags: []
     deprecation_message: ''
+  - name: CFrame.lookVector
+    type: Vector3
+    summary: |
+      The forward-direction component of the `Datatype.CFrame` object's
+      orientation, equivalent to the negated form of
+      `Datatype.CFrame.ZVector|ZVector`.
+    description: |
+      The forward-direction component of the `Datatype.CFrame` object's
+      orientation, equivalent to the negated form of
+      `Datatype.CFrame.ZVector|ZVector`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.LookVector`.
+  - name: CFrame.p
+    type: Vector3
+    summary: |
+      The 3D position of the `Datatype.CFrame`.
+    description: |
+      The 3D position of the `Datatype.CFrame`.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.Position`.
+  - name: CFrame.rightVector
+    type: Vector3
+    summary: |
+      The right-direction component of the `Datatype.CFrame` object's
+      orientation.
+    description: |
+      The right-direction component of the `Datatype.CFrame` object's
+      orientation.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.RightVector`.
+  - name: CFrame.upVector
+    type: Vector3
+    summary: |
+      The up-direction component of the `Datatype.CFrame` object's orientation.
+    description: |
+      The up-direction component of the `Datatype.CFrame` object's orientation.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.UpVector`.
+  - name: CFrame.x
+    type: number
+    summary: |
+      The **X** coordinate of the position.
+    description: |
+      The **X** coordinate of the position.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.X`.
+  - name: CFrame.y
+    type: number
+    summary: |
+      The **Y** coordinate of the position.
+    description: |
+      The **Y** coordinate of the position.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.Y`.
+  - name: CFrame.z
+    type: number
+    summary: |
+      The **Z** coordinate of the position.
+    description: |
+      The **Z** coordinate of the position.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.CFrame.Z`.
 methods:
   - name: CFrame:Inverse
     summary: |
@@ -1240,6 +1323,294 @@ methods:
     code_samples: []
     tags: []
     deprecation_message: ''
+  - name: CFrame:inverse
+    summary: |
+      Returns the inverse of the `Datatype.CFrame`.
+    description: |
+      Returns the inverse of the `Datatype.CFrame`.
+    parameters: []
+    returns:
+      - type: CFrame
+        summary: |
+          The inverse CFrame that reverses this transformation.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.CFrame:Inverse()`.
+  - name: CFrame:lerp
+    summary: |
+      Returns a `Datatype.CFrame` interpolated between itself and `goal` by the
+      fraction `alpha`.
+    description: |
+      Returns a `Datatype.CFrame` interpolated between itself and `goal` by the
+      fraction `alpha`.
+    parameters:
+      - name: goal
+        type: CFrame
+        default:
+        summary: |
+          The target CFrame to interpolate toward.
+      - name: alpha
+        type: number
+        default:
+        summary: |
+          The interpolation fraction, where 0 is the original and 1 is `goal`.
+    returns:
+      - type: CFrame
+        summary: |
+          The interpolated CFrame between the original and `goal`.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.CFrame:Lerp()`.
+  - name: CFrame:pointToObjectSpace
+    summary: |
+      Receives one or more `Datatype.Vector3` objects and returns them
+      transformed from world to object space.
+    description: |
+      Receives one or more `Datatype.Vector3` objects and returns them
+      transformed from world to object space.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more points specified in world space.
+    returns:
+      - type: Tuple<Vector3>
+        summary: |
+          The points transformed into object (local) space.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:PointToObjectSpace()`.
+  - name: CFrame:pointToWorldSpace
+    summary: |
+      Receives one or more `Datatype.Vector3` objects and returns them
+      transformed from object to world space.
+    description: |
+      Receives one or more `Datatype.Vector3` objects and returns them
+      transformed from object to world space.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more points specified in object (local) space.
+    returns:
+      - type: Tuple<Vector3>
+        summary: |
+          The points transformed into world space.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:PointToWorldSpace()`.
+  - name: CFrame:toAxisAngle
+    summary: |
+      Returns a tuple containing a unit `Datatype.Vector3` axis and a rotation
+      angle in radians.
+    description: |
+      Returns a tuple containing a unit `Datatype.Vector3` axis and a rotation
+      angle in radians.
+    parameters: []
+    returns:
+      - type: Vector3
+        summary: |
+          A unit vector representing the axis of rotation.
+      - type: number
+        summary: |
+          The rotation angle in radians.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.CFrame:ToAxisAngle()`.
+  - name: CFrame:toEulerAngles
+    summary: |
+      Returns approximate angles that could be used to generate the
+      `Datatype.CFrame` using the optional `Enum.RotationOrder`.
+    description: |
+      Returns approximate angles that could be used to generate the
+      `Datatype.CFrame` using the optional `Enum.RotationOrder`.
+    parameters:
+      - name: order
+        type: RotationOrder
+        default: Enum.RotationOrder.XYZ
+        summary: |
+          The rotation order used for decomposition.
+    returns:
+      - type: number
+        summary: |
+          The X-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Y-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Z-axis rotation angle in radians.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToEulerAngles()`.
+  - name: CFrame:toEulerAnglesXYZ
+    summary: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the `Datatype.CFrame` using `Enum.RotationOrder.XYZ`.
+    description: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the `Datatype.CFrame` using `Enum.RotationOrder.XYZ`.
+    parameters: []
+    returns:
+      - type: number
+        summary: |
+          The X-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Y-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Z-axis rotation angle in radians.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToEulerAnglesXYZ()`.
+  - name: CFrame:toEulerAnglesYXZ
+    summary: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the `Datatype.CFrame` using `Enum.RotationOrder.YXZ`.
+    description: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the `Datatype.CFrame` using `Enum.RotationOrder.YXZ`.
+    parameters: []
+    returns:
+      - type: number
+        summary: |
+          The X-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Y-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Z-axis rotation angle in radians.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToEulerAnglesYXZ()`.
+  - name: CFrame:toObjectSpace
+    summary: |
+      Receives one or more `Datatype.CFrame` objects and returns them
+      transformed from world to object space.
+    description: |
+      Receives one or more `Datatype.CFrame` objects and returns them
+      transformed from world to object space.
+    parameters:
+      - name: ...
+        type: Tuple<CFrame>
+        default:
+        summary: |
+          One or more CFrames specified in world space.
+    returns:
+      - type: Tuple<CFrame>
+        summary: |
+          The CFrames transformed into object (local) space.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToObjectSpace()`.
+  - name: CFrame:toOrientation
+    summary: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the CFrame using the YXZ rotation order.
+    description: |
+      Returns the approximate angles (in radians) that could be used to generate
+      the CFrame using the YXZ rotation order.
+    parameters: []
+    returns:
+      - type: number
+        summary: |
+          The X-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Y-axis rotation angle in radians.
+      - type: number
+        summary: |
+          The Z-axis rotation angle in radians.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToOrientation()`.
+  - name: CFrame:toWorldSpace
+    summary: |
+      Receives one or more `Datatype.CFrame` objects and returns them
+      transformed from object to world space.
+    description: |
+      Receives one or more `Datatype.CFrame` objects and returns them
+      transformed from object to world space.
+    parameters:
+      - name: ...
+        type: Tuple<CFrame>
+        default:
+        summary: |
+          One or more CFrames specified in object (local) space.
+    returns:
+      - type: Tuple<CFrame>
+        summary: |
+          The CFrames transformed into world space.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:ToWorldSpace()`.
+  - name: CFrame:vectorToObjectSpace
+    summary: |
+      Receives one or more `Datatype.Vector3` objects and returns them rotated
+      from world to object space.
+    description: |
+      Receives one or more `Datatype.Vector3` objects and returns them rotated
+      from world to object space.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more direction vectors specified in world space.
+    returns:
+      - type: Tuple<Vector3>
+        summary: |
+          The vectors rotated into object (local) space (translation ignored).
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:VectorToObjectSpace()`.
+  - name: CFrame:vectorToWorldSpace
+    summary: |
+      Receives one or more `Datatype.Vector3` objects and returns them rotated
+      from object to world space.
+    description: |
+      Receives one or more `Datatype.Vector3` objects and returns them rotated
+      from object to world space.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more direction vectors specified in object (local) space.
+    returns:
+      - type: Tuple<Vector3>
+        summary: |
+          The vectors rotated into world space (translation ignored).
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to
+      `Datatype.CFrame:VectorToWorldSpace()`.
 functions: []
 math_operations:
   - name: '*'

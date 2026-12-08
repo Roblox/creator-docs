@@ -76,7 +76,7 @@ We decided to group players into groups of five in a **simple lobby** before tel
 
 ### Cutscenes
 
-We wanted to be able to transport players throughout the game whenever they accomplish certain tasks, such as touching a seal or completing a mission. To implement this, we developed a simple version of a script-based tool called **EventManager** that controlled various properties and attributes, ran scripts and audio, and performed camera shakes over a duration of time. This allowed us to both move players and stream in and out different rooms while hiding this process from the player using special effects. For more information, see [EventManager](../../resources/the-mystery-of-duvall-drive/foundational-gameplay-systems.md#EventManager).
+We wanted to be able to transport players throughout the game whenever they accomplish certain tasks, such as touching a seal or completing a mission. To implement this, we developed a simple version of a script-based tool called **EventManager** that controlled various properties and attributes, ran scripts and audio, and performed camera shakes over a duration of time. This allowed us to both move players and stream in and out different rooms while hiding this process from the player using special effects. For more information, see [EventManager](../../resources/the-mystery-of-duvall-drive/foundational-gameplay-systems.md#eventmanager).
 
 <video src="../../assets/resources/mystery-of-duvall-drive/technical-overview/cutscene.mp4" controls width="100%"></video>
 

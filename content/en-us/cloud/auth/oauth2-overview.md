@@ -107,11 +107,11 @@ process with the following steps:
 
 1. If the client:
 
-   - Is a [public client](oauth2-develop.md#public-clients),
+   - Is a [public client](oauth2-develop.md),
      instead of using the client secret, it passes the client ID and the code
      challenge in the authorization request.
 
-   - Is a [confidential client](oauth2-develop.md#confidential-clients),
+   - Is a [confidential client](oauth2-develop.md),
      it adds the code challenge along with the client ID and secret in the
      request.
 
@@ -145,7 +145,7 @@ of users and obtain their basic public profile information, such as user ID,
 usernames, display names, and profile links.
 
 <Alert severity="info">
-When [adding permission scopes](oauth2-registration.md#register-an-app) to your app on
+When [adding permission scopes](oauth2-registration.md#add-permissions) to your app on
 **Creator Dashboard**, make sure to select the `openid` identity scope for
 receiving an ID token in the token response as part of the authentication
 process.

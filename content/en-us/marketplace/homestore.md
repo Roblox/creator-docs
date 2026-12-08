@@ -69,7 +69,7 @@ To set the catalog to use another creator's marketplace items:
 
 2.  Ensure that the marketplace items have their sale location set to `Marketplace and All Experiences` or have specified this specific game as a valid [sale location](../marketplace/publish-to-marketplace.md#sale-location).
 
-    1.  If the game is added as a unique sale location, the game owner [must enable the specific asset for sale using the Creator Dashboard](../production/monetization/avatar-items.md#adding-items-to-experience).
+    1.  If the game is added as a unique sale location, the game owner [must enable the specific asset for sale using the Creator Dashboard](../production/monetization/avatar-items.md#add-items-to-game).
 
         <Alert severity = 'warning'>
         Failure to properly link and enable a third-party asset means that users can only see the added items, but can't purchase them.
