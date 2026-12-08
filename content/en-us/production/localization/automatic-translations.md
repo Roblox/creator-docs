@@ -111,7 +111,7 @@ By default, manually added strings and strings with manual translations are lock
 
 ## Supported languages
 
-Roblox supports automatic translation between the languages listed below. Currently, Roblox Translate will always assume that source strings are in the game's [source language](./index.md#setting-source-language).
+Roblox supports automatic translation between the languages listed below. Currently, Roblox Translate will always assume that source strings are in the game's [source language](./index.md#set-source-language).
 
 <table>
 <thead>

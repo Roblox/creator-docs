@@ -10,7 +10,7 @@ To view your game's demographic analytics:
 1. Navigate to your [Creations](https://create.roblox.com/dashboard/creations) page on **Creator Dashboard** and select your game.
 1. In the **Analytics** menu on the left, select **Demographics**.
 
-You can view analytics for individual or group-owned games. To view the latter, you need to have [group permissions for analytics](../../production/analytics/analytics-dashboard.md#grant-group-permission).
+You can view analytics for individual or group-owned games. To view the latter, you need to have [group permissions for analytics](../../production/analytics/analytics-dashboard.md#set-up-analytics-dashboard).
 
 ## View audience demographics
 

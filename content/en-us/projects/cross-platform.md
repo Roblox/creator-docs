@@ -174,6 +174,6 @@ For more tips on accessibility, see [accessibility guidelines](../production/pub
 
 As you work toward a full cross‑platform game, consider the following tips and tricks:
 
-- Device emulation is essential to designing an optimal game on Roblox. Utilize the built‑in [Device Emulator](../studio/testing-modes.md#device-emulation) and [Controller Emulator](../studio/testing-modes.md#controller-emulation) to emulate various devices and gamepads directly in Studio.
+- Device emulation is essential to designing an optimal game on Roblox. Utilize the built‑in [Device Emulator](../studio/device-simulator.md) and [Controller Emulator](../studio/controller-emulator.md) to emulate various devices and gamepads directly in Studio.
 - Roblox's [UI styling](../ui/styling/index.md) pipeline, similar to CSS, lets you declare and globally apply overrides to UI instance properties. Along with the integrated [Style Editor](../ui/styling/editor.md), you can set up a complete and easy‑to‑modify user interface.
 - Once your game is effectively cross-platform, explore native features like haptic feedback on [mobile](../input/mobile.md#haptic-feedback) and [gamepads](../input/gamepad.md#haptic-feedback), touch gestures such as `Class.UserInputService.TouchSwipe|TouchSwipe` and `Class.UserInputService.TouchPinch|TouchPinch`, or accelerometer and gyroscope functionality on `Class.UserInputService.AccelerometerEnabled|AccelerometerEnabled` and `Class.UserInputService.GyroscopeEnabled|GyroscopeEnabled` devices.

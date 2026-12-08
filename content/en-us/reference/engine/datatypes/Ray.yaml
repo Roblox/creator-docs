@@ -72,6 +72,19 @@ properties:
       - datatype-Ray-Direction
     tags: []
     deprecation_message: ''
+  - name: Ray.unit
+    type: Ray
+    summary: |
+      The `Datatype.Ray` with a normalized direction (the direction has a
+      magnitude of `1`).
+    description: |
+      The `Datatype.Ray` with a normalized direction (the direction has a
+      magnitude of `1`).
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Ray.Unit`.
 methods:
   - name: Ray:ClosestPoint
     summary: |

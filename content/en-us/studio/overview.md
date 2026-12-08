@@ -15,7 +15,7 @@ The **toolbar** and **mezzanine** reside at the top of Studio.
 </figure>
 
 <figure>
-The left side of the mezzanine contains easily-accessible [testing controls](../studio/testing-modes.md#playtest-options).
+The left side of the mezzanine contains easily-accessible [testing controls](../studio/testing-modes.md#playtesting).
 
 <img src="../assets/studio/general/Mezzanine-Testing-Controls.png" width="800" alt="Testing controls indicated in Studio's mezzanine." />
 </figure>
@@ -69,7 +69,7 @@ You can customize the appearance of the toolbar by right-clicking in an empty ar
   <li>Show or hide the tab.</li>
   <li>With a tab selected, reorder it relative to the other tabs.</li>
   <li>Delete a selected [custom tab](#custom-tabs).</li>
-  <li>Choose between tabs **Center** alignment or **Left** alignment (next to the [testing controls](../studio/testing-modes.md#playtest-options)).</li>
+  <li>Choose between tabs **Center** alignment or **Left** alignment (next to the [testing controls](../studio/testing-modes.md#playtesting)).</li>
   </ol>
   </Grid>
   </Grid>

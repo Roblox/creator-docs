@@ -12,7 +12,7 @@ You can export your 3D Roblox assets as a **.glTF** ([GL Transmission Format](ht
 <br />
 Some common use cases for .glTF export includes:
 
-- Running [Avatar auto setup](../../avatar-setup/index.md#auto-setup), exporting the output and finalizing the meshes, cages, or rigging in a third-party tool.
+- Running [Avatar auto setup](../../avatar-setup/index.md#run-avatar-setup), exporting the output and finalizing the meshes, cages, or rigging in a third-party tool.
 - Exporting your entire place for high-fidelity scene renders in another 3D application.
 - Creating 3D content in Studio, such as part-based models or editable meshes and making modifications in an external application.
 

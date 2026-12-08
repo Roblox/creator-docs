@@ -93,6 +93,40 @@ constructors:
       - datatype-Vector3-FromAxis
     tags: []
     deprecation_message: ''
+  - name: Vector3.fromNormalId
+    summary: |
+      Returns a new `Datatype.Vector3` in the given direction.
+    description: |
+      Returns a unit `Datatype.Vector3` pointing in the direction of the given
+      `Enum.NormalId`.
+    parameters:
+      - name: normal
+        type: NormalId
+        default:
+        summary: |
+          The `Enum.NormalId` specifying the face direction to convert into a
+          unit vector.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to
+      `Datatype.Vector3.FromNormalId()`.
+  - name: Vector3.fromAxis
+    summary: |
+      Returns a new `Datatype.Vector3` for the given axis.
+    description: |
+      Returns a unit `Datatype.Vector3` for the given `Enum.Axis`.
+    parameters:
+      - name: axis
+        type: Axis
+        default:
+        summary: |
+          The `Enum.Axis` specifying which coordinate axis to convert into a
+          unit vector.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.Vector3.FromAxis()`.
 constants:
   - name: Vector3.zero
     type: Vector3
@@ -165,81 +199,6 @@ constants:
     tags: []
     deprecation_message: ''
 properties:
-  - name: Vector3.zero
-    type: Vector3
-    summary: |
-      A `Datatype.Vector3` with a magnitude of `0`.
-    description: |
-      A `Datatype.Vector3` with a magnitude of `0`.
-
-      This API member is a **constant**, and must be accessed through the
-      `Datatype.Vector3` global as opposed to an individual `Datatype.Vector3`
-      object.
-    default:
-    code_samples:
-      - datatype-Vector3-zero
-    tags: []
-    deprecation_message: ''
-  - name: Vector3.one
-    type: Vector3
-    summary: |
-      A `Datatype.Vector3` with a value of `1` on every axis.
-    description: |
-      A `Datatype.Vector3` with a value of `1` on every axis.
-
-      This API member is a **constant**, and must be accessed through the
-      `Datatype.Vector3` global as opposed to an individual `Datatype.Vector3`
-      object.
-    default:
-    code_samples:
-      - datatype-Vector3-one
-    tags: []
-    deprecation_message: ''
-  - name: Vector3.xAxis
-    type: Vector3
-    summary: |
-      A `Datatype.Vector3` with a value of `1` on the **X** axis.
-    description: |
-      A `Datatype.Vector3` with a value of `1` on the **X** axis.
-
-      This API member is a **constant**, and must be accessed through the
-      `Datatype.Vector3` global as opposed to an individual `Datatype.Vector3`
-      object.
-    default:
-    code_samples:
-      - datatype-Vector3-xAxis
-    tags: []
-    deprecation_message: ''
-  - name: Vector3.yAxis
-    type: Vector3
-    summary: |
-      A `Datatype.Vector3` with a value of `1` on the **Y** axis.
-    description: |
-      A `Datatype.Vector3` with a value of `1` on the **Y** axis.
-
-      This API member is a **constant**, and must be accessed through the
-      `Datatype.Vector3` global as opposed to an individual `Datatype.Vector3`
-      object.
-    default:
-    code_samples:
-      - datatype-Vector3-yAxis
-    tags: []
-    deprecation_message: ''
-  - name: Vector3.zAxis
-    type: Vector3
-    summary: |
-      A `Datatype.Vector3` with a value of `1` on the **Z** axis.
-    description: |
-      A `Datatype.Vector3` with a value of `1` on the **Z** axis.
-
-      This API member is a **constant**, and must be accessed through the
-      `Datatype.Vector3` global as opposed to an individual `Datatype.Vector3`
-      object.
-    default:
-    code_samples:
-      - datatype-Vector3-zAxis
-    tags: []
-    deprecation_message: ''
   - name: Vector3.X
     type: number
     summary: |
@@ -309,6 +268,62 @@ properties:
       - datatype-Vector3-Unit
     tags: []
     deprecation_message: ''
+  - name: Vector3.x
+    type: number
+    summary: |
+      The **X** coordinate of the `Datatype.Vector3`.
+    description: |
+      The x-coordinate of the `Datatype.Vector3`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3.X`.
+  - name: Vector3.y
+    type: number
+    summary: |
+      The **Y** coordinate of the `Datatype.Vector3`.
+    description: |
+      The y-coordinate of the `Datatype.Vector3`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3.Y`.
+  - name: Vector3.z
+    type: number
+    summary: |
+      The **Z** coordinate of the `Datatype.Vector3`.
+    description: |
+      The z-coordinate of the `Datatype.Vector3`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3.Z`.
+  - name: Vector3.magnitude
+    type: number
+    summary: |
+      The length of the `Datatype.Vector3`.
+    description: |
+      The length of the `Datatype.Vector3`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3.Magnitude`.
+  - name: Vector3.unit
+    type: Vector3
+    summary: |
+      A normalized copy of the `Datatype.Vector3` - one that has the same
+      direction as the original but a magnitude of `1`.
+    description: |
+      A normalized copy of the `Datatype.Vector3`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector3.Unit`.
 methods:
   - name: Vector3:Abs
     summary: |
@@ -531,21 +546,21 @@ methods:
   - name: Vector3:Max
     summary: |
       Returns a `Datatype.Vector3` with each component as the highest among the
-      respective components of both provided `Datatype.Vector3` objects.
+      respective components of the provided `Datatype.Vector3` objects.
     description: |
       Returns a `Datatype.Vector3` with each component as the highest among the
-      respective components of both provided `Datatype.Vector3` objects.
+      respective components of the provided `Datatype.Vector3` objects.
     parameters:
-      - name: vector
-        type: Vector3
+      - name: others...
+        type: Tuple<Vector3>
         default:
         summary: |
-          The `Datatype.Vector3` to compare component-wise against.
+          One or more `Datatype.Vector3` objects to compare against.
     returns:
       - type: Vector3
         summary: |
-          A `Datatype.Vector3` where each component is the larger of the two
-          input vectors' corresponding components.
+          A vector whose each component is the highest value found among this
+          vector and all provided vectors.
     code_samples:
       - datatype-Vector3-Max
     tags: []
@@ -553,26 +568,126 @@ methods:
   - name: Vector3:Min
     summary: |
       Returns a `Datatype.Vector3` with each component as the lowest among the
-      respective components of both provided `Datatype.Vector3` objects.
+      respective components of the provided `Datatype.Vector3` objects.
     description: |
       Returns a `Datatype.Vector3` with each component as the lowest among the
-      respective components of both provided `Datatype.Vector3` objects.
+      respective components of the provided `Datatype.Vector3` objects.
     parameters:
-      - name: vector
-        type: Vector3
+      - name: others...
+        type: Tuple<Vector3>
         default:
         summary: |
-          The `Datatype.Vector3` to compare component-wise against.
+          One or more `Datatype.Vector3` objects to compare against.
     returns:
       - type: Vector3
         summary: |
-          A `Datatype.Vector3` where each component is the smaller of the two
-          input vectors' corresponding components.
+          A vector whose each component is the lowest value found among this
+          vector and all provided vectors.
     code_samples:
       - datatype-Vector3-Min
     tags: []
     deprecation_message: ''
-functions: []
+  - name: Vector3:lerp
+    summary: |
+      Returns a `Datatype.Vector3` linearly interpolated between this
+      `Datatype.Vector3` and the given goal by the given alpha.
+    description: |
+      Returns a `Datatype.Vector3` linearly interpolated between this
+      `Datatype.Vector3` and the given goal by the given alpha.
+    parameters:
+      - name: goal
+        type: Vector3
+        default:
+        summary: |
+          The target `Datatype.Vector3` to interpolate toward.
+      - name: alpha
+        type: number
+        default:
+        summary: |
+          The interpolation fraction, typically between 0 (returns self) and 1
+          (returns goal), but not clamped.
+    returns:
+      - type: Vector3
+        summary: |
+          A `Datatype.Vector3` at the interpolated position between self and
+          goal.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.Vector3:Lerp()`.
+  - name: Vector3:isClose
+    summary: |
+      Returns `true` if the difference between the squared magnitude of the two
+      vectors is within `epsilon`. `epsilon` is scaled relative to the
+      magnitude, rather than an absolute epsilon.
+    description: |
+      Returns `true` if the two vectors are within `epsilon` of each other.
+    parameters:
+      - name: other
+        type: Vector3
+        default:
+        summary: |
+          The `Datatype.Vector3` to compare against.
+      - name: epsilon
+        type: number
+        default: 0.00001 aka 1e-5
+        summary: |
+          The tolerance threshold for the comparison, scaled relative to the
+          component magnitudes.
+    returns:
+      - type: bool
+        summary: |
+          `true` if the two vectors are approximately equal within the given
+          tolerance, `false` otherwise.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.Vector3:FuzzyEq()`.
+functions:
+  - name: Vector3.max
+    summary: |
+      Returns a `Datatype.Vector3` with each component as the highest among the
+      respective components of the provided `Datatype.Vector3` objects.
+    description: |
+      Returns a `Datatype.Vector3` with each component as the highest among the
+      respective components of the provided `Datatype.Vector3` objects.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more `Datatype.Vector3` objects to compare.
+    returns:
+      - type: Vector3
+        summary: |
+          A vector whose each component is the highest value found among all
+          provided vectors.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.Vector3:Max()`.
+  - name: Vector3.min
+    summary: |
+      Returns a `Datatype.Vector3` with each component as the lowest among the
+      respective components of the provided `Datatype.Vector3` objects.
+    description: |
+      Returns a `Datatype.Vector3` with each component as the lowest among the
+      respective components of the provided `Datatype.Vector3` objects.
+    parameters:
+      - name: ...
+        type: Tuple<Vector3>
+        default:
+        summary: |
+          One or more `Datatype.Vector3` objects to compare.
+    returns:
+      - type: Vector3
+        summary: |
+          A vector whose each component is the lowest value found among all
+          provided vectors.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.Vector3:Min()`.
 math_operations:
   - name: +
     operation: +

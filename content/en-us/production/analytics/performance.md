@@ -9,7 +9,7 @@ The **Performance** dashboard provides up-to-the-minute client and server metric
 
 ## View performance metrics
 
-To access the performance dashboard, you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#grant-group-permission).
+To access the performance dashboard, you must either be the game owner or have [analytics group permissions](../../production/analytics/analytics-dashboard.md#set-up-analytics-dashboard).
 
 1. In the **Creator Hub**, navigate to the [Creations](https://create.roblox.com/dashboard/creations) page.
 2. In the upper-left corner, select your account or the group that owns the game.

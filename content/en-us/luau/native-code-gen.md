@@ -87,9 +87,9 @@ The following Studio tooling is supported for <Typography noWrap>`--!native`</Ty
 
 ### Debugging
 
-General [debugging](../studio/debugging.md) of scripts is supported, but the views for locals/upvalues may be incomplete and missing variables from [call stack](../studio/debugging.md#call-stack-window) frames that are executing natively.
+General [debugging](../studio/debugging.md) of scripts is supported, but the views for locals/upvalues may be incomplete and missing variables from [call stack](../studio/debugging.md#call-stack) frames that are executing natively.
 
-Also note that when debugging code selected for native compilation, placing [breakpoints](../studio/debugging.md#insert-breakpoints) will disable native execution for those functions.
+Also note that when debugging code selected for native compilation, placing [breakpoints](../studio/debugging.md#insert) will disable native execution for those functions.
 
 ### Script Profiler
 
@@ -97,7 +97,7 @@ In the [Script Profiler](../studio/optimization/scriptprofiler.md), functions ex
 
 <img src="../assets/studio/console/ScriptProfiler-Native-Annotation.png" width="800" alt="Example of native functions flagged in the Script Profiler" />
 
-If a function marked `@native` or inside a <Typography noWrap>`--!native`</Typography> script doesn't show the `<native>` annotation, that function may not be executing natively due to [breakpoint](../studio/debugging.md#insert-breakpoints) placement, use of [discouraged code](#code-to-avoid), or mismatched [type annotations](#use-type-annotations).
+If a function marked `@native` or inside a <Typography noWrap>`--!native`</Typography> script doesn't show the `<native>` annotation, that function may not be executing natively due to [breakpoint](../studio/debugging.md#insert) placement, use of [discouraged code](#code-to-avoid), or mismatched [type annotations](#use-type-annotations).
 
 ### Luau heap
 

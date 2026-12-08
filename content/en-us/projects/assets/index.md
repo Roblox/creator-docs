@@ -73,7 +73,7 @@ For more information on both types of these assets for places, such as where and
 		</tr>
 		<tr>
 			<td>**Image**</td>
-			<td>Images are used in several ways within a place, including [textures/decals](../../parts/textures-decals.md) on parts, [image labels](../../ui/labels.md), [mesh textures](../../parts/meshes.md#adding-textures), textures for [custom materials](../../parts/materials.md), textures for [special effects](../../environment/index.md#special-effects), and more.</td>
+			<td>Images are used in several ways within a place, including [textures/decals](../../parts/textures-decals.md) on parts, [image labels](../../ui/labels.md), [mesh textures](../../parts/meshes.md#texture), textures for [custom materials](../../parts/materials.md), textures for [special effects](../../environment/index.md), and more.</td>
 		</tr>
 		<tr>
 			<td>**Font**</td>
@@ -190,7 +190,7 @@ The content folder's location depends on the user's operating system:
 		</tr>
 		<tr>
 			<td>`BadgeIcon`</td>
-			<td>ID for a [badge](../../production/publishing/badges.md#locating-badge-ids)</td>
+			<td>ID for a [badge](../../production/publishing/badges.md#locate-badge-ids)</td>
 			<td scope="row">150&times;150</td>
 		</tr>
 		<tr>
@@ -210,7 +210,7 @@ The content folder's location depends on the user's operating system:
 		</tr>
 		<tr>
 			<td>`GamePass`</td>
-			<td>ID for a [pass](../../production/monetization/passes.md#locating-pass-ids)</td>
+			<td>ID for a [pass](../../production/monetization/passes.md#get-the-pass-id)</td>
 			<td scope="row">150&times;150</td>
 		</tr>
 		<tr>

@@ -40,7 +40,7 @@ To create an API key:
 1. From the **Select Operations** dropdown, select the operations that you
    want to enable for the API key.
 
-   Most operations in the [API reference](../index.md) include the required permission scopes. For example, the [flush memory store](/cloud/reference/MemoryStore#Cloud_FlushMemoryStore) operation requires the `universe.memory-store:flush` permission.
+   Most operations in the [API reference](../index.md) include the required permission scopes. For example, the [flush memory store](/cloud/reference/features/storage#Cloud_FlushMemoryStore) operation requires the `universe.memory-store:flush` permission.
 
    For a list of all scopes and the APIs they support, see [Scopes](../reference/scopes.md).
 

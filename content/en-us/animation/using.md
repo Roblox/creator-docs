@@ -89,7 +89,7 @@ climbing, swimming, and jumping. You can replace these [default animations](#def
 
 1. Obtain the **asset ID** of the new animation as follows:
 
-   - For a custom animation built with the [Animation Editor](../animation/editor.md), follow the [export](../animation/editor.md#exporting-an-animation) instructions.
+   - For a custom animation built with the [Animation Editor](../animation/editor.md), follow the [export](../animation/editor.md#export-an-animation) instructions.
    - Copy an appropriate ID from the [catalog animation reference](#catalog-animations) below. For example, to replace the default run animation with the <a href="https://www.roblox.com/catalog/658830056/Ninja-Run" target="_blank" rel="noopener">Ninja&nbsp;Run</a> variant, use `656118852`.
 
 2. In the [Explorer](../studio/explorer.md) window, add a new `Class.Script` to **ServerScriptService**.

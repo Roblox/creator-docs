@@ -126,6 +126,8 @@ navigation:
             path: /physics/assemblies
           - title: Network ownership
             path: /physics/network-ownership
+          - title: 2D physics
+            path: /physics/2d-physics
           #- title: Joints
           #  path: /physics/joints
           - title: Mechanical constraints

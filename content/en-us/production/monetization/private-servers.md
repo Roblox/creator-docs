@@ -26,7 +26,7 @@ Players under the age of 13 may not be able to join private servers depending on
 
 ## Enable private servers
 
-Before you can enable private servers, your game must be [public](../../production/publishing/publish-games-and-places.md#publiclimited-games).
+Before you can enable private servers, your game must be [public](../../production/publishing/publish-games-and-places.md#release-games).
 
 To create a private server:
 
@@ -77,7 +77,9 @@ buyButton.Activated:Connect(function()
 end)
 ```
 
-Every existing way of joining a private server still works alongside the prompt.
+The prompt uses the price from your private server settings. It only lets players create a new private server; it doesn't let a player join a private server they already own for your game. Players must still access existing private servers from outside the game.
+
+Every existing way of joining a private server still works alongside the prompt. To check whether a player is on a private server, use `Class.DataModel.PrivateServerId|game.PrivateServerId` and `Class.DataModel.PrivateServerOwnerId|game.PrivateServerOwnerId`.
 
 <Alert severity="info">
 Players invited to a private server don't get a notification yet. Until that's available, friends can join from the server owner's profile.

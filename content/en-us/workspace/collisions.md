@@ -306,7 +306,7 @@ local filteredSelectionHit = workspace:Raycast(mouseRay.Origin, mouseRay.Directi
 
 To prevent collisions between two specific parts without
 setting up [collision groups](#collision-groups), such as between a vehicle's wheel and its chassis, consider the
-[No&nbsp;Collision](../physics/mechanical-constraints.md#nocollisionconstraint)
+[No&nbsp;Collision](../physics/constraints/no-collision.md)
 constraint. Advantages include:
 
 - Collision groups and/or configuration scripts are not required, so you can easily create and share models with customized collision filtering.

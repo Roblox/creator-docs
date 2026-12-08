@@ -228,7 +228,7 @@ A Blocky character model with an animatable head and a full body cage.
 <center> <img src="../assets/art/resources/Lola-Resource.png" width="100%" /> </center>
 </figure>
 <figure>
-A skinned R15 character created from the <a href="../art/modeling/skin-a-humanoid-model.md">Skinning a Humanoid Model</a> guide. Since this reference model doesn't yet have [inner and outer cage mesh data](../avatar/character-bodies/specifications.md#inner-and-outer-cages), this model can't equip rigid or layered accessories.
+A skinned R15 character created from the <a href="../art/modeling/skin-a-humanoid-model.md">Skinning a Humanoid Model</a> guide. Since this reference model doesn't yet have [inner and outer cage mesh data](../avatar/character-bodies/specifications.md#outer-cages), this model can't equip rigid or layered accessories.
 </figure>
 <br />
 
@@ -307,7 +307,7 @@ Additional caged clothing items from How to cage Roblox's 3D [clothing video gui
 
 ## Auto-setup references
 
-The following assets are designed for the specific [auto-setup requirements](../avatar-setup/index.md#model-requirements). If uploaded as-is, these assets will fail normal validation.
+The following assets are designed for the specific [auto-setup requirements](../avatar-setup/auto-setup-requirements.md). If uploaded as-is, these assets will fail normal validation.
 
 <Grid container alignItems='stretch' style={{margin: -6}}>
 
@@ -320,7 +320,7 @@ The following assets are designed for the specific [auto-setup requirements](../
 <center> <img src="../assets/art/resources/Archer-Girl-Preview.png" width="100%" /> </center>
 </figure>
 <figure>
-A comprehensive `.zip` folder of an [Avatar Auto-Setup](../avatar-setup/index.md#avatar-auto-setup) ready character model, including clothing and rigid accessory assets and PBR texture assets. <br /> <br />
+A comprehensive `.zip` folder of an [Avatar Auto-Setup](../avatar-setup/index.md) ready character model, including clothing and rigid accessory assets and PBR texture assets. <br /> <br />
 This Auto-Setup template is not compatible with the traditional avatar creation workflow.
 </figure>
 </CardContent>
@@ -341,7 +341,7 @@ This Auto-Setup template is not compatible with the traditional avatar creation 
 <center> <img src="../assets/art/resources/StylizedMale-Preview.png" width="100%" /> </center>
 </figure>
 <figure>
-A comprehensive `.zip` folder of an [Avatar Auto-Setup](../avatar-setup/index.md#avatar-auto-setup) ready character model, including the base body and associated PBR textures. <br /> <br />
+A comprehensive `.zip` folder of an [Avatar Auto-Setup](../avatar-setup/index.md) ready character model, including the base body and associated PBR textures. <br /> <br />
 This Auto-Setup template is not compatible with the traditional avatar creation workflow.
 </figure>
 </CardContent>

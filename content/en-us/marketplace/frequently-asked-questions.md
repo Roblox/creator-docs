@@ -46,7 +46,7 @@ description: Marketplace FAQ providing answers and resources for common question
 
   <dt>**Can I increase the quantity of a free Limited item after publishing?**</dt>
 
-  <dd><p />Yes. You can [restock](./marketplace-fees-and-commissions.md#restocking) a free Limited item to increase its available quantity by editing the quantity on the item's configure page. Restocking charges the same [per-unit fee](./marketplace-fees-and-commissions.md#per-unit-fee) as publishing for each additional unit. Restocking is only available for free Limited items that have never been made resellable.<p /></dd><br />
+  <dd><p />Yes. You can [restock](./marketplace-fees-and-commissions.md#limiteds) a free Limited item to increase its available quantity by editing the quantity on the item's configure page. Restocking charges the same [per-unit fee](./marketplace-fees-and-commissions.md#per-unit-fee) as publishing for each additional unit. Restocking is only available for free Limited items that have never been made resellable.<p /></dd><br />
 
   <dt>**How much can I earn from selling my items in Marketplace?**</dt>
 

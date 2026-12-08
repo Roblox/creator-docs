@@ -150,19 +150,19 @@ The same bounding box limits apply to Normal, Slender, and Classic body scales. 
 <figure id="normal">
 <img src="../../assets/art/resources/Body-Scale-Rthro-Normal.png" />
 <figcaption>
-**Normal**<br /><br />An Rthro Normal body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#avatar-general), use **Rig Type** > **Rthro** to import your model as a Normal body scale.
+**Normal**<br /><br />An Rthro Normal body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#rig-general), use **Rig Type** > **Rthro** to import your model as a Normal body scale.
 </figcaption>
 </figure>
 <figure id="slender">
 <img src="../../assets/art/resources/Body-Scale-Rthro-Slender.png" />
 <figcaption>
-**Slender**<br /><br />An Rthro Slender (Narrow) body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#avatar-general), use **Rig Type** > **Rthro Narrow** to import your model as a Slender body scale.
+**Slender**<br /><br />An Rthro Slender (Narrow) body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#rig-general), use **Rig Type** > **Rthro Narrow** to import your model as a Slender body scale.
 </figcaption>
 </figure>
 <figure id="classic">
 <img src="../../assets/art/resources/Body-Scale-Classic.png" />
 <figcaption>
-**Classic**<br /><br />A Classic body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#avatar-general), use **Rig Type** > **Default** to import your model as a Classic body scale.
+**Classic**<br /><br />A Classic body scale [downloadable mannequin](../../avatar/resources.md#references).<br /><br />In the [Importer](../../studio/importer.md#rig-general), use **Rig Type** > **Default** to import your model as a Classic body scale.
 </figcaption>
 </figure>
 </GridContainer>

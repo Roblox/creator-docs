@@ -178,7 +178,7 @@ local ENABLED_WALK_SPEED = 60 -- updated line, be sure to change back
 ```
 
 <Alert severity="info">
-    For this reason, if you decide to increase movement speed, consider adjusting `DISTANCE_SANITY_CHECK_TOLERANCE_STUDS` in **ServerStorage** ⟩ **ToleranceValues**. For more information on how to approach this problem, see [Movement Validation](../../../scripting/security/security-tactics.md#movement-validation).
+    For this reason, if you decide to increase movement speed, consider adjusting `DISTANCE_SANITY_CHECK_TOLERANCE_STUDS` in **ServerStorage** ⟩ **ToleranceValues**. For more information on how to approach this problem, see [Movement Validation](../../../scripting/security/network-ownership.md#movement-validation).
 </Alert>
 
 The server then does the following:

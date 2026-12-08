@@ -54,7 +54,7 @@ To add a label to the face of a part:
    <img src="../assets/ui/button-text-input/ImageButton-SurfaceGui-New.jpg" width="80%" />
 
    <Alert severity="warning">
-   If you don't see the button, try [choosing a different face](../parts/textures-decals.md#choose-a-face) in the <b>Face</b> property of the <b>SurfaceGui</b>.
+   If you don't see the button, try [choosing a different face](../parts/textures-decals.md#create-textures-or-decals) in the <b>Face</b> property of the <b>SurfaceGui</b>.
    </Alert>
 
 ## Adjust ImageLabel properties

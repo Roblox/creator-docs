@@ -39,7 +39,7 @@ The base body acts as the initial foundation which users can customize and edit.
 Base bodies must adhere to Roblox's avatar specifications, and must include components such as the 15 `Class.MeshPart` instances that make up 6 body parts: head, torso, left arm, left leg, right arm, and right leg, as well as other [avatar components](../avatar/character-bodies/index.md#character-body-components).
 
 <Alert severity = 'info'>
-If you have a single-mesh body, you can try using the [Avatar Auto Setup](../avatar-setup/index.md#avatar-auto-setup) to automatically add all the necessary avatar components.
+If you have a single-mesh body, you can try using the [Avatar Auto Setup](../avatar-setup/index.md) to automatically add all the necessary avatar components.
 </Alert>
 
 For references and samples of properly configured avatar bodies, see [Avatar references](../avatar/resources.md#references).

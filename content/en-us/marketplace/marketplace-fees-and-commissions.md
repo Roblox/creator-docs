@@ -315,7 +315,7 @@ The following is an example of a hypothetical breakdown of various item prices a
 
 ## Limiteds
 
-When setting assets on sale, you can [configure your creation](../marketplace/publish-to-marketplace.md#marketplace-settings) as a **Limited** item to set an available quantity for that asset.
+When setting assets on sale, you can [configure your creation](../marketplace/publish-to-marketplace.md) as a **Limited** item to set an available quantity for that asset.
 
 At this time, only Roblox-created Limiteds are tradeable.
 

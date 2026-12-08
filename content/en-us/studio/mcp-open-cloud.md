@@ -5,6 +5,8 @@ description: Call Open Cloud APIs from the Studio MCP server without an API key,
 
 The [Studio MCP server](./mcp.md) can call [Open Cloud](../cloud/index.md) APIs on your behalf. Your MCP client can upload assets, manage developer products and game passes, change game settings, and more without creating or pasting an [API key](../cloud/auth/api-keys.md).
 
+For example, you can ask your client to read your onboarding funnel and suggest which step to fix first, compare your stats from before and after an update, or create badges for your game's milestones and keep their names and descriptions up to date.
+
 You decide what your client is allowed to do. Permissions are saved to your Roblox account for each game, and Studio enforces them on every request.
 
 ## Prerequisites
@@ -195,7 +197,9 @@ Studio denies requests to any domain that isn't on the list.
 
 ### Unavailable permissions
 
-Some scopes can't be granted to an MCP client. These include badge scopes, `universe-datastores.control:*`, `universe-datastores.objects:create`, analytics alerts, and all `legacy-*` scopes. Use the [Creator Dashboard](https://create.roblox.com/dashboard/creations) or an [API key](../cloud/auth/api-keys.md) for these tasks.
+Your client can use legacy Open Cloud APIs, such as badges, when you enable their scopes. New Open Cloud scopes appear in **MCP Permissions** as they're released.
+
+Some scopes can't be granted to an MCP client. These include `universe-datastores.control:*`, `universe-datastores.objects:create`, and analytics alerts. Use the [Creator Dashboard](https://create.roblox.com/dashboard/creations) or an [API key](../cloud/auth/api-keys.md) for these tasks.
 
 Some endpoints also reject the token Studio uses, even when the matching scope is enabled. If that happens, your client reports the error and suggests another way to complete the task.
 
@@ -249,6 +253,10 @@ The following skills teach your client how to use these permissions. Clients con
     <td>`rbx-import-asset`</td>
     <td>Imports a model from an external 3D tool, then checks and fixes it in Studio.</td>
   </tr>
+  <tr>
+    <td>`rbx-ugc-validation`</td>
+    <td>Explains why a UGC avatar item fails upload validation and tries to fix the errors. It makes a fixed copy in Studio and tells you what's left to fix in your 3D tool. It never uploads your item, and it asks before any change that affects how the item looks.</td>
+  </tr>
 </tbody>
 </table>
 
@@ -299,6 +307,11 @@ When a request is blocked, the client reports what's missing. It never bypasses 
     <td>`InternalError` from a memory store call</td>
     <td>The `memory-store.*` scopes are disabled.</td>
     <td>Enable the memory store scopes under **Save & load data**.</td>
+  </tr>
+  <tr>
+    <td>Client can't read funnels or stats, with `universe.analytics:read` enabled</td>
+    <td>Your saved permissions are out of date.</td>
+    <td>Re-save your **MCP Permissions**.</td>
   </tr>
   <tr>
     <td>File not in an approved upload directory</td>

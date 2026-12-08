@@ -24,7 +24,7 @@ You can add procedural models to your game in the following ways:
 
     <img src="../assets/modeling/procedural-models/Procedural-Model-Explorer.png" width="380" alt="A close up view of the Explorer window. A Model object is highlighted with three nested children." />
 
-- Generate a procedural model using [Assistant](../assistant/guide.md#generate-procedural-models) or the [Roblox Studio MCP server](../studio/mcp.md).
+- Generate a procedural model using [Assistant](../assistant/guide.md#procedural-models) or the [Roblox Studio MCP server](../studio/mcp.md).
 - Insert a procedural model from the Creator Store to use or customize an existing model.
 
 <Alert severity="warning">

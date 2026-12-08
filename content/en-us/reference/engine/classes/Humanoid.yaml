@@ -1896,11 +1896,12 @@ methods:
       `Enum.AvatarSettingsCollisionMode.SingleCollider|SingleCollider` collider
       does the character's colliding, they return whether the rules make body
       parts collidable on death. When the rules turn off body-part collision on
-      death, they return `false`. When the character's avatar collider keeps
-      body parts from colliding on death, as legacy R6 colliders do, they return
-      `false`, except a `Class.MeshPart` head which returns `fallback`. When the
-      rules keep the humanoid's normal death collision, every part returns
-      `fallback`.
+      death, they return `false`. When the rules leave the normal Dead state in
+      control, the head, torso, and limbs return `fallback`; `HumanoidRootPart`
+      returns `false` if an avatar collider is active, and `fallback` otherwise.
+      If the rules request body-part collisions on death but an avatar
+      collider's Dead override keeps them off, the head returns `fallback` and
+      the other body parts return `false`.
 
       Every other part always returns `fallback`, including parts of R6
       characters, the avatar collider, accessories, tools, custom parts, and

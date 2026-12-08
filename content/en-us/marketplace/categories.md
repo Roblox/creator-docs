@@ -1,6 +1,6 @@
 ---
-title: Marketplace asset categories
-description: Reference of all supported Marketplace asset categories and a brief description of each.
+title: Marketplace categories
+description: Reference of all supported Marketplace categories and a brief description of each.
 ---
 
 <Alert severity='warning'>
@@ -9,14 +9,18 @@ Roblox is currently experimenting with automated asset categorization, which may
 
 To ensure a consistent and high-quality experience for all users, creators must categorize their uploads according to the definitions provided below. When uploading avatar assets, use the following guidelines to select your avatar asset category to the best of your ability. It's important to note that intentional [miscategorization](./marketplace-policy.md#miscategorization) is against Marketplace policy.
 
-## Rigid accessories
+## Accessories
 
-See [Rigid accessories](../avatar/rigid-accessories/index.md).
+See [Rigid accessories](../avatar/rigid-accessories/index.md) and [Layered accessories](../avatar/layered-accessories/index.md).
+
+When you upload an accessory, select the asset type that best matches it. Roblox then automatically assigns a Marketplace category from the categories below. That category can be in a different group from the asset type you selected, including a category you cannot select at upload. The accessory still wears as the asset type you selected.
+
+**Rigid accessories (can be selected at upload)**
 
 <table>
   <thead>
     <tr>
-      <th>Asset</th>
+      <th>Category</th>
       <th>Description</th>
     </tr>
   </thead>
@@ -53,25 +57,15 @@ See [Rigid accessories](../avatar/rigid-accessories/index.md).
       <td>Waist</td>
       <td>Accessories worn around the avatar's waist or hips, such as belts, holsters, bags.</td>
     </tr>
-    <tr>
-      <td>Bodysuits <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>A full-body asset that covers both the upper and lower body in a single piece.</td>
-    </tr>
-    <tr>
-      <td>Full Masks <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>An accessory or clothing designed to fully enclose or replace the character's head and face.</td>
-    </tr>
   </tbody>
 </table>
 
-## Layered accessories
-
-See [Layered accessories](../avatar/layered-accessories/index.md).
+**Layered accessories (can be selected at upload)**
 
 <table>
   <thead>
     <tr>
-      <th>Asset</th>
+      <th>Category</th>
       <th>Description</th>
     </tr>
   </thead>
@@ -83,6 +77,10 @@ See [Layered accessories](../avatar/layered-accessories/index.md).
     <tr>
       <td>Shirt</td>
       <td>Upper-body garments, such as dress shirts, tanktops, camisoles.</td>
+    </tr>
+    <tr>
+      <td>Jacket</td>
+      <td>Structured outer upper-body garments worn over other tops, such as coats, blazers, and bombers.</td>
     </tr>
     <tr>
       <td>Sweater</td>
@@ -104,13 +102,30 @@ See [Layered accessories](../avatar/layered-accessories/index.md).
       <td>Shoes</td>
       <td>Footwear items that fully enclose the toes and front of the foot, typically designed with structured soles and upper coverage.</td>
     </tr>
+  </tbody>
+</table>
+
+**Additional accessories (cannot be selected at upload)**
+
+<table>
+  <thead>
     <tr>
-      <td>Bodysuits <br /><Typography noWrap>*(auto-detected)*</Typography></td>
-      <td>A full-body layered asset that covers both the upper and lower body in a single piece.</td>
+      <th>Category</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bodysuits</td>
+      <td>A full-body asset that covers both the upper and lower body in a single piece.</td>
     </tr>
     <tr>
-      <td>Full Masks <br /><Typography noWrap>*(auto-detected)*</Typography></td>
+      <td>Full Masks</td>
       <td>An accessory or clothing designed to fully enclose or replace the character's head and face.</td>
+    </tr>
+    <tr>
+      <td>Hand & Arm</td>
+      <td>Items worn on the avatar's hands, wrists, or arms, such as gloves, gauntlets, watches, bracelets, and rings.</td>
     </tr>
   </tbody>
 </table>

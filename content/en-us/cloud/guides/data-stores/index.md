@@ -3,7 +3,7 @@ title: Open Cloud data stores
 description: Explains how to use Open Cloud APIs to access and modify data stores.
 ---
 
-In addition to accessing data stores from the Engine API in Studio or live games (`Class.DataStoreService`), you can use the Open Cloud APIs to access [standard](/cloud/reference/DataStoreEntry) and [ordered data stores](/cloud/reference/OrderedDataStoreEntry) from external scripts and other tools.
+In addition to accessing data stores from the Engine API in Studio or live games (`Class.DataStoreService`), you can use the Open Cloud APIs to access [standard](/cloud/reference/features/storage) and [ordered data stores](/cloud/reference/features/storage) from external scripts and other tools.
 
 Open Cloud access to your data stores unlocks many potential use cases, including:
 
@@ -33,7 +33,7 @@ Data store entries written through the Engine API can contain non-finite Luau nu
 
 ## Permissions
 
-Data stores often store sensitive information, such as user profiles and virtual currency. To maintain security, each Open Cloud method has corresponding permissions, called **scopes**, that you must add to your API key, such as the `universe-datastores.control:list` scope for the [List Data Stores](/cloud/reference/DataStore#Cloud_ListDataStores) method. If you don't add the required permissions, your API call returns an error. See the reference documentation for the required scopes for each endpoint.
+Data stores often store sensitive information, such as user profiles and virtual currency. To maintain security, each Open Cloud method has corresponding permissions, called **scopes**, that you must add to your API key, such as the `universe-datastores.control:list` scope for the [List Data Stores](/cloud/reference/features/storage#Cloud_ListDataStores) method. If you don't add the required permissions, your API call returns an error. See the reference documentation for the required scopes for each endpoint.
 
 For more information on managing permissions, see [Manage API keys](../../auth/api-keys.md).
 

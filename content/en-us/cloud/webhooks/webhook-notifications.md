@@ -38,7 +38,7 @@ Roblox currently supports the following event triggers.
 - **Subscription Purchased** - When a user purchases a subscription, a message is sent containing the subscription and subscriber.
 - **Subscription Cancelled** - When a user cancels a [subscription](../../production/monetization/subscriptions.md), a message is sent containing the subscription and subscriber, as well as the reason given for the cancellation.
 
-For more information on subscription events and their fields, see the [Subscription](/cloud/reference/Subscription/) reference.
+For more information on subscription events and their fields, see the [Subscription](/cloud/reference/features/universes#Cloud_GetSubscription) reference.
 
 ### Compliance
 

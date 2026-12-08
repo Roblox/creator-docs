@@ -93,7 +93,7 @@ Platform avatars outside of the currently streamed area are not visible by defau
 - Swaps between SLIM and full-resolution representations based on available resources, even inside the streaming radius.
 - Throttles SLIM animations based on scene importance and available bandwidth.
 
-SLIM avatars support R15 player characters with a body, dynamic head, [standard](../../avatar/character-bodies/specifications.md#standard-r15-rigs) or [advanced](../../avatar/character-bodies/specifications.md#advanced-r15-rigs) R15 rig, and rigid/layered accessories. R6 avatars, NPCs, and avatars with custom proportions are excluded. For the full list of supported and excluded avatar configurations, performance data, and troubleshooting tips, see [SLIM avatars](./slim.md#enabling-slim-for-avatars).
+SLIM avatars support R15 player characters with a body, dynamic head, [standard](../../avatar/character-bodies/specifications.md#standard-r15-rigs) or [advanced](../../avatar/character-bodies/specifications.md#advanced-r15-rigs) R15 rig, and rigid/layered accessories. R6 avatars, NPCs, and avatars with custom proportions are excluded. For the full list of supported and excluded avatar configurations, performance data, and troubleshooting tips, see [SLIM avatars](./slim.md#slim-for-avatars).
 
 ## Script patterns
 

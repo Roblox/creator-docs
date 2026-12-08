@@ -5781,6 +5781,11 @@ navigation:
         type: engineapi
         source: /reference/engine/enums/TestRunStatus.yaml
         ignoreTranslation: true
+      - title: TextChannelDisplayMode
+        path: /reference/engine/enums/TextChannelDisplayMode
+        type: engineapi
+        source: /reference/engine/enums/TextChannelDisplayMode.yaml
+        ignoreTranslation: true
       - title: TextChatCommandMatchMode
         path: /reference/engine/enums/TextChatCommandMatchMode
         type: engineapi

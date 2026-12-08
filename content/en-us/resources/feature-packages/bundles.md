@@ -7,8 +7,8 @@ The **Bundles** feature package offers out-of-the-box functionality to sell coll
 
 Using the package's customization options, you can tailor your bundles to meet the design and monetization goals of your games, such as:
 
-- Targetting a low [conversion rate](../../production/game-design/analytics-essentials.md#monetization-metrics) metric by offering discounted starter packs that provide value to new players and encourage early spend.
-- Increasing [spend depth](../../production/game-design/analytics-essentials.md#monetization-metrics) by bundling items at various price points to appeal to a range of players.
+- Targetting a low [conversion rate](../../production/analytics/get-started.md#monetization-metrics) metric by offering discounted starter packs that provide value to new players and encourage early spend.
+- Increasing [spend depth](../../production/analytics/get-started.md#monetization-metrics) by bundling items at various price points to appeal to a range of players.
 - Monetizing live operations (LiveOps) [events](../../production/game-design/liveops-essentials.md#content-cadence) by offering limited-time bundles of exclusive items.
 
 <img src="../../assets/resources/feature-packages/Bundles/Bundles-Intro.png" width="100%" />

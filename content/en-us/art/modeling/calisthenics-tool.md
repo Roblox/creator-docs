@@ -70,7 +70,7 @@ After installation, you can use the Calisthenics Tool whenever you want to test 
 You can try out the Calisthenics Tool using an [example character body model](../../assets/modeling/skinned-meshes/calisthenic-tool/Fish-Character-No-FACS.fbx).
 
 <Alert severity = 'info'>
-For demonstration purposes, this reference model doesn't contain FACS data. If you require a reference with facial animation, you can download the same model with FACS data from our [reference models](../../avatar/character-bodies/specifications.md#reference-files).
+For demonstration purposes, this reference model doesn't contain FACS data. If you require a reference with facial animation, you can download the same model with FACS data from our [reference models](../../avatar/resources.md#references).
 </Alert>
 
 ### Test animations

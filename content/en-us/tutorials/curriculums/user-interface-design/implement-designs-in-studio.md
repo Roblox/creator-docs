@@ -115,7 +115,7 @@ To get the asset library from your inventory into your game:
 
 ## Emulate devices
 
-Studio's [Device Emulator](../../../studio/testing-modes.md#device-emulation) allows you to test how players will see and interact with your UI on various devices. This tool is a vital part of the implementation process because the aspect ratio of your viewport in Studio doesn't necessarily reflect the aspect ratio of the screens players use to access your game, and it's important that your UI is both legible and accessible on every device.
+Studio's [Device Emulator](../../../studio/device-simulator.md) allows you to test how players will see and interact with your UI on various devices. This tool is a vital part of the implementation process because the aspect ratio of your viewport in Studio doesn't necessarily reflect the aspect ratio of the screens players use to access your game, and it's important that your UI is both legible and accessible on every device.
 
 For example, if you don't test your UI on a range of screen sizes, players with large screens may not be able to read your text or decipher your icons, and players with small screens may not be able to see the 3D space because your UI elements take up too much room on the display.
 
@@ -984,7 +984,7 @@ return updateSelectedIndex
 
 The following `PickABlasterGuiController.setupBlasterButtons.setupSelectButton` module script confirms the player's blaster selection with the server. To demonstrate, when a player presses the select button, this script gets the `blasterName` of the `selectedIndex`value. It then sends this info to the server so that it can equip the correct blaster type to their avatar.
 
-For more information on what the server does with this information to equip the correct blaster type to the player, see [Add New Players](../gameplay-scripting/spawn-respawn.md#add-new-players) from the Gameplay Scripting curriculum.
+For more information on what the server does with this information to equip the correct blaster type to the player, see [Add New Players](../gameplay-scripting/spawn-respawn.md#connect-new-players) from the Gameplay Scripting curriculum.
 
 ```lua
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

@@ -48,7 +48,7 @@ When clients first launch a game, some aspects of replication and script executi
 
 1. `Class.LocalScript|LocalScripts` in `Workspace.[Character]` (copied from `Class.StarterCharacterScripts`) run.
 
-If your game uses [instance streaming](../workspace/streaming/index.md) (`Class.Workspace.StreamingEnabled`), some or most objects might not have loaded into the workspace, so using `Class.Instance:WaitForChild()|WaitForChild()` to access workspace objects becomes an even more important safety measure. In particular, see [stream in](../workspace/streaming/index.md#stream-in) and [per-model streaming controls](../workspace/streaming/index.md#per-model-streaming-controls) for additional information on loading and tuning streaming behavior.
+If your game uses [instance streaming](../workspace/streaming/index.md) (`Class.Workspace.StreamingEnabled`), some or most objects might not have loaded into the workspace, so using `Class.Instance:WaitForChild()|WaitForChild()` to access workspace objects becomes an even more important safety measure. In particular, see [stream in](../workspace/streaming/index.md#stream-in) and [per-model streaming controls](../workspace/streaming/index.md#model-streaming-controls) for additional information on loading and tuning streaming behavior.
 
 ## Get objects
 

@@ -358,10 +358,10 @@ The following steps demonstrate how to generate built‑in queries for a `Class.
    </tbody>
    </table>
 
-3. To verify the queries, use the [Device Emulator](../../studio/testing-modes.md#device-emulation) to test how the UI responds to different resolutions across three distinct devices:
+3. To verify the queries, use the [Device Emulator](../../studio/device-simulator.md) to test how the UI responds to different resolutions across three distinct devices:
 
    1. Insert a new `Class.TextLabel` into the `Class.ScreenGui`.
-   2. Change the **Device** in the [Device Emulator](../../studio/testing-modes.md#device-emulation) to see the text change in real time.
+   2. Change the **Device** in the [Device Emulator](../../studio/device-simulator.md) to see the text change in real time.
 
       <table size="small">
       <thead>
@@ -484,8 +484,8 @@ To verify the query, you can manually resize a `Class.TextLabel` in the viewport
 
 <Alert severity="info">
 While manual resizing is a quick way to check responsive logic, you can also use Studio's built‑in emulation tools for more precise testing:
-- Use the [Device Emulator](../../studio/testing-modes.md#device-emulation) to test how your UI responds to specific screen resolutions and `Class.GuiService.ViewportDisplaySize|ViewportDisplaySize` conditions.
-- Use the [Controller Emulator](../../studio/testing-modes.md#controller-simulation) to verify `Class.UserInputService.PreferredInput|PreferredInput` logic, such as switching styles when a gamepad is detected.
+- Use the [Device Emulator](../../studio/device-simulator.md) to test how your UI responds to specific screen resolutions and `Class.GuiService.ViewportDisplaySize|ViewportDisplaySize` conditions.
+- Use the [Controller Emulator](../../studio/controller-emulator.md) to verify `Class.UserInputService.PreferredInput|PreferredInput` logic, such as switching styles when a gamepad is detected.
 </Alert>
 
 ## Style transitions

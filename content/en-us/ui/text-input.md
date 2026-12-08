@@ -57,7 +57,7 @@ To add a `Class.TextBox` to the face of a part:
    1. In the **Explorer** window, select the part.
 
 <Alert severity="warning">
-  If you don't see the `Class.TextBox`, try [choosing a different face](../parts/textures-decals.md#choose-a-face) in the <b>Face</b> property of the <b>SurfaceGui</b>.
+  If you don't see the `Class.TextBox`, try [choosing a different face](../parts/textures-decals.md#create-textures-or-decals) in the <b>Face</b> property of the <b>SurfaceGui</b>.
 </Alert>
 
 ## Script text inputs

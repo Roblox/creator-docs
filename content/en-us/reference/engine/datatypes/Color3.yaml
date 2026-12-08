@@ -152,6 +152,39 @@ properties:
       - datatype-Color3-B
     tags: []
     deprecation_message: ''
+  - name: Color3.r
+    type: number
+    summary: |
+      The red value of the color.
+    description: |
+      The red value of the color.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Color3.R`.
+  - name: Color3.g
+    type: number
+    summary: |
+      The green value of the color.
+    description: |
+      The green value of the color.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Color3.G`.
+  - name: Color3.b
+    type: number
+    summary: |
+      The blue value of the color.
+    description: |
+      The blue value of the color.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Color3.B`.
 methods:
   - name: Color3:Lerp
     summary: |
@@ -296,6 +329,32 @@ methods:
       - datatype-Color3-GetContrastingColor
     tags: []
     deprecation_message: ''
+  - name: Color3:lerp
+    summary: |
+      Returns a `Datatype.Color3` interpolated between two colors.
+    description: |
+      Returns a `Datatype.Color3` interpolated between two colors.
+    parameters:
+      - name: color
+        type: Color3
+        default:
+        summary: |
+          The color to interpolate toward.
+      - name: alpha
+        type: number
+        default:
+        summary: |
+          An interpolation value between 0 and 1, where 0 returns this color and
+          1 returns the target color.
+    returns:
+      - type: Color3
+        summary: |
+          A Color3 interpolated between this color and the target color at the
+          given alpha.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.Color3:Lerp()`.
 functions:
   - name: Color3.toHSV
     summary: |

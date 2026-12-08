@@ -5,7 +5,7 @@ description: Explains how to publish user-generated content to the Marketplace.
 
 <iframe width="800" height="450" src="https://www.youtube-nocookie.com/embed/swQW2VS9ZMA" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
 
-In order to publish and sell assets on the Marketplace, your account or group must first meet [Roblox's Creator and Group requirements](../marketplace/marketplace-policy.md#creator-and-group-requirements). Users who satisfy the requirements and have not hit their [publishing limits](#upload-and-publish-limits), can upload and sell their assets in the following general steps:
+In order to publish and sell assets on the Marketplace, your account or group must first meet [Roblox's Creator and Group requirements](../marketplace/marketplace-policy.md#creator-requirements). Users who satisfy the requirements and have not hit their [publishing limits](#upload-and-publish-limits), can upload and sell their assets in the following general steps:
 
 1. [Upload the asset](#upload-an-asset) through Studio for validation and moderation.
 2. [Publish the asset](#publish-an-asset) to the Marketplace after configuring metadata and Marketplace settings.
@@ -212,14 +212,14 @@ Before selecting either option, familiarize yourself with the various [fee and c
 
 The following item attributes only apply if you set your asset as a Limited item:
 
-- **Quantity**: The number of assets that are available on the Marketplace. The maximum quantity for paid Limiteds is 3000, while free Limiteds do not have a quantity maximum. After publishing a free Limited, you can increase its quantity by [restocking](../marketplace/marketplace-fees-and-commissions.md#restocking) the item.
+- **Quantity**: The number of assets that are available on the Marketplace. The maximum quantity for paid Limiteds is 3000, while free Limiteds do not have a quantity maximum. After publishing a free Limited, you can increase its quantity by [restocking](../marketplace/marketplace-fees-and-commissions.md#limiteds) the item.
 - **Limit copies per user**: (Optional) Sets the number of times a user can purchase this asset.
   - Copy limits are based on ownership. If a user owns the maximum limit of copies in their inventory, they can no longer purchase the asset from the original listing. If the user no longer owns the maximum number of copies, they can purchase the copies from the original listing.
   - After publishing, you can only increase, but not decrease, this value.
 - **Free Item**: Sets the selling price of this item to zero. Free Limiteds utilize a [per-unit fee structure](../marketplace/marketplace-fees-and-commissions.md#per-unit-fee).
 - **Resellable**: If enabled, users can resell your Limited item. If resold, you are eligible for [resell commissions](../marketplace/marketplace-fees-and-commissions.md#reselling). You can change the **Resellable status** on a published item. If enabled on an item, it can not be disabled in the future.
   - The resellable attribute is not available for accounts based in Japan.
-  - Enabling reselling permanently disables [restocking](../marketplace/marketplace-fees-and-commissions.md#restocking) for the item.
+  - Enabling reselling permanently disables [restocking](../marketplace/marketplace-fees-and-commissions.md#limiteds) for the item.
 
 <h5 style={{marginTop: '36px'}}>Limit copies per user</h5>
 

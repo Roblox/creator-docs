@@ -376,7 +376,7 @@ To connect events for simple character sprinting:
 		end)
 		```
 
-3. Playtest your game and test the character sprint action with the [bindings](#input-bindings) you chose previously: `Enum.KeyCode.LeftShift|LeftShift` for keyboard, `Enum.KeyCode.ButtonY|ButtonY` for gamepad, and the on‑screen `SprintButton` for touch‑enabled devices. Remember that you can use the [Controller Emulator](../studio/testing-modes.md#controller-emulation) to test gamepad inputs directly in Roblox Studio.
+3. Playtest your game and test the character sprint action with the [bindings](#input-bindings) you chose previously: `Enum.KeyCode.LeftShift|LeftShift` for keyboard, `Enum.KeyCode.ButtonY|ButtonY` for gamepad, and the on‑screen `SprintButton` for touch‑enabled devices. Remember that you can use the [Controller Emulator](../studio/controller-emulator.md) to test gamepad inputs directly in Roblox Studio.
 
    <video controls src="../assets/ui/button-text-input/Sprint-Demo.mp4" width="720"></video>
 

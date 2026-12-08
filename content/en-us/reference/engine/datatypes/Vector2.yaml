@@ -181,6 +181,50 @@ properties:
       - datatype-Vector2-Unit
     tags: []
     deprecation_message: ''
+  - name: Vector2.x
+    type: number
+    summary: |
+      The x-coordinate of the `Datatype.Vector2`.
+    description: |
+      The x-coordinate of the `Datatype.Vector2`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2.X`.
+  - name: Vector2.y
+    type: number
+    summary: |
+      The y-coordinate of the `Datatype.Vector2`.
+    description: |
+      The y-coordinate of the `Datatype.Vector2`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2.Y`.
+  - name: Vector2.magnitude
+    type: number
+    summary: |
+      The length of the `Datatype.Vector2`.
+    description: |
+      The length of the `Datatype.Vector2`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2.Magnitude`.
+  - name: Vector2.unit
+    type: Vector2
+    summary: |
+      A normalized copy of the `Datatype.Vector2`.
+    description: |
+      A normalized copy of the `Datatype.Vector2`. This property is read-only.
+    default:
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This property is functionally equivalent to `Datatype.Vector2.Unit`.
 methods:
   - name: Vector2:Cross
     summary: |
@@ -371,7 +415,7 @@ methods:
       respective components of the provided `Datatype.Vector2` objects.
     parameters:
       - name: others...
-        type: Tuple
+        type: Tuple<Vector2>
         default:
         summary: |
           One or more `Datatype.Vector2` objects to compare against.
@@ -393,7 +437,7 @@ methods:
       respective components of the provided `Datatype.Vector2` objects.
     parameters:
       - name: others...
-        type: Tuple
+        type: Tuple<Vector2>
         default:
         summary: |
           One or more `Datatype.Vector2` objects to compare against.
@@ -439,7 +483,79 @@ methods:
       - datatype-Vector2-FuzzyEq
     tags: []
     deprecation_message: ''
-functions: []
+  - name: Vector2:lerp
+    summary: |
+      Returns a `Datatype.Vector2` linearly interpolated between this
+      `Datatype.Vector2` and the given goal by the given alpha.
+    description: |
+      Returns a `Datatype.Vector2` linearly interpolated between this
+      `Datatype.Vector2` and the given goal by the given alpha.
+    parameters:
+      - name: v
+        type: Vector2
+        default:
+        summary: |
+          The goal vector to interpolate toward.
+      - name: alpha
+        type: number
+        default:
+        summary: |
+          The interpolation fraction, where 0 returns this vector and 1 returns
+          `v`.
+    returns:
+      - type: Vector2
+        summary: |
+          A vector linearly interpolated between this vector and `v` by the
+          fraction `alpha`.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This method is functionally equivalent to `Datatype.Vector2:Lerp()`.
+functions:
+  - name: Vector2.max
+    summary: |
+      Returns a `Datatype.Vector2` with each component as the highest among the
+      respective components of the provided `Datatype.Vector2` objects.
+    description: |
+      Returns a `Datatype.Vector2` with each component as the highest among the
+      respective components of the provided `Datatype.Vector2` objects.
+    parameters:
+      - name: ...
+        type: Tuple<Vector2>
+        default:
+        summary: |
+          One or more `Datatype.Vector2` objects to compare.
+    returns:
+      - type: Vector2
+        summary: |
+          A vector whose each component is the highest value found among all
+          provided vectors.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.Vector2:Max()`.
+  - name: Vector2.min
+    summary: |
+      Returns a `Datatype.Vector2` with each component as the lowest among the
+      respective components of the provided `Datatype.Vector2` objects.
+    description: |
+      Returns a `Datatype.Vector2` with each component as the lowest among the
+      respective components of the provided `Datatype.Vector2` objects.
+    parameters:
+      - name: ...
+        type: Tuple<Vector2>
+        default:
+        summary: |
+          One or more `Datatype.Vector2` objects to compare.
+    returns:
+      - type: Vector2
+        summary: |
+          A vector whose each component is the lowest value found among all
+          provided vectors.
+    code_samples: []
+    tags: []
+    deprecation_message: |
+      This function is functionally equivalent to `Datatype.Vector2:Min()`.
 math_operations:
   - name: +
     operation: +

@@ -21,7 +21,7 @@ Using [Hazardous Space Station](https://www.roblox.com/games/99416825187098/Haza
 
 Roblox is inherently [cross‑platform](../../../projects/cross-platform.md), as players can discover and join games on their phone or tablet, then later continue where they left off on their PC or console. Mobile devices (phones and tablets) have the least amount of screen space, so it's important that your UI elements fit on smaller screens and that they're clearly visible to players.
 
-The best way to test UI designs across platforms is Studio's [Device Emulator](../../../studio/testing-modes.md#device-emulation). This tool provides a preset selection of devices and allows you to add your own custom presets.
+The best way to test UI designs across platforms is Studio's [Device Emulator](../../../studio/device-simulator.md). This tool provides a preset selection of devices and allows you to add your own custom presets.
 
 1. Open the [Hazardous Space Station](https://www.roblox.com/games/99416825187098/Hazardous-Space-Station) template in Studio.
 
