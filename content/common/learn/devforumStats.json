@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "articles": {
     "devforum-4996848": { "likes": 20, "replies": 2 },
-    "devforum-4974220": { "likes": 87, "replies": 6, "tags": ["scripting"] },
+    "devforum-4974220": { "likes": 88, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
       "likes": 138,
       "replies": 16,
@@ -27,12 +27,12 @@
       "tags": ["chat", "matchmaking"]
     },
     "devforum-4139321": {
-      "likes": 361,
+      "likes": 364,
       "replies": 68,
       "tags": ["scripting", "anti-exploit", "game-engine"]
     },
     "devforum-3577035": { "likes": 191, "replies": 19 },
-    "devforum-3266163": { "likes": 465, "replies": 13, "tags": ["ui"] },
+    "devforum-3266163": { "likes": 466, "replies": 13, "tags": ["ui"] },
     "devforum-3226801": { "likes": 256, "replies": 8, "tags": ["studio"] },
     "devforum-3215844": {
       "likes": 188,
@@ -44,7 +44,7 @@
     "devforum-3171223": { "likes": 68, "replies": 5, "tags": ["3d-art"] },
     "devforum-3145609": { "likes": 110, "replies": 6, "tags": ["building"] },
     "devforum-3127146": {
-      "likes": 1381,
+      "likes": 1382,
       "replies": 74,
       "tags": ["scripting", "building"]
     },

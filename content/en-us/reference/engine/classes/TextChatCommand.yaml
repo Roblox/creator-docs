@@ -9,7 +9,13 @@ summary: |
   Represents a text chat command.
 description: |
   Represents a text chat command. Can be used to create custom text chat
-  commands when a descendant of `Class.TextChatService`.
+  commands when a descendant of `Class.TextChatService` or `Class.TextChannel`.
+
+  A command that is a descendant of a `Class.TextChannel` only triggers for
+  messages sent in that channel, so commands can be scoped per channel. The
+  sender must be a `Class.TextSource` in that channel with permission to send
+  messages. Other commands that are descendants of `Class.TextChatService`
+  trigger in every channel.
 
   Custom commands can have up to two aliases, and the Triggered event fires when
   a user's message matches the value of either the

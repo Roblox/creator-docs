@@ -4,13 +4,6 @@ description: Learn the structure and manifest format of the Roblox Archive (.rbx
 noindex: true
 ---
 
-<Alert severity="warning">
-<AlertTitle>Disclaimer</AlertTitle>
-This specification describes the new Roblox Archive (`.rbx`) format, which will be introduced as part of an upcoming announcement. We're sharing it ahead of time to give creators and tool maintainers time to prepare for the transition, particularly those with custom tooling or CI/CD workflows.
-
-This document is not yet part of our official Creator documentation, but reflects the format we're implementing. We'll communicate any changes as the rollout progresses.
-</Alert>
-
 ## Overview
 
 The Roblox Archive (`.rbx`) is a ZIP-based file format for packaging places, models, and other Roblox content into a single file. An archive can contain references to other assets, and content embedded in an object-store.

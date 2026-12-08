@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -16,19 +16,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4934601",
-      "title": "Get Eclipse Animator before it gets paid-only!",
-      "description": "If you have been living under a rock, a new Animation Roblox Plugin has just been released to the public that is way way better than Moon Animator, it has many many features (Like…",
-      "author": "Volty",
-      "date": "2026-10-14",
-      "href": "https://devforum.roblox.com/t/get-eclipse-animator-before-it-gets-paid-only/4934601",
-      "hue": 80,
-      "likes": 106,
-      "replies": 22,
-      "tags": ["animation", "animation-editor"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4986298",
       "title": "[FREE] 65+ Custom Folder Icons (No longer maintained)",
       "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
@@ -36,9 +23,22 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 104,
+      "likes": 105,
       "replies": 28,
       "tags": ["studio", "icon", "icons"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4934601",
+      "title": "Get Eclipse Animator before it gets paid-only!",
+      "description": "If you have been living under a rock, a new Animation Roblox Plugin has just been released to the public that is way way better than Moon Animator, it has many many features (Like…",
+      "author": "Volty",
+      "date": "2026-10-14",
+      "href": "https://devforum.roblox.com/t/get-eclipse-animator-before-it-gets-paid-only/4934601",
+      "hue": 80,
+      "likes": 107,
+      "replies": 22,
+      "tags": ["animation", "animation-editor"]
     },
     {
       "audience": "community",
@@ -93,6 +93,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4927833",
+      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
+      "author": "Riot",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
+      "hue": 152,
+      "likes": 73,
+      "replies": 24,
+      "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4923129",
       "title": "Pixelated Roblox Materials",
       "description": "I’m in the process of making a game right now, and I’ve decided a pixelated look would be far better for it. As such, I decided to start pixelating the Pre-2022 materials, and I do…",
@@ -103,19 +116,6 @@
       "likes": 65,
       "replies": 13,
       "tags": ["materials"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
-      "author": "Riot",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
-      "hue": 152,
-      "likes": 72,
-      "replies": 24,
-      "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
       "audience": "community",
@@ -176,7 +176,7 @@
       "date": "2026-09-25",
       "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
       "hue": 336,
-      "likes": 72,
+      "likes": 75,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
     },
@@ -266,19 +266,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4857494",
-      "title": "Meshie - Mesh Editor Plugin for Studio (Preview Release)",
-      "description": "Update: The Road to the Alpha Release! I’ve been grinding away behind the scenes on an absolute overhaul for Meshie, and we are officially closing in on the major Alpha release. I’…",
-      "author": "Meshie_Man",
-      "date": "2026-09-07",
-      "href": "https://devforum.roblox.com/t/meshie-mesh-editor-plugin-for-studio-preview-release/4857494",
-      "hue": 134,
-      "likes": 80,
-      "replies": 66,
-      "tags": ["studio", "building", "modeling", "plugin", "mesh"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-5010603",
       "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
       "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
@@ -286,8 +273,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 83,
-      "replies": 132
+      "likes": 85,
+      "replies": 135
     },
     {
       "audience": "community",
@@ -406,6 +393,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4994228",
+      "title": "[117 R15 Combat Animations] I Made Two Fantasy RPG Packs Using Roblox’s Clip Editor",
+      "description": "Want to use these animations in your game? 70+ R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99) 45+ R15 Fantasy RPG Combat Animation Pack — Vol. 2 ($8.99 $7.99 USD)…",
+      "author": "GAMESBOY",
+      "date": "2026-11-17",
+      "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
+      "hue": 68,
+      "likes": 56,
+      "replies": 24,
+      "tags": ["studio", "animations", "animation", "animator", "r15"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4969167",
       "title": "PhysBone - Streamlined Bone Simulation Plugin",
       "description": "PhysBone PhysBone adds secondary motion to skinned meshes in Roblox. Hair sways when a character turns, tails swing behind them, capes and flags ripple in the wind, and ears bounce…",
@@ -455,19 +455,6 @@
       "likes": 88,
       "replies": 46,
       "tags": ["studio", "modeling", "animations", "animation", "animator"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4994228",
-      "title": "[117 R15 Combat Animations] I Made Two Fantasy RPG Packs Using Roblox’s Clip Editor",
-      "description": "Want to use these animations in your game? 70+ R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99) 45+ R15 Fantasy RPG Combat Animation Pack — Vol. 2 ($8.99 $7.99 USD)…",
-      "author": "GAMESBOY",
-      "date": "2026-11-17",
-      "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
-      "hue": 68,
-      "likes": 54,
-      "replies": 23,
-      "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
       "audience": "community",
@@ -548,7 +535,7 @@
       "date": "2026-10-17",
       "href": "https://devforum.roblox.com/t/devoted-water-system-animated-stylized-water/4940728",
       "hue": 328,
-      "likes": 83,
+      "likes": 85,
       "replies": 49,
       "tags": ["building", "plugin", "resources", "water", "stylized"]
     },
@@ -639,6 +626,19 @@
       "hue": 328,
       "likes": 33,
       "replies": 3
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4992636",
+      "title": "Peek - Quickly Peek on anything",
+      "description": "Peek is a plugin that makes it quick and easy to preview instances and assets directly inside Roblox Studio. To use Peek’s Instance preview, all you have to do is select an instanc…",
+      "author": "Judash399",
+      "date": "2026-11-15",
+      "href": "https://devforum.roblox.com/t/peek-quickly-peek-on-anything/4992636",
+      "hue": 156,
+      "likes": 83,
+      "replies": 20,
+      "tags": ["plugin", "tools", "preview"]
     }
   ]
 }

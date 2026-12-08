@@ -19,6 +19,8 @@ navigation:
     path: /projects/assets/packages
   - title: Asset privacy
     path: /projects/assets/privacy
+  - title: Draft status
+    path: /projects/assets/draft-status
   - title: Creator Store
     path: /production/creator-store
 
