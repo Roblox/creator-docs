@@ -3019,6 +3019,11 @@ navigation:
                     source: /reference/engine/classes/UIComponent.yaml
                     ignoreTranslation: true
                     section:
+                      - title: UIBlur
+                        path: /reference/engine/classes/UIBlur
+                        type: engineapi
+                        source: /reference/engine/classes/UIBlur.yaml
+                        ignoreTranslation: true
                       - title: UIConstraint
                         path: /reference/engine/classes/UIConstraint
                         type: engineapi
@@ -5925,6 +5930,11 @@ navigation:
         path: /reference/engine/enums/TweenStatus
         type: engineapi
         source: /reference/engine/enums/TweenStatus.yaml
+        ignoreTranslation: true
+      - title: UIBlurStrength
+        path: /reference/engine/enums/UIBlurStrength
+        type: engineapi
+        source: /reference/engine/enums/UIBlurStrength.yaml
         ignoreTranslation: true
       - title: UICaptureMode
         path: /reference/engine/enums/UICaptureMode

@@ -29,6 +29,36 @@ descendants: []
 tags: []
 deprecation_message: ''
 properties:
+  - name: AvatarBodyRules.AvatarType
+    summary: |
+      The rig type a character is morphed to when these rules are applied
+      through the experience's Avatar Settings.
+    description: |
+      When this `Class.AvatarBodyRules` is used as the experience's Avatar
+      Settings, determines the rig type a new character spawns with:
+      `Enum.GameAvatarType.R15`, `Enum.GameAvatarType.R6`, or
+      `Enum.GameAvatarType.PlayerChoice`, which keeps the player's own choice.
+      Defaults to `Enum.GameAvatarType.R15`.
+
+      Applying the tree to an existing character with
+      `Class.Humanoid:ApplyAvatarRulesAsync()|ApplyAvatarRulesAsync()` or
+      `Class.Player:LoadCharacterWithAvatarRulesAsync()|LoadCharacterWithAvatarRulesAsync()`
+      can't change its rig type. If this property doesn't match the character's
+      existing rig, it's ignored and the engine logs a warning.
+    code_samples: []
+    type: GameAvatarType
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: AvatarBodyRules.BuildMode
     summary: |
       Whether the character's body scales are clamped into the `CustomBuild`
@@ -211,6 +241,145 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: AvatarBodyRules.HeadOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.Head|Head`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.Head|Head` asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever head
+        asset it already has.
+      - `0`: overridden with nothing. The character loses its own head asset and
+        uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarBodyRules.LeftArmOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.LeftArm|LeftArm`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.LeftArm|LeftArm`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever left arm
+        asset it already has.
+      - `0`: overridden with nothing. The character loses its own left arm asset
+        and uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarBodyRules.LeftLegOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.LeftLeg|LeftLeg`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.LeftLeg|LeftLeg`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever left leg
+        asset it already has.
+      - `0`: overridden with nothing. The character loses its own left leg asset
+        and uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarBodyRules.RightArmOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.RightArm|RightArm`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.RightArm|RightArm`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever right
+        arm asset it already has.
+      - `0`: overridden with nothing. The character loses its own right arm
+        asset and uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarBodyRules.RightLegOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.RightLeg|RightLeg`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.RightLeg|RightLeg`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever right
+        leg asset it already has.
+      - `0`: overridden with nothing. The character loses its own right leg
+        asset and uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
   - name: AvatarBodyRules.ScaleMode
     summary: |
       Whether the character is scaled to fit
@@ -236,6 +405,33 @@ properties:
     serialization:
       can_load: true
       can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarBodyRules.TorsoOverride
+    summary: |
+      The asset ID override applied to the character's
+      `Class.HumanoidDescription.Torso|Torso`.
+    description: |
+      Overrides the character's `Class.HumanoidDescription.Torso|Torso` asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever torso
+        asset it already has.
+      - `0`: overridden with nothing. The character loses its own torso asset
+        and uses the standard body part instead.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
     capabilities:
       - AvatarAppearance
 methods: []

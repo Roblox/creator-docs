@@ -21,7 +21,7 @@ In-game text chat is any message created in your game that one user sends to one
 
 ## Comply with text chat requirements
 
-1. Integrate `Class.TextChatService` for all player-to-player chat, per the [Misusing Roblox Systems Community Standard](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards). For information on migrating from the legacy chat system, see the [Roblox Developer Forum](https://devforum.roblox.com/t/migrate-to-textchatservice-removing-support-for-legacy-chat-and-custom-chat-systems/3237100) and [Migrate from legacy chat](./in-experience-text-chat.md#migrate-from-legacy-chat).
+1. Integrate `Class.TextChatService` for all player-to-player chat, per the [Misusing Roblox Systems Community Standard](https://about.roblox.com/community-standards#misusing-roblox-systems). For information on migrating from the legacy chat system, see the [Roblox Developer Forum](https://devforum.roblox.com/t/migrate-to-textchatservice-removing-support-for-legacy-chat-and-custom-chat-systems/3237100) and [Migrate from legacy chat](./in-experience-text-chat.md#migrate-from-legacy-chat).
 2. Don't circumvent `Class.TextChatService`, text filtering, or age-based limits. `Class.TextChatService` enforces these automatically.
 3. Mark `Class.TextChannel|TextChannels` created for direct chat with `Class.TextChannel:SetDirectChatRequester()`.
 4. Don't include any feature that lets a user send text to other users in under 60 seconds outside of `Class.TextChatService`.

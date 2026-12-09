@@ -148,15 +148,15 @@ In addition to banning an account, `Class.Players:BanAsync()` supports **device 
 
 When implementing bans in your game, adhere to the following guidelines:
 
-- Game rules must not contradict Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use). For example, you cannot create a game rule that excludes someone because of their gender, as this violates [Roblox's Discrimination, Slurs, and Hate Speech policy](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards#discrimination-slurs-and-hate-speech).
+- Game rules must not contradict Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use). For example, you cannot create a game rule that excludes someone because of their gender, as this violates [Roblox's Discrimination, Slurs, and Hate Speech policy](https://about.roblox.com/community-standards#harassment-and-discrimination).
 - Creators must clearly state their game rules somewhere accessible to all users.
 - Creators must apply their game rules fairly and not arbitrarily target certain users.
-- Users can appeal to creators directly if they believe their ban was incorrect. Roblox will not mediate these appeals, unless the user believes the creator's game rules or enforcement of their rules violate the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards).
-- Roblox can moderate a game if there is reason to believe that a creator's game rules or enforcement of their rules violate the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards).
+- Users can appeal to creators directly if they believe their ban was incorrect. Roblox will not mediate these appeals, unless the user believes the creator's game rules or enforcement of their rules violate the [Community Standards](https://about.roblox.com/community-standards).
+- Roblox can moderate a game if there is reason to believe that a creator's game rules or enforcement of their rules violate the [Community Standards](https://about.roblox.com/community-standards).
 
 ### Message guidelines
 
-When a user is banned, they receive an error modal displaying information such as the ban length and reason. In the text-filtered message, you can include additional information such as appeal or contact information as long as you meet Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards).
+When a user is banned, they receive an error modal displaying information such as the ban length and reason. In the text-filtered message, you can include additional information such as appeal or contact information as long as you meet Roblox's [Community Standards](https://about.roblox.com/community-standards).
 
 For example, in your ban messages, you are allowed to reference brand names and platforms:
 

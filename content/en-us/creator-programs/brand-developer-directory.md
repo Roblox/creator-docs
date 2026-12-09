@@ -21,7 +21,7 @@ The Brand Developer Directory promotes developers with a history of creating eng
 - Have built a custom game for a brand, IP, or artist on Roblox. (We encourage you to express interest even if you haven't built a custom game for a brand for a chance to be featured in the future.)
 
 - An updated, detailed, and complete [Talent Hub](https://create.roblox.com/talent/) profile
-- Meet our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and have account moderation history in good standing
+- Meet our [Community Standards](https://about.roblox.com/community-standards) and have account moderation history in good standing
 
 - The developer submitting the survey must be over the age of 18. If you work in a group/studio, please have the owner submit on behalf of the team.
 
@@ -31,4 +31,4 @@ A member of our team will reach out to you with the next steps via the contact i
 
 ## Contact info
 
-PartnerProgram@roblox.com
+[PartnerProgram@roblox.com](mailto:PartnerProgram@roblox.com)

@@ -24,12 +24,12 @@ constructors:
     parameters:
       - name: position
         type: Vector3
-        default: ''
+        default: Vector3.zero
         summary: |
           The 3D position of the waypoint.
       - name: action
         type: PathWaypointAction
-        default: ''
+        default: Enum.PathWaypointAction.Walk
         summary: |
           The action to perform at the waypoint.
       - name: label
@@ -37,7 +37,8 @@ constructors:
         default: ''
         summary: |
           The name of the navigation area that generates the waypoint.
-    code_samples: []
+    code_samples:
+      - datatype-PathWaypoint-new
     tags: []
     deprecation_message: ''
 constants: []

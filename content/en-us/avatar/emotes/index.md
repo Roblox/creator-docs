@@ -25,7 +25,7 @@ Emotes are made up of an `Class.Animation` object with the unique `Class.Animati
   </figure>
 </GridContainer>
 
-All emotes must meet Roblox's technical [emote specifications](./specifications.md), [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards), and [Marketplace policies](../../marketplace/marketplace-policy.md).
+All emotes must meet Roblox's technical [emote specifications](./specifications.md), [Community Standards](https://about.roblox.com/community-standards), and [Marketplace policies](../../marketplace/marketplace-policy.md).
 
 ## Create emotes
 

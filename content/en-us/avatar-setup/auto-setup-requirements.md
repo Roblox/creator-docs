@@ -138,7 +138,7 @@ The full requirements for the input character body model are as follows:
 10. **No accessories** — Do not include any accessories, including face accessories, such as hair, eyebrows, beards, and eyelashes.
 11. **Distinct neck area** — Keep the neck distinct and not merged with the shoulders or upper torso.
 12. **Includes texture** — Models should include one or more texture maps. If the input character body includes multiple textures, the tool bakes the textures to a single map. This applies to [PBR textures](../art/modeling/surface-appearance.md) where the four textures are baked — one for each albedo, normal, metalness and roughness.
-13. **Follows Community Standards and Marketplace policies** — The model must conform to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Marketplace policies](../marketplace/marketplace-policy.md).
+13. **Follows Community Standards and Marketplace policies** — The model must conform to Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Marketplace policies](../marketplace/marketplace-policy.md).
 
 ### Rig requirements
 

@@ -50,11 +50,11 @@ constructors:
           `Datatype.CFrame` of the new `Datatype.RotationCurveKey`.
       - name: Interpolation
         type: KeyInterpolationMode
-        default:
+        default: Enum.KeyInterpolationMode.Cubic
         summary: |
-          The interpolation mode for the segment started by this key. Defaults
-          to `Enum.KeyInterpolationMode.Cubic`.
-    code_samples: []
+          The interpolation mode for the segment started by this key.
+    code_samples:
+      - datatype-RotationCurveKey-new
     tags: []
     deprecation_message: ''
 constants: []

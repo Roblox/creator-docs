@@ -22,6 +22,10 @@ To access Observability, you must be the game owner or have Edit permission for 
 
 The **Sessions** page lists recent player sessions with their status (**Active**, **Ended**, or **Crashed**), device info, start time, duration, min FPS, max memory usage, and place version. Each session includes metadata that helps you tell whether a problem is tied to an update, a device, or a specific part of your game.
 
+<Alert severity="info">
+Sessions are processed in 5-minute batches. New sessions and status changes (like a session ending) may take up to 5 minutes to show.
+</Alert>
+
 <img src="../../assets/analytics/observability/sessions-list.png" alt="The Sessions page listing recent player sessions with status, device, and performance columns." />
 
 Use **Date range** and **Exit reason** to narrow the list, then select **Filter by** to filter on the following fields:

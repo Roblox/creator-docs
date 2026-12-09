@@ -94,7 +94,7 @@ deprecation_message: ''
 constructors:
   - name: Vector3int16.new
     summary: |
-      Returns a new `Datatype.Vector3int16` from the given x, y, and z
+      Returns a new `Datatype.Vector3int16` from the given `x`, `y`, and `z`
       components.
     description: |
       Returns a new `Datatype.Vector3int16` from the given x, y and z
@@ -108,23 +108,24 @@ constructors:
     parameters:
       - name: x
         type: number
-        default:
+        default: 0
         summary: |
-          The x-coordinate of the vector, rounded down to a signed 16-bit
+          The `x`-coordinate of the vector, rounded down to a signed 16-bit
           integer.
       - name: 'y'
         type: number
-        default:
+        default: 0
         summary: |
-          The y-coordinate of the vector, rounded down to a signed 16-bit
+          The `y`-coordinate of the vector, rounded down to a signed 16-bit
           integer.
       - name: z
         type: number
-        default:
+        default: 0
         summary: |
-          The z-coordinate of the vector, rounded down to a signed 16-bit
+          The `z`-coordinate of the vector, rounded down to a signed 16-bit
           integer.
-    code_samples: []
+    code_samples:
+      - datatype-Vector3int16-new
     tags: []
     deprecation_message: ''
 constants: []

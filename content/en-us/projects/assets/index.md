@@ -224,6 +224,11 @@ The content folder's location depends on the user's operating system:
 			<td scope="row">150&times;150, 420&times;420</td>
 		</tr>
 		<tr>
+			<td>`Look`</td>
+			<td>ID for a look</td>
+			<td scope="row">150&times;150, 150&times;200, 150&times;225, 180&times;180, 250&times;250, 300&times;450, 352&times;352, 420&times;420, 720&times;720</td>
+		</tr>
+		<tr>
 			<td>`Outfit`</td>
 			<td>ID gathered from an `Class.OutfitPages` table</td>
 			<td scope="row">150&times;150, 420&times;420</td>
@@ -301,7 +306,7 @@ Special privacy rules and workflows apply to **audio** and **video** assets. See
 
 ## Asset moderation
 
-Roblox performs both human and automated asset moderation on a proactive and reactive basis to ensure assets adhere to the [Community Rules](https://en.help.roblox.com/hc/articles/203313410), [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846), and [Intellectual Property guidelines](../../production/publishing/ip-guidelines.md). If any asset violates these moderation policies, such as including discriminatory or adult content, the Moderation team flags and removes the asset to protect users from harmful or non-compliant content. This process generally happens within a few hours after you import the asset.
+Roblox performs both human and automated asset moderation on a proactive and reactive basis to ensure assets adhere to the [Community Rules](https://about.roblox.com/community-standards), [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846), and [Intellectual Property guidelines](../../production/publishing/ip-guidelines.md). If any asset violates these moderation policies, such as including discriminatory or adult content, the Moderation team flags and removes the asset to protect users from harmful or non-compliant content. This process generally happens within a few hours after you import the asset.
 
 If an asset is still in the moderation queue when you publish your game, users cannot see or interact with the asset until Roblox approves it. If the asset doesn't pass moderation, you will receive a [notification](https://en.help.roblox.com/hc/en-us/articles/360020870412-Understanding-Moderation-Messages) explaining why the asset cannot be on the platform in its current state. For more information, see Working with Assets - Asset Moderation.
 

@@ -51,6 +51,32 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: AvatarAccessoryRules.BackAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's back accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's back accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
   - name: AvatarAccessoryRules.EnableEmissives
     summary: |
       Whether `Class.SurfaceAppearance` emissive textures on the character glow.
@@ -94,6 +120,27 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: AvatarAccessoryRules.EnableSpawnEffects
+    summary: |
+      Whether `Enum.AssetType.SpawnEffect` accessories play when the character
+      spawns.
+    description: |
+      When `false`, `Enum.AssetType.SpawnEffect` accessories attached to the
+      character don't play when it spawns. Defaults to `true`.
+    code_samples: []
+    type: boolean
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: AvatarAccessoryRules.EnableVFX
     summary: |
       Whether accessories keep their particle, light, and other visual effects.
@@ -114,6 +161,112 @@ properties:
     serialization:
       can_load: true
       can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.FaceAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's face accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's face accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.FrontAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's front accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's front accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.HairAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's hair accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's hair accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.HeadAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's head accessory (hat)
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's head accessory (hat)
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
     capabilities:
       - AvatarAppearance
   - name: AvatarAccessoryRules.LimitBounds
@@ -173,6 +326,85 @@ properties:
     serialization:
       can_load: true
       can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.NeckAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's neck accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's neck accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.ShoulderAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's shoulder accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's shoulder accessory
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAccessoryRules.WaistAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's waist accessory slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's waist accessory slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever accessory the
+        player already has equipped.
+      - `0`: overridden with nothing. The player's own accessory in this slot is
+        removed.
+      - A positive asset ID: overridden with that accessory.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
     capabilities:
       - AvatarAppearance
 methods: []

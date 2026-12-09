@@ -365,6 +365,40 @@ description: |
 
   <br /><br />
 
+  #### CompositeNode
+
+  <img src="/assets/animation/graph-editor/Composite-Node.png" width="30%" alt="Composite node" />
+
+  Starts from the **Base** pose (the rest pose if unwired) and folds additional
+  layer inputs over it, in pin order, each using its own **BlendMode** and
+  **Weight**.
+
+  ##### Inputs
+
+  - **Base**: The starting pose that every layer is folded onto. Also determines
+    the node's duration, elapsed time, and finished state.
+  - **Layer1...LayerN**:
+    - **Weight** (Number): Attenuates how strongly this layer is applied.
+      Clamped to `[0, 1]` unless **Extrapolate** is `true`. Defaults to `1.0`.
+    - **BlendMode** (`AnimationNodeBlendMode`): The blend operation used to
+      combine this layer with the pose accumulated so far. Defaults to `Over`.
+    - **Extrapolate** (Boolean): When `true`, **Weight** is not clamped to
+      `[0, 1]`. Defaults to `false`.
+
+  ##### Properties
+
+  - None
+
+  ##### Event data
+
+  - **Event Handling:** The node listens for events from **Base** and from every
+    layer input, including layers whose resolved weight is `0`.
+  - **Event Emission:** **Base** events pass through unmodified. Each layer's
+    events are scaled by that layer's resolved **Weight** — a weight-`0` layer's
+    events are silenced.
+
+  <br /><br />
+
   #### Blend1DNode
 
   <img src="/assets/animation/graph-editor/Blend1D-Node.png" width="30%" alt="Blend1D node" />
@@ -646,6 +680,12 @@ items:
       A layering node that plays a one-shot pose over a looping base pose on
       trigger, blending it in and back out.
     value: 14
+    tags: []
+    deprecation_message: ''
+  - name: CompositeNode
+    summary: |
+      A layering node that folds weighted layer poses onto a base pose.
+    value: 15
     tags: []
     deprecation_message: ''
   - name: StateMachineNode

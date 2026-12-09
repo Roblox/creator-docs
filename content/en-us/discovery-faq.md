@@ -265,7 +265,7 @@ Possible reasons for reduced exposure can be:
 - Leading with giveaways
 - Misleading or mismatched metadata and content
 - Non-unique games
-- Violating [safety policies, moderation, or community standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards)
+- Violating [safety policies, moderation, or community standards](https://about.roblox.com/community-standards)
 - Impressions can fall because of normal ranking fluctuations such as algorithm changes, seasonality, platform demand, or other games performing better
 
 To check if your game is affected by quality issues, go to the [Creator Dashboard](https://create.roblox.com/dashboard). Games with reduced exposure display a banner that updates daily and provides the latest status about quality and visibility. You can also check your eligibility status to publish public games in your [account settings](https://create.roblox.com/settings/eligibility/publishing-permissions).
@@ -305,7 +305,7 @@ If you're unsure whether your game is affected by quality issues, visit your [Cr
 
 A handy rule of thumb is to consider this from a user's perspective: if you, as a user, search for a game and are inundated with multiple options that have the same visuals and titles, making them virtually indistinguishable, it's neither a good experience for you nor fair to the creator who originally built a quality game. Games like that will have reduced discoverability.
 
-Additionally, your game must always adhere to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards). We also recommend checking [discovery best practices](./discovery.md#best-practices-for-discovery) and [thumbnail best practices](./production/publishing/thumbnails.md#best-practices) to help your game get discovered.
+Additionally, your game must always adhere to Roblox's [Community Standards](https://about.roblox.com/community-standards). We also recommend checking [discovery best practices](./discovery.md#best-practices-for-discovery) and [thumbnail best practices](./production/publishing/thumbnails.md#best-practices) to help your game get discovered.
 </AccordionDetails>
 </BaseAccordion>
 

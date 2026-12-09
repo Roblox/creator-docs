@@ -94,7 +94,7 @@ deprecation_message: ''
 constructors:
   - name: Vector2int16.new
     summary: |
-      Returns a `Datatype.Vector2int16` from the given x and y components.
+      Returns a `Datatype.Vector2int16` from the given `x` and `y` components.
     description: |
       Returns a new `Datatype.Vector2int16` given the x and y components.
       Non-integer components are rounded down.
@@ -107,17 +107,18 @@ constructors:
     parameters:
       - name: x
         type: number
-        default:
+        default: 0
         summary: |
-          The x-component of the vector, rounded down to a signed 16-bit
+          The `x`-component of the vector, rounded down to a signed 16-bit
           integer.
       - name: 'y'
         type: number
-        default:
+        default: 0
         summary: |
-          The y-component of the vector, rounded down to a signed 16-bit
+          The `y`-component of the vector, rounded down to a signed 16-bit
           integer.
-    code_samples: []
+    code_samples:
+      - datatype-Vector2int16-new
     tags: []
     deprecation_message: ''
 constants: []

@@ -93,7 +93,7 @@ In general, the creation process follows the following workflow:
 <figure><figcaption><center>Dynamic Head Workflow</center></figcaption><center><img src="../../assets/art/accessories/Workflow-DH.png" width="50%"/></center></figure>
 
 <Alert severity = 'warning'>
-Ensure that all assets you create follow Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and any applicable [Marketplace policies](../../marketplace/marketplace-policy.md).
+Ensure that all assets you create follow Roblox's [Community Standards](https://about.roblox.com/community-standards) and any applicable [Marketplace policies](../../marketplace/marketplace-policy.md).
 </Alert>
 
 ## Resources

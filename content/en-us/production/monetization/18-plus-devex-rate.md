@@ -59,7 +59,7 @@ The U.S. 18+ DevEx rate specifically focuses on Earned Robux from the following 
 - [Subscriptions](./subscriptions.md)
 - [Private servers](./private-servers.md)
 
-All Earned Robux must be in complete compliance with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://en.help.roblox.com/hc/articles/203313410), and Roblox maintains the exclusive right to decide if any Robux qualifies as Earned Robux at its own discretion.
+All Earned Robux must be in complete compliance with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://about.roblox.com/community-standards), and Roblox maintains the exclusive right to decide if any Robux qualifies as Earned Robux at its own discretion.
 
 ### Player characters
 

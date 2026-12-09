@@ -126,8 +126,7 @@ methods:
       running the script can be used.
 
       Rate limit is `10 + 5 * [number of players]` per minute in each server.
-    code_samples:
-      - badges---checking-earned-badges-batch
+    code_samples: []
     parameters:
       - name: userId
         type: User
@@ -152,7 +151,9 @@ methods:
           the requesting experience.
     tags:
       - Yields
-    deprecation_message: ''
+    deprecation_message: |
+      Use `Class.BadgeService:GetUserBadgesAsync()|GetUserBadgesAsync()`
+      instead, which also returns the date each badge was awarded.
     security: None
     thread_safety: Unsafe
     capabilities:

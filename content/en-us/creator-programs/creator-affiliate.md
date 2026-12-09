@@ -43,5 +43,5 @@ You must also provide an FTC disclosure that mentions you might earn a commissio
 ## Requirements
 
 - Be at least 13 years old (if under 18 years old, you must have parental or guardian consent)
-- Meet our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards)
+- Meet our [Community Standards](https://about.roblox.com/community-standards)
 - Be based in countries supporting [DevEx](https://en.help.roblox.com/hc/en-us/articles/203314100-Developer-Exchange-DevEx-Overview-How-to-Submit-Requirements)

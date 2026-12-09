@@ -21,6 +21,90 @@ descendants: []
 tags: []
 deprecation_message: ''
 properties:
+  - name: AvatarClothingRules.ClassicPantsOverride
+    summary: |
+      The asset ID override applied to the character's classic
+      `Class.HumanoidDescription.Pants|Pants`.
+    description: |
+      Overrides the character's classic `Class.HumanoidDescription.Pants|Pants`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever classic
+        pants asset it already has.
+      - `0`: overridden with nothing. The character's own classic pants asset is
+        removed.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.ClassicShirtOverride
+    summary: |
+      The asset ID override applied to the character's classic
+      `Class.HumanoidDescription.Shirt|Shirt`.
+    description: |
+      Overrides the character's classic `Class.HumanoidDescription.Shirt|Shirt`
+      asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever classic
+        shirt asset it already has.
+      - `0`: overridden with nothing. The character's own classic shirt asset is
+        removed.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.ClassicTShirtOverride
+    summary: |
+      The asset ID override applied to the character's classic
+      `Class.HumanoidDescription.GraphicTShirt|GraphicTShirt`.
+    description: |
+      Overrides the character's classic
+      `Class.HumanoidDescription.GraphicTShirt|GraphicTShirt` asset:
+
+      - `-1`, the default: not overridden. The character keeps whatever classic
+        T-shirt asset it already has.
+      - `0`: overridden with nothing. The character's own classic T-shirt asset
+        is removed.
+      - A positive asset ID: overridden with that asset.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
   - name: AvatarClothingRules.ClothingMode
     summary: |
       Whether layered clothing is limited to
@@ -46,6 +130,90 @@ properties:
     serialization:
       can_load: true
       can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.DressSkirtAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's dress/skirt layered
+      clothing slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's dress/skirt layered
+      clothing slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.JacketAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's jacket layered clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's jacket layered clothing
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.LeftShoeAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's left shoe layered
+      clothing slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's left shoe layered
+      clothing slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
     capabilities:
       - AvatarAppearance
   - name: AvatarClothingRules.LimitBounds
@@ -75,6 +243,174 @@ properties:
     serialization:
       can_load: true
       can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.PantsAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's pants layered clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's pants layered clothing
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.RightShoeAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's right shoe layered
+      clothing slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's right shoe layered
+      clothing slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.ShirtAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's layered shirt clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's layered shirt clothing
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.ShortsAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's shorts layered clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's shorts layered clothing
+      slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.SweaterAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's sweater layered clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's sweater layered
+      clothing slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarClothingRules.TShirtAccessoryOverride
+    summary: |
+      The asset ID override applied to the character's layered T-shirt clothing
+      slot.
+    description: |
+      Overrides the `Class.Accessory` in the character's layered T-shirt
+      clothing slot:
+
+      - `-1`, the default: not overridden. The slot keeps whatever layered
+        clothing the player already has equipped.
+      - `0`: overridden with nothing. The player's own layered clothing in this
+        slot is removed.
+      - A positive asset ID: overridden with that item.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
     capabilities:
       - AvatarAppearance
 methods: []

@@ -23,12 +23,12 @@ constructors:
     parameters:
       - name: Origin
         type: Vector3
-        default:
+        default: Vector3.zero
         summary: |
           The starting point of the ray in 3D space.
       - name: Direction
         type: Vector3
-        default:
+        default: Vector3.zero
         summary: |
           The direction vector of the ray. Does not need to be a unit vector.
     code_samples:

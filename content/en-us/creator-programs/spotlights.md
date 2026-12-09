@@ -17,7 +17,7 @@ Creator Spotlights are in-depth DevForum articles that celebrate the awesome thi
 
 - Be at least 13 years old (if under 18 years old, must have parental/guardian consent)
 - Have developed on Roblox for at least 1 year and have contributed to engaging content
-- Meet our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards)
+- Meet our [Community Standards](https://about.roblox.com/community-standards)
 
 ## How to participate
 

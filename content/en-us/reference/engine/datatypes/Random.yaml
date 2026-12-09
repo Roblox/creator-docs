@@ -27,12 +27,12 @@ constructors:
     parameters:
       - name: seed
         type: number
-        default:
+        default: nil
         summary: |
           An optional number that initializes the pseudorandom number
           generator's internal state, truncated toward zero to a whole number.
-          Should be within the range [-9007199254740991, 9007199254740991];
-          values outside this range are clamped to 0.
+          Should be within the range `[-9007199254740991, 9007199254740991]`;
+          values outside this range are clamped to `0`.
     code_samples:
       - generating-random-seed
     tags: []

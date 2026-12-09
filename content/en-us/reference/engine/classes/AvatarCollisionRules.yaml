@@ -21,6 +21,31 @@ descendants: []
 tags: []
 deprecation_message: ''
 properties:
+  - name: AvatarCollisionRules.BodyPartsCollidableOnDeath
+    summary: |
+      Whether a character's body parts can collide with each other and the world
+      after the character dies.
+    description: |
+      When a character with
+      `Class.Humanoid.BreakJointsOnDeath|BreakJointsOnDeath` enabled dies, its
+      body parts separate into individual physical parts. This property
+      determines whether those separated parts can then collide with each other
+      and the rest of the world, which affects how they come to rest. Defaults
+      to `true`.
+    code_samples: []
+    type: boolean
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: AvatarCollisionRules.CollisionMode
     summary: |
       Whether the character collides through its body parts, through inner
@@ -45,6 +70,33 @@ properties:
       `Class.AvatarCollisionRules.TouchAndQueryDetectionMode|TouchAndQueryDetectionMode`.
     code_samples: []
     type: AvatarSettingsCollisionMode
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarCollisionRules.HitboxSize
+    summary: |
+      The size, in studs, of the hitbox used when
+      `Class.AvatarCollisionRules.TouchAndQueryDetectionMode|TouchAndQueryDetectionMode`
+      is `Enum.AvatarSettingsTouchAndQueryDetectionMode.UseHitbox`.
+    description: |
+      The size, in studs, of the noncolliding, massless hitbox welded to the
+      character's `HumanoidRootPart` when
+      `Class.AvatarCollisionRules.TouchAndQueryDetectionMode|TouchAndQueryDetectionMode`
+      is `Enum.AvatarSettingsTouchAndQueryDetectionMode.UseHitbox`. This hitbox
+      is the only part that detects touches and spatial queries in that mode.
+      Defaults to `(2, 5.5, 1)`. Ignored in other `TouchAndQueryDetectionMode`
+      values.
+    code_samples: []
+    type: Vector3
     tags: []
     deprecation_message: ''
     security:

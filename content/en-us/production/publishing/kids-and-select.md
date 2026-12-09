@@ -123,7 +123,7 @@ To reach users who are under 16 years old, creators of individual-owned games or
    - Pay a one-time, refundable [fee](./publish-games-and-places.md#optional-fees).
 
      <Alert severity="warning">
-     If your game is permanently moderated or taken down for not meeting Roblox's [Community Standards](https://en.help.roblox.com/hc/articles/203313410), the publishing or expedited review fee **will not be refunded**.
+     If your game is permanently moderated or taken down for not meeting Roblox's [Community Standards](https://about.roblox.com/community-standards), the publishing or expedited review fee **will not be refunded**.
      </Alert>
 
 1. **Evaluation** - Your game must pass the following evaluation process:

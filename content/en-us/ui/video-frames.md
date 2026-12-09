@@ -14,7 +14,7 @@ Video assets used in `Class.VideoFrame` instances allow for video playback in ga
 If you're a 13+ [ID verified](https://en.help.roblox.com/hc/en-us/articles/4407282410644-Age-ID-Verification) user, you can upload videos through the [Asset Manager](../projects/assets/manager.md), the [Creator Dashboard](https://create.roblox.com/dashboard/creations?activeTab=Video), or the [Open Cloud API](../cloud/guides/usage-assets.md). You can upload a video as long as it meets the following requirements:
 
 - You have the legal rights to use the video asset.
-- It adheres to the [Roblox Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846).
+- It adheres to the [Roblox Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846).
 - It's 5 minutes or less in either `.mp4` or `.mov` format.
 - Its resolution is less than or equal to 4096&times;2160.
 - It's less than 3.75 GB.

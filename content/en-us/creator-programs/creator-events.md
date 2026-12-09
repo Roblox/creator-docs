@@ -29,7 +29,7 @@ Participants in the program receive:
 - You must be 16 years or older.
 - You are comfortable with public speaking.
 - You have an updated, detailed, and complete [Talent Hub](https://create.roblox.com/talent/) profile.
-- You follow our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and have an account moderation history in good standing.
+- You follow our [Community Standards](https://about.roblox.com/community-standards) and have an account moderation history in good standing.
 
 ### Nice to have (not required)
 
@@ -47,4 +47,4 @@ Fill out the application carefully to start the process. After we receive your a
 
 ## Contact
 
-If you have any questions or concerns about this program, please reach out to any [program staff](https://devforum.roblox.com/g/Events_Staff) on the DevForum. Alternatively, you can email us at dev-events@roblox.com.
+If you have any questions or concerns about this program, please reach out to any [program staff](https://devforum.roblox.com/g/Events_Staff) on the DevForum. Alternatively, you can email us at [dev-events@roblox.com](mailto:dev-events@roblox.com).

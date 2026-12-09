@@ -47,7 +47,7 @@ add a `Class.Texture` or `Class.Decal` object to a part or union, you can:
 To create a texture or decal, you must add either a `Class.Texture` or `Class.Decal` object to a part or union. You can [import](../projects/assets/manager.md#asset-import) images for textures and decals to Studio for use between games, and [distribute](../production/creator-store.md) them to the [Creator Store](../production/creator-store.md). Once you import the image, Studio assigns it a unique asset ID.
 
 <Alert severity="info">
-Every texture or decal image that you create and import to Roblox must adhere to the <a href='https://en.help.roblox.com/hc/articles/203313410'>Community Rules</a> and <a href='https://en.help.roblox.com/hc/articles/115004647846'>Terms of Use</a>.
+Every texture or decal image that you create and import to Roblox must adhere to the <a href='https://about.roblox.com/community-standards'>Community Standards</a> and <a href='https://en.help.roblox.com/hc/articles/115004647846'>Terms of Use</a>.
 </Alert>
 
 To add a texture or decal to a [part](../parts/index.md) or [union](./solid-modeling.md):

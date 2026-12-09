@@ -80,7 +80,7 @@ In Studio, these geometries are represented as `Class.MeshPart` objects and are 
 Textures are image files that define the surface appearance of your character. You can create textures using a texture painting program or 3D modeling software. In Studio, you must import textures as image files and set them to `Class.MeshPart` objects by a child `Class.SurfaceAppearance` object or the mesh's `Class.MeshPart.TextureID|TextureID` property.
 
 <Alert severity = 'warning'>
-When texturing parts of your character model's body, ensure that your character model includes a modesty layer over sensitive regions. See [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410#safety) for more information on Roblox's policies.
+When texturing parts of your character model's body, ensure that your character model includes a modesty layer over sensitive regions. See [Community Standards](https://about.roblox.com/community-standards#accordion-safety) for more information on Roblox's policies.
 </Alert>
 
 ### Rigging armature
@@ -150,7 +150,7 @@ In general, the creation process follows these typical workflows:
 </GridContainer>
 
 <Alert severity = 'warning'>
-Ensure that all assets you create follow Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and any applicable [Marketplace policies](../../marketplace/marketplace-policy.md).
+Ensure that all assets you create follow Roblox's [Community Standards](https://about.roblox.com/community-standards) and any applicable [Marketplace policies](../../marketplace/marketplace-policy.md).
 </Alert>
 
 ## Resources

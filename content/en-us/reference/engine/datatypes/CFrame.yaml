@@ -125,7 +125,7 @@ constructors:
       instability. If this is an issue, or if you require a different "up"
       vector, use `Datatype.CFrame.fromMatrix()` to more accurately construct
       the `Datatype.CFrame`. Additionally, if `lookAt` is directly above `pos`
-      (pitch angle of 90 degrees), the "up" vector switches to the X axis.
+      (pitch angle of 90 degrees), the "up" vector switches to the **X** axis.
     parameters:
       - name: pos
         type: Vector3
@@ -153,17 +153,17 @@ constructors:
         type: number
         default:
         summary: |
-          The X component of the position.
+          The **X** component of the position.
       - name: 'y'
         type: number
         default:
         summary: |
-          The Y component of the position.
+          The **Y** component of the position.
       - name: z
         type: number
         default:
         summary: |
-          The Z component of the position.
+          The **Z** component of the position.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -181,37 +181,37 @@ constructors:
         type: number
         default:
         summary: |
-          The X component of the position.
+          The **X** component of the position.
       - name: 'y'
         type: number
         default:
         summary: |
-          The Y component of the position.
+          The **Y** component of the position.
       - name: z
         type: number
         default:
         summary: |
-          The Z component of the position.
+          The **Z** component of the position.
       - name: qX
         type: number
         default:
         summary: |
-          The X component of the quaternion rotation.
+          The **X** component of the quaternion rotation.
       - name: qY
         type: number
         default:
         summary: |
-          The Y component of the quaternion rotation.
+          The **Y** component of the quaternion rotation.
       - name: qZ
         type: number
         default:
         summary: |
-          The Z component of the quaternion rotation.
+          The **Z** component of the quaternion rotation.
       - name: qW
         type: number
         default:
         summary: |
-          The W (scalar) component of the quaternion rotation.
+          The **W** (scalar) component of the quaternion rotation.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -229,17 +229,17 @@ constructors:
         type: number
         default:
         summary: |
-          The X component of the position.
+          The **X** component of the position.
       - name: 'y'
         type: number
         default:
         summary: |
-          The Y component of the position.
+          The **Y** component of the position.
       - name: z
         type: number
         default:
         summary: |
-          The Z component of the position.
+          The **Z** component of the position.
       - name: R00
         type: number
         default:
@@ -294,8 +294,7 @@ constructors:
       `Datatype.Vector3` and an orientation pointed toward the second.
     description: |
       Returns a new `Datatype.CFrame` with the position of `at` and facing
-      towards `lookAt`, optionally specifying the upward direction (`up`) with a
-      default of `(0, 1, 0)`.
+      towards `lookAt`, optionally specifying the upward direction (`up`).
     parameters:
       - name: at
         type: Vector3
@@ -311,8 +310,7 @@ constructors:
         type: Vector3
         default: Vector3.yAxis
         summary: |
-          The unit vector specifying the upward direction. Defaults to
-          `(0, 1, 0)`.
+          The unit vector specifying the upward direction.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -322,8 +320,7 @@ constructors:
       `Datatype.Vector3` and an orientation directed along the second.
     description: |
       Returns a new `Datatype.CFrame` with the position of `at` and facing along
-      `direction`, optionally specifying the upward direction (`up`) with a
-      default of `(0, 1, 0)`.
+      `direction`, optionally specifying the upward direction (`up`).
 
       This constructor is equivalent to `CFrame.lookAt(at, at + direction)`.
     parameters:
@@ -336,13 +333,12 @@ constructors:
         type: Vector3
         default:
         summary: |
-          The direction the CFrame should face along.
+          The direction the `Datatype.CFrame` should face along.
       - name: up
         type: Vector3
         default: Vector3.yAxis
         summary: |
-          The unit vector specifying the upward direction. Defaults to
-          `(0, 1, 0)`.
+          The unit vector specifying the upward direction.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -381,8 +377,7 @@ constructors:
   - name: CFrame.fromEulerAngles
     summary: |
       Returns a rotated `Datatype.CFrame` from angles `rx`, `ry`, and `rz` in
-      radians. Rotations are applied in the optional `Enum.RotationOrder` with a
-      default of `XYZ`.
+      radians. Rotations are applied in the optional `Enum.RotationOrder`.
     description: |
       Returns a rotated `Datatype.CFrame` from angles `rx`, `ry`, and `rz` in
       radians. Rotations are applied in the optional `Enum.RotationOrder` with a
@@ -401,17 +396,17 @@ constructors:
         type: number
         default:
         summary: |
-          Rotation angle around the X axis in radians.
+          Rotation angle around the **X** axis in radians.
       - name: ry
         type: number
         default:
         summary: |
-          Rotation angle around the Y axis in radians.
+          Rotation angle around the **Y** axis in radians.
       - name: rz
         type: number
         default:
         summary: |
-          Rotation angle around the Z axis in radians.
+          Rotation angle around the **Z** axis in radians.
       - name: order
         type: RotationOrder
         default: Enum.RotationOrder.XYZ
@@ -441,17 +436,17 @@ constructors:
         type: number
         default:
         summary: |
-          Rotation angle around the X axis in radians.
+          Rotation angle around the **X** axis in radians.
       - name: ry
         type: number
         default:
         summary: |
-          Rotation angle around the Y axis in radians.
+          Rotation angle around the **Y** axis in radians.
       - name: rz
         type: number
         default:
         summary: |
-          Rotation angle around the Z axis in radians.
+          Rotation angle around the **Z** axis in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -476,17 +471,17 @@ constructors:
         type: number
         default:
         summary: |
-          Rotation angle around the X axis in radians.
+          Rotation angle around the **X** axis in radians.
       - name: ry
         type: number
         default:
         summary: |
-          Rotation angle around the Y axis in radians.
+          Rotation angle around the **Y** axis in radians.
       - name: rz
         type: number
         default:
         summary: |
-          Rotation angle around the Z axis in radians.
+          Rotation angle around the **Z** axis in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -500,17 +495,17 @@ constructors:
         type: number
         default:
         summary: |
-          Rotation angle around the X axis in radians.
+          Rotation angle around the **X** axis in radians.
       - name: ry
         type: number
         default:
         summary: |
-          Rotation angle around the Y axis in radians.
+          Rotation angle around the **Y** axis in radians.
       - name: rz
         type: number
         default:
         summary: |
-          Rotation angle around the Z axis in radians.
+          Rotation angle around the **Z** axis in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -524,17 +519,17 @@ constructors:
         type: number
         default:
         summary: |
-          Rotation angle around the X axis in radians.
+          Rotation angle around the **X** axis in radians.
       - name: ry
         type: number
         default:
         summary: |
-          Rotation angle around the Y axis in radians.
+          Rotation angle around the **Y** axis in radians.
       - name: rz
         type: number
         default:
         summary: |
-          Rotation angle around the Z axis in radians.
+          Rotation angle around the **Z** axis in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -574,8 +569,7 @@ constructors:
       rotation matrix.
     description: |
       Returns a `Datatype.CFrame` from a translation and the columns of a
-      rotation matrix. If `vZ` is excluded, the third column is calculated as
-      `vX:Cross(vY).Unit`.
+      rotation matrix.
     parameters:
       - name: pos
         type: Vector3
@@ -594,10 +588,11 @@ constructors:
           Equivalent to `Datatype.CFrame.UpVector|UpVector`.
       - name: vZ
         type: Vector3
-        default:
+        default: vX:Cross(vY).Unit
         summary: |
           Equivalent to -`Datatype.CFrame.LookVector|LookVector`.
-    code_samples: []
+    code_samples:
+      - datatype-CFrame-fromMatrix
     tags: []
     deprecation_message: ''
 constants:
@@ -653,8 +648,8 @@ properties:
     summary: |
       The **X** coordinate of the position.
     description: |
-      The X component of the `Datatype.CFrame` object's world-space position.
-      Equivalent to `CFrame.Position.X`.
+      The **X** component of the `Datatype.CFrame` object's world-space
+      position. Equivalent to `CFrame.Position.X`.
     default:
     code_samples: []
     tags: []
@@ -664,8 +659,8 @@ properties:
     summary: |
       The **Y** coordinate of the position.
     description: |
-      The Y component of the `Datatype.CFrame` object's world-space position.
-      Equivalent to `CFrame.Position.Y`.
+      The **Y** component of the `Datatype.CFrame` object's world-space
+      position. Equivalent to `CFrame.Position.Y`.
     default:
     code_samples: []
     tags: []
@@ -675,8 +670,8 @@ properties:
     summary: |
       The **Z** coordinate of the position.
     description: |
-      The Z component of the `Datatype.CFrame` object's world-space position.
-      Equivalent to `CFrame.Position.Z`.
+      The **Z** component of the `Datatype.CFrame` object's world-space
+      position. Equivalent to `CFrame.Position.Z`.
     default:
     code_samples: []
     tags: []
@@ -757,9 +752,9 @@ properties:
     summary: |
       Equivalent to `Datatype.CFrame.RightVector|RightVector`.
     description: |
-      The X component of the `Datatype.CFrame` object's orientation. Equivalent
-      to `Datatype.CFrame.RightVector|RightVector` or the first column of the
-      rotation matrix.
+      The **X** component of the `Datatype.CFrame` object's orientation.
+      Equivalent to `Datatype.CFrame.RightVector|RightVector` or the first
+      column of the rotation matrix.
 
       ```lua
       local cf = CFrame.new(0, 0, 0)
@@ -778,9 +773,9 @@ properties:
     summary: |
       Equivalent to `Datatype.CFrame.UpVector|UpVector`.
     description: |
-      The Y component of the `Datatype.CFrame` object's orientation. Equivalent
-      to `Datatype.CFrame.UpVector|UpVector` or the second column of the
-      rotation matrix.
+      The **Y** component of the `Datatype.CFrame` object's orientation.
+      Equivalent to `Datatype.CFrame.UpVector|UpVector` or the second column of
+      the rotation matrix.
 
       ```lua
       local cf = CFrame.new(0, 0, 0)
@@ -797,12 +792,12 @@ properties:
   - name: CFrame.ZVector
     type: Vector3
     summary: |
-      The Z component of the `Datatype.CFrame` object's orientation. Equivalent
-      to the third column of the rotation matrix.
+      The **Z** component of the `Datatype.CFrame` object's orientation.
+      Equivalent to the third column of the rotation matrix.
     description: |
-      The Z component of the `Datatype.CFrame` object's orientation. Equivalent
-      to the negated `Datatype.CFrame.LookVector|LookVector` or the third column
-      of the rotation matrix.
+      The **Z** component of the `Datatype.CFrame` object's orientation.
+      Equivalent to the negated `Datatype.CFrame.LookVector|LookVector` or the
+      third column of the rotation matrix.
 
       ```lua
       local cf = CFrame.new(0, 0, 0)
@@ -1156,13 +1151,13 @@ methods:
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -1173,20 +1168,21 @@ methods:
     description: |
       Returns the approximate angles, in radians, that could be used to generate
       the `Datatype.CFrame` using `Enum.RotationOrder.XYZ`. The three returned
-      values represent rotations around the X, Y, and Z axes respectively. Due
-      to the nature of Euler angle decomposition, the angles are approximate and
-      subject to gimbal lock near pitch angles of &plusmn;90 degrees.
+      values represent rotations around the **X**, **Y**, and **Z** axes
+      respectively. Due to the nature of Euler angle decomposition, the angles
+      are approximate and subject to gimbal lock near pitch angles of &plusmn;90
+      degrees.
     parameters: []
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -1197,27 +1193,28 @@ methods:
     description: |
       Returns the approximate angles, in radians, that could be used to generate
       the `Datatype.CFrame` using `Enum.RotationOrder.YXZ`. The three returned
-      values represent rotations around the X, Y, and Z axes respectively. Due
-      to the nature of Euler angle decomposition, the angles are approximate and
-      subject to gimbal lock near pitch angles of &plusmn;90 degrees.
+      values represent rotations around the **X**, **Y**, and **Z** axes
+      respectively. Due to the nature of Euler angle decomposition, the angles
+      are approximate and subject to gimbal lock near pitch angles of &plusmn;90
+      degrees.
     parameters: []
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
   - name: CFrame:ToOrientation
     summary: |
       Returns the approximate angles (in radians) that could be used to generate
-      the CFrame using the YXZ rotation order.
+      the `Datatype.CFrame` using the **YXZ** rotation order.
     description: |
       Returns the approximate angles, in radians, that could be used to generate
       the `Datatype.CFrame` using `Enum.RotationOrder.YXZ`. Equivalent to
@@ -1226,13 +1223,13 @@ methods:
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: ''
@@ -1442,13 +1439,13 @@ methods:
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: |
@@ -1465,13 +1462,13 @@ methods:
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: |
@@ -1488,13 +1485,13 @@ methods:
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: |
@@ -1525,21 +1522,21 @@ methods:
   - name: CFrame:toOrientation
     summary: |
       Returns the approximate angles (in radians) that could be used to generate
-      the CFrame using the YXZ rotation order.
+      the `Datatype.CFrame` using the **YXZ** rotation order.
     description: |
       Returns the approximate angles (in radians) that could be used to generate
-      the CFrame using the YXZ rotation order.
+      the `Datatype.CFrame` using the **YXZ** rotation order.
     parameters: []
     returns:
       - type: number
         summary: |
-          The X-axis rotation angle in radians.
+          The **X**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Y-axis rotation angle in radians.
+          The **Y**-axis rotation angle in radians.
       - type: number
         summary: |
-          The Z-axis rotation angle in radians.
+          The **Z**-axis rotation angle in radians.
     code_samples: []
     tags: []
     deprecation_message: |

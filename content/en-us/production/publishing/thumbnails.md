@@ -9,7 +9,7 @@ Thumbnails appear on Roblox's [Home](https://www.roblox.com/home) page and at th
 <img src="../../assets/publishing/experiences-places-assets/Experience-Page-Example.jpg" width="1120" />
 </figure>
 
-You can feature up to 10 images or videos for each of your games' detail pages. All uploaded images and videos are moderated to make sure they adhere to the [Community Rules](https://en.help.roblox.com/hc/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+You can feature up to 10 images or videos for each of your games' detail pages. All uploaded images and videos are moderated to make sure they adhere to the [Community Rules](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 
 <table>
 <thead>
@@ -68,7 +68,7 @@ To upload a video thumbnail for your game:
 2. In the left-hand navigation, navigate to **Configurations** > **Places** and select a place.
 3. Click **Videos** in the left nav.
 
-Video thumbnails should be **authentic** and [accurately portray in-game content](#video-accuracy) without misleading alterations. **All videos will be reviewed** to ensure they accurately reflect the game and do not violate the [Community Rules](https://en.help.roblox.com/hc/articles/203313410) or [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+Video thumbnails should be **authentic** and [accurately portray in-game content](#video-accuracy) without misleading alterations. **All videos will be reviewed** to ensure they accurately reflect the game and do not violate the [Community Rules](https://about.roblox.com/community-standards) or [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 
 Certain modifications are acceptable, as long as they don't misrepresent the core game:
 

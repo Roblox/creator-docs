@@ -51,7 +51,7 @@ Before you import a video to the **Animation Editor**, ensure the `.mp4` or `.mo
 
 - It includes just one person who is well-lit and visible throughout the video.
 - It only contains a continuous single shot that's less than 15 seconds from a stable camera.
-- It adheres to Roblox's [Community Rules](https://en.help.roblox.com/hc/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+- It adheres to Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 
 To import a video to create an animation:
 

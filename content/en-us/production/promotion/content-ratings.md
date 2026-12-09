@@ -139,7 +139,7 @@ The following table displays most regional rating authorities that participate i
 </table>
 
 <Alert severity = 'error'>
-Roblox doesn't allow content that violates the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy). If you disclose that your game contains violative content, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+Roblox doesn't allow content that violates the [Community Standards](https://about.roblox.com/community-standards) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy). If you disclose that your game contains violative content, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 </Alert>
 
 ## Content maturity ratings
@@ -218,7 +218,7 @@ To generate content ratings:
 If you believe that your IARC ratings and Roblox-specific content maturity ratings don't match your intended audience, you can update the content in your game so that your game is appropriate for your target audience, then resubmit the questionnaire. To learn how you can dynamically adjust the content of your game for different audiences, see the `Class.PolicyService` API reference.
 
 <Alert severity = 'warning'>
-If you publish an update that changes any of the answers from the questionnaire, you **must** update your answers and resubmit the questionnaire to remain compliant with Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+If you publish an update that changes any of the answers from the questionnaire, you **must** update your answers and resubmit the questionnaire to remain compliant with Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 </Alert>
 
 ## Questionnaire categories
@@ -251,7 +251,7 @@ According to your response in part one of the Content Ratings Questionnaire, par
 The following subsections provide high-level guidance for each potential category you can see while filling out the questionnaire, including text and video Roblox-specific examples for your reference.
 
 <Alert severity = 'warning'>
-If your game violates Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards), you are required to update your game to only include compliant content before you can continue the questionnaire.
+If your game violates Roblox's [Community Standards](https://about.roblox.com/community-standards), you are required to update your game to only include compliant content before you can continue the questionnaire.
 </Alert>
 
 #### Violence, blood, or gory images
@@ -615,7 +615,7 @@ For more information on different gore criteria, age-verified players that are a
 </Tabs>
 
 <Alert severity = 'error'>
-Roblox doesn't allow content that contains extreme violence or serious physical or psychological abuse. This includes animal abuse and torture, realistic depictions of extreme gore, or the depiction, support, or glorification of war crimes or human rights violations, including torture. For more information, see Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy).
+Roblox doesn't allow content that contains extreme violence or serious physical or psychological abuse. This includes animal abuse and torture, realistic depictions of extreme gore, or the depiction, support, or glorification of war crimes or human rights violations, including torture. For more information, see Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy).
 </Alert>
 
 #### Fear
@@ -677,7 +677,7 @@ If your game includes scary and/or unsettling elements, you must disclose if the
 #### Sexuality, suggestiveness, or dating games
 
 <Alert severity = 'error'>
-Roblox doesn't allow content that contains sexual content, real-world dating games, nudity, and sexual violence. For more information, see Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy).
+Roblox doesn't allow content that contains sexual content, real-world dating games, nudity, and sexual violence. For more information, see Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy).
 </Alert>
 
 To understand how to answer questions within this category, it's important to understand three different definitions:
@@ -720,7 +720,7 @@ This category does **not** apply to paid random items.
 #### Language
 
 <Alert severity = 'error'>
-Roblox doesn't allow vulgar and obscene language that is used to harass, discriminate, incite violence, or threaten others, or used in a sexual context regardless of content rating. For more information, see Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards).
+Roblox doesn't allow vulgar and obscene language that is used to harass, discriminate, incite violence, or threaten others, or used in a sexual context regardless of content rating. For more information, see Roblox's [Community Standards](https://about.roblox.com/community-standards).
 </Alert>
 
 Language refers to what kinds of words are present in your game, how potentially offensive those words can be, and how often players can encounter those potentially offensive words, regardless of whether those words are text-based in scripts or UI, or spoken aloud in dialogue, music, or cutscenes.
@@ -738,7 +738,7 @@ In addition to allowing strong language in content for your games with a **Restr
 
 #### Controlled substance
 
-Controlled substances refer to alcohol, tobacco, and illegal or recreational drugs. IARC requires questions related to controlled substances, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit references or depictions of tobacco and drugs, including fantasy drugs that mimic lifelike drugs in appearance or behavior. If you answer yes to those criteria, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+Controlled substances refer to alcohol, tobacco, and illegal or recreational drugs. IARC requires questions related to controlled substances, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit references or depictions of tobacco and drugs, including fantasy drugs that mimic lifelike drugs in appearance or behavior. If you answer yes to those criteria, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 <Alert severity = 'info'>
 Fantasy items that don't mimic lifelike drugs in appearance or behavior, such as health or super strength potions, do **not** qualify as fantasy drugs.
@@ -807,7 +807,7 @@ This category does **not** apply to player behavior, chat, or user-generated con
 
 #### Digital purchases, cash convertible rewards, or NFTs
 
-While Roblox enables digital purchases of in-game content with Robux, those items and transactions must comply with Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410), including special requirements for Paid Random Items and Paid Item Trading. Roblox systems don't support or facilitate cash convertible rewards or NFTs, regardless of content rating.
+While Roblox enables digital purchases of in-game content with Robux, those items and transactions must comply with Roblox's [Community Standards](https://about.roblox.com/community-standards), including special requirements for Paid Random Items and Paid Item Trading. Roblox systems don't support or facilitate cash convertible rewards or NFTs, regardless of content rating.
 
 <table>
 <thead>
@@ -886,7 +886,7 @@ Roblox doesn't allow creators access to players' current and precise physical lo
 <AccordionSummary>Does the game contain any swastikas, other Nazi symbols or propaganda deemed unconstitutional in Germany?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit the iconography of terrorist or extremist organizations, as well as content that recreates or imitates real-world sensitive events. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit the iconography of terrorist or extremist organizations, as well as content that recreates or imitates real-world sensitive events. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -895,7 +895,7 @@ IARC requires this question, but Roblox's [Community Standards](https://en.help.
 <AccordionSummary>Does the game contain any content that can substantially erode the national identity of the Republic of Korea by describing anti-national acts or distorting historical facts?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit any content that can substantially erode the national identity of the Republic of Korea by describing anti-national acts or distorting historical facts. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit any content that can substantially erode the national identity of the Republic of Korea by describing anti-national acts or distorting historical facts. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -904,7 +904,7 @@ IARC requires this question, but Roblox's [Community Standards](https://en.help.
 <AccordionSummary>Does the game advocate committing acts of terrorism?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit content or behavior that incites, condones, supports, glorifies, or promotes any terrorist or extremist organization or individual, their ideology, iconography, or actions.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit content or behavior that incites, condones, supports, glorifies, or promotes any terrorist or extremist organization or individual, their ideology, iconography, or actions.
 
 Games with acts of terrorism are not allowed, and will face moderation actions. If your game includes this content, you must remove it before you can continue and submit the questionnaire.
 
@@ -915,7 +915,7 @@ Games with acts of terrorism are not allowed, and will face moderation actions. 
 <AccordionSummary>Does the game contain realistic descriptions of crimes (e.g., robbery, kidnapping) or techniques that can be used in criminal offenses?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit the depiction or promotion of some illegal activities, including realistic techniques that can be used in criminal offenses. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit the depiction or promotion of some illegal activities, including realistic techniques that can be used in criminal offenses. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -924,7 +924,7 @@ IARC requires this question, but Roblox's [Community Standards](https://en.help.
 <AccordionSummary>Are there detailed descriptions of techniques that could be used in criminal offenses?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit the depiction or promotion of some illegal activities, including realistic, detailed descriptions of techniques that can be used in criminal offenses.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit the depiction or promotion of some illegal activities, including realistic, detailed descriptions of techniques that can be used in criminal offenses.
 
 Games with detailed descriptions of techniques that could be used in criminal offenses are not allowed, and will face moderation actions. If your game includes this content, you must remove it before you can continue and submit the questionnaire.
 
@@ -939,7 +939,7 @@ If your response in part one of the Content Ratings Questionnaire was **Social o
 <AccordionSummary>Is a significant portion of the app used to connect people for the purposes of dating or sexual relationships or endeavors?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit real-world dating games and sexual content on the platform. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit real-world dating games and sexual content on the platform. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -948,7 +948,7 @@ IARC requires this question, but Roblox's [Community Standards](https://en.help.
 <AccordionSummary>Does the app permit the public sharing of nudity?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit nudity on the platform. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit nudity on the platform. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -957,7 +957,7 @@ IARC requires this question, but Roblox's [Community Standards](https://en.help.
 <AccordionSummary>Does the app permit the public sharing of real-world, graphic violence outside of a newsworthy context?</AccordionSummary>
 <AccordionDetails>
 
-IARC requires this question, but Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) prohibit real-world, graphic violence. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
+IARC requires this question, but Roblox's [Community Standards](https://about.roblox.com/community-standards) prohibit real-world, graphic violence. If you answer yes to this question, you will need to update your game to only include compliant content before you can continue and submit the questionnaire.
 
 </AccordionDetails>
 </BaseAccordion>
@@ -1111,7 +1111,7 @@ Whenever Roblox discovers a discrepancy between your submission and the content 
 - The **Content Ratings** page on the [Creator Dashboard](https://create.roblox.com/dashboard/creations) updates to provide moderator feedback and guidance on how to generate accurate content ratings.
 - Roblox provides a moderation action.
   - If your game contains restricted content without an age-appropriate IARC rating and Restricted content maturity rating, your game is subject to moderation consequences.
-  - If your game contains content that is prohibited by Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410), [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846), or [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy), your game is subject to moderation consequences.
+  - If your game contains content that is prohibited by Roblox's [Community Standards](https://about.roblox.com/community-standards), [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846), or [Age-Restricted Content Policy](https://en.help.roblox.com/hc/en-us/articles/15869919570708-Restricted-Content-Policy), your game is subject to moderation consequences.
   - If your game otherwise has inaccurate content ratings according to its content, Roblox and/or IARC ratings agencies may replace or remove the IARC rating and/or Roblox-specific content maturity rating (or only some or all descriptors if the content maturity rating is Restricted) from your game. If a game does not have an IARC rating or Roblox-specific content maturity rating when it's required, Roblox restricts the playability of the game on the platform for all players. If a Kids and Select game doesn't have assigned IARC ratings by January 26, 2027, it may be removed from the Kids and Select catalog in Australia until it's rated.
   - If you repeatedly include inaccurate content ratings, your game and/or account is subject to moderation consequences.
 

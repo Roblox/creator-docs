@@ -177,7 +177,7 @@ If a demo player purchases access during the same session, run the ownership che
 
 Paid access games in local currency must:
 
-- Follow the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+- Follow the [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 - Be public and available to all users.
 - Provide buyers with access to the entire game.
 - Not give buyers access to content or items from other games.
