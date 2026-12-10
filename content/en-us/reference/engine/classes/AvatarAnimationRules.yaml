@@ -73,6 +73,31 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: AvatarAnimationRules.CheerEmoteOverride
+    summary: |
+      The asset ID override applied to the character's cheer emote.
+    description: |
+      Overrides the animation played by the character's cheer emote:
+
+      - `-1`, the default: not overridden. The character plays its own cheer
+        emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        cheer emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: AvatarAnimationRules.ClimbAnimationOverride
     summary: |
       The asset ID override applied to the character's climbing animation.
@@ -100,6 +125,81 @@ properties:
     serialization:
       can_load: false
       can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.Dance2EmoteOverride
+    summary: |
+      The asset ID override applied to the character's second dance emote.
+    description: |
+      Overrides the animation played by the character's second dance emote:
+
+      - `-1`, the default: not overridden. The character plays its own second
+        dance emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        second dance emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.Dance3EmoteOverride
+    summary: |
+      The asset ID override applied to the character's third dance emote.
+    description: |
+      Overrides the animation played by the character's third dance emote:
+
+      - `-1`, the default: not overridden. The character plays its own third
+        dance emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        third dance emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.DanceEmoteOverride
+    summary: |
+      The asset ID override applied to the character's first dance emote.
+    description: |
+      Overrides the animation played by the character's first dance emote:
+
+      - `-1`, the default: not overridden. The character plays its own first
+        dance emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        first dance emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
     capabilities:
       - AvatarAppearance
   - name: AvatarAnimationRules.FallAnimationOverride
@@ -218,6 +318,31 @@ properties:
       can_save: false
     capabilities:
       - AvatarAppearance
+  - name: AvatarAnimationRules.LaughEmoteOverride
+    summary: |
+      The asset ID override applied to the character's laugh emote.
+    description: |
+      Overrides the animation played by the character's laugh emote:
+
+      - `-1`, the default: not overridden. The character plays its own laugh
+        emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        laugh emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - AvatarAppearance
   - name: AvatarAnimationRules.MoodAnimationOverride
     summary: |
       The asset ID override applied to the character's mood animation.
@@ -245,6 +370,31 @@ properties:
     serialization:
       can_load: false
       can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.PointEmoteOverride
+    summary: |
+      The asset ID override applied to the character's point emote.
+    description: |
+      Overrides the animation played by the character's point emote:
+
+      - `-1`, the default: not overridden. The character plays its own point
+        emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        point emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
     capabilities:
       - AvatarAppearance
   - name: AvatarAnimationRules.RunAnimationOverride
@@ -362,6 +512,31 @@ properties:
     serialization:
       can_load: false
       can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.WaveEmoteOverride
+    summary: |
+      The asset ID override applied to the character's wave emote.
+    description: |
+      Overrides the animation played by the character's wave emote:
+
+      - `-1`, the default: not overridden. The character plays its own wave
+        emote.
+      - `0`: overridden with nothing. The character plays the rig's standard
+        wave emote.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
     capabilities:
       - AvatarAppearance
 methods: []

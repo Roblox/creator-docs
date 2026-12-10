@@ -15,6 +15,11 @@ description: |
   the second tuple element is the new asset ID (for `CreateAssetAsync`) or the
   new version number (for `CreateAssetVersionAsync`); on failure, the second
   element is a string with additional diagnostic information.
+
+  For new code, `Class.AssetService:CreatePlatformContentAsync()` is recommended
+  instead. It returns `Datatype.Content` pinned to the created version and
+  raises a Structured Error on failure, whose `Code` gives the reason, so it
+  doesn't use this enum.
 code_samples: []
 tags: []
 deprecation_message: ''

@@ -23,7 +23,8 @@ items:
       A timed ownership option. The `Value` field specified the duration in
       seconds.
     value: 1
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: |
       Timed options are deprecated.
       `Class.MarketplaceService:PromptBulkPurchase()` throws an error when a

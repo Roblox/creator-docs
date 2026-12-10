@@ -180,6 +180,172 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - DynamicGeneration
+  - name: GenerationService:GetGenerationBalanceAsync
+    summary: |
+      Returns the user's generation balance as JSON text.
+    description: |
+      Returns the signed-in user's generation balance and remaining limits.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-GenerationDetails
+    parameters: []
+    returns:
+      - type: string
+        summary: |
+          A JSON string with the user's generation balance and limits.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
+  - name: GenerationService:GetGenerationDetailsAsync
+    summary: |
+      Returns registry details for models, optionally for a given input, as JSON
+      text.
+    description: |
+      Use it to look up a model's details before starting a generation with it.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-GenerationDetails
+    parameters:
+      - name: modelIds
+        type: Array
+        default:
+        summary: |
+          An array of 1 to 50 registry model ids.
+      - name: input
+        type: Dictionary
+        default:
+        summary: |
+          An optional model-specific qualifier such as `{ mode = "preview" }`.
+          When non-empty, `modelIds` must contain exactly one id.
+    returns:
+      - type: string
+        summary: |
+          A JSON string with the registry's details for each model.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
+  - name: GenerationService:GetGenerationModelSchemaAsync
+    summary: |
+      Returns a registry model's input and output JSON schemas, as JSON text.
+    description: |
+      Use it to learn which inputs a model accepts before calling
+      `Class.GenerationService:StartModelGenerationAsync()|StartModelGenerationAsync()`.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-ListGenerationModels
+    parameters:
+      - name: modelId
+        type: string
+        default:
+        summary: |
+          The registry model id.
+    returns:
+      - type: string
+        summary: |
+          A JSON string with the model's input and output schemas.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
+  - name: GenerationService:GetModelGenerationStatus
+    summary: |
+      Reports a model generation job's status, by job id or idempotency key.
+    description: |
+      Only jobs started in the current Studio session are tracked. Throws if no
+      job matches.
+
+      `Status` is a string, not an enum. Its values are:
+
+      - `Running`: the job is still in progress.
+      - `Completed`: the job finished and its result can be loaded with
+        `LoadModelGenerationResultAsync()`.
+      - `Failed`: the job failed. `Error` describes why.
+      - `Canceled`: the job was canceled.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-ModelGeneration-Job
+    parameters:
+      - name: jobIdOrKey
+        type: string
+        default:
+        summary: |
+          The job id returned by `StartModelGenerationAsync()`, or the
+          `IdempotencyKey` it was started with.
+    returns:
+      - type: Dictionary
+        summary: |
+          A dictionary with `JobId`, `Status`, `ModelId` and, when known,
+          `IdempotencyKey`, `Error` and `AssetId`. `Status` is a string that is
+          one of `Running`, `Completed`, `Failed` or `Canceled`.
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
+  - name: GenerationService:ListGenerationModelsAsync
+    summary: |
+      Lists the models the generation registry offers, as JSON text.
+    description: |
+      Use it to discover which models can be passed to
+      `StartModelGenerationAsync()`.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-ListGenerationModels
+    parameters:
+      - name: query
+        type: Dictionary
+        default:
+        summary: |
+          A dictionary that may contain `query`, `category`, `limit`, `cursor`
+          and `tags`.
+    returns:
+      - type: string
+        summary: |
+          A JSON string with the matching models and paging information.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
   - name: GenerationService:LoadGeneratedMeshAsync
     summary: |
       Retrieves and loads a mesh generated by
@@ -214,6 +380,37 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - DynamicGeneration
+  - name: GenerationService:LoadModelGenerationResultAsync
+    summary: |
+      Loads a completed model generation job's result, publishing it first when
+      needed.
+    description: |
+      Errors if the job has not completed or publishing fails.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-ModelGeneration-Job
+    parameters:
+      - name: jobIdOrKey
+        type: string
+        default:
+        summary: |
+          The job id or `IdempotencyKey` of a job whose status is `Completed`.
+    returns:
+      - type: Instance
+        summary: |
+          The generated asset as an `Class.Instance`.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
   - name: GenerationService:SegmentMeshAsync
     summary: |
       Segments an existing `Class.MeshPart` into multiple named parts according
@@ -270,5 +467,39 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - DynamicGeneration
+  - name: GenerationService:StartModelGenerationAsync
+    summary: |
+      Starts a model generation job on a gateway model that can be polled and
+      loaded later.
+    description: |
+      Poll the job with `GetModelGenerationStatus()` and load it with
+      `LoadModelGenerationResultAsync()`.
+
+      This method is ephemeral: it is temporary, only available to Roblox
+      Assistant in Studio edit mode while its fast flag is on, and may change or
+      be removed without notice.
+    code_samples:
+      - GenerationService-ModelGeneration-Job
+    parameters:
+      - name: request
+        type: Dictionary
+        default:
+        summary: |
+          A dictionary with `ModelId` and `Input`, plus optional
+          `IdempotencyKey` and `DisplayName`.
+    returns:
+      - type: string
+        summary: |
+          The job id. The method returns after the job is submitted, not when it
+          finishes.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - DynamicGeneration
+      - Assistant
+    release_state: Ephemeral
 events: []
 callbacks: []

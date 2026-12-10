@@ -80,6 +80,7 @@ properties:
     capabilities:
       - Basic
       - Animation
+    simulationAccess: true
   - name: Bone.TransformedCFrame
     summary: |
       Describes the combined `Class.Attachment.CFrame|CFrame` offset of the bone

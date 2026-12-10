@@ -39,3 +39,17 @@ items:
     value: 3
     tags: []
     deprecation_message: ''
+  - name: Cancelled
+    summary: |
+      The run was cancelled before the test finished. Doesn't count as a
+      failure.
+    value: 4
+    tags: []
+    deprecation_message: ''
+  - name: Unsupported
+    summary: |
+      The test needs something the current environment can't provide, so it
+      didn't run. Doesn't count as a failure.
+    value: 5
+    tags: []
+    deprecation_message: ''

@@ -76,7 +76,7 @@ To publish a game for the first time:
 </AccordionSummary>
 <AccordionDetails>
 
-Your game's name and description create an important first impression and contribute to how easily players find your game through Roblox's dynamic [discovery](../../discovery.md) systems.
+Your game's name and description create an important first impression and contribute to how easily players find your game through Roblox's dynamic [discovery](../../discovery.md) systems. All game metadata, including icons, thumbnails, titles, and descriptions, must adhere to Roblox's [Community Standards](https://about.roblox.com/community-standards), accurately represent the gameplay experience, and be appropriate for a broad audience. For specific visual guidelines, see [Thumbnails - Content guidelines](./thumbnails.md#content-guidelines) and [Icons - Content guidelines](./experience-icons.md#content-guidelines).
 
 <h4>Game name</h4>
 

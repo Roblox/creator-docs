@@ -186,15 +186,15 @@ The `granularity` field controls the size of each time bucket in the response. B
 
 Not every metric supports every granularity. See [Supported metrics](metrics.md) for details.
 
-| Granularity | Description                            | Notes                                                                       |
-| :---------- | :------------------------------------- | :-------------------------------------------------------------------------- |
-| `OneMinute` | 1-minute buckets                       | Performance metrics only.                                                   |
-| `HalfHour`  | 30-minute buckets                      | Performance metrics only.                                                   |
-| `OneHour`   | 1-hour buckets                         | Performance metrics, plus some monetization and recommended-events metrics. |
-| `OneDay`    | 1-day buckets                          | Supported by all metrics.                                                   |
-| `OneWeek`   | 1-week buckets                         | Most engagement, monetization, and acquisition metrics.                     |
-| `OneMonth`  | 1-month buckets                        | Most engagement, monetization, and acquisition metrics.                     |
-| `None`      | Single data point for the entire range | Most engagement, monetization, and acquisition metrics.                     |
+| Granularity | Description                            | Notes                                                                                                                                                                                                                                  |
+| :---------- | :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OneMinute` | 1-minute buckets                       | Performance metrics only.                                                                                                                                                                                                              |
+| `HalfHour`  | 30-minute buckets                      | Performance metrics only.                                                                                                                                                                                                              |
+| `OneHour`   | 1-hour buckets                         | Performance metrics, plus some monetization and recommended-events metrics.                                                                                                                                                            |
+| `OneDay`    | 1-day buckets                          | Most metrics. Funnel step/user metrics and Journey metrics only support `None`, and `WeeklyCohortRetention` only supports `OneWeek` and `None`. Check [Supported metrics](metrics.md) for each metric's supported granularity options. |
+| `OneWeek`   | 1-week buckets                         | Most engagement, monetization, and acquisition metrics.                                                                                                                                                                                |
+| `OneMonth`  | 1-month buckets                        | Most engagement, monetization, and acquisition metrics.                                                                                                                                                                                |
+| `None`      | Single data point for the entire range | Most engagement, monetization, and acquisition metrics.                                                                                                                                                                                |
 
 <Alert severity="warning">
 Date ranges longer than two years only support `OneWeek`, `OneMonth`, or `None`.
@@ -202,9 +202,13 @@ Date ranges longer than two years only support `OneWeek`, `OneMonth`, or `None`.
 
 ## Use breakdowns
 
-Not every metric supports every breakdown. See [Supported metrics](metrics.md) for which breakdowns are available for each metric.
+Not every metric supports every breakdown. See [Supported metrics](metrics.md) for which dimensions are supported by each metric.
 
 Breakdowns group metric results by a dimension, returning one series per unique dimension value. Add a `breakdown` array with one or more dimension names to your request.
+
+<Alert severity="warning">
+Not all supported dimensions can be used in `breakdown`. Filter-only dimensions — such as `FunnelName`, `CustomEventName`, and `CurrencyType`, as well as per-metric filter-only dimensions on funnel and cohort retention metrics — return `400` (code `2001`) if passed in `breakdown`. Pass filter-only dimensions in `filter` instead, and use the [dimension values endpoint](#discover-dimension-values) (`POST .../dimension-values`) to discover their available values first.
+</Alert>
 
 ```bash title="Query revenue broken down by platform"
 curl --location 'https://apis.roblox.com/analytics-query-api/v1/universes/${UniverseId}/metrics' \
@@ -458,7 +462,9 @@ curl --location 'https://apis.roblox.com/analytics-query-api/v1/universes/${Univ
 
 ### Funnel steps
 
-Funnels show how users progress through a defined sequence of steps in your experience. Querying funnel metrics requires two requests, because the step IDs are dynamic.
+Funnels show how users progress through a defined sequence of steps in your experience. Funnel step and user metrics (`FunnelUserTotalCount`, `FunnelUserChurnRate`, `FunnelStepTotalCount`, etc.) only support `granularity: "None"` (not `"OneDay"`). They also only support `FunnelStep` in `breakdown` — all other dimensions (including `FunnelName`, `Platform`, `AgeGroup`, `Gender`, and custom fields) are filter-only and must be passed in `filter`, not `breakdown`. `FunnelName` is also a required filter for every funnel metric, so if you don't know your funnel names, call [`POST .../dimension-values`](#discover-dimension-values) with `"dimensions": ["FunnelName"]` first.
+
+Querying funnel metrics requires two requests, because the step IDs are dynamic.
 
 **Step 1:** Discover the funnel steps. A funnel step only appears in results for days when at least one user reached that step. Using a longer lookback (90 days is a safe default) ensures infrequently-reached steps still appear in the discovery response. Use `granularity: "None"` to get a single aggregated result per step:
 
@@ -513,15 +519,15 @@ curl --location 'https://apis.roblox.com/analytics-query-api/v1/universes/${Univ
 
 Most errors are returned as query-operation failures: the response body includes `"done": true` and an `error` object with a numeric `code` and `message` string. Authentication and resource errors (401, 404) are plain HTTP responses with no body envelope, which is why the table below shows `—` for their error codes.
 
-| Status | Code | Cause                                                                                                                                 | Resolution                                                                                                                                            |
-| :----- | :--- | :------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 400    | 2001 | A required field is missing or a field value is invalid (for example, an unrecognized `metric` or `granularity`).                     | Check the [Request body fields](#request-body-fields) table and verify all values are spelled correctly.                                              |
-| 400    | 2001 | The requested granularity is not supported for the specified metric or date range.                                                    | See [Granularity options](#granularity-options). For date ranges over two years, use `OneWeek`, `OneMonth`, or `None`.                                |
-| 400    | 2001 | A dimension in `filter` or `breakdown` is not supported for the specified metric.                                                     | See [Supported metrics](metrics.md).                                                                                                                  |
-| 400    | 2001 | The `startTime` exceeds the data retention period for the metric.                                                                     | Standard metrics retain data for up to four years. Performance metrics retain data for 28 days.                                                       |
-| 401    | —    | The `x-api-key` header is missing, invalid, or revoked, or the key does not have the universe analytics permission for this universe. | Verify the key value and confirm the API key has the correct permissions on the [Creator Dashboard](https://create.roblox.com/dashboard/credentials). |
-| 404    | —    | The operation ID does not exist.                                                                                                      | Confirm the operation ID returned in the initial response, and verify the universe ID is correct.                                                     |
-| 429    | 3000 | The query exceeded the data point budget.                                                                                             | Reduce the date range, use a coarser granularity, or reduce the number of breakdown series using `limit`.                                             |
-| 500    | 2000 | An unexpected server error occurred.                                                                                                  | Retry the request. If the error persists, create a new DevForum post.                                                                                 |
-| 503    | 2002 | A transient failure occurred.                                                                                                         | Retry the request after a short delay.                                                                                                                |
-| 504    | 1000 | The query timed out after the maximum number of retries.                                                                              | Try a shorter date range, fewer breakdowns, or a coarser granularity.                                                                                 |
+| Status | Code | Cause                                                                                                                                                                                                  | Resolution                                                                                                                                                                 |
+| :----- | :--- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400    | 2001 | A required field is missing or a field value is invalid (for example, an unrecognized `metric` or `granularity`).                                                                                      | Check the [Request body fields](#request-body-fields) table and verify all values are spelled correctly.                                                                   |
+| 400    | 2001 | The requested granularity is not supported for the specified metric or date range.                                                                                                                     | See [Granularity options](#granularity-options). For date ranges over two years, use `OneWeek`, `OneMonth`, or `None`.                                                     |
+| 400    | 2001 | A dimension in `filter` or `breakdown` is not supported for the specified metric, or a filter-only dimension (such as `FunnelName`, `CustomEventName`, or `CurrencyType`) was passed in `breakdown`.   | See [Supported metrics](metrics.md). Move filter-only dimensions into `filter` and use [`POST .../dimension-values`](#discover-dimension-values) to list available values. |
+| 400    | 2001 | The `startTime` exceeds the data retention period for the metric.                                                                                                                                      | Standard metrics retain data for up to four years. Performance metrics retain data for 28 days.                                                                            |
+| 401    | —    | The `x-api-key` header is missing, invalid, or revoked, or the key does not have the universe analytics permission for this universe.                                                                  | Verify the key value and confirm the API key has the correct permissions on the [Creator Dashboard](https://create.roblox.com/dashboard/credentials).                      |
+| 404    | —    | The operation ID does not exist.                                                                                                                                                                       | Confirm the operation ID returned in the initial response, and verify the universe ID is correct.                                                                          |
+| 429    | 3000 | The query exceeded the data point budget.                                                                                                                                                              | Reduce the date range, use a coarser granularity, or reduce the number of breakdown series using `limit`.                                                                  |
+| 500    | 2000 | An unexpected server error occurred.                                                                                                                                                                   | Retry the request. If the error persists, create a new DevForum post.                                                                                                      |
+| 503    | 2002 | A transient failure occurred.                                                                                                                                                                          | Retry the request after a short delay.                                                                                                                                     |
+| 504    | 1000 | The query timed out after the maximum number of retries.                                                                                                                                               | Try a shorter date range, fewer breakdowns, or a coarser granularity.                                                                                                      |

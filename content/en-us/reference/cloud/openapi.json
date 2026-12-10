@@ -6094,6 +6094,66 @@
         }
       }
     },
+    "/asset-metadata-retrieval-service/v1/audio/metadata": {
+      "get": {
+        "parameters": [
+          {
+            "name": "assetIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAudioMetadataResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "asset.audio:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ]
+      }
+    },
     "/asset-permissions-api/v1/assets/permissions": {
       "patch": {
         "tags": ["Assets"],
@@ -6700,6 +6760,7 @@
           {
             "name": "filter",
             "in": "query",
+            "description": "This field may be set in order to filter the asset versions returned.\n\nSupports the following subset of CEL:\n* Only `published == true` is supported (`published == false` and single `=` are not supported).",
             "schema": {
               "type": "string",
               "default": ""
@@ -6888,6 +6949,134 @@
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/assets#Assets_GetAssetVersion"
         }
+      }
+    },
+    "/assets/v1/assets/{assetId}/versions/{versionNumber}:changeState": {
+      "post": {
+        "summary": "Submits a request to change the state of an asset version (e.g. to publish). Returns a long-running\noperation whose id the caller polls (GET /v1/operations/{operationId}) for completion.",
+        "operationId": "Assets_ChangeAssetVersionState",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "versionNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeAssetVersionStateRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeAssetVersionStateRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeAssetVersionStateRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeAssetVersionStateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetsUploadApi.Status"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetsUploadApi.Status"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetsUploadApi.Status"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "asset:write",
+            "description": "Required for the asset's creator (user or group)."
+          }
+        ],
+        "x-roblox-cloud-api-operation": true,
+        "x-roblox-cloud-api-operation-name": "Change Asset Version State",
+        "x-roblox-cloud-api-operation-code-samples": [
+          {
+            "language": "Change Asset Version State",
+            "script": "curl --location 'https://apis.roblox.com/assets/v1/assets/{assetId}/versions/{versionNumber}:changeState' \\\n--header 'x-api-key: {apiKey}' \\\n--header 'Content-Type: application/json' \\\n--data '{\\\"intendedVersionState\\\":\\\"ASSET_VERSION_STATE_PUBLISHED\\\"}'"
+          }
+        ],
+        "x-roblox-stability": "BETA",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": []
+          }
+        ]
       }
     },
     "/assets/v1/assets/{assetId}/versions:rollback": {
@@ -20074,6 +20263,100 @@
         }
       }
     },
+    "/creator-recommended-events-api/v1/live-stats/universes/{universeId}": {
+      "get": {
+        "tags": ["Analytics"],
+        "summary": "GetLiveEvents gets the most recent events of an event type for a universe.",
+        "operationId": "LiveStats_GetLiveEvents",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "eventType",
+            "in": "query",
+            "description": "Required. One of EconomyEvents, ProgressionEvents, CustomEvents, or JourneyEvents.",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/RecommendedEventType"
+                }
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLiveEventsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 100
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.analytics:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.analytics:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/analytics#LiveStats_GetLiveEvents"
+        }
+      }
+    },
     "/datastores/v1/universes/{universeId}/standard-datastores": {
       "get": {
         "tags": ["Data and memory stores"],
@@ -30237,8 +30520,7 @@
         },
         "x-roblox-scopes": [
           {
-            "name": "universe:write",
-            "targetResourceSpecifier": ""
+            "name": "universe:write"
           }
         ],
         "x-roblox-engine-usability": {
@@ -30310,7 +30592,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30366,7 +30647,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30444,7 +30724,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30572,7 +30851,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30595,6 +30873,7 @@
     "/matchmaking-api/v1/matchmaking/scoring-configuration/default-weights": {
       "get": {
         "tags": ["Matchmaking"],
+        "summary": "Gets the default weights for matchmaking scoring signals.",
         "responses": {
           "200": {
             "description": "OK",
@@ -30617,7 +30896,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:read",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30640,10 +30918,12 @@
     "/matchmaking-api/v1/matchmaking/scoring-configuration/generate-mock-servers": {
       "get": {
         "tags": ["Matchmaking"],
+        "summary": "Generates mock servers with random matchmaking signal values.",
         "parameters": [
           {
             "name": "count",
             "in": "query",
+            "description": "The number of mock servers to generate, from 1 to 100.",
             "schema": {
               "type": "integer",
               "format": "int32",
@@ -30653,6 +30933,7 @@
           {
             "name": "capacity",
             "in": "query",
+            "description": "The capacity of each mock server, from 1 to 1000.",
             "schema": {
               "type": "integer",
               "format": "int32",
@@ -30662,6 +30943,7 @@
           {
             "name": "playerAge",
             "in": "query",
+            "description": "The joining player's age. Must be 0 or greater.",
             "schema": {
               "type": "integer",
               "format": "int32",
@@ -30671,6 +30953,7 @@
           {
             "name": "playerPlayHistory",
             "in": "query",
+            "description": "The joining player's play history. Must be 0 or greater.",
             "schema": {
               "type": "number",
               "format": "double",
@@ -30680,6 +30963,7 @@
           {
             "name": "isPlayerVoiceChatEnabled",
             "in": "query",
+            "description": "Whether the joining player has voice chat enabled.",
             "schema": {
               "type": "boolean",
               "default": false
@@ -30708,7 +30992,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:read",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30779,7 +31062,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30837,7 +31119,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30894,7 +31175,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -30949,7 +31229,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:read",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31029,7 +31308,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31111,7 +31389,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31177,7 +31454,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31266,7 +31542,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31452,7 +31727,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31508,7 +31782,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -31586,7 +31859,6 @@
         "x-roblox-scopes": [
           {
             "name": "universe.matchmaking-configuration:write",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -40134,6 +40406,110 @@
         }
       }
     },
+    "/toolbox-service/v1/voting/vote": {
+      "get": {
+        "summary": "Used to check if the vote exists",
+        "operationId": "Toolbox_GetVote",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "query",
+            "description": "The ID of the asset on which the vote is cast upon",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "assetType",
+            "in": "query",
+            "description": "The type of the asset eg: Model, Plugin\"",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/CategoryType"
+                }
+              ],
+              "description": "Category Type for querying.\nEnum values match Roblox.Platform.Assets.AssetType.",
+              "x-enumNames": [
+                "Audio",
+                "Model",
+                "Decal",
+                "Animation",
+                "Plugin",
+                "MeshPart",
+                "Video",
+                "FontFamily",
+                "Music",
+                "SoundEffect",
+                "UnknownAudio",
+                "Package",
+                "SharedPackage"
+              ],
+              "x-enum-varnames": [
+                "Audio",
+                "Model",
+                "Decal",
+                "Animation",
+                "Plugin",
+                "MeshPart",
+                "Video",
+                "FontFamily",
+                "Music",
+                "SoundEffect",
+                "UnknownAudio",
+                "Package",
+                "SharedPackage"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetVoteResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "feedback.vote:read"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["feedback.vote:read"]
+          }
+        ]
+      }
+    },
     "/toolbox-service/v2/assets/{id}": {
       "get": {
         "tags": ["Assets", "Creator Store"],
@@ -40797,6 +41173,73 @@
         }
       }
     },
+    "/toolbox-service/v2/home/configuration": {
+      "get": {
+        "summary": "Fetches the consolidated v2 home configuration: the frontend taxonomy\ntree (navigation, swimlanes, layout, and bottom-grid hints) from\n`Resources/SubcategoriesTaxonomyV2.jsonc`. Display names are\nlocalized for the requested locale.",
+        "operationId": "Home_GetConfigurationV2",
+        "parameters": [
+          {
+            "name": "locale",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeTaxonomyNode"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "creator-store:read"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {},
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["creator-store:read"]
+          }
+        ]
+      }
+    },
     "/universe-analytics-insights/v2/universes/{universeId}/insights": {
       "get": {
         "tags": ["Analytics"],
@@ -41373,7 +41816,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "text/plain": {
                 "schema": {
@@ -41453,7 +41896,7 @@
             }
           },
           "500": {
-            "description": "Server Error",
+            "description": "Internal Server Error",
             "content": {
               "text/plain": {
                 "schema": {
@@ -41754,6 +42197,221 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/observability#PlaySession_QueryPlaySessions"
+        }
+      }
+    },
+    "/universes/v1/universes/create": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Creates an experience from a template place, owned by the caller or by a group.",
+        "operationId": "Places_CreateUniverse",
+        "parameters": [
+          {
+            "name": "groupId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateUniverseOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreateUniverseOperation"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateUniverseOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreateUniverseOperation"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateUniverseOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreateUniverseOperation"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateUniverseOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreateUniverseOperation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUniverseOperationResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe:write",
+            "targetResourceSpecifier": ""
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#Places_CreateUniverse"
+        }
+      }
+    },
+    "/universes/v1/user/universes/{universeId}/places": {
+      "post": {
+        "tags": ["Places", "Universes"],
+        "summary": "Creates a place in an experience by copying a template place.",
+        "operationId": "Places_CreatePlaceUserAuth",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreatePlaceOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreatePlaceOperationBase"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreatePlaceOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreatePlaceOperationBase"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreatePlaceOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreatePlaceOperationBase"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreatePlaceOperationRequest"
+                  }
+                ],
+                "description": "request for Roblox.UniversesApi.CreatePlaceOperationBase"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePlaceOperationResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.place:write",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.place:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/places#Places_CreatePlaceUserAuth"
         }
       }
     },
@@ -44087,6 +44745,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 180
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -44094,6 +44764,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -47605,6 +48278,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 25
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -47612,6 +48297,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -47882,6 +48570,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -47889,6 +48589,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -47948,6 +48651,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -47955,11 +48670,92 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_bundles__bundleId__recommendations"
         }
+      }
+    },
+    "/v1/catalog/check-item-configuration-access": {
+      "get": {
+        "summary": "Returns whether the user has access to configure the item.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "itemId",
+            "description": "long, id of the asset or bundle.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "in": "query",
+            "name": "itemType",
+            "description": "String, asset or bundle only.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.CheckItemConfigurationAccessResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.CheckItemConfigurationAccessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "9: itemType must be either asset or bundle\r\n21: Invalid assetId or bundleId requested."
+          },
+          "403": {
+            "description": "7: User is unauthorized."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://catalog.roblox.com"
+          }
+        ],
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 160
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ]
       }
     },
     "/v1/catalog/items/details": {
@@ -48002,6 +48798,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -48009,6 +48817,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -48087,6 +48898,88 @@
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/assets#catalog_post_v1_catalog_items_details_complete"
         }
+      }
+    },
+    "/v1/catalog/items/{itemId}/details": {
+      "get": {
+        "summary": "Returns catalog item details, complete with user ownership and economy information.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "itemId",
+            "description": "long, id of the asset or bundle.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "in": "query",
+            "name": "itemType",
+            "description": "String, asset or bundle only.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "9: itemType must be either asset or bundle\r\n11: Invalid asset type id.\r\n12: Invalid bundle type id."
+          },
+          "403": {
+            "description": "7: User is unauthorized."
+          },
+          "429": {
+            "description": "8: The flood limit has been exceeded."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://catalog.roblox.com"
+          }
+        ],
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 160
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {},
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ]
       }
     },
     "/v1/categories": {
@@ -52549,53 +53442,6 @@
         }
       }
     },
-    "/v1/external/{identityProviderId}/sso/saml/assertion-consumer-service": {
-      "post": {
-        "tags": ["Accounts"],
-        "summary": "SAML Assertion Consumer Service endpoint that external identity provider calls post user authentication.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "identityProviderId",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "SAMLResponse": {
-                    "type": "string"
-                  },
-                  "RelayState": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "302": {
-            "description": "Found"
-          }
-        },
-        "servers": [
-          {
-            "url": "https://auth.roblox.com"
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#auth_post_v1_external__identityProviderId__sso_saml_assertion_consumer_service"
-        }
-      }
-    },
     "/v1/favorites/assets/{assetId}/count": {
       "get": {
         "tags": ["Assets", "Avatars", "Interactions"],
@@ -52640,6 +53486,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -52647,6 +53505,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -52698,6 +53559,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -52705,6 +53578,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -52776,12 +53652,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -52840,12 +53731,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -52913,12 +53819,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -52990,12 +53911,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -53054,12 +53990,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -53129,12 +54080,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -53226,6 +54192,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 600
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -53233,6 +54211,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -53328,12 +54309,27 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -65085,66 +66081,6 @@
         }
       }
     },
-    "/v1/passkey/finish-preauth-registration": {
-      "post": {
-        "tags": ["Accounts"],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Roblox.Web.WebAPI.ApiEmptyResponseModel"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Roblox.Web.WebAPI.ApiEmptyResponseModel"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "0: An unknown error occurred with the request."
-          },
-          "401": {
-            "description": "0: Authorization has been denied for this request.\r\n0: An unknown error occurred with the request."
-          },
-          "403": {
-            "description": "0: Token Validation Failed\r\n1: Reached limit of pass keys registered."
-          },
-          "500": {
-            "description": "0: An unknown error occurred with the request."
-          },
-          "503": {
-            "description": "2: Feature disabled."
-          }
-        },
-        "servers": [
-          {
-            "url": "https://auth.roblox.com"
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#auth_post_v1_passkey_finish_preauth_registration"
-        }
-      }
-    },
     "/v1/passkey/start-authentication-by-user": {
       "post": {
         "tags": ["Accounts"],
@@ -69431,6 +70367,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -69438,6 +70386,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -75844,6 +76795,21 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "user.inventory-item:read"
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -75851,6 +76817,12 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["user.inventory-item:read"]
           }
         ],
         "externalDocs": {
@@ -75938,6 +76910,21 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "user.inventory-item:read"
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -75945,6 +76932,12 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["user.inventory-item:read"]
           }
         ],
         "externalDocs": {
@@ -77091,73 +78084,6 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#twostepverification_post_v1_users__userId__challenges_sms_send_code"
-        }
-      }
-    },
-    "/v1/users/{userId}/challenges/sms/verify": {
-      "post": {
-        "tags": ["Accounts"],
-        "summary": "Verifies a two step verification challenge with a code sent via SMS.",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "userId",
-            "description": "The user ID.",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "$ref": "#/components/requestBodies/Roblox.TwoStepVerification.Api.VerifyCodeRequest3"
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Roblox.TwoStepVerification.Api.VerifyCodeResponse"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Roblox.TwoStepVerification.Api.VerifyCodeResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "1: Invalid challenge ID.\r\n2: The user ID is invalid.\r\n10: The two step verification challenge code is invalid."
-          },
-          "403": {
-            "description": "0: Token Validation Failed"
-          },
-          "429": {
-            "description": "5: Too many requests."
-          },
-          "503": {
-            "description": "7: Two step verification is currently under maintenance."
-          }
-        },
-        "servers": [
-          {
-            "url": "https://twostepverification.roblox.com"
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "security": [
-          {},
-          {
-            "roblox-legacy-cookie": []
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#twostepverification_post_v1_users__userId__challenges_sms_verify"
         }
       }
     },
@@ -86764,6 +87690,134 @@
         }
       }
     },
+    "/v2/recommendations/{subject}": {
+      "get": {
+        "summary": "Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "subject",
+            "description": "one of assets, bundles, user-inventory.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "assetTypeId",
+            "description": "assetTypeId for assets and user-inventory recommendations.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bundleTypeId",
+            "description": "bundleTypeId for bundles and user-inventory recommendations.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "in": "query",
+            "name": "numItems",
+            "description": "number items to return.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 25
+            }
+          },
+          {
+            "in": "query",
+            "name": "assetId",
+            "description": "AssetId for subject = assets.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bundleId",
+            "description": "BundleId for subject = bundles.",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "details",
+            "description": "Return asset details instead of just IDs.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.RecommendationsArrayResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Catalog.Api.RecommendationsArrayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "1: Invalid bundle\r\n2: Error retrieving bundles\r\n3: Error getting bundle recommendations\r\n4: NumItems exceed maximum\r\n6: Asset or bundle type id required\r\n7: Invalid asset\r\n9: Please specify either assetTypeId or bundleTypeId, not both"
+          },
+          "401": {
+            "description": "8: Unauthorized request to view inventory recommendations"
+          },
+          "404": {
+            "description": "5: Invalid subject specified"
+          }
+        },
+        "servers": [
+          {
+            "url": "https://catalog.roblox.com"
+          }
+        ],
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {},
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ]
+      }
+    },
     "/v2/recovery/metadata": {
       "get": {
         "tags": ["Accounts", "Metadata"],
@@ -87196,6 +88250,18 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 40
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.item:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -87203,6 +88269,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91612,6 +92681,171 @@
         }
       }
     },
+    "/v4/outfits/pin": {
+      "delete": {
+        "tags": ["Avatars"],
+        "summary": "Removes the pin for the authenticated user and universe.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Roblox-Place-Id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4"
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "description": "0: Authorization has been denied for this request."
+          },
+          "403": {
+            "description": "0: Token Validation Failed"
+          },
+          "404": {
+            "description": "2: The universe was not found."
+          },
+          "409": {
+            "description": "4: The pinned outfit does not match."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://avatar.roblox.com"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#avatar_delete_v4_outfits_pin"
+        }
+      },
+      "put": {
+        "tags": ["Avatars"],
+        "summary": "Pins an outfit for the authenticated user and universe.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Roblox-Place-Id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4"
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "1: The user has reached the maximum number of pinned outfits."
+          },
+          "401": {
+            "description": "0: Authorization has been denied for this request."
+          },
+          "403": {
+            "description": "0: Token Validation Failed"
+          },
+          "404": {
+            "description": "2: The universe was not found.\r\n3: The outfit was not found."
+          },
+          "409": {
+            "description": "4: The pinned outfit does not match."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://avatar.roblox.com"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#avatar_put_v4_outfits_pin"
+        }
+      }
+    },
+    "/v4/outfits/pinned-outfit": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Gets the outfit pinned for the authenticated user in a universe.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "universeId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Roblox-Place-Id",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "0: Authorization has been denied for this request."
+          }
+        },
+        "servers": [
+          {
+            "url": "https://avatar.roblox.com"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#avatar_get_v4_outfits_pinned_outfit"
+        }
+      }
+    },
     "/v4/outfits/{outfitId}": {
       "patch": {
         "tags": ["Avatars"],
@@ -92449,9 +93683,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["research:query"]
           }
         ],
         "description": "Submits a structured researcher query for asynchronous execution. The caller is authenticated by the API Gateway (API key or OAuth2) and must hold an active qualified researcher (QR) role grant; that entitlement governs the datasets, fields, and filters they may query. Vetted researcher (VR) data access is served through the data clean room, not this API. Returns a job id used to poll the query's status and fetch its result once it has completed.",
@@ -92545,15 +93776,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 10
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 10
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "research:query"
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -92569,9 +93797,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["research:query"]
           }
         ],
         "description": "Returns the current lifecycle state of a query job. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
@@ -92665,15 +93890,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 60
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "research:query"
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -92689,9 +93911,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["research:query"]
           }
         ],
         "description": "Returns presigned download links for a completed query job. The output is split across several files, so all of them must be fetched to have the complete extract; the links expire (see url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns the current state and no links, so the client can poll. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
@@ -92795,15 +94014,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 60
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "research:query"
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -92819,9 +94035,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["research.role:read"]
           }
         ],
         "description": "Returns every DSA researcher-role grant held by the authenticated caller, newest first: the tier (QR qualified / VR vetted), its state (APPROVED or REVOKED), when it was granted, and when access ends. Holding no grants is not an error; the list is simply empty. Grants are written by Safety Platform decisions, so this is a read-only view of them. expires_at is the expiry recorded from the approval decision and is returned only for an APPROVED grant; it is absent for a REVOKED grant, whose access has already ended, and for a grant recorded with no expiry. An APPROVED grant whose expires_at has passed no longer authorizes the query API.",
@@ -92884,15 +94097,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 60
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "research.role:read"
+            "name": "research.role:read",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -92947,6 +94157,21 @@
           }
         },
         "description": "The request body.",
+        "required": true
+      },
+      "Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4"
+            }
+          },
+          "text/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4"
+            }
+          }
+        },
         "required": true
       },
       "Roblox.Api.Develop.Models.PlaceConfigurationModel": {
@@ -94117,6 +95342,31 @@
         "additionalProperties": false,
         "description": "Request body for partially updating an alert configuration (PATCH semantics). All fields\nare optional; only the fields present in the request body are updated."
       },
+      "AnalyticsEvent": {
+        "type": "object",
+        "properties": {
+          "eventType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RecommendedEventType"
+              }
+            ],
+            "description": "The event type."
+          },
+          "eventDataJson": {
+            "type": "string",
+            "description": "JSON mapping of the event data.",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "The timestamp of the event.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Analytics event model."
+      },
       "AnalyticsQueryPublicApi.BreakdownValue": {
         "required": ["dimension", "value"],
         "type": "object",
@@ -95273,6 +96523,63 @@
         "description": "Representation of an audio asset.",
         "nullable": true
       },
+      "AudioMetadata": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "artist": {
+            "type": "string"
+          },
+          "audioType": {
+            "$ref": "#/components/schemas/AudioType"
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "musicAlbum": {
+            "type": "string"
+          },
+          "audioIsrc": {
+            "type": "string"
+          },
+          "audioCategory": {
+            "type": "string"
+          },
+          "audioSubcategory": {
+            "type": "string"
+          },
+          "audioImageAssetId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AudioMetadataResult": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "resultStatus": {
+            "$ref": "#/components/schemas/ResultStatus"
+          },
+          "audioMetadata": {
+            "$ref": "#/components/schemas/AudioMetadata"
+          }
+        },
+        "additionalProperties": false
+      },
       "AudioSearchFilters": {
         "type": "object",
         "properties": {
@@ -95323,6 +96630,10 @@
         "additionalProperties": false,
         "description": "Audio-specific search filter parameters.",
         "nullable": true
+      },
+      "AudioType": {
+        "enum": ["AUDIO_TYPE_INVALID", "AUDIO_TYPE_MUSIC", "AUDIO_TYPE_SFX"],
+        "type": "string"
       },
       "BatchGetMemoryStoreHashMapItemsRequest": {
         "type": "object",
@@ -96688,6 +97999,56 @@
         },
         "additionalProperties": false
       },
+      "CategoryType": {
+        "enum": [3, 10, 13, 24, 38, 40, 62, 73, 300, 301, 302, 1001, 1002],
+        "type": "integer",
+        "description": "Category Type for querying.\nEnum values match Roblox.Platform.Assets.AssetType.",
+        "format": "int32",
+        "x-enumNames": [
+          "Audio",
+          "Model",
+          "Decal",
+          "Animation",
+          "Plugin",
+          "MeshPart",
+          "Video",
+          "FontFamily",
+          "Music",
+          "SoundEffect",
+          "UnknownAudio",
+          "Package",
+          "SharedPackage"
+        ],
+        "x-enum-varnames": [
+          "Audio",
+          "Model",
+          "Decal",
+          "Animation",
+          "Plugin",
+          "MeshPart",
+          "Video",
+          "FontFamily",
+          "Music",
+          "SoundEffect",
+          "UnknownAudio",
+          "Package",
+          "SharedPackage"
+        ]
+      },
+      "ChangeAssetVersionStateRequest": {
+        "required": ["intendedVersionState"],
+        "type": "object",
+        "properties": {
+          "intendedVersionState": {
+            "$ref": "#/components/schemas/Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState"
+          },
+          "childAssetsMode": {
+            "$ref": "#/components/schemas/ChildAssetsMode"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for Roblox.AssetsManagement.AssetsUploadApi.ChangeAssetVersionStateOperation\n(POST /v1/assets/{assetId}/versions/{versionNumber}:changeState). The asset and version to transition are\nidentified by the resource path; this body carries only the intended state and child-asset options."
+      },
       "ChannelContentPreference": {
         "enum": [0, 1, 2],
         "type": "integer",
@@ -97028,6 +98389,16 @@
           "HasPermissionReasonUnspecified"
         ],
         "type": "string"
+      },
+      "ChildAssetsMode": {
+        "enum": [
+          "CHILD_ASSETS_MODE_UNSPECIFIED",
+          "CHILD_ASSETS_MODE_PARENT_ONLY",
+          "CHILD_ASSETS_MODE_PROPAGATE",
+          "CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT"
+        ],
+        "type": "string",
+        "description": "Controls how the state change is applied to child assets of a composite asset.\nSerialized as a string on the wire (e.g. \"CHILD_ASSETS_MODE_PROPAGATE_AND_WAIT\"),\nmatching the Open Cloud ChildAssetsMode enum value names."
       },
       "ClientLog": {
         "required": [
@@ -98276,6 +99647,32 @@
         "additionalProperties": false,
         "description": "Response object for Roblox.CloudPricing.ServiceEfficiencyApi.Operations.CreatePaymentProfileOperation"
       },
+      "CreatePlaceOperationRequest": {
+        "type": "object",
+        "properties": {
+          "templatePlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "anyLatestVersion": {
+            "type": "boolean",
+            "description": "When true, copy the latest saved place content (AssetVersionStatus.Any).\nWhen false/omitted (default), prefer the latest published version."
+          }
+        },
+        "additionalProperties": false,
+        "description": "request for Roblox.UniversesApi.CreatePlaceOperationBase"
+      },
+      "CreatePlaceOperationResponse": {
+        "type": "object",
+        "properties": {
+          "placeId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": "response for Roblox.UniversesApi.CreatePlaceOperationBase"
+      },
       "CreatePlaceVersionOperationResponse": {
         "type": "object",
         "properties": {
@@ -98405,6 +99802,35 @@
         },
         "additionalProperties": false,
         "description": "The request to create a thumbnail personalization configuration."
+      },
+      "CreateUniverseOperationRequest": {
+        "type": "object",
+        "properties": {
+          "templatePlaceId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "isPublish": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "request for Roblox.UniversesApi.CreateUniverseOperation"
+      },
+      "CreateUniverseOperationResponse": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rootPlaceId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateUniverseRegexHttpRequest": {
         "type": "object",
@@ -101556,6 +102982,28 @@
         "additionalProperties": false,
         "description": "Represents the result of a successful deep copy operation."
       },
+      "DefaultGrid": {
+        "type": "object",
+        "properties": {
+          "swimlane": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HomeSwimlaneRef"
+              }
+            ],
+            "description": "The swimlane used as the bottom slot, when set.",
+            "nullable": true
+          },
+          "categoryPath": {
+            "type": "string",
+            "description": "The categoryPath for a plain search grid (no swimlane).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Polymorphic bottom-grid descriptor. On the wire it is one of:\n<list type=\"bullet\"><item>`\"none\"` — no bottom grid</item><item>`{ \"swimlane\": { ... } }` — swimlane-driven grid</item><item>`{ \"categoryPath\": \"...\" }` — plain categoryPath search grid</item></list>",
+        "nullable": true
+      },
       "DefaultIconInsight": {
         "type": "object",
         "properties": {
@@ -102156,6 +103604,7 @@
         "additionalProperties": false
       },
       "ErrorLogDetail": {
+        "required": ["id", "message"],
         "type": "object",
         "properties": {
           "id": {
@@ -102193,13 +103642,13 @@
           },
           "firstSeenUtc": {
             "type": "string",
-            "description": "UTC timestamp when this error was first observed.\r\nNull when the source document predates this field being populated.",
+            "description": "UTC timestamp when this error was first observed.\nNull when the source document predates this field being populated.",
             "format": "date-time",
             "nullable": true
           },
           "firstSeenPlaceVersion": {
             "type": "integer",
-            "description": "First seen place version for the error.\r\nNOTE: This value will only be returned when place id is filtered",
+            "description": "First seen place version for the error.\nNOTE: This value will only be returned when place id is filtered",
             "format": "int64",
             "nullable": true
           }
@@ -104293,6 +105742,18 @@
         "additionalProperties": false,
         "description": "Individual asset dependency response object."
       },
+      "GetAudioMetadataResponse": {
+        "type": "object",
+        "properties": {
+          "audioMetadataResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudioMetadataResult"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "GetBenchmarkScorecardResponse": {
         "type": "object",
         "properties": {
@@ -104569,6 +106030,31 @@
           }
         },
         "additionalProperties": false
+      },
+      "GetLiveEventsResponse": {
+        "type": "object",
+        "properties": {
+          "totalSize": {
+            "type": "integer",
+            "description": "The total amount of events that were found.",
+            "format": "int64"
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "The token to get the next page of data.",
+            "nullable": true
+          },
+          "analyticsEvent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsEvent"
+            },
+            "description": "The analytics events.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "The response contract for GetLiveEvents operation."
       },
       "GetMatchmakingCustomizationFeatureFlagsResponse": {
         "required": ["featureFlags"],
@@ -104967,6 +106453,19 @@
         },
         "additionalProperties": false,
         "description": "Get Update Status response."
+      },
+      "GetVoteResponse": {
+        "type": "object",
+        "properties": {
+          "userVote": {
+            "type": "boolean",
+            "description": "Gets or sets user vote.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "model for voting.",
+        "nullable": true
       },
       "Google.Protobuf.WellKnownTypes.Any": {
         "type": "object",
@@ -105891,6 +107390,96 @@
           "Failed"
         ],
         "type": "string"
+      },
+      "HomeSwimlaneRef": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The swimlane identifier (e.g. `trending`, `priced`).",
+            "nullable": true
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Human-readable row title. Localized server-side via the same\n`HomeView.*` keys as v1 home sections when a translation exists;\notherwise the authored value is returned as-is.",
+            "nullable": true
+          },
+          "overrideCategoryPath": {
+            "type": "string",
+            "description": "Optional override for the parent node's `categoryPath` when resolving\nthis swimlane's search scope (e.g. root-level Model swimlanes use\n`models` instead of inheriting the synthetic root).",
+            "nullable": true
+          },
+          "categoryPath": {
+            "type": "string",
+            "description": "The resolved effective `categoryPath` for this swimlane.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A reference to a curated swimlane row by name.",
+        "nullable": true
+      },
+      "HomeTaxonomyNode": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "description": "Human-readable label. Localized server-side when a translation exists,\notherwise the authored value is returned as-is.",
+            "nullable": true
+          },
+          "categoryPath": {
+            "type": "string",
+            "description": "Taxonomy slug the frontend passes back to search APIs. Present on every\nnode except the synthetic root.",
+            "nullable": true
+          },
+          "layout": {
+            "type": "string",
+            "description": "How children render on this node's page (e.g. `childSwimlanes`,\n`chipCarousels`, `chipGrid`). Omitted when there is no per-child rendering.",
+            "nullable": true
+          },
+          "showChildCategoryRow": {
+            "type": "boolean",
+            "description": "When `true` (default), direct children render as a top navigation row\n(e.g. store Categories, 3D subcategory chips). Set `false` on nodes\nlike Audio where child sections render inline instead.",
+            "default": true
+          },
+          "swimlanes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeSwimlaneRef"
+            },
+            "description": "Ordered list of curated swimlane rows rendered above the bottom grid.",
+            "nullable": true
+          },
+          "defaultGrid": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DefaultGrid"
+              }
+            ],
+            "description": "What fills the bottom infinite-grid slot. Either the literal\n`\"none\"` or a `{ \"swimlane\": { \"name\": \"...\" } }` object;\nomitted means an implicit categoryPath search.",
+            "nullable": true
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeTaxonomyNode"
+            },
+            "description": "Ordered list of child nodes.",
+            "nullable": true
+          },
+          "thumbnail": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SubcategoryThumbnail"
+              }
+            ],
+            "description": "Optional tile image injected from Toolbox.Service.Settings.SubcategoryThumbnails\n(same source as v1 home config). Omitted when no override exists.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A single node in the v2 frontend taxonomy tree\n(`Resources/SubcategoriesTaxonomyV2.jsonc`). The top-level object in\nthat file is this node (the synthetic landing-page root); descendants use\nthe same shape. Deserialized at startup and serialized back out on\n`GET v2/home/configuration`.",
+        "nullable": true
       },
       "HomepageThumbnail": {
         "required": [
@@ -113231,6 +114820,17 @@
         "description": "Types of recommendations to show to the creator.",
         "format": "string"
       },
+      "RecommendedEventType": {
+        "enum": [
+          "Invalid",
+          "EconomyEvents",
+          "ProgressionEvents",
+          "CustomEvents",
+          "JourneyEvents"
+        ],
+        "type": "string",
+        "description": "The event type to use as filter for API requests."
+      },
       "RegexOperation": {
         "enum": ["Invalid", "Ignore", "Group"],
         "type": "string",
@@ -113606,6 +115206,15 @@
           "SocialLinkCreate",
           "SocialLinkView",
           "NoPublishedVersion"
+        ],
+        "type": "string"
+      },
+      "ResultStatus": {
+        "enum": [
+          "RESULT_STATUS_INVALID",
+          "RESULT_STATUS_AVAILABLE",
+          "RESULT_STATUS_FAILED",
+          "RESULT_STATUS_DENIED"
         ],
         "type": "string"
       },
@@ -116480,6 +118089,25 @@
         },
         "additionalProperties": false
       },
+      "Roblox.Api.Avatar.Models.V4.Request.PinOutfitRequestV4": {
+        "description": "Request body for pinning or unpinning an outfit.",
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "description": "Universe the outfit is pinned in.",
+            "type": "string"
+          },
+          "outfitId": {
+            "description": "Outfit to pin or unpin.",
+            "type": "string"
+          },
+          "oldOutfitId": {
+            "description": "Current pin, when the caller wants a compare-and-swap.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "Roblox.Api.Avatar.Models.V4.Request.UpdateAvatarDefinitionRequestV4": {
         "description": "Request model for updating an avatar definition (V4).",
         "type": "object",
@@ -116610,6 +118238,16 @@
             "items": {
               "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.InvalidBackgroundResponse"
             }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Roblox.Api.Avatar.Models.V4.Response.PinnedOutfitResponseV4": {
+        "description": "Pinned outfit for a universe, or null when nothing is pinned.",
+        "type": "object",
+        "properties": {
+          "pinned_outfit": {
+            "$ref": "#/components/schemas/Roblox.Api.Avatar.Models.V4.OutfitDefinition"
           }
         },
         "additionalProperties": false
@@ -118739,6 +120377,16 @@
         },
         "additionalProperties": false
       },
+      "Roblox.AssetsManagement.AssetsUploadApi.AssetVersionState": {
+        "enum": [
+          "ASSET_VERSION_STATE_UNSPECIFIED",
+          "ASSET_VERSION_STATE_DRAFT",
+          "ASSET_VERSION_STATE_PUBLISHED",
+          "ASSET_VERSION_STATE_REJECTED"
+        ],
+        "type": "string",
+        "description": "The intended asset version state to transition to\n(POST /v1/assets/{assetId}/versions/{versionNumber}:changeState).\nSerialized as a string on the wire (e.g. \"ASSET_VERSION_STATE_PUBLISHED\"),\nmatching the Open Cloud AssetVersionState enum value names. Maps to\n`Roblox.Assetscore.Shared.V1.AssetVersionState`."
+      },
       "Roblox.Authentication.Api.Models.AccountLinkParameters": {
         "type": "object",
         "properties": {
@@ -119517,21 +121165,6 @@
           },
           "isPostRecovery": {
             "type": "boolean"
-          },
-          "source": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Roblox.Authentication.Api.Models.Request.FinishPasskeyPreauthRegistrationRequest": {
-        "type": "object",
-        "properties": {
-          "sessionId": {
-            "type": "string"
-          },
-          "registrationResponse": {
-            "type": "string"
           },
           "source": {
             "type": "string"
@@ -121096,6 +122729,239 @@
         },
         "additionalProperties": false
       },
+      "Roblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2": {
+        "description": "This is the beta (non game-engine) version of our SingleGetHydration model representing asset or bundle in marketplace.",
+        "type": "object",
+        "properties": {
+          "rootPlaceId": {
+            "format": "int64",
+            "description": "The rootPlaceId of the experience this asset was created in. Used by clients\nto deeplink to the originating experience (https://www.roblox.com/games/{rootPlaceId}).\nNull if not an in-experience creation, or if the universes-service lookup fell through.",
+            "type": "integer"
+          },
+          "universeName": {
+            "description": "The display name of the experience this asset was created in. Surfaced alongside\nRoblox.Catalog.Api.CatalogSearchDetailedCompleteResponseItemV2.RootPlaceId for IEC attribution UIs. Null if not an in-experience\ncreation, or if the universes-service lookup fell through.",
+            "type": "string"
+          },
+          "itemCreatedUtc": {
+            "format": "date-time",
+            "description": "The UTC creation date-time of the asset or bundle.",
+            "type": "string"
+          },
+          "taxonomy": {
+            "description": "The taxonomy ids and names for this item.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roblox.Catalog.Api.TaxonomyModel"
+            }
+          },
+          "discountInformation": {
+            "$ref": "#/components/schemas/Roblox.Catalog.Api.DiscountInformation"
+          },
+          "renderProperties": {
+            "description": "@jtan 07/30/2026: A list of rendering-related properties that apply to this item.",
+            "type": "array",
+            "items": {
+              "format": "int32",
+              "description": "game-engine related boolean properties pertaining to an avatar asset or bundle.\nthese are not mutually exclusive. ['Invalid' = 0, 'AdvancedMaterials' = 1, 'HighFidelity' = 2, 'Emissive' = 3]",
+              "enum": [0, 1, 2, 3],
+              "type": "integer"
+            }
+          },
+          "license": {
+            "$ref": "#/components/schemas/Roblox.Catalog.Api.CollectibleLicense"
+          },
+          "expectedSellerId": {
+            "format": "int64",
+            "description": "Id to pass into economy purchase api\nuserID of lowest private seller if resellable\nCreator AgentID (deprecated) / CreatorTargetId otherwise.",
+            "type": "integer"
+          },
+          "owned": {
+            "description": "Whether item is owned by user.",
+            "type": "boolean"
+          },
+          "isPurchasable": {
+            "description": "Whether item can be purchased.",
+            "type": "boolean"
+          },
+          "creatingUniverseId": {
+            "format": "int64",
+            "description": "The universeId that this asset was created in, null if not an in-experience creation.",
+            "type": "integer"
+          },
+          "expirationTime": {
+            "format": "date-time",
+            "description": "If a user purchased timed option item, its expiration time.",
+            "type": "string"
+          },
+          "id": {
+            "format": "int64",
+            "description": "The Item Id.",
+            "type": "integer"
+          },
+          "itemType": {
+            "format": "int32",
+            "description": "The Roblox.Catalog.Api.CatalogSearchDetailedResponseItem.ItemType item type. ['Asset' = 1, 'Bundle' = 2]",
+            "enum": [1, 2],
+            "type": "integer"
+          },
+          "assetType": {
+            "format": "int32",
+            "description": "The Roblox.Platform.Assets.AssetType serialized if item is an asset.",
+            "enum": [
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 22,
+              24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40,
+              41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56,
+              59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
+              75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90,
+              91, 92, 93, 94, 95, 96, 97, 98
+            ],
+            "type": "integer"
+          },
+          "bundleType": {
+            "format": "int32",
+            "description": "The Roblox.Platform.Bundles.Core.BundleType serialized if item is a bundle.",
+            "enum": [1, 2, 3, 4],
+            "type": "integer"
+          },
+          "isRecolorable": {
+            "description": "Gets or sets the property whether a bundle is recolorable or not. Not serialized for asset.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "The item name.",
+            "type": "string"
+          },
+          "description": {
+            "description": "The item description.",
+            "type": "string"
+          },
+          "productId": {
+            "format": "int64",
+            "description": "The product id of corresponding item.",
+            "type": "integer"
+          },
+          "bundledItems": {
+            "description": "The System.Collections.Generic.IEnumerable`1 contained in the bundle, serialized if item is a bundle.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roblox.Catalog.Api.BundleItemDetailModel"
+            }
+          },
+          "itemStatus": {
+            "description": "The System.Collections.Generic.IEnumerable`1 if item has Roblox.Catalog.Api.CatalogItemStatus.",
+            "type": "array",
+            "items": {
+              "format": "int32",
+              "description": "Catalog item status enum. ['New' = 1, 'Sale' = 2, 'SaleTimer' = 7, 'IsFAE' = 8]",
+              "enum": [1, 2, 7, 8],
+              "type": "integer"
+            }
+          },
+          "itemRestrictions": {
+            "description": "The System.Collections.Generic.IEnumerable`1 if item has Roblox.Catalog.Api.CatalogItemRestriction.",
+            "type": "array",
+            "items": {
+              "format": "int32",
+              "description": "Catalog item restriction enum. ['ThirteenPlus' = 1, 'LimitedUnique' = 2, 'Limited' = 3, 'BuildersClub' = 4, 'TurboBuildersClub' = 5, 'OutrageousBuildersClub' = 6, 'Rthro' = 7, 'Live' = 8, 'Collectible' = 9]",
+              "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+              "type": "integer"
+            }
+          },
+          "creatorHasVerifiedBadge": {
+            "description": "The verified status of a creator.",
+            "type": "boolean"
+          },
+          "creatorType": {
+            "format": "int32",
+            "description": "The Roblox.Catalog.Api.CatalogSearchDetailedResponseItem.CreatorType of the item's creator.",
+            "enum": [0, 1, 2],
+            "type": "integer"
+          },
+          "creatorTargetId": {
+            "format": "int64",
+            "description": "The creator id of the item's creator.",
+            "type": "integer"
+          },
+          "creatorName": {
+            "description": "The creator name of the item's creator.",
+            "type": "string"
+          },
+          "price": {
+            "format": "int64",
+            "description": "The item's price.",
+            "type": "integer"
+          },
+          "lowestPrice": {
+            "format": "int64",
+            "description": "The item's lowest price, only if the item is resellable and there are resellers.",
+            "type": "integer"
+          },
+          "lowestResalePrice": {
+            "format": "int64",
+            "description": "The item's lowest resale price, only if the item is resellable and there are resellers, including current user.",
+            "type": "integer"
+          },
+          "priceStatus": {
+            "description": "The localized string item status if the item's price should not be displayed.",
+            "type": "string"
+          },
+          "unitsAvailableForConsumption": {
+            "format": "int64",
+            "description": "The number of items in stock, only if the item is resellable and is limitedEdition.",
+            "type": "integer"
+          },
+          "favoriteCount": {
+            "format": "int64",
+            "description": "The number of times the item has been favorited.",
+            "type": "integer"
+          },
+          "offSaleDeadline": {
+            "format": "date-time",
+            "description": "When the item will go off sale, if the item has an off deadline.",
+            "type": "string"
+          },
+          "collectibleItemId": {
+            "description": "The item's collectible item id.\nIt is an UUID if a item is collectible type. Otherwise, it is null.",
+            "type": "string"
+          },
+          "totalQuantity": {
+            "format": "int64",
+            "description": "The collectible or limited-unique item's total quantity of unique instances.",
+            "type": "integer"
+          },
+          "saleLocationType": {
+            "format": "int32",
+            "description": "The sale location type of the item. ['NotApplicable' = 0, 'ShopOnly' = 1, 'MyExperiencesOnly' = 2, 'ShopAndMyExperiences' = 3, 'ExperiencesById' = 4, 'ShopAndAllExperiences' = 5, 'ExperiencesDevApiOnly' = 6, 'ShopAndExperiencesById' = 7]",
+            "enum": [0, 1, 2, 3, 4, 5, 6, 7],
+            "type": "integer"
+          },
+          "hasResellers": {
+            "description": "An indicator if the item has resellers or not (null if not resellable).",
+            "type": "boolean"
+          },
+          "isOffSale": {
+            "description": "An indicator if the item is off sale or not.",
+            "type": "boolean"
+          },
+          "quantityLimitPerUser": {
+            "format": "int32",
+            "description": "Quantity limit for how many instances a user can buy.",
+            "type": "integer"
+          },
+          "supportsHeadShapes": {
+            "description": "Whether the item supports head shapes.",
+            "type": "boolean"
+          },
+          "timedOptions": {
+            "description": "The timed options for the item.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roblox.Catalog.Api.TimedOption"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "Roblox.Catalog.Api.CatalogSearchDetailedResponseItem": {
         "description": "Game-engine version of fully hydrated asset or bundle in catalog marketplace.\nDocumented here: https://create.roblox.com/docs/reference/engine/classes/AvatarEditorService#SearchCatalog.",
         "type": "object",
@@ -121544,6 +123410,17 @@
         },
         "additionalProperties": false
       },
+      "Roblox.Catalog.Api.CheckItemConfigurationAccessResponse": {
+        "description": "A model to represent CheckItemConfigurationAccess response.",
+        "type": "object",
+        "properties": {
+          "isAllowed": {
+            "description": "Whether the user is allowed to access the item configuration.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "Roblox.Catalog.Api.CollectibleItemDetail": {
         "type": "object",
         "properties": {
@@ -121803,6 +123680,17 @@
             "format": "int64",
             "description": "The Premium price for a catalog item.",
             "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Roblox.Catalog.Api.RecommendationsArrayResponse": {
+        "description": "Response for recommendations endpoints\n- Allows flexibility between returning an array of IDs, or an array of asset details.",
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {}
           }
         },
         "additionalProperties": false
@@ -124610,10 +126498,6 @@
           "isContentRestricted": {
             "description": "Indicates whether this experience is content-restricted and has had its details wiped.\nWhen true, the content fields (name, description, creator, etc.) contain placeholder or\nempty values rather than the real data. Consumers should branch on this flag instead of\ninferring restriction from placeholder text.",
             "type": "boolean"
-          },
-          "creationSource": {
-            "description": "How the experience was created, as reported by hydration (e.g. \"build\").\nOmitted when hydration does not return a value.",
-            "type": "string"
           },
           "isOfficiallyLicensed": {
             "description": "Whether the experience has an official brand license, as reported by hydration.",
@@ -136037,6 +137921,24 @@
         "additionalProperties": false,
         "description": "Part of the ServerManagementService.V2.Models.GameServerLog and ServerManagementService.V2.Models.ClientLog response objects.\nRepresenting the metadata for a single frame in a structured stack trace."
       },
+      "SubcategoryThumbnail": {
+        "type": "object",
+        "properties": {
+          "assetId": {
+            "type": "integer",
+            "description": "The asset id to use for the thumbnail image",
+            "format": "int64"
+          },
+          "backgroundColor": {
+            "type": "string",
+            "description": "The color to use for the background gradient, in hex format, ex: #FFFFFF",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data class representing a subcategory thumbnail\nThese property names are lower-case because obelix doesn't support DataContract/DataMember yet",
+        "nullable": true
+      },
       "SubjectType": {
         "enum": [
           "Invalid",
@@ -139579,7 +141481,6 @@
           "auth_post_v1_external__identityProviderId__sso_oauth_callback",
           "auth_get_v1_external__identityProviderId__sso_oauth_init",
           "auth_post_v1_external__identityProviderId__sso_native_nonce",
-          "auth_post_v1_external__identityProviderId__sso_saml_assertion_consumer_service",
           "auth_post_v1_external_access",
           "auth_get_v1_external_link_candidate",
           "auth_post_v1_external_link_candidate_confirm",
@@ -139596,7 +141497,6 @@
           "auth_get_v1_metadata",
           "auth_post_v1_passkey_DeleteCredentialBatch",
           "auth_post_v1_passkey_RenameCredential",
-          "auth_post_v1_passkey_finish_preauth_registration",
           "auth_post_v1_passkey_FinishRegistration",
           "auth_post_v1_passkey_ListCredentials",
           "auth_post_v1_passkey_start_authentication_by_user",
@@ -139689,7 +141589,6 @@
           "twostepverification_post_v1_users__userId__challenges_security_key_verify_finish",
           "twostepverification_post_v1_users__userId__challenges_security_key_verify_start",
           "twostepverification_post_v1_users__userId__challenges_sms_send_code",
-          "twostepverification_post_v1_users__userId__challenges_sms_verify",
           "twostepverification_get_v1_users__userId__configuration",
           "twostepverification_post_v1_users__userId__configuration_authenticator_disable",
           "twostepverification_post_v1_users__userId__configuration_authenticator_enable",
@@ -139742,7 +141641,7 @@
     },
     {
       "name": "Analytics",
-      "description": "Query analytics data, compare your metrics against benchmarks, manage custom dashboards, manage analytics alerts, and access error reports for your experiences programmatically. See the [Analytics guide](https://create.roblox.com/docs/cloud/guides/analytics), [Alerts guide](https://create.roblox.com/docs/cloud/guides/alerts), or [Error Reporting guide](https://create.roblox.com/docs/cloud/guides/error-reporting) for Open Cloud setup and usage.\n\nExperience insights: [list insights](#get_universe_analytics_insights_v2_universes__universeId__insights), [view insight details](#get_universe_analytics_insights_v2_universes__universeId__insights__id__detail), [snooze an insight](#post_universe_analytics_insights_v2_universes__universeId__insights_snooze), [review a benchmark scorecard](#get_universe_analytics_insights_v2_universes__universeId__insights_benchmark_scorecard), and [generate a metrics summary](#post_universe_analytics_insights_v2_universes__universeId__insights_metrics_summary).\n",
+      "description": "Query analytics data, compare your metrics against benchmarks, manage custom dashboards, manage analytics alerts, and access error reports for your experiences programmatically. See the [Analytics guide](https://create.roblox.com/docs/cloud/guides/analytics), [Alerts guide](https://create.roblox.com/docs/cloud/guides/alerts), or [Error Reporting guide](https://create.roblox.com/docs/cloud/guides/error-reporting) for Open Cloud setup and usage.\n\nExperience insights: [list insights](#get_universe_analytics_insights_v2_universes__universeId__insights), [view insight details](#get_universe_analytics_insights_v2_universes__universeId__insights__id__detail), [snooze an insight](#post_universe_analytics_insights_v2_universes__universeId__insights_snooze), [review a benchmark scorecard](#get_universe_analytics_insights_v2_universes__universeId__insights_benchmark_scorecard), and [generate a metrics summary](#post_universe_analytics_insights_v2_universes__universeId__insights_metrics_summary).\n\nLive event stats: [retrieve recent economy, progression, custom, or journey events](#LiveStats_GetLiveEvents) for an experience.\n",
       "x-roblox-tag-info": {
         "path": "analytics",
         "content": "HTTP APIs for querying experience analytics, comparing metrics against benchmarks, managing custom dashboards, managing analytics alerts, and accessing error reports on Roblox Cloud",
@@ -139778,7 +141677,8 @@
           "post_universe_analytics_insights_v2_universes__universeId__insights_snooze",
           "get_universe_analytics_insights_v2_universes__universeId__insights__id__detail",
           "get_universe_analytics_insights_v2_universes__universeId__insights_benchmark_scorecard",
-          "post_universe_analytics_insights_v2_universes__universeId__insights_metrics_summary"
+          "post_universe_analytics_insights_v2_universes__universeId__insights_metrics_summary",
+          "LiveStats_GetLiveEvents"
         ]
       }
     },
@@ -139935,7 +141835,7 @@
     },
     {
       "name": "Avatars",
-      "description": "Customize user avatars and manage outfits programmatically, including [retrieving a user's avatar configuration](#avatar_get_v4_avatar_users__userId_), body colors, scales, [thumbnail generation](#Cloud_GenerateUserThumbnail), and [thumbnail generation operation retrieval](#Cloud_GetUserThumbnailGenerationOperation).\n",
+      "description": "Customize user avatars and manage outfits programmatically, including [retrieving a user's avatar configuration](#avatar_get_v4_avatar_users__userId_), body colors, scales, [thumbnail generation](#Cloud_GenerateUserThumbnail), and [thumbnail generation operation retrieval](#Cloud_GetUserThumbnailGenerationOperation).\n\nPinned outfits: [get a user's pinned outfit](#avatar_get_v4_outfits_pinned_outfit), [pin an outfit](#avatar_put_v4_outfits_pin), or [remove a pinned outfit](#avatar_delete_v4_outfits_pin) for an experience.\n",
       "x-roblox-tag-info": {
         "path": "avatars",
         "content": "HTTP APIs for working with avatars on Roblox Cloud.",
@@ -139970,6 +141870,9 @@
           "avatar_patch_v4_avatar",
           "avatar_get_v4_avatar_users__userId_",
           "avatar_post_v4_outfits_create",
+          "avatar_delete_v4_outfits_pin",
+          "avatar_put_v4_outfits_pin",
+          "avatar_get_v4_outfits_pinned_outfit",
           "avatar_patch_v4_outfits__outfitId_",
           "avatar_get_v4_outfits__outfitId__details",
           "catalog_get_v1_asset_to_category",
@@ -140853,7 +142756,7 @@
     },
     {
       "name": "Places",
-      "description": "Manage places, update instance properties, and publish place versions programmatically. See the [Engine Instances Guide](/cloud/guides/instance) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- Automated publishing: Publish place updates from CI/CD pipelines with version control and rollback support\n- Instance management: [Read](#Cloud_GetInstance), [update](#Cloud_UpdateInstance), [list children of](#Cloud_ListInstanceChildren), and [monitor updates to](#Cloud_GetUpdateInstanceOperation) Script, LocalScript, and ModuleScript objects in collaborative sessions\n- Luau execution: [Run Luau scripts](#Cloud_CreateLuauExecutionSessionTask__Using_Universes) on specific place versions for testing or automation\n- Version history: a place ID is also its asset ID, so [list a place's saved versions](/cloud/reference/features/assets#Assets_ListAssetVersions) with the Assets API\n",
+      "description": "Manage places, update instance properties, and publish place versions programmatically. See the [Engine Instances Guide](/cloud/guides/instance) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- Automated publishing: Publish place updates from CI/CD pipelines with version control and rollback support\n- Instance management: [Read](#Cloud_GetInstance), [update](#Cloud_UpdateInstance), [list children of](#Cloud_ListInstanceChildren), and [monitor updates to](#Cloud_GetUpdateInstanceOperation) Script, LocalScript, and ModuleScript objects in collaborative sessions\n- Luau execution: [Run Luau scripts](#Cloud_CreateLuauExecutionSessionTask__Using_Universes) on specific place versions for testing or automation\n- Place creation: [Add a new place](#Places_CreatePlaceUserAuth) to an experience by copying a template place\n- Version history: a place ID is also its asset ID, so [list a place's saved versions](/cloud/reference/features/assets#Assets_ListAssetVersions) with the Assets API\n",
       "x-roblox-tag-info": {
         "path": "places",
         "content": "HTTP APIs for working with places on Roblox Cloud.",
@@ -140879,6 +142782,7 @@
           "delete_legacy_develop_v2_teamtest__placeId_",
           "develop_delete_v2_teamtest__placeId_",
           "Places_CreatePlaceVersionApiKey",
+          "Places_CreatePlaceUserAuth",
           "develop_patch_v1_places__placeId_",
           "develop_post_v1_places__placeId_",
           "develop_get_v1_universes__universeId__places",
@@ -141104,7 +143008,7 @@
     },
     {
       "name": "Universes",
-      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n",
+      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n- Experience and place creation: [Create an experience](#Places_CreateUniverse) from a template place and [add a place](#Places_CreatePlaceUserAuth) to an existing experience\n",
       "x-roblox-tag-info": {
         "path": "universes",
         "content": "HTTP APIs for working with universes on Roblox Cloud, including subscriptions, place and instance updates, user restrictions, and more.",
@@ -141207,6 +143111,8 @@
           "localizationtables_patch_v1_autolocalization_games__gameId__settings",
           "CrossServerMessaging_Publish",
           "Places_CreatePlaceVersionApiKey",
+          "Places_CreateUniverse",
+          "Places_CreatePlaceUserAuth",
           "get_cloud_v2_universes__universeId__secrets_public_key",
           "get_cloud_v2_universes__universeId__secrets",
           "post_cloud_v2_universes__universeId__secrets",

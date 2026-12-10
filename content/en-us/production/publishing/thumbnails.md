@@ -3,6 +3,8 @@ title: Thumbnails
 description: Thumbnail images and videos appear on the Roblox home page and at the top of a game's detail page to showcase features and share information.
 ---
 
+import BroadAudienceMetadataGuidelines from '../../includes/publishing/broad-audience-metadata-guidelines.md'
+
 Thumbnails appear on Roblox's [Home](https://www.roblox.com/home) page and at the top of your game's detail page, allowing you to showcase your game's features and announce updates or events.
 
 <figure>
@@ -201,6 +203,10 @@ After a few hours, the **Thumbnail Performance** table in the **Home Page** tab 
 </table>
 
 You can also use the **Impressions by thumbnail** and the **Qualified play through rate by thumbnail** graphs to further analyze the performance of your personalized thumbnails over time.
+
+## Content guidelines
+
+<BroadAudienceMetadataGuidelines components={props.components} />
 
 ## Best practices
 

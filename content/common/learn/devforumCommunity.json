@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -16,6 +16,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5022516",
+      "title": "Prisma | 3D Particle Emitters",
+      "description": "Prisma A general-purpose 3D particle emitter library Creator Store | Github | Documentation Prisma is a 3D particle system that is designed to be performant, easy to use, and highl…",
+      "author": "spectralwiz",
+      "date": "2026-12-07",
+      "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
+      "hue": 156,
+      "likes": 100,
+      "replies": 19,
+      "tags": ["vfx"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4986298",
       "title": "[FREE] 65+ Custom Folder Icons (No longer maintained)",
       "description": "No longer maintained The devforum does not allow uploading .svg files, so I have attached a .psd file instead at a 1024x1024 resolution. It contains all the icons I created. Roblox…",
@@ -23,7 +36,7 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 105,
+      "likes": 107,
       "replies": 28,
       "tags": ["studio", "icon", "icons"]
     },
@@ -62,7 +75,7 @@
       "date": "2026-11-08",
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
-      "likes": 81,
+      "likes": 82,
       "replies": 63,
       "tags": ["studio", "linux"]
     },
@@ -81,6 +94,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4927833",
+      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
+      "author": "Riot",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
+      "hue": 152,
+      "likes": 74,
+      "replies": 24,
+      "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4922518",
       "title": "Imgui-luau: Dear ImGui for Roblox",
       "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
@@ -90,19 +116,6 @@
       "hue": 118,
       "likes": 73,
       "replies": 29
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
-      "author": "Riot",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
-      "hue": 152,
-      "likes": 73,
-      "replies": 24,
-      "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
       "audience": "community",
@@ -150,7 +163,7 @@
       "date": "2026-09-16",
       "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
       "hue": 104,
-      "likes": 57,
+      "likes": 59,
       "replies": 38,
       "tags": ["scripting", "tools", "rendering", "open-source", "github"]
     },
@@ -163,7 +176,7 @@
       "date": "2026-09-23",
       "href": "https://devforum.roblox.com/t/v013-bloodfx-%E2%80%94-part-based-blood-for-roblox/4890207",
       "hue": 328,
-      "likes": 52,
+      "likes": 53,
       "replies": 11,
       "tags": ["scripting", "opensource"]
     },
@@ -221,7 +234,7 @@
       "date": "2026-11-21",
       "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
       "hue": 168,
-      "likes": 47,
+      "likes": 50,
       "replies": 15,
       "tags": ["scripting", "gui"]
     },
@@ -247,7 +260,7 @@
       "date": "2026-09-29",
       "href": "https://devforum.roblox.com/t/arc-a-vfx-animation-plugin/4903133",
       "hue": 52,
-      "likes": 40,
+      "likes": 41,
       "replies": 14,
       "tags": ["animations", "plugin", "animator", "vfx", "effects"]
     },
@@ -273,8 +286,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 85,
-      "replies": 135
+      "likes": 87,
+      "replies": 138
     },
     {
       "audience": "community",
@@ -298,7 +311,7 @@
       "date": "2026-09-11",
       "href": "https://devforum.roblox.com/t/luauchart-graph-chart-renderer/4864869",
       "hue": 188,
-      "likes": 41,
+      "likes": 42,
       "replies": 22,
       "tags": ["scripting", "studio", "gui"]
     },
@@ -400,8 +413,8 @@
       "date": "2026-11-17",
       "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
       "hue": 68,
-      "likes": 56,
-      "replies": 24,
+      "likes": 58,
+      "replies": 25,
       "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
@@ -458,19 +471,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4859773",
-      "title": "[Paid] Zenith Anti-Cheat — Detects Xeno, Delta & getcustomasset Injection | ~1.2% CPU",
-      "description": "Overview Zenith is a multi-layered anti-cheat system built for Roblox, combining server-side validation with deep client-side exploit detection. It catches modern executors like Xe…",
-      "author": "M1aresa2l",
-      "date": "2026-09-08",
-      "href": "https://devforum.roblox.com/t/paid-zenith-anti-cheat-%E2%80%94-detects-xeno-delta-getcustomasset-injection-12-cpu/4859773",
-      "hue": 12,
-      "likes": 147,
-      "replies": 48,
-      "tags": ["scripting", "anti-exploit", "paid"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4985352",
       "title": "LUI - Code in the same language you make games with, but for apps!",
       "description": "Update (November 28): LUI Preview 5 is now available! Preview 5 moves LUI toward a general-purpose Luau runtime with expanded filesystem access, experimental native FFI bindings, S…",
@@ -491,8 +491,8 @@
       "date": "2026-09-27",
       "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
       "hue": 188,
-      "likes": 113,
-      "replies": 68,
+      "likes": 116,
+      "replies": 71,
       "tags": [
         "scripting",
         "optimization",

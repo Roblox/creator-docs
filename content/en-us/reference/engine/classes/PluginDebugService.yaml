@@ -16,8 +16,10 @@ description: |
   Studio Explorer visibility control.
 
   Only a `Class.Plugin` marked as debuggable can be parented here; any other
-  child raises an error. Debugging is opt-in through Studio settings and applies
-  only to local plugins the user placed in their local plugins directory.
+  child raises an error. Debugging is opt-in: when Studio starts with
+  `Class.Studio.PluginDebuggingEnabled` on, every local plugin in the local
+  plugins directory is debuggable, and AI agents can debug individual local or
+  cloud plugins with `Class.PluginDebugService:DebugPluginAsync()`.
 code_samples: []
 inherits:
   - Instance

@@ -113,10 +113,25 @@ methods:
     summary: |
       Uploads a new asset to Roblox from the given object.
     description: |
-      Uploads a new asset to Roblox from the given object.
+      This method uploads a new asset to Roblox from the given object. For new
+      code,
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
+      is recommended instead. It returns `Datatype.Content` pinned to the
+      created version and raises a Structured Error with a `Code` on every
+      failure, instead of returning an `Enum.CreateAssetResult`.
 
-      Currently, this method can only be used in locally loaded plugins and
-      uploads assets without prompting first.
+      Once
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
+      is released, this method follows its security rules and publishes derived
+      data the same way. Until then, in Studio, this method needs the Studio
+      beta feature, can't be called from Creator Store plugins, and rejects a
+      tree that references an `Class.EditableImage` or `Class.EditableMesh`.
+      Either way, it keeps its own return values and raises string errors. In
+      Studio's Standalone mode, use
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
+
+      To migrate, see **Migrating from CreateAssetAsync** under
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
     code_samples:
       - AssetService-CreateAssetAsync
     parameters:
@@ -154,8 +169,7 @@ methods:
             logged in Roblox Studio user for Plugin context. Required for Open
             Cloud Luau Execution context.
           - `CreatorType` – `Enum.AssetCreatorType` indicating the type of asset
-            creator. Defaults to `Enum.AssetCreatorType.User` in Plugin context.
-            Required for Open Cloud Luau Execution context.
+            creator. Defaults to `Enum.AssetCreatorType.User`.
           - `IsPackage` – Boolean value, only applicable to the
             `Enum.AssetType.Model` type. Defaults to `true`.
     returns:
@@ -173,10 +187,28 @@ methods:
     summary: |
       Uploads a new version for an existing asset from the given object.
     description: |
-      Uploads a new version for an existing asset from the given object.
+      This method uploads a new version for an existing asset from the given
+      object. For new code in Studio,
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
+      with the `UpdateTarget` option is recommended instead. It returns
+      `Datatype.Content` pinned to the created version and raises a Structured
+      Error with a `Code` on every failure, instead of returning an
+      `Enum.CreateAssetResult`. `UpdateTarget` isn't available in Open Cloud
+      Luau tasks yet, so keep using this method for new versions there.
 
-      Currently, this method can only be used in locally loaded plugins and
-      uploads assets without prompting first.
+      Once
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
+      is released, this method follows its security rules and publishes derived
+      data the same way. Until then, in Studio, this method needs the Studio
+      beta feature, can't be called from Creator Store plugins, and rejects a
+      tree that references an `Class.EditableImage` or `Class.EditableMesh`.
+      Either way, it keeps its own return values and raises string errors. In
+      Studio's Standalone mode, use
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
+
+      To migrate in Studio, pass the asset as `UpdateTarget` and drop the
+      creation options; see **Migrating from CreateAssetAsync** under
+      `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
     code_samples:
       - AssetService-CreateAssetVersionAsync
     parameters:
@@ -217,8 +249,7 @@ methods:
             logged in Roblox Studio user for Plugin context. Required for Open
             Cloud Luau Execution context.
           - `CreatorType` – A `Enum.AssetCreatorType`. Type of asset creator.
-            Default: `Enum.AssetCreatorType.User` in Plugin context. Required
-            for Open Cloud Luau Execution context.
+            Default: `Enum.AssetCreatorType.User`.
           - `IsPackage` – A `bool`. Only applicable to the
             `Enum.AssetType.Model` type. Default: true.
     returns:

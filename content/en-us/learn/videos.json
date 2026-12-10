@@ -22,6 +22,34 @@
     }
   },
   "videos": {
+    "QYpRCc1zBlI": {
+      "title": "How to create infinite worlds on Roblox",
+      "description": "Chapters: - Introduction · - What is infinity? · - How games deal with infinity · - How to wrap the world · - Create modulescript · - Set wrapping behavior · - Track your location…",
+      "date": "2026-12-08",
+      "duration": "6:28",
+      "image": "https://img.youtube.com/vi/QYpRCc1zBlI/hq720.jpg",
+      "links": {
+        "https://github.com/Roblox/resources/tree/main/experiences/glass-lake": {
+          "kind": "code",
+          "title": "Glass lake"
+        },
+        "/workspace/streaming": {
+          "kind": "docs",
+          "title": "Instance streaming"
+        },
+        "/workspace/camera": { "kind": "docs", "title": "Customize the camera" }
+      },
+      "channel": true,
+      "playlists": ["PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"]
+    },
+    "-ZlBun6cab0": {
+      "title": "How Asset Drafts work on Roblox",
+      "description": "Learn how asset drafts work on Roblox to increase your productivity and flexibility when managing assets for your game.",
+      "date": "2026-12-08",
+      "duration": "5:39",
+      "image": "https://img.youtube.com/vi/-ZlBun6cab0/hq720.jpg",
+      "channel": true
+    },
     "0NXTMil8T3w": {
       "title": "Get your earnings with Roblox wallet",
       "description": "A step-by-step guide for creators on how to use Roblox wallet.",

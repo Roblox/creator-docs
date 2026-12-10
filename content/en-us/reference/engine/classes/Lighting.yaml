@@ -68,6 +68,30 @@ properties:
       can_save: true
     capabilities:
       - Environment
+  - name: Lighting.AmbientOcclusionIntensity
+    summary: |
+      Controls the overall contribution of ambient occlusion to the scene.
+    description: |
+      Controls the overall contribution of ambient occlusion, the soft darkening
+      that appears in creases, corners, and places where objects meet, to the
+      scene. The range is `0` to `1` with a default of `1`. This property scales
+      all ambient occlusion equally: `0` turns ambient occlusion off on all
+      devices and `1` applies it fully. Ambient occlusion only renders when the
+      device and graphics quality level support it.
+    code_samples: []
+    type: float
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Ambient Occlusion
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - Environment
   - name: Lighting.Brightness
     summary: |
       The intensity of illumination in the place.
