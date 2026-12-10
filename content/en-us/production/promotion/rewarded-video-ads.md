@@ -1,6 +1,6 @@
 ---
 title: Rewarded video ads
-description: Immersive ads allow you insert ad units into your game that programmatically serve ad content.
+description: Immersive ads allow you to insert ad units into your game that programmatically serve ad content.
 ---
 
 <GridContainer numColumns="2">
