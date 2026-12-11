@@ -608,18 +608,6 @@ constants:
     tags: []
     deprecation_message: ''
 properties:
-  - name: CFrame.identity
-    type: CFrame
-    summary: |
-      An identity `Datatype.CFrame` with no translation or rotation.
-    description: |
-      An identity `Datatype.CFrame` with no translation or rotation. This
-      property is a **constant** and must be accessed globally as opposed to
-      through an individual `Datatype.CFrame` object.
-    default:
-    code_samples: []
-    tags: []
-    deprecation_message: ''
   - name: CFrame.Position
     type: Vector3
     summary: |

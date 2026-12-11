@@ -116,18 +116,6 @@ constants:
     tags: []
     deprecation_message: ''
 properties:
-  - name: Content.none
-    type: Content
-    summary: |
-      An empty `Content` value with `Datatype.Content.SourceType` of
-      `Enum.ContentSourceType|None`.
-    description: |
-      An empty `Content` value with `Datatype.Content.SourceType` of
-      `Enum.ContentSourceType|None`.
-    default:
-    code_samples: []
-    tags: []
-    deprecation_message: ''
   - name: Content.SourceType
     type: Enum.ContentSourceType
     summary: |

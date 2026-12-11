@@ -2056,6 +2056,21 @@ events:
       user commits to a direction; for detecting a completed swipe or fling
       gesture, use `Class.UserInputService.TouchSwipe|TouchSwipe` instead.
 
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
+
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
     code_samples: []
@@ -2076,10 +2091,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None
@@ -2129,6 +2144,21 @@ events:
       of time on the screen of a
       `Class.UserInputService.TouchEnabled|TouchEnabled` device.
 
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
+
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
     code_samples: []
@@ -2148,10 +2178,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None
@@ -2204,6 +2234,21 @@ events:
       This event fires when the user drags at least one finger on the screen of
       a `Class.UserInputService.TouchEnabled|TouchEnabled` device.
 
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
+
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
     code_samples: []
@@ -2233,10 +2278,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None
@@ -2249,6 +2294,21 @@ events:
     description: |
       This event fires when a user performs a pinch gesture on the screen of a
       `Class.UserInputService.TouchEnabled|TouchEnabled` device.
+
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
 
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
@@ -2280,10 +2340,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None
@@ -2296,6 +2356,21 @@ events:
     description: |
       This event fires when a user rotates two fingers on the screen of a
       `Class.UserInputService.TouchEnabled|TouchEnabled` device.
+
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
 
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
@@ -2328,10 +2403,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None
@@ -2386,6 +2461,21 @@ events:
       For more precise tracking of touch input movement, use
       `Class.UserInputService.TouchMoved|TouchMoved`.
 
+      #### About gameProcessedEvent
+
+      `gameProcessedEvent` is `true` only when a UI element in your experience's
+      UI or in Roblox's core UI sank the gesture. This requires an
+      `Class.GuiObject.Active|Active` element under the gesture and a connected
+      gesture event on any `Class.GuiObject` in the same `Class.ScreenGui`. For
+      example, that connection can use `Class.GuiObject.TouchTap|TouchTap` or
+      `Class.GuiObject.TouchPan|TouchPan`. Connections on
+      `Class.UserInputService` do not count.
+
+      Without a `Class.GuiObject` gesture connection, `gameProcessedEvent`
+      remains `false`, even when the gesture scrolls a `Class.ScrollingFrame`.
+      `Class.GuiButton|GuiButtons` are active by default, but `Class.Frame` and
+      `Class.ScrollingFrame` are not.
+
       Note that this event only fires when the Roblox client window is in focus.
       It will not fire when the window is minimized.
     code_samples: []
@@ -2404,10 +2494,10 @@ events:
         type: boolean
         default:
         summary: |
-          Indicates whether the engine internally observed this input and acted
-          on it. Generally this refers to UI processing, so if a button was
-          touched or clicked from this input, `gameProcessedEvent` will be
-          `true`.
+          Indicates whether a UI element in your experience's UI or in Roblox's
+          core UI sank this gesture before the event fired. It can be `false`
+          even when a button is under the gesture. For the conditions, see
+          **About gameProcessedEvent** in the description below.
     tags: []
     deprecation_message: ''
     security: None

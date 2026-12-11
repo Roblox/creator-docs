@@ -167,3 +167,7 @@ else
 	warn("Error while fetching badge info:", result)
 end
 ```
+
+## Monitor badge requests
+
+The [Badge Service observability](badge-observability.md) dashboard shows the `Class.BadgeService` requests your game makes, broken down by API method, response status, request source, and place. Use it to confirm that badges are awarded as expected and to troubleshoot failed requests.

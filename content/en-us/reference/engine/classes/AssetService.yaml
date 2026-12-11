@@ -123,11 +123,11 @@ methods:
       Once
       `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
       is released, this method follows its security rules and publishes derived
-      data the same way. Until then, in Studio, this method needs the Studio
-      beta feature, can't be called from Creator Store plugins, and rejects a
-      tree that references an `Class.EditableImage` or `Class.EditableMesh`.
-      Either way, it keeps its own return values and raises string errors. In
-      Studio's Standalone mode, use
+      data and nested content the same way. Until then, in Studio, this method
+      needs the Studio beta feature, can't be called from Creator Store plugins,
+      and rejects a tree that references an `Class.EditableImage` or
+      `Class.EditableMesh`. Either way, it keeps its own return values and
+      raises string errors. In Studio's Standalone mode, use
       `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
 
       To migrate, see **Migrating from CreateAssetAsync** under
@@ -199,11 +199,11 @@ methods:
       Once
       `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`
       is released, this method follows its security rules and publishes derived
-      data the same way. Until then, in Studio, this method needs the Studio
-      beta feature, can't be called from Creator Store plugins, and rejects a
-      tree that references an `Class.EditableImage` or `Class.EditableMesh`.
-      Either way, it keeps its own return values and raises string errors. In
-      Studio's Standalone mode, use
+      data and nested content the same way. Until then, in Studio, this method
+      needs the Studio beta feature, can't be called from Creator Store plugins,
+      and rejects a tree that references an `Class.EditableImage` or
+      `Class.EditableMesh`. Either way, it keeps its own return values and
+      raises string errors. In Studio's Standalone mode, use
       `Class.AssetService:CreatePlatformContentAsync()|CreatePlatformContentAsync()`.
 
       To migrate in Studio, pass the asset as `UpdateTarget` and drop the

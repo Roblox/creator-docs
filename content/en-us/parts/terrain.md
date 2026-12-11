@@ -11,11 +11,11 @@ Studio's [Terrain Editor](../studio/terrain-editor.md) lets you generate and scu
 
 <img src="../assets/modeling/terrain/Showcase.jpg" width="100%" alt="Desert terrain with mountains in the distance" />
 
-Using the editor tools, you can easily [generate](#generate-terrain) and edit terrain either at a [voxel](#detailed-editing) or [region](#large-scale-editing) level with the option of importing a [heightmap](#heightmaps-and-colormaps) and [colormap](#heightmaps-and-colormaps). For more precise, dynamic, or procedural terrain editing, you can also [script](#scripting) terrain creation.
+Using the editor tools, you can [generate](#generate-terrain) and edit terrain either at a [voxel](#detailed-editing) or [region](#large-scale-editing) level with the option of importing a [heightmap](#heightmaps-and-colormaps) and [colormap](#heightmaps-and-colormaps). For more precise, dynamic, or procedural terrain editing, you can also [script](#scripting) terrain creation.
 
 ## Terrain materials
 
-The following default materials are available for terrain. You can also paint [custom terrain materials](../parts/custom-terrain-materials.md) after you enable **Expanded Terrain**, or apply [custom materials](../parts/materials.md#custom-materials) as overrides. Materials affect both the shape and appearance of terrain in the world; for example, [animated grass](#grass-animation) renders only on the `Enum.Material.Grass|Grass` material and the `Enum.Material.Water|Water` material [ripples and shimmers](#water-appearance) with a subtle motion.
+The following default materials are available for terrain. You can also paint [custom terrain materials](../parts/custom-terrain-materials.md), in the Terrain Editor after you enable **Expanded Terrain** or with scripts in any place, or apply [custom materials](../parts/materials.md#custom-materials) as overrides. Materials affect both the shape and appearance of terrain in the world; for example, [animated grass](#grass-animation) renders only on the `Enum.Material.Grass|Grass` material and the `Enum.Material.Water|Water` material [ripples and shimmers](#water-appearance) with a subtle motion.
 
 <GridContainer numColumns="4">
   <figure>
@@ -217,6 +217,8 @@ To customize any material color other than water:
 
 3. For any material, either input a new RGB code or click the color box to open the [colors popup](../parts/index.md#color).
 
+A material's color applies to all terrain of that material in the place, and it doesn't change [custom terrain materials](../parts/custom-terrain-materials.md). To give one area its own color, such as a single cliff or a patch of darker grass, create a custom terrain material for it instead.
+
 ## Generate terrain
 
 Using the following tools and methods, you can generate large
@@ -283,7 +285,7 @@ An optional **colormap**, along with a heightmap, converts colors to terrain mat
   </figure>
 </GridContainer>
 
-1 pixel in a heightmap represents 4 studs in Studio, and Studio supports a maximum of 4096&times;4096 pixels in either `.jpg` or `.png` format.
+Studio stretches a heightmap to fill the selection region, so for the most detail, size the region so that each pixel covers one voxel (4 studs). Studio warns you if each pixel has to cover more than two voxels. Studio supports a maximum of 4096&times;4096 pixels in either `.jpg` or `.png` format.
 
 To import a heightmap and optional colormap:
 
@@ -291,15 +293,9 @@ To import a heightmap and optional colormap:
 
    <img src="../assets/studio/terrain-editor/Create-Tab-Import.png" width="360" alt="Import tool indicated in Create tab of Terrain Editor" />
 
-2. In the tool's **Map Settings** section, click the import button and choose the image you want to import as a heightmap.
-3. In the tool's **Material Settings** section, select a terrain material or, alternatively, upload a colormap.
-
-   <Tabs>
-   <TabItem label="Material">
-   To apply one consistent material across all of the generated terrain, select the **Material** tab and pick a terrain material.
-   </TabItem>
-   <TabItem label="Colormap">
-    To apply a colormap, click the **Colormap** tab, click its import button, and choose the file to import. Colors on the image should match the following RGB/hex values and use hard edges, since anti‑aliasing or edge smoothing may create pixel colors outside the expected value ranges.
+2. In the tool's **Heightmap Settings** section, click **Heightmap** and choose the image you want to import as a heightmap.
+3. Choose a **Default Material**. Without a colormap, all of the generated terrain uses this material.
+4. Optionally, click **Colormap** and choose an image to set the material of each area. Colors on the image should match the following RGB/hex values and use hard edges, since anti‑aliasing or edge smoothing may create pixel colors outside the expected value ranges.
 
    The following table describes color mapping to a corresponding material. If your colormap contains a color that's not in the table, Studio chooses the closest matching material; for this reason, it is best to download the <a href="../assets/modeling/terrain/RobloxColorMapIndex.png" target="_blank" rel="noopener">`RobloxColorMapIndex`</a> file and directly sample its colors, or type the exact RGB/hex values into the color picker of your image editing application.
 
@@ -454,16 +450,15 @@ To import a heightmap and optional colormap:
    </tbody>
    </table>
 
-   </TabItem>
-   </Tabs>
+   In places with [Expanded Terrain](../parts/custom-terrain-materials.md) enabled, Studio instead matches each pixel to the nearest current color among the place's terrain materials, including custom materials. With default colors, solid materials still match this table.
 
-4. In the 3D viewport, move/resize the **selection region** in which to generate terrain. Alternatively, enter values into the **Select** tool fields to set a more specific position and size.
+5. In the 3D viewport, move/resize the **selection region** in which to generate terrain. Alternatively, enter values into the tool's **Selection Settings** to set a more specific position and size.
 
    <Alert severity="info">
    	Minimum and maximum terrain heights depend on the darkest and lightest areas of the heightmap image in relation to the **Y** size (height) of the selection region. For instance, if you choose a height of 128, pure black areas are 64 studs below the center position and pure white areas are 64 studs above the center position.
    </Alert>
 
-5. Click the **Generate** button.
+6. Click the **Import** button.
 
    <video src="../assets/studio/terrain-editor/Import-Tool.mp4" controls width="800" alt="Video of terrain generating automatically via the Import tool"></video>
 
@@ -476,6 +471,8 @@ local Workspace = game:GetService("Workspace")
 
 Workspace.Terrain:FillBlock(CFrame.new(0, 0, 0), Vector3.new(4, 4, 4), Enum.Material.Grass)
 ```
+
+These methods only write default materials. To paint with [custom terrain materials](../parts/custom-terrain-materials.md), write their slot indices with `Class.Terrain:WriteVoxelChannels()|WriteVoxelChannels()`, as described in [Script custom terrain materials](../parts/custom-terrain-materials.md#script-custom-terrain-materials).
 
 ## Large-scale editing
 
@@ -494,7 +491,7 @@ Select a region by clicking and dragging in the 3D viewport, reposition it with 
 <figcaption>Move draggers and scale handles on a selected region</figcaption>
 </figure>
 
-Studio also supports the following keyboard and mouse shortcuts, assuming the Select tool is active and nothing is selected in the **Explorer** window.
+Studio also supports the following keyboard and mouse shortcuts, assuming the Select tool is active.
 
 <table size="small">
   <thead>
@@ -578,7 +575,7 @@ The **Fill** tool lets you fill an entire selected region with a specific materi
 1. In the tool's **Material Settings** section:
    - To fill the region with a specific material, select **Fill** and choose the desired material.
    - To replace all terrain of one material with another material, select **Replace**, then choose a **source** material and **target** material.
-1. Click the **Apply** button or press <kbd>Enter</kbd>/<kbd>Return</kbd>.
+1. Click the **Fill** or **Replace** button.
 
    <figure>
    <img src="../assets/studio/terrain-editor/Fill-Region.jpg" width="780" alt="Region filled with Salt material" />
@@ -648,7 +645,7 @@ For tools which use the brush, Studio supports the following keyboard and mouse 
 		<tr>
       <td><kbd>Alt</kbd></td>
 			<td><kbd>⌥</kbd></td>
-      <td>When held down on mouse click, shows the material picker.</td>
+      <td>When held down on mouse click, picks the material under the cursor. Hold <kbd>Shift</kbd> as well to pick the material to replace it with in Replace mode.</td>
     </tr>
 	</tbody>
 </table>
@@ -669,7 +666,7 @@ Similar to the Draw tool, the Sculpt tool functions in a dual mode where holding
 
 ### Smooth
 
-The **Smooth** tool smoothes out abrupt edges in terrain using the brush. This tool can be used in standalone mode, or you can toggle it on by holding <kbd>Shift</kbd> while using the Draw or Sculpt tools.
+The **Smooth** tool smooths out abrupt edges in terrain using the brush. This tool can be used in standalone mode, or you can toggle it on by holding <kbd>Shift</kbd> while using the Draw or Sculpt tools.
 
 <video src="../assets/studio/terrain-editor/Smooth-Tool.mp4" controls width="800" alt="Video of terrain being smoothed using the Smooth tool"></video>
 

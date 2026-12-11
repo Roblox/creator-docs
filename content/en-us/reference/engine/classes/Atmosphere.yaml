@@ -181,6 +181,44 @@ properties:
       can_save: true
     capabilities:
       - Environment
+  - name: Atmosphere.StartDistance
+    summary: |
+      Sets how far from the camera, in studs, the `Class.Atmosphere` fog begins.
+    description: |
+      Sets how far from the camera, in studs, the `Class.Atmosphere` fog begins.
+      In-game objects/terrain closer than this distance are not obscured by fog.
+      Beyond it, fog builds up just as it does from the camera when this value
+      is `0`, so you can keep the foreground clear while distant areas still
+      fade out at the rate set by `Class.Atmosphere.Density`.
+
+      The default of `0` starts the fog at the camera. Negative values are
+      clamped to `0`, and values above `100000` have the same effect as
+      `100000`. This property has no effect when `Class.Atmosphere.Density` is
+      `0`, and it doesn't change how clouds are rendered.
+
+      ```lua
+      local Lighting = game:GetService("Lighting")
+      local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+
+      if atmosphere then
+      	atmosphere.StartDistance = 250
+      end
+      ```
+    code_samples: []
+    type: float
+    tags:
+      - NotBrowsable
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Appearance
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - Environment
 methods: []
 events: []
 callbacks: []

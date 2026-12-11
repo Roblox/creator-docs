@@ -8,7 +8,7 @@ The **Terrain Editor**, accessible from Studio's **Home** tab or **Window**&nbsp
 <img src="../assets/studio/general/Toolbar-Terrain-Editor.png" width="800" alt="Terrain Editor indicated in Studio's toolbar" />
 
 <Alert severity="success">
-For detailed instructions on working with terrain, see the [environmental terrain](../parts/terrain.md) guide. To paint up to 62 custom materials onto terrain, see [Custom terrain materials](../parts/custom-terrain-materials.md).
+For detailed instructions on working with terrain, see the [environmental terrain](../parts/terrain.md) guide. To paint up to 62 custom materials onto terrain, see [Custom terrain materials](../parts/custom-terrain-materials.md). In places with Expanded Terrain enabled, the material settings below are labeled **Material**, or **Replace** and **With** in Replace mode, instead of **Source Material** and **Target Material**.
 </Alert>
 
 ## Create tab
@@ -458,7 +458,7 @@ The **Sculpt** tool **adds** or **subtracts** terrain using the brush. Unlike th
 
 ### Smooth
 
-The **Smooth** tool smoothes out abrupt edges in terrain using the brush. This tool can be used in standalone mode, or you can toggle it on by holding <kbd>Shift</kbd> while using the [Draw](#draw) or [Sculpt](#sculpt) tools.
+The **Smooth** tool smooths out abrupt edges in terrain using the brush. This tool can be used in standalone mode, or you can toggle it on by holding <kbd>Shift</kbd> while using the [Draw](#draw) or [Sculpt](#sculpt) tools.
 
 <img src="../assets/studio/terrain-editor/Edit-Tab-Smooth.png" width="360" alt="Smooth tool indicated in Edit tab of Terrain Editor" />
 

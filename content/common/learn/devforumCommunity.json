@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -18,13 +18,13 @@
       "audience": "community",
       "id": "devforum-5022516",
       "title": "Prisma | 3D Particle Emitters",
-      "description": "Prisma A general-purpose 3D particle emitter library Creator Store | Github | Documentation Prisma is a 3D particle system that is designed to be performant, easy to use, and highl…",
+      "description": "Prisma A general-purpose 3D particle emitter library Creator Store | Plugin | Github | Documentation Prisma is a 3D particle system that is designed to be performant, easy to use,…",
       "author": "spectralwiz",
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 100,
-      "replies": 19,
+      "likes": 115,
+      "replies": 20,
       "tags": ["vfx"]
     },
     {
@@ -55,6 +55,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4981423",
+      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "author": "cherrypathy",
+      "date": "2026-11-08",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "hue": 344,
+      "likes": 85,
+      "replies": 65,
+      "tags": ["studio", "linux"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4927003",
       "title": "Accurate 2016 Roblox Materials",
       "description": "What is this? I wanted the legacy 2016 materials but with actually accurate PBR, so I ripped the original textures from the December 2016 client and converted them into MaterialVar…",
@@ -68,16 +81,28 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
-      "author": "cherrypathy",
-      "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
-      "hue": 344,
-      "likes": 82,
-      "replies": 63,
-      "tags": ["studio", "linux"]
+      "id": "devforum-4927833",
+      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
+      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
+      "author": "Riot",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
+      "hue": 152,
+      "likes": 75,
+      "replies": 24,
+      "tags": ["gui", "ui", "plugin", "tools", "figma"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4922518",
+      "title": "Imgui-luau: Dear ImGui for Roblox",
+      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
+      "author": "Bug",
+      "date": "2026-10-09",
+      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
+      "hue": 118,
+      "likes": 74,
+      "replies": 29
     },
     {
       "audience": "community",
@@ -94,28 +119,16 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
-      "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
-      "author": "Riot",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
-      "hue": 152,
-      "likes": 74,
-      "replies": 24,
-      "tags": ["gui", "ui", "plugin", "tools", "figma"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4922518",
-      "title": "Imgui-luau: Dear ImGui for Roblox",
-      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
-      "author": "Bug",
-      "date": "2026-10-09",
-      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
-      "hue": 118,
-      "likes": 73,
-      "replies": 29
+      "id": "devforum-4875225",
+      "title": "Roswaal 1.0.3 - Visual Scripting for Luau, Reimagined. Completely Free. Forever",
+      "description": "Roswaal is a free visual scripting tool for Luau. You build scripts as node graphs in your browser or in a local app, and Roswaal compiles them to plain, readable .luau. No plugin…",
+      "author": "Maybelline",
+      "date": "2026-09-16",
+      "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
+      "hue": 104,
+      "likes": 61,
+      "replies": 39,
+      "tags": ["scripting", "tools", "rendering", "open-source", "github"]
     },
     {
       "audience": "community",
@@ -156,19 +169,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4875225",
-      "title": "Roswaal 1.0.3 - Visual Scripting for Luau, Reimagined. Completely Free. Forever",
-      "description": "Roswaal is a free visual scripting tool for Luau. You build scripts as node graphs in your browser or in a local app, and Roswaal compiles them to plain, readable .luau. No plugin…",
-      "author": "Maybelline",
-      "date": "2026-09-16",
-      "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
-      "hue": 104,
-      "likes": 59,
-      "replies": 38,
-      "tags": ["scripting", "tools", "rendering", "open-source", "github"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4890207",
       "title": "[v0.1.3] BloodFX — Part-based blood for Roblox",
       "description": "GitHub | Wally | Playground Hey everyone! This is my first topic here, so any feedback would be appreciated. About BloodFX is a blood effect module for Roblox. Drops fly under grav…",
@@ -195,6 +195,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4998408",
+      "title": "Flux - A reactive UI library for Luau",
+      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
+      "author": "Kohl",
+      "date": "2026-11-21",
+      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
+      "hue": 168,
+      "likes": 51,
+      "replies": 16,
+      "tags": ["scripting", "gui"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4947402",
       "title": "SVG icons in Roblox, rendered at runtime",
       "description": "I got tired of uploading a PNG for every icon at every size, so I built a thing that renders SVG paths directly into EditableImages at runtime. No uploads. No asset IDs. Any size y…",
@@ -203,7 +216,7 @@
       "href": "https://devforum.roblox.com/t/svg-icons-in-roblox-rendered-at-runtime/4947402",
       "hue": 282,
       "likes": 54,
-      "replies": 16,
+      "replies": 17,
       "tags": ["gui"]
     },
     {
@@ -224,19 +237,6 @@
         "optimization",
         "performance"
       ]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4998408",
-      "title": "Flux - A reactive UI library for Luau",
-      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
-      "author": "Kohl",
-      "date": "2026-11-21",
-      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
-      "hue": 168,
-      "likes": 50,
-      "replies": 15,
-      "tags": ["scripting", "gui"]
     },
     {
       "audience": "community",
@@ -266,6 +266,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 87,
+      "replies": 140
+    },
+    {
+      "audience": "community",
       "id": "devforum-4869105",
       "title": "How to make an invisible part cast a shadow (2026)",
       "description": "For those who want to make an invisible part cast a shadow, it is very simple. This method works as of September 13th, 2026. Keep in mind things are always subject to change, and m…",
@@ -276,18 +288,6 @@
       "likes": 31,
       "replies": 9,
       "tags": ["scripting", "script", "transparency", "invisible", "baseparts"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 87,
-      "replies": 138
     },
     {
       "audience": "community",
@@ -327,18 +327,6 @@
       "likes": 33,
       "replies": 11,
       "tags": ["scripting", "studio", "help"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4862518",
-      "title": "Claudio | Your Claude in Roblox Studio",
-      "description": "Claudio is a Roblox Studio plugin that gives you (almost) the same capabilities as the Claude Code CLI and the Claude Desktop App + more Roblox-specific features piled onto it. It’…",
-      "author": "auns wife",
-      "date": "2026-09-10",
-      "href": "https://devforum.roblox.com/t/claudio-your-claude-in-roblox-studio/4862518",
-      "hue": 238,
-      "likes": 29,
-      "replies": 12
     },
     {
       "audience": "community",
@@ -400,7 +388,7 @@
       "date": "2026-11-01",
       "href": "https://devforum.roblox.com/t/acesbrush-paint-foliage-rocks-and-props-onto-anything-plugin/4970170",
       "hue": 250,
-      "likes": 50,
+      "likes": 51,
       "replies": 19,
       "tags": ["studio", "building", "modeling"]
     },
@@ -478,7 +466,7 @@
       "date": "2026-11-10",
       "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
       "hue": 72,
-      "likes": 33,
+      "likes": 34,
       "replies": 28,
       "tags": ["scripting", "opensource"]
     },
@@ -491,7 +479,7 @@
       "date": "2026-09-27",
       "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
       "hue": 188,
-      "likes": 116,
+      "likes": 117,
       "replies": 71,
       "tags": [
         "scripting",
@@ -639,6 +627,19 @@
       "likes": 83,
       "replies": 20,
       "tags": ["plugin", "tools", "preview"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4928171",
+      "title": "R15 Ragdoll [AnimationConstraint compatible]",
+      "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
+      "author": "yeIIow",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/r15-ragdoll-animationconstraint-compatible/4928171",
+      "hue": 252,
+      "likes": 19,
+      "replies": 10,
+      "tags": ["physics", "ragdoll"]
     }
   ]
 }

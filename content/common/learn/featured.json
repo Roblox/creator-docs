@@ -1,13 +1,45 @@
 {
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
+    {
+      "id": "animating3",
+      "feedType": "YouTubeVideo",
+      "title": "Animating guide: part 3",
+      "titleKey": "Heading.Animating3",
+      "description": "Learn how to make an R15 rig with IK legs.",
+      "descriptionKey": "Description.Animating3",
+      "authorName": "RobloxLearn",
+      "duration": "17:34",
+      "url": "https://www.youtube.com/watch?v=N7n1xb3ucGU",
+      "thumbnails": {
+        "default": {
+          "url": "https://prod.docsiteassets.roblox.com/assets/feeds/animating3.webp"
+        }
+      }
+    },
+    {
+      "id": "QYpRCc1zBlI",
+      "feedType": "YouTubeVideo",
+      "title": "How to create infinite worlds",
+      "titleKey": "Heading.Infinity",
+      "description": "Learn how to create a wrapping world in this winter showcase.",
+      "descriptionKey": "Description.Infinity",
+      "authorName": "RobloxLearn",
+      "duration": "6:27",
+      "url": "https://www.youtube.com/watch?v=QYpRCc1zBlI",
+      "thumbnails": {
+        "default": {
+          "url": "https://prod.docsiteassets.roblox.com/assets/feeds/glass-lake.webp"
+        }
+      }
+    },
     {
       "id": "2_5d",
       "feedType": "YouTubeVideo",
       "title": "How to make a 2.5D game",
       "titleKey": "Heading.Two5D",
-      "description": "Learn how to make a 2.5D game using billboards, three.js porting, AnimatedImage, lit quads, and more.",
+      "description": "Building a 2.5D RPG on Roblox with the AnimatedImage beta.",
       "descriptionKey": "Description.Two5D",
       "authorName": "RobloxLearn",
       "duration": "9:22",
@@ -63,11 +95,25 @@
       }
     },
     {
+      "id": "4974220",
+      "feedType": "ExpertArticle",
+      "title": "Turn screenshots into teleporting paintings",
+      "authorName": "BitwiseAndrea",
+      "url": "https://devforum.roblox.com/t/4974220",
+      "thumbnails": {
+        "default": {
+          "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/a/4/6/1/a461a2952e9fc19385a04a0ce695cbb09908c4de.jpeg"
+        }
+      },
+      "likeCount": 89,
+      "commentCount": 7
+    },
+    {
       "id": "friendslop",
       "feedType": "YouTubeVideo",
       "title": "Friendslop template",
       "titleKey": "Heading.Friendslop",
-      "description": "Take a tour of Boneheads, a co-op game template made by Roblox.",
+      "description": "Take a tour of Boneheads, a co-op game template made by Roblox",
       "descriptionKey": "Description.Friendslop",
       "authorName": "RobloxLearn",
       "duration": "15:02",
@@ -113,9 +159,9 @@
     {
       "id": "drifters",
       "feedType": "YouTubeVideo",
-      "title": "AAActually on Roblox: From Bungie co-founder to fired and back again",
+      "title": "AAActually on Roblox: From founder to fired and back again",
       "titleKey": "Heading.Drifters",
-      "description": "Learn how Alex Seropian ended up on Roblox and get insights on how he builds.",
+      "description": "Learn how Bungie co-founder Alex Seropian ended up on Roblox and get insights on how he builds.",
       "descriptionKey": "Description.Drifters",
       "authorName": "RobloxLearn",
       "duration": "30:44",
@@ -139,6 +185,22 @@
       "thumbnails": {
         "default": {
           "url": "https://prod.docsiteassets.roblox.com/assets/feeds/proc_models.webp"
+        }
+      }
+    },
+    {
+      "id": "advanced_avatar_joints",
+      "feedType": "YouTubeVideo",
+      "title": "Set up joints for advanced R15 avatars on Roblox",
+      "titleKey": "Heading.AAJoints",
+      "description": "Convert your standard R15 avatar to an advanced rig with finger joints!",
+      "descriptionKey": "Description.AAJoints",
+      "authorName": "RobloxLearn",
+      "duration": "14:31",
+      "url": "https://www.youtube.com/watch?v=nmJtH4a5xPQ",
+      "thumbnails": {
+        "default": {
+          "url": "https://prod.docsiteassets.roblox.com/assets/feeds/advanced_avatar_joints.webp"
         }
       }
     },
@@ -181,7 +243,7 @@
       "titleKey": "Heading.Inspire2026",
       "description": "Join creators worldwide for workshops, a game jam, and much, much more.",
       "descriptionKey": "Description.Inspire2026",
-      "url": "https://www.youtube.com/playlist?list=PLLrOb-lR43UI",
+      "url": "https://create.roblox.com/inspire",
       "thumbnails": {
         "default": {
           "url": "https://prod.docsiteassets.roblox.com/assets/feeds/inspire_2026.webp"
