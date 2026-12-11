@@ -346,7 +346,7 @@ To create a loop:
 
 1. Press <kbd>S</kbd> to split the track. Your audio track is now cut into two segments.
 
-   <img src="../assets/art/3p-software/reaper/Loop-Split.png" width = "80%" alt="An audio track with two segments, seperated at the loop point."/>
+   <img src="../assets/art/3p-software/reaper/Loop-Split.png" width = "80%" alt="An audio track with two segments, separated at the loop point."/>
 
 1. Move the second clip so that it plays before the first clip and has a slight overlap indicated by the red outline.
 
