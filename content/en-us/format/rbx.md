@@ -181,7 +181,7 @@ Archive readers must validate:
 - The ZIP container conforms to the archive requirements.
 - `manifest.jsonl` is present and contains valid JSONL.
 - The first record is a header, appearing exactly once.
-- The header declares a supported version and hashing algorithm (`"sha-256"` or `"blake3-128"`).
+- The header declares a supported version and hashing algorithm.
 - A package record follows the header.
 - All remaining records are content records.
 - Content paths are valid and unique.
