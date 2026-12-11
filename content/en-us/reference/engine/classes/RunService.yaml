@@ -220,7 +220,7 @@ methods:
         default: Hz30
         summary: |
           Optional `Enum.StepFrequency` value indicating the frequency at which
-          to call the bound function. Defaults to `Enum.StepFrequency.Hz30`.
+          to call the bound function. Defaults to `Enum.StepFrequency.Hz60`.
       - name: priority
         type: int
         default: 2000
@@ -274,7 +274,7 @@ methods:
         default: Hz30
         summary: |
           Optional `Enum.StepFrequency` value indicating how often to call the
-          bound function. Defaults to `Enum.StepFrequency.Hz30`.
+          bound function. Defaults to `Enum.StepFrequency.Hz60`.
       - name: priority
         type: int
         default: 2000
@@ -432,8 +432,7 @@ methods:
         default: Hz30
         summary: |
           Optional `Enum.StepFrequency` value indicating the frequency at which
-          to call the bound function. If not provided, the default frequency
-          will be used.
+          to call the bound function. Defaults to `Enum.StepFrequency.Hz60`.
       - name: priority
         type: int
         default: 2000
@@ -487,7 +486,7 @@ methods:
         default: Hz30
         summary: |
           Optional `Enum.StepFrequency` value indicating how often to call the
-          bound function. Defaults to `Enum.StepFrequency.Hz30`.
+          bound function. Defaults to `Enum.StepFrequency.Hz60`.
       - name: priority
         type: int
         default: 2000

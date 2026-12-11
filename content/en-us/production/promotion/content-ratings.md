@@ -151,7 +151,42 @@ Roblox-specific content maturity ratings determine which Roblox account types ca
 - Games with a **Content May Vary** rating are only accessible to [age-checked](https://about.roblox.com/age-estimation) Roblox users ages 16+.
 - Games with a **Restricted** rating are only accessible to [age-verified](../../production/publishing/account-verification.md) Roblox users ages 18+.
 
+When viewing a game, players can see its content maturity rating as well as descriptors about what kind of content exists within the game.
+
+<table>
+<thead>
+  <tr>
+    <th>Content maturity rating</th>
+    <th>Description</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>**Minimal**</td>
+    <td>May contain occasional mild violence and/or light unrealistic blood.</td>
+  </tr>
+  <tr>
+    <td>**Mild**</td>
+    <td>May contain repeated mild violence, heavy unrealistic blood, mild fear-based content, and/or mild crude humor.</td>
+  </tr>
+  <tr>
+    <td>**Moderate**</td>
+    <td>May contain moderate violence, light realistic blood, moderate fear-based content, moderate crude humor, and/or unplayable gambling content.</td>
+  </tr>
+  <tr>
+    <td>**Content May Vary**</td>
+    <td>May contain Minimal, Mild, or Moderate content.</td>
+  </tr>
+  <tr>
+    <td>**Restricted**</td>
+    <td>May contain strong violence, heavy realistic blood, moderate crude humor, romantic themes, unplayable gambling content, the presence of alcohol, and/or strong language.</td>
+  </tr>
+</tbody>
+</table>
+
+<Alert severity="info">
 To reach Roblox Kids and Select audiences, creators must also meet additional publishing requirements aside from their content maturity rating. For more information, see [Roblox Kids and Select](../publishing/kids-and-select.md).
+</Alert>
 
 <Alert severity="warning">
 Content descriptors that generate Roblox-specific content maturity ratings are separate from [genres](../publishing/experience-genres.md) that classify games according to their core gameplay. In cases where there is overlap between genres and in-game content or behavior, answer the Content Ratings Questionnaire as accurately as you can regardless of your genre selection or assignment from Roblox.
@@ -1009,13 +1044,18 @@ If your game is a social hangout that includes private spaces, you must disclose
 
 **Sole question: Does this game include free-form user creation?**
 
-Free-form user creation refers to features that allow players to create the following within a game for other users to see:
+Free-form user creation refers to features that allow players to create new assets or images within a game for other users to see. For example, this may include games with:
 
 - Freehand drawing, painting, writing, or spray paint on any visible 2D or 3D surface.
 - Blank pixel canvases or grids where players can mark any cell.
 - Temporary, per-round, or timed-reveal drawings, if another player can see them.
 
-Free-form user creation does **not** apply to in-game creations that players assemble with 3D assets, such as building a house or creating an outfit, or anything that goes through Roblox moderation before it's published or replicated.
+Free-form user creation does **not** apply to:
+
+- Games that call on existing assets available for sale in the Marketplace.
+- In-game creations that players assemble with 3D assets, such as building a house or creating an outfit.
+- Text moderated by `Class.TextChatService`.
+- [Cross-experience content](#cross-experience-content) or [media sharing](#media-sharing) disclosed through the questionnaire.
 
 If your game includes free-form user creation features, you must disclose it within the Content Ratings Questionnaire. Free-form user creation is only available to players that are at least 16 years old.
 

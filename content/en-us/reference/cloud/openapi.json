@@ -6096,6 +6096,7 @@
     },
     "/asset-metadata-retrieval-service/v1/audio/metadata": {
       "get": {
+        "tags": ["Assets"],
         "parameters": [
           {
             "name": "assetIds",
@@ -6151,7 +6152,10 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#get_asset_metadata_retrieval_service_v1_audio_metadata"
+        }
       }
     },
     "/asset-permissions-api/v1/assets/permissions": {
@@ -6953,6 +6957,7 @@
     },
     "/assets/v1/assets/{assetId}/versions/{versionNumber}:changeState": {
       "post": {
+        "tags": ["Assets"],
         "summary": "Submits a request to change the state of an asset version (e.g. to publish). Returns a long-running\noperation whose id the caller polls (GET /v1/operations/{operationId}) for completion.",
         "operationId": "Assets_ChangeAssetVersionState",
         "parameters": [
@@ -7076,7 +7081,10 @@
           {
             "roblox-oauth2": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#Assets_ChangeAssetVersionState"
+        }
       }
     },
     "/assets/v1/assets/{assetId}/versions:rollback": {
@@ -8117,6 +8125,718 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/assets#Assets_MultipartUploadComplete"
+        }
+      }
+    },
+    "/brand-platform/v1/brand-metadata/creator/account-info": {
+      "get": {
+        "tags": ["Accounts"],
+        "summary": "Get creator account info.",
+        "operationId": "BrandMetadata_GetCreatorAccountInfo",
+        "parameters": [
+          {
+            "name": "CreatorId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CreatorType",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BrandPlatformApi.CreatorType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCreatorAccountInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "business-account:read"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["business-account:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#BrandMetadata_GetCreatorAccountInfo"
+        }
+      },
+      "put": {
+        "tags": ["Accounts"],
+        "summary": "Upsert creator account info.",
+        "operationId": "BrandMetadata_UpsertCreatorAccountInfo",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorAccountInfoRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorAccountInfoRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorAccountInfoRequest"
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorAccountInfoRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpsertCreatorAccountInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "business-account:write"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["business-account:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#BrandMetadata_UpsertCreatorAccountInfo"
+        }
+      }
+    },
+    "/brand-platform/v1/brand-metadata/creator/contact-info": {
+      "get": {
+        "tags": ["Accounts"],
+        "summary": "Get creator contact information.",
+        "operationId": "BrandMetadata_GetCreatorContactInfo",
+        "parameters": [
+          {
+            "name": "creatorType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BrandPlatformApi.CreatorType"
+                }
+              ]
+            }
+          },
+          {
+            "name": "creatorId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "contactType",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/CreatorContactType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCreatorContactResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "business-account:read"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["business-account:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#BrandMetadata_GetCreatorContactInfo"
+        }
+      },
+      "put": {
+        "tags": ["Accounts"],
+        "summary": "Upsert creator contact information.",
+        "operationId": "BrandMetadata_UpsertCreatorContact",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorContactRequest"
+                  }
+                ]
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorContactRequest"
+                  }
+                ]
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorContactRequest"
+                  }
+                ]
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertCreatorContactRequest"
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpsertCreatorContactResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "DAY",
+            "maxInPeriod": 120
+          },
+          "perOauth2Authorization": {
+            "period": "DAY",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "business-account:write"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["business-account:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#BrandMetadata_UpsertCreatorContact"
+        }
+      }
+    },
+    "/brand-platform/v1/brand-metadata/creator/invoice-readiness": {
+      "get": {
+        "tags": ["Accounts"],
+        "summary": "Get creator invoice readiness without returning account or contact details.",
+        "operationId": "BrandMetadata_GetCreatorInvoiceReadiness",
+        "parameters": [
+          {
+            "name": "CreatorId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "CreatorType",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/BrandPlatformApi.CreatorType"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCreatorInvoiceReadinessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrandPlatformApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "business-account:read"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["business-account:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/accounts#BrandMetadata_GetCreatorInvoiceReadiness"
         }
       }
     },
@@ -24505,7 +25225,8 @@
       },
       "post": {
         "tags": ["Badges", "Localization"],
-        "summary": "Update a badge's icon",
+        "summary": "Update a badge's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -24520,7 +25241,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -24600,10 +25321,12 @@
     "/legacy-game-internationalization/v1/badges/{badgeId}/name-description": {
       "get": {
         "tags": ["Badges", "Localization"],
+        "summary": "Get all names and descriptions of a badge",
         "parameters": [
           {
             "in": "path",
             "name": "badgeId",
+            "description": "The badge id",
             "required": true,
             "schema": {
               "type": "integer",
@@ -25258,7 +25981,8 @@
       },
       "post": {
         "tags": ["Developer products", "Localization"],
-        "summary": "Update a developer product's icon",
+        "summary": "Update a developer product's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -25273,7 +25997,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -25905,7 +26629,8 @@
       },
       "post": {
         "tags": ["Localization", "Universes"],
-        "summary": "Update a game's icon",
+        "summary": "Update a game's localized icon",
+        "description": "Cannot update the experience's source language. To update the primary place icon, use PATCH /assets/v1/assets/{placeId}?updateMask=icon.",
         "parameters": [
           {
             "in": "path",
@@ -25920,7 +26645,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -26286,7 +27011,8 @@
       },
       "post": {
         "tags": ["Game passes", "Localization"],
-        "summary": "Update a game pass's icon",
+        "summary": "Update a game pass's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -26301,7 +27027,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -26851,7 +27577,8 @@
     "/legacy-game-internationalization/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/image": {
       "post": {
         "tags": ["Localization", "Thumbnails", "Universes"],
-        "summary": "Uploads the game thumbnail.",
+        "summary": "Uploads a localized game thumbnail.",
+        "description": "Cannot update the experience's source language. To update primary experience detail page thumbnails, use PATCH /assets/v1/assets/{placeId}?updateMask=previews.",
         "parameters": [
           {
             "in": "path",
@@ -30097,6 +30824,1152 @@
         }
       }
     },
+    "/look-api/v1/groups/{curatorGroupIdString}/looks/{lookType}": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Lists the looks of one type that a group created.",
+        "operationId": "Look_GetLooksByGroupCuratorAndType",
+        "parameters": [
+          {
+            "name": "curatorGroupIdString",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lookType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isPrevious",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "universeId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLooksByCuratorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_GetLooksByGroupCuratorAndType"
+        }
+      }
+    },
+    "/look-api/v1/looks/create": {
+      "post": {
+        "tags": ["Avatars"],
+        "summary": "Creates an avatar or makeup look.",
+        "operationId": "Look_CreateLook",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateLookRequest"
+                  }
+                ],
+                "description": "Request model for creating an avatar or makeup look."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateLookRequest"
+                  }
+                ],
+                "description": "Request model for creating an avatar or makeup look."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateLookRequest"
+                  }
+                ],
+                "description": "Request model for creating an avatar or makeup look."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CreateLookRequest"
+                  }
+                ],
+                "description": "Request model for creating an avatar or makeup look."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateLookResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 10
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_CreateLook"
+        }
+      }
+    },
+    "/look-api/v1/looks/favorite/create": {
+      "post": {
+        "tags": ["Avatars", "Interactions"],
+        "summary": "Adds a look to the signed-in user's favorites.",
+        "operationId": "Look_CreateLookFavorite",
+        "requestBody": {
+          "description": "The look to add to favorites.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookFavoriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_CreateLookFavorite"
+        }
+      }
+    },
+    "/look-api/v1/looks/favorite/delete": {
+      "post": {
+        "tags": ["Avatars", "Interactions"],
+        "summary": "Removes a look from the signed-in user's favorites.",
+        "operationId": "Look_DeleteLookFavorite",
+        "requestBody": {
+          "description": "The look to remove from favorites.",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/LookFavoriteRequest"
+                  }
+                ],
+                "description": "Request model for favoriting/unfavoriting a look"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookFavoriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_DeleteLookFavorite"
+        }
+      }
+    },
+    "/look-api/v1/looks/preview": {
+      "post": {
+        "tags": ["Avatars"],
+        "summary": "Previews the items and price of an avatar or makeup look without creating it.",
+        "operationId": "Look_PreviewLook",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PreviewLookRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PreviewLookRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PreviewLookRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PreviewLookRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewAvatarResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_PreviewLook"
+        }
+      }
+    },
+    "/look-api/v1/looks/purchase-details": {
+      "post": {
+        "tags": ["Avatars"],
+        "summary": "Gets the items and price for buying a set of avatar items as a look.",
+        "operationId": "Look_PurchaseDetails",
+        "requestBody": {
+          "description": "",
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PurchaseDetailsRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PurchaseDetailsRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PurchaseDetailsRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PurchaseDetailsRequest"
+                  }
+                ],
+                "description": "Request model for preview avatar endpoint"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseDetailsRequest"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_PurchaseDetails"
+        }
+      }
+    },
+    "/look-api/v1/looks/{lookId}": {
+      "delete": {
+        "tags": ["Avatars"],
+        "summary": "Deletes a look.",
+        "operationId": "Look_DeleteAvatar",
+        "parameters": [
+          {
+            "name": "lookId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 10
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_DeleteAvatar"
+        }
+      },
+      "patch": {
+        "tags": ["Avatars"],
+        "summary": "Updates a look's name or description.",
+        "operationId": "Look_UpdateLook",
+        "parameters": [
+          {
+            "name": "lookId",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateLookRequest"
+                  }
+                ],
+                "description": "Request model for updating a look."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateLookRequest"
+                  }
+                ],
+                "description": "Request model for updating a look."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateLookRequest"
+                  }
+                ],
+                "description": "Request model for updating a look."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpdateLookRequest"
+                  }
+                ],
+                "description": "Request model for updating a look."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 50
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_UpdateLook"
+        }
+      }
+    },
+    "/look-api/v1/looks/{lookId}/favorite": {
+      "get": {
+        "tags": ["Avatars", "Interactions"],
+        "summary": "Gets whether the signed-in user has favorited a look.",
+        "operationId": "Look_GetFavoriteLook",
+        "parameters": [
+          {
+            "name": "lookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LookFavoriteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.favorite:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_GetFavoriteLook"
+        }
+      }
+    },
+    "/look-api/v1/users/{curatorUserIdString}/looks": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Lists the avatar looks that a user created.",
+        "operationId": "Look_GetLooksByCurator",
+        "parameters": [
+          {
+            "name": "curatorUserIdString",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isPrevious",
+            "in": "query",
+            "description": "",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLooksByCuratorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 50
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_GetLooksByCurator"
+        }
+      }
+    },
+    "/look-api/v1/users/{curatorUserIdString}/looks/{lookType}": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Lists the looks of one type that a user created.",
+        "operationId": "Look_GetLooksByCuratorAndType",
+        "parameters": [
+          {
+            "name": "curatorUserIdString",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lookType",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isPrevious",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "universeId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLooksByCuratorResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#Look_GetLooksByCuratorAndType"
+        }
+      }
+    },
+    "/look-api/v2/looks/by-outfit/{outfitId}": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Gets the details of the look made from an outfit.",
+        "operationId": "LookV2_GetLookDetailByOutfitIdV2",
+        "parameters": [
+          {
+            "name": "outfitId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLookDetailResponseV2"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 50
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {},
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#LookV2_GetLookDetailByOutfitIdV2"
+        }
+      }
+    },
+    "/look-api/v2/looks/{LookId}": {
+      "get": {
+        "tags": ["Avatars"],
+        "summary": "Gets a look's details: its name, description, items and prices.",
+        "operationId": "LookV2_GetLookDetailV2",
+        "parameters": [
+          {
+            "name": "lookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetLookDetailResponseV2"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 50
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "marketplace.look:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {},
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/avatars#LookV2_GetLookDetailV2"
+        }
+      }
+    },
     "/marketplace-publishing-requirements-api/v1/requirements": {
       "get": {
         "tags": ["Creator Store"],
@@ -30185,12 +32058,15 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 60
+          },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "creator-store-product:read",
-            "targetResourceSpecifier": ""
+            "name": "creator-store-product:read"
           }
         ],
         "x-roblox-engine-usability": {
@@ -30202,6 +32078,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["creator-store-product:read"]
           }
         ],
         "externalDocs": {
@@ -39015,7 +40894,6 @@
         "x-roblox-scopes": [
           {
             "name": "studio.plugin:read",
-            "targetResourceSpecifier": "",
             "firstPartyOAuthOnly": true
           }
         ],
@@ -40408,6 +42286,7 @@
     },
     "/toolbox-service/v1/voting/vote": {
       "get": {
+        "tags": ["Assets", "Interactions"],
         "summary": "Used to check if the vote exists",
         "operationId": "Toolbox_GetVote",
         "parameters": [
@@ -40483,15 +42362,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 300
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 300
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "feedback.vote:read"
+            "name": "feedback.vote:read",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -40503,11 +42379,11 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["feedback.vote:read"]
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#Toolbox_GetVote"
+        }
       }
     },
     "/toolbox-service/v2/assets/{id}": {
@@ -41175,6 +43051,7 @@
     },
     "/toolbox-service/v2/home/configuration": {
       "get": {
+        "tags": ["Creator Store"],
         "summary": "Fetches the consolidated v2 home configuration: the frontend taxonomy\ntree (navigation, swimlanes, layout, and bottom-grid hints) from\n`Resources/SubcategoriesTaxonomyV2.jsonc`. Display names are\nlocalized for the requested locale.",
         "operationId": "Home_GetConfigurationV2",
         "parameters": [
@@ -41237,7 +43114,10 @@
           {
             "roblox-oauth2": ["creator-store:read"]
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/creator-store#Home_GetConfigurationV2"
+        }
       }
     },
     "/universe-analytics-insights/v2/universes/{universeId}/insights": {
@@ -46750,16 +48630,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 100
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": ""
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -46768,9 +48645,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -46825,16 +48699,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 100
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": ""
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -46847,9 +48718,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -47385,7 +49253,8 @@
       },
       "post": {
         "tags": ["Badges", "Localization"],
-        "summary": "Update a badge's icon",
+        "summary": "Update a badge's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -47400,7 +49269,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -47474,10 +49343,12 @@
     "/v1/badges/{badgeId}/name-description": {
       "get": {
         "tags": ["Badges", "Localization"],
+        "summary": "Get all names and descriptions of a badge",
         "parameters": [
           {
             "in": "path",
             "name": "badgeId",
+            "description": "The badge id",
             "required": true,
             "schema": {
               "type": "integer",
@@ -48682,6 +50553,7 @@
     },
     "/v1/catalog/check-item-configuration-access": {
       "get": {
+        "tags": ["Assets", "Avatars"],
         "summary": "Returns whether the user has access to configure the item.",
         "parameters": [
           {
@@ -48755,7 +50627,10 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_catalog_check_item_configuration_access"
+        }
       }
     },
     "/v1/catalog/items/details": {
@@ -48902,6 +50777,7 @@
     },
     "/v1/catalog/items/{itemId}/details": {
       "get": {
+        "tags": ["Assets", "Avatars"],
         "summary": "Returns catalog item details, complete with user ownership and economy information.",
         "parameters": [
           {
@@ -48979,7 +50855,10 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v1_catalog_items__itemId__details"
+        }
       }
     },
     "/v1/categories": {
@@ -52058,7 +53937,8 @@
       },
       "post": {
         "tags": ["Developer products", "Localization"],
-        "summary": "Update a developer product's icon",
+        "summary": "Update a developer product's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -52073,7 +53953,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -55212,7 +57092,8 @@
       },
       "post": {
         "tags": ["Localization", "Universes"],
-        "summary": "Update a game's icon",
+        "summary": "Update a game's localized icon",
+        "description": "Cannot update the experience's source language. To update the primary place icon, use PATCH /assets/v1/assets/{placeId}?updateMask=icon.",
         "parameters": [
           {
             "in": "path",
@@ -55227,7 +57108,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -56191,7 +58072,8 @@
       },
       "post": {
         "tags": ["Game passes", "Localization"],
-        "summary": "Update a game pass's icon",
+        "summary": "Update a game pass's localized icon",
+        "description": "Cannot update the experience's source language.",
         "parameters": [
           {
             "in": "path",
@@ -56206,7 +58088,7 @@
           {
             "in": "path",
             "name": "languageCode",
-            "description": "The language code of this icon to update",
+            "description": "The language code of the localized icon to update",
             "required": true,
             "schema": {
               "type": "string"
@@ -56875,7 +58757,8 @@
     "/v1/game-thumbnails/games/{gameId}/language-codes/{languageCode}/image": {
       "post": {
         "tags": ["Localization", "Thumbnails", "Universes"],
-        "summary": "Uploads the game thumbnail.",
+        "summary": "Uploads a localized game thumbnail.",
+        "description": "Cannot update the experience's source language. To update primary experience detail page thumbnails, use PATCH /assets/v1/assets/{placeId}?updateMask=previews.",
         "parameters": [
           {
             "in": "path",
@@ -71964,16 +73847,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 120
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 120
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes"
+            "targetResourceSpecifier": "universes",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -71986,9 +73866,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -72066,16 +73943,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 100
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:write",
-            "targetResourceSpecifier": "universes"
+            "targetResourceSpecifier": "universes",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -72087,9 +73961,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:write"]
           }
         ],
         "externalDocs": {
@@ -72245,16 +74116,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 100
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes"
+            "targetResourceSpecifier": "universes",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -72267,9 +74135,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -72888,16 +74753,13 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 60
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes"
+            "targetResourceSpecifier": "universes",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -72906,9 +74768,6 @@
         "security": [
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -76535,15 +78394,12 @@
           "perApiKeyOwner": {
             "period": "MINUTE",
             "maxInPeriod": 100
-          },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "badge:read"
+            "name": "badge:read",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -76555,9 +78411,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -87692,6 +89545,7 @@
     },
     "/v2/recommendations/{subject}": {
       "get": {
+        "tags": ["Assets", "Avatars", "Inventories"],
         "summary": "Generic recommendations endpoint for various catalog subjects - assets, bundles, user-inventory etc.",
         "parameters": [
           {
@@ -87815,7 +89669,10 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/assets#catalog_get_v2_recommendations__subject_"
+        }
       }
     },
     "/v2/recovery/metadata": {
@@ -95987,6 +97844,25 @@
         "additionalProperties": false,
         "description": "The error object for responses."
       },
+      "AssetPosition": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "float"
+          },
+          "y": {
+            "type": "number",
+            "format": "float"
+          },
+          "z": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Position of the asset on the avatar."
+      },
       "AssetPrivacy": {
         "enum": ["Unspecified", "Default", "OpenUse", "Restricted"],
         "type": "string",
@@ -96043,6 +97919,48 @@
         },
         "additionalProperties": false,
         "description": "Represents a quota for an asset-related action.\n\nFor example, a user might be able to upload 100 audio files per month and\nhave uploaded 15 already. In this example:\n- `quotaType` is `RATE_LIMIT_UPLOAD`\n- `assetType` is `AUDIO`\n- `usage` is `15`\n- `capacity` is `100`\n- `period` is `MONTH`\n`usageResetTime` indicates when a new period begins and usage resets to 0.\nThis value **doesn't** necessarily correlate with the first day of a\ncalendar month or midnight on a given day. For more information on the\nupload process, see the\n[usage\nguide](https://create.roblox.com/docs/en-us/cloud/open-cloud/usage-assets)."
+      },
+      "AssetRotation": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "format": "float"
+          },
+          "y": {
+            "type": "number",
+            "format": "float"
+          },
+          "z": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Rotation of the asset on the avatar."
+      },
+      "AssetScale": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "number",
+            "format": "float"
+          },
+          "x": {
+            "type": "number",
+            "format": "float"
+          },
+          "y": {
+            "type": "number",
+            "format": "float"
+          },
+          "z": {
+            "type": "number",
+            "format": "float"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Scale of the asset on the avatar."
       },
       "AssetSubType": {
         "enum": ["Invalid", "Package"],
@@ -96634,6 +98552,127 @@
       "AudioType": {
         "enum": ["AUDIO_TYPE_INVALID", "AUDIO_TYPE_MUSIC", "AUDIO_TYPE_SFX"],
         "type": "string"
+      },
+      "AvatarAsset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The asset ID.",
+            "format": "int64"
+          },
+          "bundleId": {
+            "type": "integer",
+            "description": "If the asset comes from a bundle, this field refers to its parent bundle.",
+            "format": "int64",
+            "nullable": true
+          },
+          "meta": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarAssetMeta"
+              }
+            ],
+            "description": "Metadata for each asset. It uses Order, Version, Puffiness,\nwhile it doesn't use Position, Rotation, Scale.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents an asset that can be equipped on an avatar."
+      },
+      "AvatarAssetMeta": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "order": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "puffiness": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "position": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AssetPosition"
+              }
+            ],
+            "description": "Position of the asset on the avatar.",
+            "nullable": true
+          },
+          "rotation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AssetRotation"
+              }
+            ],
+            "description": "Rotation of the asset on the avatar.",
+            "nullable": true
+          },
+          "scale": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AssetScale"
+              }
+            ],
+            "description": "Scale of the asset on the avatar.",
+            "nullable": true
+          },
+          "headShape": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HeadShape"
+              }
+            ],
+            "description": "All Head Shapes that are supported with swappable Dynamic Heads."
+          }
+        },
+        "additionalProperties": false,
+        "description": "How the asset is layered and fitted on the avatar."
+      },
+      "AvatarProperties": {
+        "type": "object",
+        "properties": {
+          "playerAvatarType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarType"
+              }
+            ],
+            "description": "The avatar's body type, R6 or R15."
+          },
+          "bodyColor3s": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BodyColorSet"
+              }
+            ],
+            "description": "Body colors of the avatar.",
+            "nullable": true
+          },
+          "scale": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Scale"
+              }
+            ],
+            "description": "Body scale of the avatar.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Avatar properties for thumbnail customization."
+      },
+      "AvatarType": {
+        "enum": ["Invalid", "R6", "R15"],
+        "type": "string",
+        "description": "The avatar's body type, R6 or R15."
       },
       "BatchGetMemoryStoreHashMapItemsRequest": {
         "type": "object",
@@ -97310,6 +99349,71 @@
         "additionalProperties": false,
         "description": "Response object for Billing Activities request."
       },
+      "BodyColorSet": {
+        "type": "object",
+        "properties": {
+          "headColor3": {
+            "type": "string",
+            "nullable": true
+          },
+          "leftArmColor3": {
+            "type": "string",
+            "nullable": true
+          },
+          "leftLegColor3": {
+            "type": "string",
+            "nullable": true
+          },
+          "rightArmColor3": {
+            "type": "string",
+            "nullable": true
+          },
+          "rightLegColor3": {
+            "type": "string",
+            "nullable": true
+          },
+          "torsoColor3": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Body colors of the avatar."
+      },
+      "BrandPlatformApi.CreatorType": {
+        "enum": ["invalid", "user", "group"],
+        "type": "string"
+      },
+      "BrandPlatformApi.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "failureReason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/FailureReason"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "BrandPlatformApi.TaxIdType": {
+        "enum": [
+          "invalid",
+          "united_states_ein",
+          "european_vat_number",
+          "united_kingdom_vat_number",
+          "canadian_business_number",
+          "canadian_gst_hst_number",
+          "mexican_rfc_number"
+        ],
+        "type": "string"
+      },
       "BreakdownFilter": {
         "type": "object",
         "properties": {
@@ -97954,6 +100058,17 @@
         },
         "additionalProperties": false,
         "description": "Represents the user's capabilities within a channel.\nDetails their permissions for submitting reviews, category options, and comments."
+      },
+      "CatalogItemRestriction": {
+        "enum": [
+          "Invalid",
+          "LimitedUnique",
+          "Limited",
+          "Rthro",
+          "Live",
+          "Collectible"
+        ],
+        "type": "string"
       },
       "Category": {
         "required": ["options"],
@@ -99426,6 +101541,99 @@
         "additionalProperties": false,
         "description": "Request body for `POST /v3/universes/{universeId}/game-events`.\n`universeId` comes from the URL path, not the body.\nVirtualEventsApi.Models.V3.Request.CreateGameEventRequest.Visibility is restricted to Public/Private — Moderated is server-side only.\nNullable CLR properties allow JSON binding to materialize incomplete requests; required\nfields are enforced by the virtual-events gRPC service when `CreateVirtualEvent` runs."
       },
+      "CreateLookRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a look.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of a look.",
+            "nullable": true
+          },
+          "displayProperties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisplayProperties"
+              }
+            ],
+            "description": "Display properties for thumbnail customization",
+            "nullable": true
+          },
+          "avatarProperties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarProperties"
+              }
+            ],
+            "description": "Avatar properties for thumbnail customization",
+            "nullable": true
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvatarAsset"
+            },
+            "description": "The assets in the look.",
+            "nullable": true
+          },
+          "lookType": {
+            "type": "string",
+            "description": "The look type.",
+            "nullable": true
+          },
+          "validationType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ValidationType"
+              }
+            ],
+            "description": "The validation type."
+          },
+          "groupId": {
+            "type": "integer",
+            "description": "Group the look is for, if any.",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for creating an avatar or makeup look."
+      },
+      "CreateLookResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of a created look.",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, if failed.",
+            "format": "int32",
+            "nullable": true
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "Error description, if failed.",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookApi.ErrorResponse"
+            },
+            "description": "Warning messages, if any.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for creating an avatar or makeup look."
+      },
       "CreateMatchmakingPlayerAttributeDefinitionRequest": {
         "type": "object",
         "properties": {
@@ -99997,6 +102205,23 @@
         },
         "additionalProperties": false
       },
+      "CreatorAccountInfo": {
+        "required": ["entityName", "taxId"],
+        "type": "object",
+        "properties": {
+          "entityName": {
+            "type": "string"
+          },
+          "taxId": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TaxId"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "CreatorAssetToolingApi.AssetType": {
         "enum": [
           "Invalid",
@@ -100164,6 +102389,73 @@
         "type": "string",
         "description": "Sort direction for list queries.\n\nSORT_ORDER_ASCENDING\n\nSORT_ORDER_DESCENDING",
         "x-enum-varnames": ["Ascending", "Descending"]
+      },
+      "CreatorContactAddress": {
+        "required": [
+          "address1",
+          "address2",
+          "city",
+          "country",
+          "postalCode",
+          "state"
+        ],
+        "type": "object",
+        "properties": {
+          "address1": {
+            "type": "string"
+          },
+          "address2": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatorContactInfo": {
+        "required": ["address", "contactType", "email", "name"],
+        "type": "object",
+        "properties": {
+          "contactType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorContactType"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "address": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorContactAddress"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatorContactType": {
+        "enum": ["invalid", "legal", "billing", "invoicing"],
+        "type": "string"
+      },
+      "CreatorInvoiceReadinessRequirement": {
+        "enum": ["invalid", "accountInfo", "invoicingContact"],
+        "type": "string"
       },
       "CreatorModelV2": {
         "required": ["creator"],
@@ -103366,6 +105658,71 @@
         "additionalProperties": false,
         "description": "Discards read items from the front of the queue."
       },
+      "Discount": {
+        "type": "object",
+        "properties": {
+          "discountCampaign": {
+            "type": "string",
+            "nullable": true
+          },
+          "robuxDiscountPercentage": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "robuxDiscountAmount": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "localizedDiscountAttribution": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DiscountInformation": {
+        "type": "object",
+        "properties": {
+          "originalPrice": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalAmountSaved": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "discounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Discount"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DisplayProperties": {
+        "type": "object",
+        "properties": {
+          "backgroundType": {
+            "type": "string",
+            "nullable": true
+          },
+          "backgroundValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "emoteAssetId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Display properties for thumbnail customization"
+      },
       "Dmaas.Operation": {
         "type": "object",
         "properties": {
@@ -103416,6 +105773,22 @@
         },
         "additionalProperties": false,
         "description": "Response model containing the draft hash."
+      },
+      "EligibilityCheck": {
+        "type": "object",
+        "properties": {
+          "checkType": {
+            "type": "string",
+            "description": "The type of eligibility check, such as marketplace discoverability.",
+            "nullable": true
+          },
+          "isDiscoverable": {
+            "type": "boolean",
+            "description": "Whether the look satisfies this eligibility check."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Result of a single eligibility check evaluated against a previewed avatar look."
       },
       "EligibilityRequirement": {
         "enum": [
@@ -104378,6 +106751,16 @@
         },
         "additionalProperties": false,
         "description": "External representation of a source asset.\n            \nUnlike the CreatorAssetToolingApi.Models.Assets.InternalSourceAssetIdentifier, this representation does not require the version number.\nIf the version number is not specified, the latest version will be used."
+      },
+      "FailureReason": {
+        "enum": [
+          "invalid",
+          "invalidInput",
+          "internalError",
+          "notFound",
+          "unauthorized"
+        ],
+        "type": "string"
       },
       "FeatureAttribute": {
         "type": "object",
@@ -105877,6 +108260,61 @@
         "additionalProperties": false,
         "description": "Represents the response model for retrieving channel information for a given user and asset.\nIncludes details about the channel, asset, capabilities, categories, comment, and review form metadata."
       },
+      "GetCreatorAccountInfoResponse": {
+        "type": "object",
+        "properties": {
+          "creatorAccountInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorAccountInfo"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetCreatorContactResponse": {
+        "type": "object",
+        "properties": {
+          "creatorContact": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorContactInfo"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetCreatorInvoiceReadinessResponse": {
+        "required": [
+          "hasAccountInfo",
+          "hasInvoicingContact",
+          "isReady",
+          "missingRequirements"
+        ],
+        "type": "object",
+        "properties": {
+          "isReady": {
+            "type": "boolean"
+          },
+          "hasAccountInfo": {
+            "type": "boolean"
+          },
+          "hasInvoicingContact": {
+            "type": "boolean"
+          },
+          "missingRequirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorInvoiceReadinessRequirement"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "GetDashboardResponse": {
         "type": "object",
         "properties": {
@@ -106055,6 +108493,63 @@
         },
         "additionalProperties": false,
         "description": "The response contract for GetLiveEvents operation."
+      },
+      "GetLookDetailResponseV2": {
+        "type": "object",
+        "properties": {
+          "look": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookDetailV2"
+              }
+            ],
+            "description": "Look complete with details required for purchase.",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, if failed.",
+            "format": "int32",
+            "nullable": true
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "Error description, if failed.",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookApi.ErrorResponse"
+            },
+            "description": "Warning messages, if any.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for a single GET look detail"
+      },
+      "GetLooksByCuratorResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagedLook"
+            },
+            "nullable": true
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "previousCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A page of looks that a user or group created."
       },
       "GetMatchmakingCustomizationFeatureFlagsResponse": {
         "required": ["featureFlags"],
@@ -107319,6 +109814,43 @@
         },
         "additionalProperties": false
       },
+      "HeadShape": {
+        "enum": [
+          "Invalid",
+          "Default",
+          "Blockhead",
+          "Cheeks",
+          "Chiseled",
+          "ClassicFemaleV2",
+          "ClassicMaleV2",
+          "CoolThing",
+          "EraserHead",
+          "FatHead",
+          "FlatTop",
+          "GoldenKorbloxGeneral",
+          "GoldenMrRobot",
+          "KnightOfChivalry",
+          "KnightOfCourage",
+          "ManHead",
+          "MercilessNinja",
+          "MrToilet",
+          "Narrow",
+          "NeoClassicFemaleV2",
+          "NeoClassicMaleV2",
+          "Paragon",
+          "Peabrain",
+          "Perfection",
+          "Roll",
+          "Roundy",
+          "RoxBox",
+          "StrongJaw",
+          "TheEngineer",
+          "Trim",
+          "WomanHead"
+        ],
+        "type": "string",
+        "description": "All Head Shapes that are supported with swappable Dynamic Heads."
+      },
       "Hold": {
         "required": [
           "createdUtcTime",
@@ -107504,7 +110036,7 @@
           "moderationStatus": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/ModerationStatus"
+                "$ref": "#/components/schemas/ThumbnailPersonalizationApi.ModerationStatus"
               }
             ],
             "description": "The moderation status of the thumbnail's image asset."
@@ -109235,6 +111767,368 @@
         "description": "Defines the various log severity types with values:\nOutput (0), Info (1), Warning (2), Error (3)",
         "format": "int32"
       },
+      "LookApi.Creator": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookApi.CreatorType"
+              }
+            ],
+            "description": "Type of creator, user or group."
+          },
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasVerifiedBadge": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Creator of an asset or bundle, curator of a look / avatar."
+      },
+      "LookApi.CreatorType": {
+        "enum": ["Invalid", "User", "Group"],
+        "type": "string",
+        "description": "Type of creator, user or group."
+      },
+      "LookApi.ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, if failed.",
+            "format": "int32",
+            "nullable": true
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "Error description, if failed.",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookApi.ErrorResponse"
+            },
+            "description": "Warning messages, if any.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model that contains error with some descriptive message."
+      },
+      "LookBundleItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "assetType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isIncluded": {
+            "type": "boolean"
+          },
+          "meta": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarAssetMeta"
+              }
+            ],
+            "description": "How the asset is layered and fitted on the avatar.",
+            "nullable": true
+          },
+          "supportsHeadShapes": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "This represents the individual assets that are part of a bundle which is included in a look."
+      },
+      "LookDetailV2": {
+        "type": "object",
+        "properties": {
+          "lookId": {
+            "type": "string",
+            "description": "ID of the look, as a string.",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookItemDetailV2"
+            },
+            "description": "The assets and bundles in this look.",
+            "nullable": true
+          },
+          "curator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookApi.Creator"
+              }
+            ],
+            "description": "The curator of the look.",
+            "nullable": true
+          },
+          "totalValue": {
+            "type": "integer",
+            "description": "How much the entire look would cost if user did not own a single item within the look.",
+            "format": "int64"
+          },
+          "totalPrice": {
+            "type": "integer",
+            "description": "Total price in Robux.\nHow much the entire look would cost for this particular user who may own certain assets within the look.",
+            "format": "int64"
+          },
+          "favoriteCount": {
+            "type": "integer",
+            "description": "How many users favorited this item",
+            "format": "int64"
+          },
+          "avatarProperties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarProperties"
+              }
+            ],
+            "description": "Avatar properties of the look.",
+            "nullable": true
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "Time in UTC the look was created.",
+            "format": "date-time"
+          },
+          "updatedTime": {
+            "type": "string",
+            "description": "Time in UTC the look was last updated.",
+            "format": "date-time"
+          },
+          "lookType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookType"
+              }
+            ],
+            "description": "Type of the look."
+          },
+          "moderationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationStatus"
+              }
+            ],
+            "description": "Moderation status of the look."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the look, localized.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the look, localized.",
+            "nullable": true
+          },
+          "displayProperties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisplayProperties"
+              }
+            ],
+            "description": "Display properties for thumbnail rendering.",
+            "nullable": true
+          },
+          "creatingUniverseId": {
+            "type": "integer",
+            "description": "The experience (universe) a makeup look was created in. Null for other looks.",
+            "format": "int64",
+            "nullable": true
+          },
+          "rootPlaceId": {
+            "type": "integer",
+            "description": "Root place ID of the experience a makeup look was created in, for linking to it\n(https://www.roblox.com/games/{rootPlaceId}). Null for other looks, or when it can't be found.",
+            "format": "int64",
+            "nullable": true
+          },
+          "universeName": {
+            "type": "string",
+            "description": "Display name of the experience a makeup look was created in. Null for other looks, or when it\ncan't be found.",
+            "nullable": true
+          },
+          "outfitId": {
+            "type": "integer",
+            "description": "The outfit id associated with this look.",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Look complete with details required for purchase."
+      },
+      "LookFavoriteRequest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The look id",
+            "format": "int64"
+          },
+          "lookType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookType"
+              }
+            ],
+            "description": "Look type"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for favoriting/unfavoriting a look"
+      },
+      "LookFavoriteResponse": {
+        "type": "object",
+        "properties": {
+          "isFavorited": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Whether the signed-in user has favorited the look."
+      },
+      "LookItemDetailV2": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "priceInRobux": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "discountInformation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscountInformation"
+              }
+            ],
+            "description": "Discount details for the price shown in PriceInRobux.",
+            "nullable": true
+          },
+          "collectibleItemId": {
+            "type": "string",
+            "nullable": true
+          },
+          "collectibleProductId": {
+            "type": "string",
+            "nullable": true
+          },
+          "isPurchasable": {
+            "type": "boolean"
+          },
+          "quantityOwned": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assetType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bundleType": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "creator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookApi.Creator"
+              }
+            ],
+            "description": "Creator of an asset or bundle, curator of a look / avatar.",
+            "nullable": true
+          },
+          "assetsInBundle": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookBundleItem"
+            },
+            "nullable": true
+          },
+          "noPriceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NoPriceStatus"
+              }
+            ],
+            "nullable": true
+          },
+          "itemRestrictions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogItemRestriction"
+            },
+            "nullable": true
+          },
+          "itemType": {
+            "type": "string",
+            "nullable": true
+          },
+          "meta": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AvatarAssetMeta"
+              }
+            ],
+            "description": "How the asset is layered and fitted on the avatar.",
+            "nullable": true
+          },
+          "supportsHeadShapes": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "timedOptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimedOptionForHydration"
+            },
+            "description": "Timed options for the item.",
+            "nullable": true
+          },
+          "isPlusExclusive": {
+            "type": "boolean",
+            "description": "True when the item is Roblox Plus exclusive. Omitted otherwise.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "An asset that is part of a look, complete with details required for purchase."
+      },
+      "LookType": {
+        "enum": ["Invalid", "Outfit", "Avatar", "Makeup", "AvatarMoment"],
+        "type": "string"
+      },
       "LowEndAndroidCrashRateEvidence": {
         "type": "object",
         "properties": {
@@ -110653,9 +113547,8 @@
         "description": "The moderation state of the asset."
       },
       "ModerationStatus": {
-        "enum": ["Reviewing", "Rejected", "Approved", "Unspecified"],
-        "type": "string",
-        "description": "The moderation status of a homepage thumbnail's image asset."
+        "enum": ["Invalid", "Pending", "Moderated", "Approved"],
+        "type": "string"
       },
       "Money": {
         "type": "object",
@@ -110871,6 +113764,16 @@
         },
         "additionalProperties": false,
         "description": "Response model for getting private servers"
+      },
+      "NoPriceStatus": {
+        "enum": [
+          "Free",
+          "OffSale",
+          "NoResellers",
+          "InExperience",
+          "ContentDeleted"
+        ],
+        "type": "string"
       },
       "NullValue": {
         "enum": ["NULL_VALUE"],
@@ -111508,6 +114411,103 @@
         },
         "additionalProperties": false,
         "description": "Standard error response model."
+      },
+      "PagedLook": {
+        "type": "object",
+        "properties": {
+          "lookId": {
+            "type": "string",
+            "description": "ID of the look, as a string.",
+            "nullable": true
+          },
+          "moderationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModerationStatus"
+              }
+            ],
+            "description": "Moderation status of the look."
+          },
+          "displayProperties": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DisplayProperties"
+              }
+            ],
+            "description": "Display properties for thumbnail rendering.",
+            "nullable": true
+          },
+          "lookType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LookType"
+              }
+            ],
+            "description": "Type of the look."
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagedLookItem"
+            },
+            "description": "The assets in this look.\nThe assets that are part of bundles will not appear here.",
+            "nullable": true
+          },
+          "bundles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagedLookItem"
+            },
+            "description": "The bundles in this look.",
+            "nullable": true
+          },
+          "totalValue": {
+            "type": "integer",
+            "description": "How much the entire look would cost if user did not own a single item within the look.",
+            "format": "int64",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the look, localized.",
+            "nullable": true
+          },
+          "createdTime": {
+            "type": "string",
+            "description": "Time in UTC the look was created.",
+            "format": "date-time"
+          },
+          "updatedTime": {
+            "type": "string",
+            "description": "Time in UTC the look was last updated.",
+            "format": "date-time"
+          },
+          "outfitId": {
+            "type": "integer",
+            "description": "The outfit id associated with this look.",
+            "format": "int64",
+            "nullable": true
+          },
+          "eligibleForFreeAvatar": {
+            "type": "boolean",
+            "description": "Whether this look passes the free-avatar link validation (asset/bundle creatorship,\nno limited items, not moderated) for a given target universe. Populated only when the\ncaller supplies a universe id; otherwise\n`null` (not evaluated).",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A look as returned by the list endpoints, with fewer details than a full look."
+      },
+      "PagedLookItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "ID of the item, an asset or a bundle.",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An asset or bundle in a look."
       },
       "PaginatedGameEventsResponse": {
         "type": "object",
@@ -113277,6 +116277,108 @@
         "description": "Grouped preview asset ids for an item, separated by media type.",
         "nullable": true
       },
+      "PreviewAvatar": {
+        "type": "object",
+        "properties": {
+          "totalValue": {
+            "type": "integer",
+            "description": "How much the entire look would cost if user did not own a single item within the look.",
+            "format": "int64"
+          },
+          "totalPrice": {
+            "type": "integer",
+            "description": "Total price in Robux.\nHow much the entire look would cost for this particular user who may own certain assets within the look.",
+            "format": "int64"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookItemDetailV2"
+            },
+            "description": "The assets and bundles in this look.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A look that hasn't been created, as returned by the preview endpoints."
+      },
+      "PreviewAvatarResponse": {
+        "type": "object",
+        "properties": {
+          "look": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PreviewAvatar"
+              }
+            ],
+            "description": "The top level avatar that is supposed to be previewed.",
+            "nullable": true
+          },
+          "eligibilityChecks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EligibilityCheck"
+            },
+            "description": "Eligibility checks evaluated for the previewed look (e.g. marketplace discoverability).\nOnly returned for some Studio previews.",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, if failed.",
+            "format": "int32",
+            "nullable": true
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "Error description, if failed.",
+            "nullable": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LookApi.ErrorResponse"
+            },
+            "description": "Warning messages, if any.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response model for preview avatar endpoint."
+      },
+      "PreviewLookRequest": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvatarAsset"
+            },
+            "description": "The assets in the look.",
+            "nullable": true
+          },
+          "lookType": {
+            "type": "string",
+            "description": "The look type.",
+            "nullable": true
+          },
+          "validationType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ValidationType"
+              }
+            ],
+            "description": "The validation type."
+          },
+          "groupId": {
+            "type": "integer",
+            "description": "Group the look is for, if any.",
+            "format": "int64",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for preview avatar endpoint"
+      },
       "PreviewVideo": {
         "type": "object",
         "required": ["available"],
@@ -114194,6 +117296,21 @@
         },
         "additionalProperties": false
       },
+      "PurchaseDetailsRequest": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvatarAsset"
+            },
+            "description": "The assets in the look.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for preview avatar endpoint"
+      },
       "QueryBenchmarkResult": {
         "type": "object",
         "properties": {
@@ -114360,14 +117477,14 @@
             "items": {
               "type": "string"
             },
-            "description": "The dimensions to group results by. Each entry is a single dimension name."
+            "description": "The dimensions to group results by. Each entry is a single dimension name. Filter-only dimensions (such as FunnelName, CustomEventName, and CurrencyType) cannot be used in breakdown and return 400; pass them in filter instead, and use the universe dimension-values endpoint to discover available values."
           },
           "filter": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/QueryFilter"
             },
-            "description": "Filters to apply to the query."
+            "description": "Filters to apply to the query. Filter-only dimensions (such as FunnelName, CustomEventName, and CurrencyType) must be specified here rather than in breakdown."
           },
           "limit": {
             "maximum": 2147483647,
@@ -136569,6 +139686,40 @@
           "Price"
         ]
       },
+      "Scale": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "type": "number",
+            "format": "double"
+          },
+          "width": {
+            "type": "number",
+            "format": "double"
+          },
+          "head": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "proportion": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "bodyType": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "depth": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Body scale of the avatar."
+      },
       "Schedule": {
         "type": "object",
         "required": ["durationInDays", "startTime"],
@@ -138258,6 +141409,23 @@
           }
         }
       },
+      "TaxId": {
+        "required": ["id", "type"],
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandPlatformApi.TaxIdType"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
       "TaxIdType": {
         "enum": [
           "Invalid",
@@ -138345,6 +141513,11 @@
         },
         "description": "The `Status` type defines a logical error model that is suitable for\ndifferent programming environments, including REST APIs and RPC APIs. It is\nused by [gRPC](https://github.com/grpc). Each `Status` message contains\nthree pieces of data: error code, error message, and error details.\n\nYou can find out more about this error model and how to work with it in the\n[API Design Guide](https://cloud.google.com/apis/design/errors)."
       },
+      "ThumbnailPersonalizationApi.ModerationStatus": {
+        "enum": ["Reviewing", "Rejected", "Approved", "Unspecified"],
+        "type": "string",
+        "description": "The moderation status of a homepage thumbnail's image asset."
+      },
       "ThumbnailPersonalizedConfig": {
         "required": [
           "createdUtc",
@@ -138421,6 +141594,29 @@
         },
         "additionalProperties": false,
         "description": "TileFilter is an authoring-time filter persisted as dashboard-owned dimension\nkeys and string values. Synthesis maps this shape to\n`roblox.universeanalyticsquery.universeanalyticsquery.v1beta1.QueryFilter` and\n`Dimension` in `universe_analytics_query.proto` (numeric dimension IDs are\nresolved by the adapter, not stored on the dashboard document).\nKeep this message wire-compatible with ComputedMetricFilter for schema-v1\ncomputed sources."
+      },
+      "TimedOptionForHydration": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "discountInformation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DiscountInformation"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Timed option for a hydrated avatar item."
       },
       "Timestamp": {
         "type": "string",
@@ -139892,6 +143088,23 @@
         "additionalProperties": false,
         "description": "Represents metadata about the long-running operation corresponding to a\nUpdateInstance request.\n\nThis is the type of the `Operation.metadata` field in the response to\n`GetOperation` requests for UpdateInstance operations."
       },
+      "UpdateLookRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of a look to update, otherwise empty.",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of a look to update, otherwise empty.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request model for updating a look."
+      },
       "UpdateMatchmakingPlayerAttributeDefinitionRequest": {
         "type": "object",
         "properties": {
@@ -140168,7 +143381,7 @@
           "moderationStatus": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/ModerationStatus"
+                "$ref": "#/components/schemas/ThumbnailPersonalizationApi.ModerationStatus"
               }
             ],
             "description": "The moderation status of the uploaded image asset."
@@ -140215,6 +143428,62 @@
         },
         "additionalProperties": false,
         "description": "The processing status of homepage thumbnail upload operations."
+      },
+      "UpsertCreatorAccountInfoRequest": {
+        "required": ["accountInfo", "creatorId", "creatorType"],
+        "type": "object",
+        "properties": {
+          "creatorType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandPlatformApi.CreatorType"
+              }
+            ]
+          },
+          "creatorId": {
+            "type": "string"
+          },
+          "accountInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorAccountInfo"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpsertCreatorAccountInfoResponse": {
+        "type": "object",
+        "additionalProperties": false
+      },
+      "UpsertCreatorContactRequest": {
+        "required": ["contactInfo", "creatorId", "creatorType"],
+        "type": "object",
+        "properties": {
+          "creatorType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandPlatformApi.CreatorType"
+              }
+            ]
+          },
+          "creatorId": {
+            "type": "string"
+          },
+          "contactInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorContactInfo"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpsertCreatorContactResponse": {
+        "type": "object",
+        "additionalProperties": false
       },
       "User": {
         "type": "object",
@@ -140780,6 +144049,10 @@
           }
         },
         "additionalProperties": false
+      },
+      "ValidationType": {
+        "enum": ["default", "filterUnsupportedTypes"],
+        "type": "string"
       },
       "Value": {
         "type": "object",
@@ -141403,11 +144676,16 @@
   "tags": [
     {
       "name": "Accounts",
-      "description": "Access and manage Roblox account information, including Service Efficiency billing accounts. [Retrieve](#ServiceEfficiencyApi_GetAccountForUser) and [update](#ServiceEfficiencyApi_UpdateAccountForUser) user accounts, or [retrieve](#ServiceEfficiencyApi_GetAccountForGroup) and [update](#ServiceEfficiencyApi_UpdateAccountForGroup) group accounts.\n",
+      "description": "Access and manage Roblox account information, including Service Efficiency billing accounts. [Retrieve](#ServiceEfficiencyApi_GetAccountForUser) and [update](#ServiceEfficiencyApi_UpdateAccountForUser) user accounts, or [retrieve](#ServiceEfficiencyApi_GetAccountForGroup) and [update](#ServiceEfficiencyApi_UpdateAccountForGroup) group accounts. For a creator business account, [retrieve](#BrandMetadata_GetCreatorAccountInfo) or [update](#BrandMetadata_UpsertCreatorAccountInfo) account information, [retrieve](#BrandMetadata_GetCreatorContactInfo) or [update](#BrandMetadata_UpsertCreatorContact) contact information, and [check invoice readiness](#BrandMetadata_GetCreatorInvoiceReadiness).\n",
       "x-roblox-tag-info": {
         "path": "accounts",
         "content": "HTTP APIs for working with accounts on Roblox Cloud.",
         "ordering": [
+          "BrandMetadata_GetCreatorAccountInfo",
+          "BrandMetadata_UpsertCreatorAccountInfo",
+          "BrandMetadata_GetCreatorInvoiceReadiness",
+          "BrandMetadata_GetCreatorContactInfo",
+          "BrandMetadata_UpsertCreatorContact",
           "ServiceEfficiencyApi_GetAccountForUser",
           "ServiceEfficiencyApi_UpdateAccountForUser",
           "ServiceEfficiencyApi_GetAccountForGroup",
@@ -141684,7 +144962,7 @@
     },
     {
       "name": "Assets",
-      "description": "Upload, update, and manage assets programmatically. Supported asset types include Audio, Decals, Images, Models, Meshes, and Videos. For detailed implementation, see the [Assets Usage Guide](/cloud/guides/usage-assets). To update a place icon or experience detail page thumbnails, see [Manage experience icons and thumbnails](/cloud/guides/experience-icons-and-thumbnails).\n\nCommon use cases include:\n\n- Asset creation: [Create an asset](#Assets_CreateAsset), then [poll the operation endpoint](#Assets_GetOperation) for completion\n- Asset retrieval: [Retrieve asset content](#get_asset_delivery_api_v1_assetId__assetId_) or [a specific version of it](#get_asset_delivery_api_v1_assetId__assetId__version__versionNumber_) for external tools\n- Plugin details: [Retrieve plugin metadata](#Plugins_GetPlugins) for Studio and external tools\n- Versioning: [Manage asset versions](#Assets_ListAssetVersions) with [rollback](#Assets_RollbackAssetVersion) support\n- Asset tooling: [Inspect dependencies](#AssetDependencies_GetAssetDependencies), [create a deep copy](#DeepCopy_CreateDeepCopy), and [check the copy's status](#Status_GetStatus)\n",
+      "description": "Upload, update, and manage assets programmatically. Supported asset types include Audio, Decals, Images, Models, Meshes, and Videos. For detailed implementation, see the [Assets Usage Guide](/cloud/guides/usage-assets). To update a place icon or experience detail page thumbnails, see [Manage experience icons and thumbnails](/cloud/guides/experience-icons-and-thumbnails).\n\nCommon use cases include:\n\n- Asset creation: [Create an asset](#Assets_CreateAsset), then [poll the operation endpoint](#Assets_GetOperation) for completion\n- Asset retrieval: [Retrieve asset content](#get_asset_delivery_api_v1_assetId__assetId_) or [a specific version of it](#get_asset_delivery_api_v1_assetId__assetId__version__versionNumber_) for external tools\n- Plugin details: [Retrieve plugin metadata](#Plugins_GetPlugins) for Studio and external tools\n- Versioning: [Manage asset versions](#Assets_ListAssetVersions), [change a version's state](#Assets_ChangeAssetVersionState) to publish it, and [roll back](#Assets_RollbackAssetVersion) to a prior version\n- Asset tooling: [Inspect dependencies](#AssetDependencies_GetAssetDependencies), [create a deep copy](#DeepCopy_CreateDeepCopy), and [check the copy's status](#Status_GetStatus)\n",
       "x-roblox-tag-info": {
         "path": "assets",
         "content": "HTTP APIs for working with assets on Roblox Cloud.",
@@ -141703,17 +144981,20 @@
           "Assets_ListAssetVersions",
           "Assets_RollbackAssetVersion",
           "Assets_GetAssetVersion",
+          "Assets_ChangeAssetVersionState",
           "Assets_GetOperation",
           "Assets_MultipartUploadAbort",
           "Assets_MultipartUploadChunkComplete",
           "Assets_MultipartUploadComplete",
           "Cloud_GenerateSpeechAsset",
           "Cloud_ListAssetQuotas",
+          "get_asset_metadata_retrieval_service_v1_audio_metadata",
           "get_legacy_localization_tables_v1_localization_table_tables__assetId_",
           "localizationtables_get_v1_localization_table_tables__assetId_",
           "post_legacy_publish_v1_badges__badgeId__icon",
           "publish_post_v1_badges__badgeId__icon",
           "badges_post_v1_badges__badgeId__icon",
+          "Toolbox_GetVote",
           "Toolbox_SearchCreatorStoreAssetsDeprecated",
           "Toolbox_GetAssetDetails",
           "patch_asset_permissions_api_v1_assets_permissions",
@@ -141742,6 +145023,8 @@
           "catalog_get_v1_bundles__bundleId__details",
           "catalog_get_v1_bundles__bundleId__recommendations",
           "catalog_get_v1_bundles_details",
+          "catalog_get_v1_catalog_check_item_configuration_access",
+          "catalog_get_v1_catalog_items__itemId__details",
           "catalog_post_v1_catalog_items_details",
           "catalog_get_v1_categories",
           "catalog_get_v1_favorites_assets__assetId__count",
@@ -141759,6 +145042,7 @@
           "catalog_get_v1_users__userId__bundles",
           "catalog_get_v1_users__userId__bundles__bundleType_",
           "catalog_get_v2_assets__assetId__bundles",
+          "catalog_get_v2_recommendations__subject_",
           "catalog_get_v2_search_items_details",
           "develop_get_v1_assets_voting",
           "develop_get_v1_plugins",
@@ -141835,11 +145119,24 @@
     },
     {
       "name": "Avatars",
-      "description": "Customize user avatars and manage outfits programmatically, including [retrieving a user's avatar configuration](#avatar_get_v4_avatar_users__userId_), body colors, scales, [thumbnail generation](#Cloud_GenerateUserThumbnail), and [thumbnail generation operation retrieval](#Cloud_GetUserThumbnailGenerationOperation).\n\nPinned outfits: [get a user's pinned outfit](#avatar_get_v4_outfits_pinned_outfit), [pin an outfit](#avatar_put_v4_outfits_pin), or [remove a pinned outfit](#avatar_delete_v4_outfits_pin) for an experience.\n",
+      "description": "Customize user avatars and manage outfits programmatically, including [retrieving a user's avatar configuration](#avatar_get_v4_avatar_users__userId_), body colors, scales, [thumbnail generation](#Cloud_GenerateUserThumbnail), and [thumbnail generation operation retrieval](#Cloud_GetUserThumbnailGenerationOperation).\n\nLooks: [preview](#Look_PreviewLook) or [create](#Look_CreateLook) an avatar or makeup look, [retrieve it](#LookV2_GetLookDetailV2) or [the look made from an outfit](#LookV2_GetLookDetailByOutfitIdV2), and [update](#Look_UpdateLook) or [delete](#Look_DeleteAvatar) it.\n\nPinned outfits: [get a user's pinned outfit](#avatar_get_v4_outfits_pinned_outfit), [pin an outfit](#avatar_put_v4_outfits_pin), or [remove a pinned outfit](#avatar_delete_v4_outfits_pin) for an experience.\n",
       "x-roblox-tag-info": {
         "path": "avatars",
         "content": "HTTP APIs for working with avatars on Roblox Cloud.",
         "ordering": [
+          "Look_PreviewLook",
+          "Look_CreateLook",
+          "Look_CreateLookFavorite",
+          "Look_DeleteLookFavorite",
+          "Look_GetFavoriteLook",
+          "Look_GetLooksByCurator",
+          "Look_GetLooksByCuratorAndType",
+          "Look_GetLooksByGroupCuratorAndType",
+          "Look_DeleteAvatar",
+          "Look_UpdateLook",
+          "Look_PurchaseDetails",
+          "LookV2_GetLookDetailV2",
+          "LookV2_GetLookDetailByOutfitIdV2",
           "Cloud_GenerateUserThumbnail",
           "Cloud_GetUserThumbnailGenerationOperation",
           "avatar_get_v1_avatar",
@@ -141881,6 +145178,8 @@
           "catalog_get_v1_bundles__bundleId__details",
           "catalog_get_v1_bundles__bundleId__recommendations",
           "catalog_get_v1_bundles_details",
+          "catalog_get_v1_catalog_check_item_configuration_access",
+          "catalog_get_v1_catalog_items__itemId__details",
           "catalog_post_v1_catalog_items_details",
           "catalog_get_v1_categories",
           "catalog_get_v1_favorites_assets__assetId__count",
@@ -141898,6 +145197,7 @@
           "catalog_get_v1_users__userId__bundles",
           "catalog_get_v1_users__userId__bundles__bundleType_",
           "catalog_get_v2_search_items_details",
+          "catalog_get_v2_recommendations__subject_",
           "itemconfiguration_post_v1_avatar_item_updates_create_context",
           "itemconfiguration_post_v1_bundles",
           "itemconfiguration_post_v1_bundles_create_context",
@@ -142059,6 +145359,7 @@
           "Cloud_CreateCreatorStoreProduct",
           "Cloud_GetCreatorStoreProduct",
           "Cloud_UpdateCreatorStoreProduct",
+          "Home_GetConfigurationV2",
           "Toolbox_SearchCreatorStoreAssetsDeprecated",
           "Toolbox_SearchCreatorStoreAssets",
           "Toolbox_GetAssetDetails",
@@ -142348,6 +145649,10 @@
         "path": "interactions",
         "content": "HTTP APIs for working with favorites, experience notifications, and other player interactions on Roblox Cloud.",
         "ordering": [
+          "Toolbox_GetVote",
+          "Look_CreateLookFavorite",
+          "Look_DeleteLookFavorite",
+          "Look_GetFavoriteLook",
           "GetReviews_GetExperienceDiscoveryPageChannelReviews",
           "CreateReview_CreateExperienceDiscoveryPageChannelReview",
           "GetChannelInformation_GetExperienceDiscoveryPageChannelInformation",
@@ -142404,6 +145709,7 @@
         "content": "HTTP APIs for working with inventories on Roblox Cloud.",
         "ordering": [
           "Cloud_ListInventoryItems",
+          "catalog_get_v2_recommendations__subject_",
           "inventory_delete_v1_collections_items__itemType___itemTargetId_",
           "inventory_post_v1_collections_items__itemType___itemTargetId_",
           "inventory_get_v1_packages__packageId__assets",

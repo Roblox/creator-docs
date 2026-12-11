@@ -20,8 +20,9 @@ items:
   - name: Scale
     summary: |
       The accessory is shrunk toward its attachment point until it fits. It's
-      destroyed instead if its attachment point is outside the bounds or it
-      would become too small.
+      destroyed instead if its attachment point is outside the bounds, or if
+      fitting would shrink it below 5% of its original size or below 0.01 studs
+      on any axis.
     value: 0
     tags: []
     deprecation_message: ''

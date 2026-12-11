@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-10",
   "features": [
     {
       "id": "avatar-joint-upgrade",
@@ -71,6 +71,30 @@
       ],
       "guidance": "Ask the user to enable File > Beta Features > Orthographic Camera, and tell them published games can't use it yet. Each player has their own camera, so set it in a client script: workspace.CurrentCamera.ProjectionType = Enum.ProjectionType.Orthographic. Zoom with OrthographicSize (studs of view height), not distance. Keep the camera back so the near clip plane doesn't cut the scene. ScreenPointToRay and Mouse.Hit already work. ViewportFrames stay perspective.",
       "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/Camera.md"
+    },
+    {
+      "id": "custom-terrain-materials",
+      "name": "Custom terrain materials (Terrain:SetMaterialSlot)",
+      "status": "stable",
+      "area": "terrain",
+      "releasedAt": "2026-10-22",
+      "summary": "Terrain has 62 material slots, each a base material plus an optional MaterialVariant and a tint, set with Terrain:SetMaterialSlot. One cliff or path can look different from the rest of its material, and one material can come in several shades. Published games support it.",
+      "apis": [
+        "Terrain:SetMaterialSlot()",
+        "Terrain:GetMaterialSlot()",
+        "Terrain:ResetMaterialSlot()",
+        "Terrain:ReadVoxelChannels()",
+        "Terrain:WriteVoxelChannels()",
+        "MaterialVariant"
+      ],
+      "replaces": [
+        "MaterialService:SetBaseMaterialOverride() to restyle one area",
+        "Terrain:SetMaterialColor() to tint one area",
+        "Terrain:ReplaceMaterial() with another default material for variety"
+      ],
+      "guidance": "Give each area or shade its own slot; SetMaterialColor and SetBaseMaterialOverride change a material everywhere. Slots 2-22 are the defaults; use one where GetMaterialSlot is nil: SetMaterialSlot(slot, Enum.Material.Rock, variant name or \"\", tint). Fill methods can't paint slots: in a grid-aligned region, read SolidMaterialIndex and SolidOccupancy, set the indices, and write. SolidMaterial reads custom slots as Grass. Slots work whatever Expanded Terrain is set to; scripts can't see it.",
+      "docsUrl": "https://create.roblox.com/docs/parts/custom-terrain-materials.md",
+      "announcementUrl": "https://devforum.roblox.com/t/4950620"
     },
     {
       "id": "platform-leaderboards",
@@ -284,33 +308,6 @@
       ],
       "guidance": "The user must save, then select Character Controller Library in Avatar Settings > Movement. Tune it with ability attributes (getAbilityConfigurationForCharacter) and controller properties. Custom abilities need the AvatarAbilities Studio beta: write AbilityDefinition modules, add them on the server with waitForAbilityManager, bind input with Input.Mode and ActionSlot, and never yield in callbacks.",
       "docsUrl": "https://create.roblox.com/docs/characters/character-controller-library.md"
-    },
-    {
-      "id": "ui-styling",
-      "name": "UI Styling (StyleSheet, StyleRule, StyleQuery)",
-      "status": "stable",
-      "area": "ui",
-      "releasedAt": "2026-01-20",
-      "summary": "A StyleSheet holds StyleRules that set properties on every matching GuiObject by class, tag, name, or state, applied through a StyleLink. Rules can tween state changes with transitions and switch by input or screen size with StyleQuery, with no scripts.",
-      "apis": [
-        "StyleSheet",
-        "StyleRule",
-        "StyleLink",
-        "StyleRule:SetProperties()",
-        "StyleRule:SetPropertyTransitions()",
-        "StyleQuery",
-        "StyleDerive",
-        "Instance:ResetPropertyToDefault()"
-      ],
-      "replaces": [
-        "Per-GuiObject colors and fonts",
-        "TweenService hover tweens",
-        "Scripts that loop over UI to restyle or theme it",
-        "PreferredInput or AbsoluteSize listeners that swap UI properties"
-      ],
-      "guidance": "With execute_luau, put a StyleSheet in ReplicatedStorage, add StyleRules (Selector: \"TextButton\", \".Tag\", \"#Name\", \":Hover\", \":Press\", \"::UICorner\", \"@PreferredInputTouch\") and SetProperties, then parent a StyleLink to each ScreenGui; it shows in Edit. One sheet per tree; share with StyleDerive. A property set on the instance beats styles, so leave it unset or call ResetPropertyToDefault. Animate hover and press with SetPropertyTransitions, not TweenService.",
-      "docsUrl": "https://create.roblox.com/docs/ui/styling.md",
-      "announcementUrl": "https://devforum.roblox.com/t/4275082"
     },
     {
       "id": "preferred-input",

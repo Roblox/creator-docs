@@ -225,6 +225,7 @@ properties:
       can_save: true
     capabilities:
       - UI
+      - PluginOrOpenCloud
 methods:
   - name: StarterGui:GetCore
     summary: |
