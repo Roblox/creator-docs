@@ -63,11 +63,11 @@ The header defines the archive format and its configuration. It must appear exac
 {"kind":"header", "version":1, "digestAlgorithm":"<algorithm>"}
 ```
 
-| Field           | Type    | Description                                  |
-| --------------- | ------- | -------------------------------------------- |
-| kind            | String  | Must be header.                              |
-| version         | Integer | Archive format version, initially 1.         |
-| digestAlgorithm | String  | Algorithm used to calculate content digests. |
+| Field           | Type    | Description                                                                                            |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| kind            | String  | Must be header.                                                                                        |
+| version         | Integer | Archive format version, initially 1.                                                                   |
+| digestAlgorithm | String  | Algorithm used to calculate content digests. Currently, only `"sha-256"` and `"blake3-128"` are valid. |
 
 All embedded objects within an archive use the same hashing algorithm.
 
@@ -181,7 +181,7 @@ Archive readers must validate:
 - The ZIP container conforms to the archive requirements.
 - `manifest.jsonl` is present and contains valid JSONL.
 - The first record is a header, appearing exactly once.
-- The header declares a supported version and hashing algorithm.
+- The header declares a supported version and hashing algorithm (`"sha-256"` or `"blake3-128"`).
 - A package record follows the header.
 - All remaining records are content records.
 - Content paths are valid and unique.
