@@ -7,7 +7,7 @@ prev:
 
 ## Series description
 
-Create an adventure game where players explore a world to find items to harvest and sell. Perfect for those who have already have some familiarity with Roblox Studio and basic coding concepts up to if/then statements.
+Create an adventure game where players explore a world to find items to harvest and sell. Perfect for those who already have some familiarity with Roblox Studio and basic coding concepts up to if/then statements.
 
 <video controls src="../../assets/education/adventure-game-series/adventure-game-examplevideo.mp4" width="100%"></video>
 
