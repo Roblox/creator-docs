@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -23,8 +23,8 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 115,
-      "replies": 20,
+      "likes": 125,
+      "replies": 24,
       "tags": ["vfx"]
     },
     {
@@ -55,6 +55,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4927003",
+      "title": "Accurate 2016 Roblox Materials",
+      "description": "What is this? I wanted the legacy 2016 materials but with actually accurate PBR, so I ripped the original textures from the December 2016 client and converted them into MaterialVar…",
+      "author": "nebulimity",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
+      "hue": 284,
+      "likes": 80,
+      "replies": 38,
+      "tags": ["textures", "materials", "2016"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4981423",
       "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
       "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
@@ -68,28 +81,15 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4927003",
-      "title": "Accurate 2016 Roblox Materials",
-      "description": "What is this? I wanted the legacy 2016 materials but with actually accurate PBR, so I ripped the original textures from the December 2016 client and converted them into MaterialVar…",
-      "author": "nebulimity",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
-      "hue": 284,
-      "likes": 71,
-      "replies": 36,
-      "tags": ["textures", "materials", "2016"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.6) | Where UI meets perfection!",
+      "title": "Pixel Perfect (v2.9.7) | Where UI meets perfection!",
       "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
       "author": "Riot",
       "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v296-where-ui-meets-perfection/4927833",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v297-where-ui-meets-perfection/4927833",
       "hue": 152,
       "likes": 75,
-      "replies": 24,
+      "replies": 25,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
@@ -202,7 +202,7 @@
       "date": "2026-11-21",
       "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
       "hue": 168,
-      "likes": 51,
+      "likes": 52,
       "replies": 16,
       "tags": ["scripting", "gui"]
     },
@@ -240,6 +240,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 91,
+      "replies": 143
+    },
+    {
+      "audience": "community",
       "id": "devforum-4909886",
       "title": "[patched] Potassium detection on injection",
       "description": "The detection takes advantage of Potassium’s console handling. Under the right conditions, you can make it hide an error th…",
@@ -266,18 +278,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 87,
-      "replies": 140
-    },
-    {
-      "audience": "community",
       "id": "devforum-4869105",
       "title": "How to make an invisible part cast a shadow (2026)",
       "description": "For those who want to make an invisible part cast a shadow, it is very simple. This method works as of September 13th, 2026. Keep in mind things are always subject to change, and m…",
@@ -298,7 +298,7 @@
       "date": "2026-11-14",
       "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
       "hue": 236,
-      "likes": 58,
+      "likes": 59,
       "replies": 23,
       "tags": ["studio", "plugin", "icons"]
     },

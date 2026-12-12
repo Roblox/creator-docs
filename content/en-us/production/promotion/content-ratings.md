@@ -1052,7 +1052,7 @@ Free-form user creation refers to features that allow players to create new asse
 
 Free-form user creation does **not** apply to:
 
-- Games that call on existing assets available for sale in the Marketplace.
+- The use of existing assets available for sale in the Marketplace.
 - In-game creations that players assemble with 3D assets, such as building a house or creating an outfit.
 - Text moderated by `Class.TextChatService`.
 - [Cross-experience content](#cross-experience-content) or [media sharing](#media-sharing) disclosed through the questionnaire.
