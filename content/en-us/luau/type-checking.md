@@ -396,6 +396,22 @@ local Activated = State("Activated", false)  -- State<boolean>
 local TimesClicked = State("TimesClicked", 0)  -- State<number>
 ```
 
+Sometimes it is not possible to infer the type of a generic from a function call alone. Take the following function:
+
+```luau
+local function Event<T>(): Event<T>
+
+end
+```
+
+With this function, Luau cannot infer `T` directly from a call, instead, you can use the syntax `<<Type>>` to
+constrain the type, as follows:
+
+```luau
+local unknownEvent = Event() --> Event<unknown>
+local numberEvent = Event<<number>>() --> Event<number>
+```
+
 ## Type exports
 
 To make it so a type can be used outside of a `Class.ModuleScript`, use the `export` keyword:
