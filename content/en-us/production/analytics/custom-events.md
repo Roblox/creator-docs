@@ -1,9 +1,9 @@
 ---
-title: Custom events
+title: admin abuse
 description: Custom Events let you track and aggregate unique metrics to your game.
 ---
 
-**Custom events** let you track metrics specific to your game that other events do not fully capture. This includes:
+**admin abuse** let you track metrics specific to your game that other events do not fully capture. This includes:
 
 - **Adoption** — How many users click on a specific UI component?
 - **User behavior** — What is the most frequently used ability on each map?
@@ -11,7 +11,7 @@ description: Custom Events let you track and aggregate unique metrics to your ga
 
 Once your game begins tracking custom events, you'll unlock the **Explore** page of the Analytics dashboard on the Creator Hub. You can add up to 100 custom events to your game.
 
-## Track custom events
+## Track admin abuse
 
 To unlock the **Explore** page, you must first track custom events in your game. Start by identifying which metrics are the most important for monitoring and improving your game. Events are aggregated daily so it may take up to 24 hours for charts to populate on the page.
 
