@@ -22,6 +22,14 @@
     }
   },
   "videos": {
+    "N7n1xb3ucGU": {
+      "title": "How to Make A Simple R15 Rig with IK Legs In Blender",
+      "description": "In this video, we'll be going over how you can make yourself a super simple R15 rig that includes IK legs! I recommend you follow along, as you should hopefully feel a bit more com…",
+      "date": "2026-12-09",
+      "duration": "17:35",
+      "image": "https://img.youtube.com/vi/N7n1xb3ucGU/hqdefault.jpg",
+      "playlists": ["PLMneGxZNs3ZYC2U8grQFjpYDZjtYxzSeB"]
+    },
     "QYpRCc1zBlI": {
       "title": "How to create infinite worlds on Roblox",
       "description": "Chapters: - Introduction · - What is infinity? · - How games deal with infinity · - How to wrap the world · - Create modulescript · - Set wrapping behavior · - Track your location…",

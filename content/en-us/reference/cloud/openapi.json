@@ -11114,6 +11114,297 @@
         }
       }
     },
+    "/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions": {
+      "get": {
+        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
+        "summary": "List User Restrictions",
+        "description": "List user restrictions for users that have ever been banned in either a\nuniverse or a specific place.",
+        "operationId": "Cloud_ListUserRestrictions__Using_Universes",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "description": "The place ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPageSize",
+            "in": "query",
+            "description": "The maximum number of user restrictions to return. The service might return\nfewer than this value. If unspecified, at most 10 user restrictions are\nreturned. The maximum value is 100 and higher values are set to 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions__Using_Universes"
+        }
+      }
+    },
+    "/cloud/v2/universes/{universeId}/places/{placeId}/user-restrictions/{userRestrictionId}": {
+      "get": {
+        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
+        "summary": "Get User Restriction",
+        "description": "Get the user restriction.",
+        "operationId": "Cloud_GetUserRestriction__Using_Universes_Places",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "description": "The place ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userRestrictionId",
+            "in": "path",
+            "description": "The user-restriction ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes_Places"
+        }
+      },
+      "patch": {
+        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
+        "summary": "Update User Restriction",
+        "description": "Update the user restriction.",
+        "operationId": "Cloud_UpdateUserRestriction__Using_Universes_Places",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "placeId",
+            "in": "path",
+            "description": "The place ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userRestrictionId",
+            "in": "path",
+            "description": "The user-restriction ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateMask",
+            "in": "query",
+            "description": "The list of fields to update.\n\nThe `game_join_restriction` field must be updated atomically; field masks\nthat index into `game_join_restriction` (such as\n`\"game_join_restriction.active\"`) are not supported.",
+            "schema": {
+              "type": "string",
+              "format": "field-mask"
+            }
+          },
+          {
+            "name": "idempotencyKey.key",
+            "in": "query",
+            "description": "The unique key to use for idempotency.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotencyKey.firstSent",
+            "in": "query",
+            "description": "The timestamp at which the first request was sent.\n\nIf this is further in the past than the lifetime of the idempotency key\n(which *may* exceed the annotated minimum lifetime), the server *must*\nreturn an error.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The user restriction to update.\n            \nThe user restriction's `path` field is used to identify the\nuser_restriction to update.\n            \nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                  }
+                ],
+                "description": "The user restriction to update.\n\nThe user restriction's `path` field is used to identify the\nuser_restriction to update.\n\nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:write",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes_Places"
+        }
+      }
+    },
     "/cloud/v2/universes/{universeId}/secrets": {
       "get": {
         "tags": ["Universes"],
@@ -11652,6 +11943,358 @@
             "hostname": "apis.roblox.com"
           }
         ]
+      }
+    },
+    "/cloud/v2/universes/{universeId}/user-restrictions": {
+      "get": {
+        "tags": ["Bans and blocks", "Universes", "Users"],
+        "summary": "List User Restrictions",
+        "description": "List user restrictions for users that have ever been banned in either a\nuniverse or a specific place.",
+        "operationId": "Cloud_ListUserRestrictions",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPageSize",
+            "in": "query",
+            "description": "The maximum number of user restrictions to return. The service might return\nfewer than this value. If unspecified, at most 10 user restrictions are\nreturned. The maximum value is 100 and higher values are set to 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions"
+        }
+      }
+    },
+    "/cloud/v2/universes/{universeId}/user-restrictions/{userRestrictionId}": {
+      "get": {
+        "tags": ["Bans and blocks", "Universes", "Users"],
+        "summary": "Get User Restriction",
+        "description": "Get the user restriction.",
+        "operationId": "Cloud_GetUserRestriction__Using_Universes",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userRestrictionId",
+            "in": "path",
+            "description": "The user-restriction ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes"
+        }
+      },
+      "patch": {
+        "tags": ["Bans and blocks", "Universes", "Users"],
+        "summary": "Update User Restriction",
+        "description": "Update the user restriction.",
+        "operationId": "Cloud_UpdateUserRestriction__Using_Universes",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userRestrictionId",
+            "in": "path",
+            "description": "The user-restriction ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updateMask",
+            "in": "query",
+            "description": "The list of fields to update.\n\nThe `game_join_restriction` field must be updated atomically; field masks\nthat index into `game_join_restriction` (such as\n`\"game_join_restriction.active\"`) are not supported.",
+            "schema": {
+              "type": "string",
+              "format": "field-mask"
+            }
+          },
+          {
+            "name": "idempotencyKey.key",
+            "in": "query",
+            "description": "The unique key to use for idempotency.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotencyKey.firstSent",
+            "in": "query",
+            "description": "The timestamp at which the first request was sent.\n\nIf this is further in the past than the lifetime of the idempotency key\n(which *may* exceed the annotated minimum lifetime), the server *must*\nreturn an error.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The user restriction to update.\n            \nThe user restriction's `path` field is used to identify the\nuser_restriction to update.\n            \nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                  }
+                ],
+                "description": "The user restriction to update.\n\nThe user restriction's `path` field is used to identify the\nuser_restriction to update.\n\nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:write",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:write"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes"
+        }
+      }
+    },
+    "/cloud/v2/universes/{universeId}/user-restrictions:listLogs": {
+      "get": {
+        "tags": ["Bans and blocks", "Universes", "Users"],
+        "summary": "List User Restriction Logs",
+        "description": "List changes to UserRestriction resources within a given universe.\nThis includes both universe-level and place-level restrictions.\n\nFor universe-level restriction logs, the `place` field will be empty.",
+        "operationId": "Cloud_ListUserRestrictionLogs",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "description": "The universe ID.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPageSize",
+            "in": "query",
+            "description": "The maximum number of UserRestrictionLogs to return. The service may return\nfewer than this value. If unspecified, at most 10 UserRestrictionLogs are\nreturned. The maximum value is 100 and higher values are set to 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "This field may be set to filter the logs returned.\n\nThe `filter` field supports a very small number of CEL:\n\n* `user`\n* `place`\n* The `==` comparison operator is available.\n* The `&&` logical operator is also supported.\n\nAs an example, filtering for a user and a place takes the form\n`filter=\"user == 'users/123'\" && \"place == 'places/456'\"`",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.ListUserRestrictionLogsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-rate-limits": {
+          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 10 req/5 min\n\nFor example, Update User Restriction may not be called for user 123 more than ten times every five minutes.\nThis is distinct from a rate limit of one call per 30 seconds, since it allows for occasional bursts of activity.",
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 150
+          },
+          "perOauth2Authorization": {
+            "period": "SECOND",
+            "maxInPeriod": 30
+          }
+        },
+        "x-roblox-stability": "BETA",
+        "x-roblox-scopes": [
+          {
+            "name": "universe.user-restriction:read",
+            "targetResourceSpecifier": "universes"
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": true
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["universe.user-restriction:read"]
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictionLogs"
+        }
       }
     },
     "/cloud/v2/universes/{universeId}:publishMessage": {
@@ -15955,337 +16598,6 @@
         }
       }
     },
-    "/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions": {
-      "get": {
-        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
-        "summary": "List User Restrictions",
-        "description": "List user restrictions for users that have ever been banned in either a\nuniverse or a specific place.",
-        "operationId": "Cloud_ListUserRestrictions__Using_Universes",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "place_id",
-            "in": "path",
-            "description": "The place ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "maxPageSize",
-            "in": "query",
-            "description": "The maximum number of user restrictions to return. The service might return\nfewer than this value. If unspecified, at most 10 user restrictions are\nreturned. The maximum value is 100 and higher values are set to 100.",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "maxPageSize": {
-                "description": "An integer between 1 and 100, inclusive",
-                "value": 10
-              }
-            }
-          },
-          {
-            "name": "pageToken",
-            "in": "query",
-            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListUserRestrictionsResponse"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:read",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:read"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:read"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:read"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions__Using_Universes"
-        }
-      }
-    },
-    "/cloud/v2/universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}": {
-      "get": {
-        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
-        "summary": "Get User Restriction",
-        "description": "Get the user restriction.",
-        "operationId": "Cloud_GetUserRestriction__Using_Universes_Places",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "place_id",
-            "in": "path",
-            "description": "The place ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "user_restriction_id",
-            "in": "path",
-            "description": "The user-restriction ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserRestriction"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:read",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:read"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:read"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:read"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes_Places"
-        }
-      },
-      "patch": {
-        "tags": ["Bans and blocks", "Places", "Universes", "Users"],
-        "summary": "Update User Restriction",
-        "description": "Update the user restriction.",
-        "operationId": "Cloud_UpdateUserRestriction__Using_Universes_Places",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "place_id",
-            "in": "path",
-            "description": "The place ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "user_restriction_id",
-            "in": "path",
-            "description": "The user-restriction ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateMask",
-            "in": "query",
-            "description": "The list of fields to update.\n\nThe `game_join_restriction` field must be updated atomically; field masks\nthat index into `game_join_restriction` (such as\n`\"game_join_restriction.active\"`) are not supported.",
-            "schema": {
-              "type": "string",
-              "format": "field-mask"
-            }
-          },
-          {
-            "name": "idempotencyKey.key",
-            "in": "query",
-            "description": "The unique key to use for idempotency.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "idempotencyKey.firstSent",
-            "in": "query",
-            "description": "The timestamp at which the first request was sent.\n\nIf this is further in the past than the lifetime of the idempotency key\n(which *may* exceed the annotated minimum lifetime), the server *must*\nreturn an error.",
-            "schema": {
-              "example": "2023-07-05T12:34:56Z",
-              "type": "string",
-              "format": "date-time"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserRestriction"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserRestriction"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:write",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:write"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:write"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:write"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes_Places"
-        }
-      }
-    },
     "/cloud/v2/universes/{universe_id}/places/{place_id}/versions/{version_id}/luau-execution-session-tasks": {
       "post": {
         "tags": ["Luau Execution", "Places"],
@@ -16785,417 +17097,6 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/universes#Cloud_GetSubscription"
-        }
-      }
-    },
-    "/cloud/v2/universes/{universe_id}/user-restrictions": {
-      "get": {
-        "tags": ["Bans and blocks", "Universes", "Users"],
-        "summary": "List User Restrictions",
-        "description": "List user restrictions for users that have ever been banned in either a\nuniverse or a specific place.",
-        "operationId": "Cloud_ListUserRestrictions",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "maxPageSize",
-            "in": "query",
-            "description": "The maximum number of user restrictions to return. The service might return\nfewer than this value. If unspecified, at most 10 user restrictions are\nreturned. The maximum value is 100 and higher values are set to 100.",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "maxPageSize": {
-                "description": "An integer between 1 and 100, inclusive",
-                "value": 10
-              }
-            }
-          },
-          {
-            "name": "pageToken",
-            "in": "query",
-            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListUserRestrictionsResponse"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:read",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:read"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:read"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:read"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictions"
-        }
-      }
-    },
-    "/cloud/v2/universes/{universe_id}/user-restrictions/{user_restriction_id}": {
-      "get": {
-        "tags": ["Bans and blocks", "Universes", "Users"],
-        "summary": "Get User Restriction",
-        "description": "Get the user restriction.",
-        "operationId": "Cloud_GetUserRestriction__Using_Universes",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "user_restriction_id",
-            "in": "path",
-            "description": "The user-restriction ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserRestriction"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:read",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:read"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:read"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:read"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_GetUserRestriction__Using_Universes"
-        }
-      },
-      "patch": {
-        "tags": ["Bans and blocks", "Universes", "Users"],
-        "summary": "Update User Restriction",
-        "description": "Update the user restriction.",
-        "operationId": "Cloud_UpdateUserRestriction__Using_Universes",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "user_restriction_id",
-            "in": "path",
-            "description": "The user-restriction ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "updateMask",
-            "in": "query",
-            "description": "The list of fields to update.\n\nThe `game_join_restriction` field must be updated atomically; field masks\nthat index into `game_join_restriction` (such as\n`\"game_join_restriction.active\"`) are not supported.",
-            "schema": {
-              "type": "string",
-              "format": "field-mask"
-            }
-          },
-          {
-            "name": "idempotencyKey.key",
-            "in": "query",
-            "description": "The unique key to use for idempotency.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "idempotencyKey.firstSent",
-            "in": "query",
-            "description": "The timestamp at which the first request was sent.\n\nIf this is further in the past than the lifetime of the idempotency key\n(which *may* exceed the annotated minimum lifetime), the server *must*\nreturn an error.",
-            "schema": {
-              "example": "2023-07-05T12:34:56Z",
-              "type": "string",
-              "format": "date-time"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UserRestriction"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserRestriction"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:write",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:write"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:write"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:write"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_UpdateUserRestriction__Using_Universes"
-        }
-      }
-    },
-    "/cloud/v2/universes/{universe_id}/user-restrictions:listLogs": {
-      "get": {
-        "tags": ["Bans and blocks", "Universes", "Users"],
-        "summary": "List User Restriction Logs",
-        "description": "List changes to UserRestriction resources within a given universe.\nThis includes both universe-level and place-level restrictions.\n\nFor universe-level restriction logs, the `place` field will be empty.",
-        "operationId": "Cloud_ListUserRestrictionLogs",
-        "parameters": [
-          {
-            "name": "universe_id",
-            "in": "path",
-            "description": "The universe ID.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "maxPageSize",
-            "in": "query",
-            "description": "The maximum number of UserRestrictionLogs to return. The service may return\nfewer than this value. If unspecified, at most 10 UserRestrictionLogs are\nreturned. The maximum value is 100 and higher values are set to 100.",
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            },
-            "examples": {
-              "maxPageSize": {
-                "description": "An integer between 1 and 100, inclusive",
-                "value": 10
-              }
-            }
-          },
-          {
-            "name": "pageToken",
-            "in": "query",
-            "description": "A page token, received from a previous call, to retrieve a subsequent page.\n\nWhen paginating, all other parameters provided to the subsequent call must\nmatch the call that provided the page token.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filter",
-            "in": "query",
-            "description": "This field may be set to filter the logs returned.\n\nThe `filter` field supports a very small number of CEL:\n\n* `user`\n* `place`\n* The `==` comparison operator is available.\n* The `&&` logical operator is also supported.\n\nAs an example, filtering for a user and a place takes the form\n`filter=\"user == 'users/123'\" && \"place == 'places/456'\"`",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListUserRestrictionLogsResponse"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": true
-        },
-        "x-roblox-rate-limits": {
-          "description": "User Restrictions are subject to the additional rate limits, applied per universe\n\n* Get User Restriction: 50 req/s\n* List User Restrictions: 50 req/s\n* Update User Restrictions: 10 req/s\n* List User Restriction Logs: 50 req/s\n\nAdditionally, we impose the following rate limit for the same user within a universe:\n\n* Update User Restriction: 2 req/min\n\nFor example, Update User Restriction may not be called for user 123 more than twice every minute.",
-          "perApiKeyOwner": {
-            "period": "SECOND",
-            "maxInPeriod": 150
-          },
-          "perOauth2Authorization": {
-            "period": "SECOND",
-            "maxInPeriod": 30
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "universe.user-restriction:read",
-            "targetResourceSpecifier": "universes"
-          },
-          {
-            "name": "universe.user-restriction:read"
-          }
-        ],
-        "x-roblox-docs": {
-          "category": "Users and groups",
-          "methodProperties": {
-            "scopes": ["universe.user-restriction:read"]
-          },
-          "resource": {
-            "$ref": "#/components/schemas/UserRestriction",
-            "name": "UserRestriction"
-          }
-        },
-        "x-roblox-stability": "BETA",
-        "security": [
-          {
-            "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["universe.user-restriction:read"]
-          }
-        ],
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/bans-and-blocks#Cloud_ListUserRestrictionLogs"
         }
       }
     },
@@ -19712,6 +19613,392 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/thumbnail-personalization#ContentQualityV1_GetThumbnailSignals"
+        }
+      }
+    },
+    "/core-content/v1/metadata": {
+      "get": {
+        "tags": ["Metadata"],
+        "summary": "Gets public transaction fee metadata from current settings.",
+        "operationId": "CoreContentTransaction_GetMetadata",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetadataResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.fee-deposit:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/metadata#CoreContentTransaction_GetMetadata"
+        }
+      }
+    },
+    "/core-content/v1/transaction/{universeId}": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Creates or resumes the creator's deposit transaction for the given universe.",
+        "operationId": "CoreContentTransaction_Deposit",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DepositRequest"
+                  }
+                ],
+                "description": "Request body for creating a universe transaction deposit."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DepositRequest"
+                  }
+                ],
+                "description": "Request body for creating a universe transaction deposit."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DepositRequest"
+                  }
+                ],
+                "description": "Request body for creating a universe transaction deposit."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DepositRequest"
+                  }
+                ],
+                "description": "Request body for creating a universe transaction deposit."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateUniverseTransactionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.fee-deposit:write",
+            "targetResourceSpecifier": "transaction",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContentTransaction_Deposit"
+        }
+      }
+    },
+    "/core-content/v1/transaction/{universeId}/refund": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Refunds the acting creator's current Pending/Charged transaction for the given universe.",
+        "operationId": "CoreContentTransaction_Refund",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TransactionVariantEnum"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.fee-deposit:write",
+            "targetResourceSpecifier": "transaction",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContentTransaction_Refund"
+        }
+      }
+    },
+    "/core-content/v1/transaction/{universeId}/status": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Gets transaction status for the acting creator and universe.",
+        "operationId": "CoreContentTransaction_GetStatus",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TransactionVariantEnum"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UniverseTransactionStatusResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.fee-deposit:read",
+            "targetResourceSpecifier": "transaction",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContentTransaction_GetStatus"
         }
       }
     },
@@ -23218,6 +23505,204 @@
         }
       }
     },
+    "/creator-updates-api/v1/changelog/posts": {
+      "get": {
+        "tags": ["Metadata"],
+        "summary": "Fetches a paginated changelog feed. tag optionally narrows\nthe result to posts carrying that tag. lang selects the\nlanguage variant (defaults to `en_us`); see\nCreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.",
+        "operationId": "Changelog_GetPosts",
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangelogPostsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "creator-hub:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/metadata#Changelog_GetPosts"
+        }
+      }
+    },
+    "/creator-updates-api/v1/changelog/posts/pinned": {
+      "get": {
+        "tags": ["Metadata"],
+        "summary": "Fetches the ordered list of pinned changelog posts. Returns an empty list when\nnothing is pinned or the pinned-posts cache is cold. lang\nselects the language variant (defaults to `en_us`); see\nCreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.",
+        "operationId": "Changelog_GetPinnedPosts",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangelogPostsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "creator-hub:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/metadata#Changelog_GetPinnedPosts"
+        }
+      }
+    },
+    "/creator-updates-api/v1/changelog/posts/{id}": {
+      "get": {
+        "tags": ["Metadata"],
+        "summary": "Fetches a single changelog post by ID. lang selects the\nlanguage variant (defaults to `en_us`); see\nCreatorUpdatesApi.Common.ChangelogLanguageCodes for the supported set.",
+        "operationId": "Changelog_GetPost",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangelogPost"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 6000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "creator-hub:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/metadata#Changelog_GetPost"
+        }
+      }
+    },
     "/datastores/v1/universes/{universeId}/standard-datastores": {
       "get": {
         "tags": ["Data and memory stores"],
@@ -25745,6 +26230,208 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/game-passes#GamePasses_GetGamePassConfig"
+        }
+      }
+    },
+    "/gameserver-datamodel-dumps/v1/crash-dumps": {
+      "get": {
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Lists crash dumps for a universe_id, optionally filtered by place_id.",
+        "summary": "List crash dumps",
+        "operationId": "GameserverDatamodelDumps_ListCrashDumps",
+        "parameters": [
+          {
+            "description": "Universe ID",
+            "name": "universe_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Place ID (optional filter)",
+            "name": "place_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Start time (ISO 8601 / RFC3339)",
+            "name": "start_time",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "End time (ISO 8601 / RFC3339)",
+            "name": "end_time",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Offset",
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0
+            }
+          },
+          {
+            "description": "Limit (clamped to 100)",
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ListCrashDumpsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 500
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 500
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.crash-dump:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "tags": ["Observability"],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/observability#GameserverDatamodelDumps_ListCrashDumps"
+        }
+      }
+    },
+    "/gameserver-datamodel-dumps/v1/crash-dumps/{dump_id}": {
+      "get": {
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Returns the full JSON crash dump for the given ID.",
+        "summary": "Get a specific crash dump",
+        "operationId": "GameserverDatamodelDumps_GetCrashDump",
+        "parameters": [
+          {
+            "description": "Crash dump ID",
+            "name": "dump_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/gin.H"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 500
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 500
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.crash-dump:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "tags": ["Observability"],
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/observability#GameserverDatamodelDumps_GetCrashDump"
         }
       }
     },
@@ -40054,6 +40741,7 @@
             "in": "path",
             "required": true,
             "schema": {
+              "maximum": 9223372036854776000,
               "minimum": 1,
               "type": "integer",
               "format": "int64"
@@ -40077,7 +40765,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -40117,7 +40805,7 @@
             }
           },
           "500": {
-            "description": "Server Error",
+            "description": "Internal Server Error",
             "content": {
               "application/json": {
                 "schema": {
@@ -40167,6 +40855,7 @@
             "in": "path",
             "required": true,
             "schema": {
+              "maximum": 9223372036854776000,
               "minimum": 1,
               "type": "integer",
               "format": "int64"
@@ -40243,7 +40932,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -40283,7 +40972,7 @@
             }
           },
           "500": {
-            "description": "Server Error",
+            "description": "Internal Server Error",
             "content": {
               "application/json": {
                 "schema": {
@@ -40333,6 +41022,7 @@
             "in": "path",
             "required": true,
             "schema": {
+              "maximum": 9223372036854776000,
               "minimum": 1,
               "type": "integer",
               "format": "int64"
@@ -40389,7 +41079,7 @@
         },
         "responses": {
           "200": {
-            "description": "Success",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -40429,7 +41119,7 @@
             }
           },
           "500": {
-            "description": "Server Error",
+            "description": "Internal Server Error",
             "content": {
               "application/json": {
                 "schema": {
@@ -41054,6 +41744,457 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/interactions#ReportReview_ReportExperienceDiscoveryPageChannelReview"
+        }
+      }
+    },
+    "/research-api/v1/research/query": {
+      "post": {
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Submits a structured researcher query for asynchronous execution. The caller is authenticated by the API Gateway (API key or OAuth2) and must hold an active qualified researcher (QR) role grant; that entitlement governs the datasets, fields, and filters they may query. Vetted researcher (VR) data access is served through the data clean room, not this API. Returns a job id used to poll the query's status and fetch its result once it has completed.",
+        "tags": ["Research"],
+        "summary": "Submit a researcher query",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/internal_controller_http_controller.SubmitQueryRequest"
+              }
+            }
+          },
+          "description": "Query to submit",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.SubmitQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 10
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/research#post_research_api_v1_research_query"
+        }
+      }
+    },
+    "/research-api/v1/research/query/{job_id}": {
+      "get": {
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Returns the current lifecycle state of a query job. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
+        "tags": ["Research"],
+        "summary": "Get a researcher query's status",
+        "parameters": [
+          {
+            "description": "Query job id",
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.QueryStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_research_api_v1_research_query__job_id_"
+        }
+      }
+    },
+    "/research-api/v1/research/query/{job_id}/result": {
+      "get": {
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Returns presigned download links for a completed query job. The output is split across several files, so all of them must be fetched to have the complete extract; the links expire (see url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns the current state and no links, so the client can poll. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
+        "tags": ["Research"],
+        "summary": "Get a researcher query's result",
+        "parameters": [
+          {
+            "description": "Query job id",
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.QueryResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "research:query",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_research_api_v1_research_query__job_id__result"
+        }
+      }
+    },
+    "/research-api/v1/researcher/roles": {
+      "get": {
+        "security": [
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "description": "Returns every DSA researcher-role grant held by the authenticated caller, newest first: the tier (QR qualified / VR vetted), its state (APPROVED or REVOKED), when it was granted, and when access ends. Holding no grants is not an error; the list is simply empty. Grants are written by Safety Platform decisions, so this is a read-only view of them. expires_at is the expiry recorded from the approval decision and is returned only for an APPROVED grant; it is absent for a REVOKED grant, whose access has already ended, and for a grant recorded with no expiry. An APPROVED grant whose expires_at has passed no longer authorizes the query API.",
+        "tags": ["Research"],
+        "summary": "Get the caller's researcher-role grants",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ResearcherRolesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Bad Gateway",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "research.role:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_research_api_v1_researcher_roles"
         }
       }
     },
@@ -46590,22 +47731,15 @@
             "period": "MINUTE",
             "maxInPeriod": 60
           },
-          "perOauth2Authorization": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          },
           "perIpApiKeyOverride": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          },
-          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 60
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "creator-store:read"
+            "name": "creator-store:read",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -46618,9 +47752,6 @@
           },
           {
             "roblox-api-key": []
-          },
-          {
-            "roblox-oauth2": ["creator-store:read"]
           }
         ],
         "externalDocs": {
@@ -52238,7 +53369,15 @@
             "period": "MINUTE",
             "maxInPeriod": 100
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 100
           }
@@ -52246,8 +53385,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": ""
           }
         ],
         "x-roblox-engine-usability": {
@@ -52256,6 +53394,9 @@
         "security": [
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -52311,7 +53452,15 @@
             "period": "MINUTE",
             "maxInPeriod": 100
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 600
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 600
           }
@@ -52319,8 +53468,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": ""
           }
         ],
         "x-roblox-engine-usability": {
@@ -52333,6 +53481,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -65550,12 +66701,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.audit-log:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -65694,12 +66864,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.profile:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -66130,6 +67319,22 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 400
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 800
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.role:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -66137,6 +67342,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -66525,12 +67733,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.setting:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -66740,12 +67967,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.social-link:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -66814,12 +68060,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.social-link:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -66908,12 +68173,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.social-link:write",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -74505,6 +75789,22 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.role:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -74512,6 +75812,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -77886,7 +79189,15 @@
             "period": "MINUTE",
             "maxInPeriod": 120
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 120
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 120
           }
@@ -77894,8 +79205,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": "universes"
           }
         ],
         "x-roblox-engine-usability": {
@@ -77908,6 +79218,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -77986,7 +79299,15 @@
             "period": "MINUTE",
             "maxInPeriod": 100
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 1000
           }
@@ -77994,8 +79315,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:write",
-            "targetResourceSpecifier": "universes",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": "universes"
           }
         ],
         "x-roblox-engine-usability": {
@@ -78007,6 +79327,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:write"]
           }
         ],
         "externalDocs": {
@@ -78163,7 +79486,15 @@
             "period": "MINUTE",
             "maxInPeriod": 100
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 1000
           }
@@ -78171,8 +79502,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": "universes"
           }
         ],
         "x-roblox-engine-usability": {
@@ -78185,6 +79515,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -78804,7 +80137,15 @@
             "period": "MINUTE",
             "maxInPeriod": 60
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 60
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 60
           }
@@ -78812,8 +80153,7 @@
         "x-roblox-scopes": [
           {
             "name": "badge:read",
-            "targetResourceSpecifier": "universes",
-            "firstPartyOAuthOnly": true
+            "targetResourceSpecifier": "universes"
           }
         ],
         "x-roblox-engine-usability": {
@@ -78822,6 +80162,9 @@
         "security": [
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -82473,15 +83816,22 @@
             "period": "MINUTE",
             "maxInPeriod": 100
           },
+          "perOauth2Authorization": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
           "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          },
+          "perIpOauth2Override": {
             "period": "MINUTE",
             "maxInPeriod": 1000
           }
         },
         "x-roblox-scopes": [
           {
-            "name": "badge:read",
-            "firstPartyOAuthOnly": true
+            "name": "badge:read"
           }
         ],
         "x-roblox-engine-usability": {
@@ -82493,6 +83843,9 @@
           },
           {
             "roblox-api-key": []
+          },
+          {
+            "roblox-oauth2": ["badge:read"]
           }
         ],
         "externalDocs": {
@@ -90157,6 +91510,22 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "SECOND",
+            "maxInPeriod": 1
+          },
+          "perIp": {
+            "period": "SECOND",
+            "maxInPeriod": 1
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.profile:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
@@ -90164,6 +91533,9 @@
           {},
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -90231,12 +91603,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91038,12 +92429,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91281,12 +92691,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91373,12 +92802,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91553,12 +93001,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 20
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.membership:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91771,12 +93238,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91853,12 +93339,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -91973,7 +93478,7 @@
         "x-roblox-rate-limits": {
           "perApiKeyOwner": {
             "period": "MINUTE",
-            "maxInPeriod": 1250
+            "maxInPeriod": 670
           },
           "perIpApiKeyOverride": {
             "period": "MINUTE",
@@ -97858,12 +99363,31 @@
           }
         ],
         "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 90
+          },
+          "perIp": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "group.permission:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
         "x-roblox-engine-usability": {
           "apiKeyWithHttpService": false
         },
         "security": [
           {
             "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
           }
         ],
         "externalDocs": {
@@ -99988,457 +101512,6 @@
         ],
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/virtual-events#GameEvents_CreateGameEvent"
-        }
-      }
-    },
-    "/vlop-api/v1/research/query": {
-      "post": {
-        "security": [
-          {
-            "roblox-api-key": []
-          }
-        ],
-        "description": "Submits a structured researcher query for asynchronous execution. The caller is authenticated by the API Gateway (API key or OAuth2) and must hold an active qualified researcher (QR) role grant; that entitlement governs the datasets, fields, and filters they may query. Vetted researcher (VR) data access is served through the data clean room, not this API. Returns a job id used to poll the query's status and fetch its result once it has completed.",
-        "tags": ["Research"],
-        "summary": "Submit a researcher query",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/internal_controller_http_controller.SubmitQueryRequest"
-              }
-            }
-          },
-          "description": "Query to submit",
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.SubmitQueryResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-stability": "EXPERIMENTAL",
-        "x-roblox-rate-limits": {
-          "perApiKeyOwner": {
-            "period": "MINUTE",
-            "maxInPeriod": 10
-          },
-          "perIp": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "research:query",
-            "firstPartyOAuthOnly": true
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/research#post_vlop_api_v1_research_query"
-        }
-      }
-    },
-    "/vlop-api/v1/research/query/{job_id}": {
-      "get": {
-        "security": [
-          {
-            "roblox-api-key": []
-          }
-        ],
-        "description": "Returns the current lifecycle state of a query job. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
-        "tags": ["Research"],
-        "summary": "Get a researcher query's status",
-        "parameters": [
-          {
-            "description": "Query job id",
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.QueryStatusResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-stability": "EXPERIMENTAL",
-        "x-roblox-rate-limits": {
-          "perApiKeyOwner": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          },
-          "perIp": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "research:query",
-            "firstPartyOAuthOnly": true
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_vlop_api_v1_research_query__job_id_"
-        }
-      }
-    },
-    "/vlop-api/v1/research/query/{job_id}/result": {
-      "get": {
-        "security": [
-          {
-            "roblox-api-key": []
-          }
-        ],
-        "description": "Returns presigned download links for a completed query job. The output is split across several files, so all of them must be fetched to have the complete extract; the links expire (see url_expires_at) and can be re-requested from this endpoint until the result stops being downloadable (see expires_at). While the job is still SUBMITTED or RUNNING (or ended without a result) it returns the current state and no links, so the client can poll. The caller must hold an active qualified researcher (QR) role grant, and only the researcher who submitted the job may read it.",
-        "tags": ["Research"],
-        "summary": "Get a researcher query's result",
-        "parameters": [
-          {
-            "description": "Query job id",
-            "name": "job_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.QueryResultResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-stability": "EXPERIMENTAL",
-        "x-roblox-rate-limits": {
-          "perApiKeyOwner": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          },
-          "perIp": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "research:query",
-            "firstPartyOAuthOnly": true
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_vlop_api_v1_research_query__job_id__result"
-        }
-      }
-    },
-    "/vlop-api/v1/researcher/roles": {
-      "get": {
-        "security": [
-          {
-            "roblox-api-key": []
-          }
-        ],
-        "description": "Returns every DSA researcher-role grant held by the authenticated caller, newest first: the tier (QR qualified / VR vetted), its state (APPROVED or REVOKED), when it was granted, and when access ends. Holding no grants is not an error; the list is simply empty. Grants are written by Safety Platform decisions, so this is a read-only view of them. expires_at is the expiry recorded from the approval decision and is returned only for an APPROVED grant; it is absent for a REVOKED grant, whose access has already ended, and for a grant recorded with no expiry. An APPROVED grant whose expires_at has passed no longer authorizes the query API.",
-        "tags": ["Research"],
-        "summary": "Get the caller's researcher-role grants",
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ResearcherRolesResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          },
-          "502": {
-            "description": "Bad Gateway",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/internal_controller_http_controller.ErrorBody"
-                }
-              }
-            }
-          }
-        },
-        "x-roblox-stability": "EXPERIMENTAL",
-        "x-roblox-rate-limits": {
-          "perApiKeyOwner": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          },
-          "perIp": {
-            "period": "MINUTE",
-            "maxInPeriod": 60
-          }
-        },
-        "x-roblox-scopes": [
-          {
-            "name": "research.role:read",
-            "firstPartyOAuthOnly": true
-          }
-        ],
-        "x-roblox-engine-usability": {
-          "apiKeyWithHttpService": false
-        },
-        "externalDocs": {
-          "url": "https://create.roblox.com/docs/cloud/reference/features/research#get_vlop_api_v1_researcher_roles"
         }
       }
     }
@@ -103585,7 +104658,7 @@
         "type": "object",
         "properties": {
           "adCreditBalanceMicros": {
-            "description": "Available ad credit balance in micro-USD, as a decimal string.",
+            "description": "Ad credit balance in micro-USD, as a decimal string. A negative balance reduces the credit available from your next purchase.",
             "type": "string"
           },
           "createTime": {
@@ -104155,7 +105228,7 @@
             "type": "string"
           },
           "objective": {
-            "description": "The advertising goal of the campaign. For campaigns created via this API, the\nvalue is `PLAYS` or `ENGAGEMENT`. `ENGAGEMENT` is the API value for the Qualify for\nKids and Select objective in Ads Manager. Campaigns from other surfaces may report\n`AWARENESS`, `REACH`, `VIDEO_VIEWS`, `ROBUX_SPEND`, or `HIGH_VALUE_ACTION`.",
+            "description": "The advertising goal of the campaign. For campaigns created via this API, the\nvalue is `PLAYS` or `ENGAGEMENT`. `ENGAGEMENT` is the API value for the Qualify for\nKids and Select objective in Ads Manager. Campaigns from other surfaces may report\n`AWARENESS`, `REACH`, `VIDEO_VIEWS`, `ROBUX_SPEND`, or `LONG_PLAYS`.",
             "type": "string",
             "enum": [
               "PLAYS",
@@ -104164,7 +105237,7 @@
               "REACH",
               "VIDEO_VIEWS",
               "ROBUX_SPEND",
-              "HIGH_VALUE_ACTION"
+              "LONG_PLAYS"
             ]
           },
           "paymentType": {
@@ -104621,6 +105694,167 @@
           "Package",
           "SharedPackage"
         ]
+      },
+      "ChangelogLink": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Gets or sets the URL.",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "description": "Gets or sets the display label.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A labeled changelog link."
+      },
+      "ChangelogPost": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Gets or sets the post ID.",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "Gets or sets the post title.",
+            "nullable": true
+          },
+          "userDate": {
+            "type": "string",
+            "description": "Gets or sets the creator-facing \"visible from\" date.",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Gets or sets the upstream creation timestamp.",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "Gets or sets the upstream last-updated timestamp.",
+            "format": "date-time"
+          },
+          "keyTakeaways": {
+            "type": "string",
+            "description": "Gets or sets the key takeaways content.",
+            "nullable": true
+          },
+          "primaryLinkUrl": {
+            "type": "string",
+            "description": "Gets or sets the primary link URL.",
+            "nullable": true
+          },
+          "primaryLinkLabel": {
+            "type": "string",
+            "description": "Gets or sets the primary link label.",
+            "nullable": true
+          },
+          "secondaryLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChangelogLink"
+            },
+            "description": "Gets or sets the secondary links.",
+            "nullable": true
+          },
+          "likeCount": {
+            "type": "integer",
+            "description": "Gets or sets the like count.",
+            "format": "int32",
+            "nullable": true
+          },
+          "postCount": {
+            "type": "integer",
+            "description": "Gets or sets the comment/reply count.",
+            "format": "int32",
+            "nullable": true
+          },
+          "author": {
+            "type": "string",
+            "description": "Gets or sets the author display name.",
+            "nullable": true
+          },
+          "views": {
+            "type": "integer",
+            "description": "Gets or sets the view count.",
+            "format": "int32",
+            "nullable": true
+          },
+          "attachmentUrl": {
+            "type": "string",
+            "description": "Gets or sets the attachment URL.",
+            "nullable": true
+          },
+          "attachmentYoutubeUrl": {
+            "type": "string",
+            "description": "Gets or sets the YouTube attachment URL.",
+            "nullable": true
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChangelogSource"
+              }
+            ],
+            "description": "Gets or sets the source."
+          },
+          "postPostId": {
+            "type": "string",
+            "description": "Gets or sets the associated source post ID.",
+            "nullable": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Gets or sets the tags.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A changelog post returned by the Updates API."
+      },
+      "ChangelogPostsResponse": {
+        "type": "object",
+        "properties": {
+          "posts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChangelogPost"
+            },
+            "description": "Gets or sets the posts.",
+            "nullable": true
+          },
+          "page": {
+            "type": "integer",
+            "description": "Gets or sets the page number.",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "description": "Gets or sets the page size.",
+            "format": "int32"
+          },
+          "totalCount": {
+            "type": "integer",
+            "description": "Gets or sets the total matching count.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The paginated changelog feed response."
+      },
+      "ChangelogSource": {
+        "enum": ["Direct", "DevForum"],
+        "type": "string",
+        "description": "The upstream source for a changelog post."
       },
       "ChannelContentPreference": {
         "enum": [0, 1, 2],
@@ -106171,6 +107405,46 @@
           "content": ["plainText"]
         }
       },
+      "CoreContentTransactionApi.ErrorResponse": {
+        "required": ["code"],
+        "type": "object",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCodeEnum"
+              }
+            ],
+            "description": "The error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "The error message.",
+            "nullable": true
+          },
+          "field": {
+            "type": "string",
+            "description": "Field on which endpoint failed.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Standard error response model."
+      },
+      "CoreContentTransactionApi.Timestamp": {
+        "type": "object",
+        "properties": {
+          "seconds": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "nanos": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateCampaignRequest": {
         "type": "object",
         "required": [
@@ -107065,6 +108339,19 @@
         },
         "additionalProperties": false,
         "description": "HTTP body for creating a creator-managed universe regex row."
+      },
+      "CreateUniverseTransactionResponse": {
+        "required": ["depositRobuxAmount"],
+        "type": "object",
+        "properties": {
+          "depositRobuxAmount": {
+            "type": "integer",
+            "description": "Robux amount charged for this deposit.",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for creating a universe deposit transaction."
       },
       "CreationContext": {
         "type": "object",
@@ -110463,6 +111750,27 @@
         "description": "Deployment strategy for publishing configurations.\n\nInvalid\n\nGradualRollout\n\nImmediate",
         "x-enum-varnames": ["Invalid", "GradualRollout", "Immediate"]
       },
+      "DepositRequest": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionVariantEnum"
+              }
+            ],
+            "description": "Optional transaction variant. Defaults to PublishFee when omitted.",
+            "nullable": true
+          },
+          "useGroupFunds": {
+            "type": "boolean",
+            "description": "When the universe is group-owned, charge the group's funds instead of the group owner's personal funds.\nIgnored for user-owned universes. Defaults to false (personal funds), matching historical behavior.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request body for creating a universe transaction deposit."
+      },
       "DeveloperProductConfigV2": {
         "required": [
           "createdTimestamp",
@@ -110953,6 +112261,31 @@
         ],
         "type": "string",
         "description": "Code representing various error conditions."
+      },
+      "ErrorCodeEnum": {
+        "enum": [
+          "InternalError",
+          "NotAuthenticated",
+          "UnauthorizedUserAccess",
+          "FeatureDisabled",
+          "NotUniverseCreator",
+          "UniverseNotFound",
+          "TransactionNotFound",
+          "UpstreamDependencyFailure",
+          "InsufficientFunds",
+          "AlreadyPaid",
+          "RefundableTransactionNotFound",
+          "RefundableTransactionDoesNotExist",
+          "RefundAlreadyProcessed",
+          "RefundNotEligibleYet",
+          "PendingTransactionDoesNotExist",
+          "PendingTransactionConflict",
+          "PendingTransactionNotStale",
+          "PendingTransactionNotEligibleYet",
+          "PartialRefundConflict"
+        ],
+        "type": "string",
+        "description": "Error code for CoreContentTransactionApi.Models.Enums.ErrorCodeEnum."
       },
       "ErrorEnvelope": {
         "type": "object",
@@ -116734,40 +118067,6 @@
         "additionalProperties": false,
         "description": "Response model for listing revisions."
       },
-      "ListUserRestrictionLogsResponse": {
-        "type": "object",
-        "properties": {
-          "logs": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserRestrictionLog"
-            },
-            "description": "The UserRestrictionLogs from the specified Universe."
-          },
-          "nextPageToken": {
-            "type": "string",
-            "description": "A token that you can send as a `pageToken` parameter to retrieve the next\npage. If this field is omitted, there are no subsequent pages."
-          }
-        },
-        "description": "Returns a list of change logs applied to UserRestriction resources."
-      },
-      "ListUserRestrictionsResponse": {
-        "type": "object",
-        "properties": {
-          "userRestrictions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UserRestriction"
-            },
-            "description": "The UserRestrictions from the specified Universe or Place."
-          },
-          "nextPageToken": {
-            "type": "string",
-            "description": "A token that you can send as a `pageToken` parameter to retrieve the next\npage. If this field is omitted, there are no subsequent pages."
-          }
-        },
-        "description": "A list of UserRestrictions in the parent collection."
-      },
       "ListValue": {
         "type": "object",
         "properties": {
@@ -118334,6 +119633,39 @@
         },
         "additionalProperties": false,
         "description": "Represents metadata for the review submission form, including disclaimers and button labels."
+      },
+      "MetadataResponse": {
+        "required": [
+          "expeditedReviewFee",
+          "expeditedReviewFeeRefundPeriodDays",
+          "publishingFee",
+          "publishingFeeRefundPeriodDays"
+        ],
+        "type": "object",
+        "properties": {
+          "publishingFee": {
+            "type": "integer",
+            "description": "Robux amount charged for the publish fee.",
+            "format": "int32"
+          },
+          "publishingFeeRefundPeriodDays": {
+            "type": "integer",
+            "description": "Days before a publish-fee charge is eligible for refund.",
+            "format": "int32"
+          },
+          "expeditedReviewFee": {
+            "type": "integer",
+            "description": "Robux amount charged for expedited review.",
+            "format": "int32"
+          },
+          "expeditedReviewFeeRefundPeriodDays": {
+            "type": "integer",
+            "description": "Days before an expedited charge is eligible for refund.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Public transaction fee metadata sourced from service settings."
       },
       "MetricGranularity": {
         "enum": [
@@ -140547,6 +141879,217 @@
         "type": "string",
         "description": "Type of the Asset."
       },
+      "Roblox.OpenCloud.Cloud.V2.ListUserRestrictionLogsResponse": {
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestrictionLog"
+            },
+            "description": "The UserRestrictionLogs from the specified Universe."
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "A token that you can send as a `pageToken` parameter to retrieve the next\npage. If this field is omitted, there are no subsequent pages."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Returns a list of change logs applied to UserRestriction resources."
+      },
+      "Roblox.OpenCloud.Cloud.V2.ListUserRestrictionsResponse": {
+        "type": "object",
+        "properties": {
+          "userRestrictions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction"
+            },
+            "description": "The UserRestrictions from the specified Universe or Place."
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "A token that you can send as a `pageToken` parameter to retrieve the next\npage. If this field is omitted, there are no subsequent pages."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A list of UserRestrictions in the parent collection."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestriction": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "The resource path of the user restriction.\n\nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`"
+          },
+          "updateTime": {
+            "type": "string",
+            "description": "The timestamp when the user restriction was last updated.",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "user": {
+            "type": "string",
+            "description": "The affected user.",
+            "readOnly": true
+          },
+          "gameJoinRestriction": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestriction_Types_GameJoinRestriction"
+              }
+            ],
+            "description": "The user is banned from the parent universe or place."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents a restriction on a user."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestrictionLog": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "description": "The user to which this restriction update is applied."
+          },
+          "place": {
+            "type": "string",
+            "description": "The place in which a user restriction was explicitly updated.\nThis field is empty if the log captures a state change applied on the\nuniverse level."
+          },
+          "moderator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator"
+              }
+            ],
+            "description": "The moderator who issued the state change."
+          },
+          "createTime": {
+            "type": "string",
+            "description": "When the change happened.",
+            "format": "date-time"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the restriction was active after the action\nrepresented by this log."
+          },
+          "startTime": {
+            "type": "string",
+            "description": "The start time of the restriction.",
+            "format": "date-time"
+          },
+          "duration": {
+            "type": "string",
+            "description": "The duration of the restriction.\n\nIf not specified, the restriction is permanent.",
+            "format": "duration"
+          },
+          "privateReason": {
+            "type": "string",
+            "description": "The reason the restriction was created.\n\nThis field *is not* displayed to the user."
+          },
+          "displayReason": {
+            "type": "string",
+            "description": "The user-facing reason the restriction was created.\n\nThis field *is* displayed to the user."
+          },
+          "restrictionType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType"
+              }
+            ],
+            "description": "The type of restriction for this log."
+          },
+          "excludeAltAccounts": {
+            "type": "boolean",
+            "description": "When true, the restriction will not be be propagated to alt accounts.\n\nDefaults to false."
+          }
+        },
+        "additionalProperties": false,
+        "description": "An entity capturing a state change on a type of restriction."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator": {
+        "type": "object",
+        "properties": {
+          "robloxUser": {
+            "type": "string",
+            "description": "A moderator identified by the User resource."
+          },
+          "gameServerScript": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator_Types_GameServerScript"
+              }
+            ],
+            "description": "A moderator identified as a Lua script on game server."
+          }
+        },
+        "additionalProperties": false,
+        "description": "An entity capturing the author of a state change."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_Moderator_Types_GameServerScript": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Represents a user-written Lua script executed on game server."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType": {
+        "type": "object",
+        "properties": {
+          "gameJoinRestriction": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType_Types_GameJoinRestriction"
+              }
+            ],
+            "description": "Represents game join restriction as one of the restriction type."
+          }
+        },
+        "additionalProperties": false,
+        "description": "The type of restriction."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestrictionLog_Types_RestrictionType_Types_GameJoinRestriction": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Represents game join restriction."
+      },
+      "Roblox.OpenCloud.Cloud.V2.UserRestriction_Types_GameJoinRestriction": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "By default, this is false since a user's access to an experience\nis not restricted to begin with.\n\nIf this is set to true at the experience level, this becomes true\nautomatically at the place level for all places in the experience."
+          },
+          "startTime": {
+            "type": "string",
+            "description": "The start time of the restriction.",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "duration": {
+            "type": "string",
+            "description": "The duration of the restriction.\n\nIf not specified, the restriction is permanent. If specified, the range\nmust be from 1 second to 315,576,000,000 seconds, inclusive. Durations\nwith sub-second precision are not permitted.",
+            "format": "duration"
+          },
+          "privateReason": {
+            "type": "string",
+            "description": "The reason the restriction was created.\n\nThis field *is not* displayed to the user. 1,000 character maximum."
+          },
+          "displayReason": {
+            "type": "string",
+            "description": "The user-facing reason the restriction was created.\n\nThis field *is* displayed to the user. 400 character maximum."
+          },
+          "excludeAltAccounts": {
+            "type": "boolean",
+            "description": "When true, the restriction will not be be propagated to alt accounts.\n\nDefaults to false."
+          },
+          "inherited": {
+            "type": "boolean",
+            "description": "This is true when the restriction doesn't directly apply to the parent\nresource, but to some other ancestor resource.\n\nFor example, if a user restriction exists on universes/123, then any\nplaces within that universe from which the user was not explicitly\nrestricted will have an inherited restriction and this field will be\n`true`.",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A restriction means the affected user will not be able to join the parent\nuniverse or place, and will be kicked if currently joined."
+      },
       "Roblox.Paging.CursoredPagedResult_Roblox.Friends.Api.Models.Response.FriendResponse_": {
         "type": "object",
         "properties": {
@@ -147136,6 +148679,11 @@
         "type": "string",
         "description": "Transaction Status for HTTP responses."
       },
+      "TransactionStatusEnum": {
+        "enum": ["Pending", "Charged", "Refunding", "Refunded"],
+        "type": "string",
+        "description": "Current lifecycle state of a creator-universe transaction."
+      },
       "TransactionTotalsResponse": {
         "type": "object",
         "properties": {
@@ -147442,6 +148990,11 @@
         },
         "additionalProperties": false,
         "description": "Response model detailing the transaction types a user has used in their account lifetime."
+      },
+      "TransactionVariantEnum": {
+        "enum": ["PublishFee", "Expedited"],
+        "type": "string",
+        "description": "Type of Select transaction."
       },
       "TranslateTextRequest": {
         "required": ["text"],
@@ -148015,6 +149568,36 @@
         },
         "additionalProperties": false,
         "description": "A place of a universe that play sessions were recorded in, together with the versions of it\nthat were played."
+      },
+      "UniverseTransactionStatusResponse": {
+        "required": ["hasDeposit"],
+        "type": "object",
+        "properties": {
+          "hasDeposit": {
+            "type": "boolean",
+            "description": "Whether the creator has already paid the deposit."
+          },
+          "createdTime": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoreContentTransactionApi.Timestamp"
+              }
+            ],
+            "description": "Creation time of the matching pending/charged deposit transaction, if any.",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionStatusEnum"
+              }
+            ],
+            "description": "Status of the matching deposit transaction, if any.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for retrieving transaction status for a universe."
       },
       "Universe_AgeRating": {
         "enum": [
@@ -149115,191 +150698,6 @@
         },
         "additionalProperties": false
       },
-      "UserRestriction": {
-        "type": "object",
-        "properties": {
-          "path": {
-            "example": "universes/123/user-restrictions/123",
-            "type": "string",
-            "description": "The resource path of the user restriction.\n\nFormats:\n* `universes/{universe_id}/user-restrictions/{user_restriction_id}`\n* `universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}`"
-          },
-          "updateTime": {
-            "readOnly": true,
-            "example": "2023-07-05T12:34:56Z",
-            "type": "string",
-            "description": "The timestamp when the user restriction was last updated.",
-            "format": "date-time"
-          },
-          "user": {
-            "readOnly": true,
-            "example": "users/156",
-            "type": "string",
-            "description": "The affected user."
-          },
-          "gameJoinRestriction": {
-            "$ref": "#/components/schemas/UserRestriction_GameJoinRestriction",
-            "description": "The user is banned from the parent universe or place."
-          }
-        },
-        "description": "Represents a restriction on a user.",
-        "x-aep-resource": {
-          "patterns": [
-            "universes/{universe_id}/user-restrictions/{user_restriction_id}",
-            "universes/{universe_id}/places/{place_id}/user-restrictions/{user_restriction_id}"
-          ],
-          "plural": "user-restrictions",
-          "singular": "user-restriction"
-        },
-        "x-resource": true
-      },
-      "UserRestrictionLog": {
-        "type": "object",
-        "properties": {
-          "user": {
-            "example": "users/156",
-            "type": "string",
-            "description": "The user to which this restriction update is applied."
-          },
-          "place": {
-            "example": "places/456",
-            "type": "string",
-            "description": "The place in which a user restriction was explicitly updated.\nThis field is empty if the log captures a state change applied on the\nuniverse level."
-          },
-          "moderator": {
-            "$ref": "#/components/schemas/UserRestrictionLog_Moderator",
-            "description": "The moderator who issued the state change."
-          },
-          "createTime": {
-            "example": "2023-07-05T12:34:56Z",
-            "type": "string",
-            "description": "When the change happened.",
-            "format": "date-time"
-          },
-          "active": {
-            "example": true,
-            "type": "boolean",
-            "description": "Whether the restriction was active after the action\nrepresented by this log."
-          },
-          "startTime": {
-            "example": "2023-07-05T12:34:56Z",
-            "type": "string",
-            "description": "The start time of the restriction.",
-            "format": "date-time"
-          },
-          "duration": {
-            "example": "3s",
-            "type": "string",
-            "description": "The duration of the restriction.\n\nIf not specified, the restriction is permanent.",
-            "format": "duration"
-          },
-          "privateReason": {
-            "example": "some private reason",
-            "type": "string",
-            "description": "The reason the restriction was created.\n\nThis field *is not* displayed to the user."
-          },
-          "displayReason": {
-            "example": "some display reason",
-            "type": "string",
-            "description": "The user-facing reason the restriction was created.\n\nThis field *is* displayed to the user."
-          },
-          "restrictionType": {
-            "$ref": "#/components/schemas/UserRestrictionLog_RestrictionType",
-            "description": "The type of restriction for this log."
-          },
-          "excludeAltAccounts": {
-            "example": true,
-            "type": "boolean",
-            "description": "When true, the restriction will not be be propagated to alt accounts.\n\nDefaults to false."
-          }
-        },
-        "description": "An entity capturing a state change on a type of restriction."
-      },
-      "UserRestrictionLog_Moderator": {
-        "type": "object",
-        "properties": {
-          "robloxUser": {
-            "example": "users/156",
-            "type": "string",
-            "description": "A moderator identified by the User resource."
-          },
-          "gameServerScript": {
-            "$ref": "#/components/schemas/UserRestrictionLog_Moderator_GameServerScript",
-            "description": "A moderator identified as a Lua script on game server."
-          }
-        },
-        "description": "An entity capturing the author of a state change.",
-        "x-oneOf": {
-          "kind": ["robloxUser", "gameServerScript"]
-        }
-      },
-      "UserRestrictionLog_Moderator_GameServerScript": {
-        "type": "object",
-        "properties": {},
-        "description": "Represents a user-written Lua script executed on game server."
-      },
-      "UserRestrictionLog_RestrictionType": {
-        "type": "object",
-        "properties": {
-          "gameJoinRestriction": {
-            "$ref": "#/components/schemas/UserRestrictionLog_RestrictionType_GameJoinRestriction",
-            "description": "Represents game join restriction as one of the restriction type."
-          }
-        },
-        "description": "The type of restriction.",
-        "x-oneOf": {
-          "kind": ["gameJoinRestriction"]
-        }
-      },
-      "UserRestrictionLog_RestrictionType_GameJoinRestriction": {
-        "type": "object",
-        "properties": {},
-        "description": "Represents game join restriction."
-      },
-      "UserRestriction_GameJoinRestriction": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "example": true,
-            "type": "boolean",
-            "description": "By default, this is false since a user's access to an experience\nis not restricted to begin with.\n\nIf this is set to true at the experience level, this becomes true\nautomatically at the place level for all places in the experience."
-          },
-          "startTime": {
-            "readOnly": true,
-            "example": "2023-07-05T12:34:56Z",
-            "type": "string",
-            "description": "The start time of the restriction.",
-            "format": "date-time"
-          },
-          "duration": {
-            "example": "3s",
-            "type": "string",
-            "description": "The duration of the restriction.\n\nIf not specified, the restriction is permanent. If specified, the range\nmust be from 1 second to 315,576,000,000 seconds, inclusive. Durations\nwith sub-second precision are not permitted.",
-            "format": "duration"
-          },
-          "privateReason": {
-            "example": "some private reason",
-            "type": "string",
-            "description": "The reason the restriction was created.\n\nThis field *is not* displayed to the user. 1,000 character maximum."
-          },
-          "displayReason": {
-            "example": "some display reason",
-            "type": "string",
-            "description": "The user-facing reason the restriction was created.\n\nThis field *is* displayed to the user. 400 character maximum."
-          },
-          "excludeAltAccounts": {
-            "example": true,
-            "type": "boolean",
-            "description": "When true, the restriction will not be be propagated to alt accounts.\n\nDefaults to false."
-          },
-          "inherited": {
-            "readOnly": true,
-            "example": true,
-            "type": "boolean",
-            "description": "This is true when the restriction doesn't directly apply to the parent\nresource, but to some other ancestor resource.\n\nFor example, if a user restriction exists on universes/123, then any\nplaces within that universe from which the user was not explicitly\nrestricted will have an inherited restriction and this field will be\n`true`."
-          }
-        },
-        "description": "A restriction means the affected user will not be able to join the parent\nuniverse or place, and will be kicked if currently joined."
-      },
       "User_SocialNetworkProfiles": {
         "type": "object",
         "properties": {
@@ -149356,7 +150754,7 @@
             }
           },
           "resolvedBillingAccountId": {
-            "description": "The billing account the campaign would be created in.",
+            "description": "The billing account the campaign would be created in. Omitted when\ntargetUniverseId isn't owned by the group that owns the billing account.",
             "type": "string"
           },
           "valid": {
@@ -149669,12 +151067,53 @@
         "description": "model for voting.",
         "nullable": true
       },
+      "gin.H": {
+        "type": "object",
+        "additionalProperties": {}
+      },
+      "internal_controller_http_controller.CrashDumpListItem": {
+        "type": "object",
+        "properties": {
+          "dump_id": {
+            "type": "string"
+          },
+          "engine_version": {
+            "type": "string"
+          },
+          "place_id": {
+            "type": "integer"
+          },
+          "place_version": {
+            "type": "integer"
+          },
+          "server_uptime": {
+            "type": "integer"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
       "internal_controller_http_controller.ErrorBody": {
         "type": "object",
         "properties": {
           "error": {
             "type": "string",
             "example": "The request is unauthorized."
+          }
+        }
+      },
+      "internal_controller_http_controller.ListCrashDumpsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/internal_controller_http_controller.CrashDumpListItem"
+            }
+          },
+          "total": {
+            "type": "integer"
           }
         }
       },
@@ -151306,6 +152745,10 @@
         "path": "metadata",
         "content": "HTTP APIs for working with metadata on Roblox Cloud.",
         "ordering": [
+          "CoreContentTransaction_GetMetadata",
+          "Changelog_GetPosts",
+          "Changelog_GetPinnedPosts",
+          "Changelog_GetPost",
           "DocSiteFeed_GetFeeds",
           "get_cloud_authentication_v1_scopes",
           "Scope_GetScopes",
@@ -151401,11 +152844,13 @@
     },
     {
       "name": "Observability",
-      "description": "Monitor and manage game servers and inspect play sessions for an experience.\n\nCommon use cases include:\n\n- Server discovery: [List active game servers](#GameServers_ListGameServers) for a specific place version and [retrieve available filter options](#GameServers_GetFilterOptions)\n- Log retrieval: [Inspect logs](#GameServers_ListGameServerLogs) for a specific game server and [client session logs](#GameServers_ListClientLogs) for a specific play session\n- Play sessions: [List places with recorded sessions](#Place_GetSessionPlacesWithVersions) and [query play sessions](#PlaySession_QueryPlaySessions) for an experience\n- Server restarts: [Forecast the impact](#Restarts_ForecastRestart) of a restart, [launch it](#Restarts_LaunchRestart), and [monitor its status](#Restarts_ListRestartStatuses)\n",
+      "description": "Monitor and manage game servers and inspect play sessions for an experience.\n\nCommon use cases include:\n\n- Server discovery: [List active game servers](#GameServers_ListGameServers) for a specific place version and [retrieve available filter options](#GameServers_GetFilterOptions)\n- Log retrieval: [Inspect logs](#GameServers_ListGameServerLogs) for a specific game server and [client session logs](#GameServers_ListClientLogs) for a specific play session\n- Play sessions: [List places with recorded sessions](#Place_GetSessionPlacesWithVersions) and [query play sessions](#PlaySession_QueryPlaySessions) for an experience\n- Server restarts: [Forecast the impact](#Restarts_ForecastRestart) of a restart, [launch it](#Restarts_LaunchRestart), and [monitor its status](#Restarts_ListRestartStatuses)\n- Crash diagnostics: [List crash dumps](#GameserverDatamodelDumps_ListCrashDumps) for a universe and [retrieve a crash dump](#GameserverDatamodelDumps_GetCrashDump)\n",
       "x-roblox-tag-info": {
         "path": "observability",
         "content": "HTTP APIs for monitoring and managing game servers and inspecting play sessions on Roblox Cloud.",
         "ordering": [
+          "GameserverDatamodelDumps_ListCrashDumps",
+          "GameserverDatamodelDumps_GetCrashDump",
           "GameServers_GetFilterOptions",
           "GameServers_ListGameServers",
           "GameServers_ListGameServerLogs",
@@ -151488,10 +152933,10 @@
         "path": "research",
         "content": "HTTP APIs for qualified researchers to query public platform data on Roblox Cloud.",
         "ordering": [
-          "get_vlop_api_v1_researcher_roles",
-          "post_vlop_api_v1_research_query",
-          "get_vlop_api_v1_research_query__job_id_",
-          "get_vlop_api_v1_research_query__job_id__result"
+          "get_research_api_v1_researcher_roles",
+          "post_research_api_v1_research_query",
+          "get_research_api_v1_research_query__job_id_",
+          "get_research_api_v1_research_query__job_id__result"
         ]
       }
     },
@@ -151674,11 +153119,14 @@
     },
     {
       "name": "Universes",
-      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n- Experience and place creation: [Create an experience](#Places_CreateUniverse) from a template place and [add a place](#Places_CreatePlaceUserAuth) to an existing experience\n",
+      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n- Experience and place creation: [Create an experience](#Places_CreateUniverse) from a template place and [add a place](#Places_CreatePlaceUserAuth) to an existing experience\n- Publishing deposit: [Create or resume a deposit](#CoreContentTransaction_Deposit), [check its status](#CoreContentTransaction_GetStatus), or [refund it](#CoreContentTransaction_Refund) for a universe\n",
       "x-roblox-tag-info": {
         "path": "universes",
         "content": "HTTP APIs for working with universes on Roblox Cloud, including subscriptions, place and instance updates, user restrictions, and more.",
         "ordering": [
+          "CoreContentTransaction_Deposit",
+          "CoreContentTransaction_GetStatus",
+          "CoreContentTransaction_Refund",
           "groups_get_v2__entityType___entityId__permissions_resolved",
           "Transfer_RejectTransfer",
           "Transfer_CancelTransfer",

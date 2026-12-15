@@ -49,3 +49,21 @@
 /content/vi-vn/                                             @Roblox/creator-knowledge @RobloxBuilderAI
 /content/zh-cn/                                             @Roblox/creator-knowledge @RobloxBuilderAI
 /content/zh-tw/                                             @Roblox/creator-knowledge @RobloxBuilderAI
+# Open Cloud reference and legacy Web API specs, written by the Open Cloud docs sync.
+# Under reference/cloud/ the sync writes only openapi.json; cloud.docs.json and the
+# per-service specs stopped updating on 2026-09-15 and their translations on 2026-09-28.
+# Creator Services Platform co-owns those stale files until they're deleted.
+/content/*/reference/cloud/cloud.docs.json                  @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/asset-permissions-api/           @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/assets/                          @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/datastores-api/                  @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/developer-products-api/          @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/game-passes-http-service/        @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/messaging-service/               @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/open-eval-api/                   @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/secrets-store-service/           @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/toolbox-service/                 @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/*/reference/cloud/universes-api/                   @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/en-us/reference/cloud/                             @Roblox/documentation @Roblox/creator-services-platform
+/content/*/cloud/legacy/                                    @Roblox/creator-knowledge @RobloxBuilderAI @Roblox/creator-services-platform
+/content/en-us/cloud/legacy/                                @Roblox/documentation @Roblox/creator-services-platform

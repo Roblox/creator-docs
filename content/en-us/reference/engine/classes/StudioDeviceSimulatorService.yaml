@@ -288,6 +288,39 @@ methods:
     security: PluginSecurity
     thread_safety: Unsafe
     capabilities: []
+  - name: StudioDeviceSimulatorService:GetSimulatorStateAsync
+    summary: |
+      Returns the current values and options of a Device Simulator simulator's
+      controls.
+    description: |
+      Errors if the method isn't enabled yet, if the Device Simulator isn't
+      available, if the simulator doesn't exist or doesn't report its state, or
+      if simulator controls aren't available.
+
+      This is a temporary API for the Studio Assistant and may change or be
+      removed in any release.
+    code_samples: []
+    parameters:
+      - name: simulatorName
+        type: string
+        default:
+        summary: |
+          The name of the simulator to read.
+    returns:
+      - type: Dictionary
+        summary: |
+          A dictionary with `Label` (the simulator's display name), `Values`
+          (the current value of each control, keyed by control ID), `Options`
+          (the choices for each control that has them) and `DisabledControls`
+          (an array of the IDs of controls that can't be changed right now).
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
   - name: StudioDeviceSimulatorService:RemoveDeviceAsync
     summary: |
       Removes a custom device from the catalog.
@@ -458,6 +491,47 @@ methods:
     security: PluginSecurity
     thread_safety: Unsafe
     capabilities: []
+  - name: StudioDeviceSimulatorService:SetSimulatorControlAsync
+    summary: |
+      Sets a Device Simulator simulator's control, the same way the simulator's
+      toolbar panel does.
+    description: |
+      Errors if the method isn't enabled yet, if the Device Simulator isn't
+      available, if the simulator or control doesn't exist, if `value` isn't a
+      valid control value, or if the simulator changes before the value is
+      applied. Also errors outside Edit mode and the client side of Play mode.
+
+      This is a temporary API for the Studio Assistant and may change or be
+      removed in any release.
+    code_samples: []
+    parameters:
+      - name: simulatorName
+        type: string
+        default:
+        summary: |
+          The name of the simulator that owns the control.
+      - name: controlId
+        type: string
+        default:
+        summary: |
+          The ID of the control to set, as returned in `Values` by
+          `Class.StudioDeviceSimulatorService:GetSimulatorStateAsync()`.
+      - name: value
+        type: Variant
+        default:
+        summary: |
+          The new value for the control.
+    returns:
+      - type: ()
+        summary: ''
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
   - name: StudioDeviceSimulatorService:StopSimulationAsync
     summary: |
       Stops the active device simulation.

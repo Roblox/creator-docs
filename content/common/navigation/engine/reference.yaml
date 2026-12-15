@@ -5181,6 +5181,11 @@ navigation:
         type: engineapi
         source: /reference/engine/enums/PlayerPlatformSpenderStatus.yaml
         ignoreTranslation: true
+      - title: PlayerPresence
+        path: /reference/engine/enums/PlayerPresence
+        type: engineapi
+        source: /reference/engine/enums/PlayerPresence.yaml
+        ignoreTranslation: true
       - title: PluginConnectionTargetType
         path: /reference/engine/enums/PluginConnectionTargetType
         type: engineapi
