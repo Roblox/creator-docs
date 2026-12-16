@@ -83,7 +83,32 @@ When you publish or playtest a game with SLIM-enabled models, the engine uploads
 
 ## SLIM for models
 
-SLIM works best on models that represent **static world geometry** — buildings, props, vehicles, terrain features, and other environment objects that don't change at/during runtime. Adding or removing parts, changing materials, or modifying geometry at runtime prevents SLIM from rendering the model correctly. See [model structure](./techniques.md#model-structure) for general model structure guidance and [limitations](#limitations) for the full list of exclusions.
+SLIM works best on models that represent **static world geometry**, such as buildings, props, terrain features, and other environment objects that don't change at/during runtime. See [model structure](./techniques.md#model-structure) for general model structure guidance.
+
+<Alert severity="success">
+	<AlertTitle>Supported Models</AlertTitle>
+	<ul>
+	<li style={{marginBottom: '10px'}}>Models with `Class.Part|Parts`, `Class.MeshPart|MeshParts`, `Class.Decal|Decals`, `Class.Truss|Trusses`, `Class.SpecialMesh|SpecialMeshes`, or `Class.PartOperation|PartOperations`.</li>
+	<li style={{marginBottom: '10px'}}>Models with all descendants `Class.BasePart.Anchored|Anchored`.</li>
+	<li style={{marginBottom: '10px'}}>Models moved with `Class.Model.MoveTo|MoveTo` or `Class.PVInstance.PivotTo|PivotTo`. Only the topmost model can be moved.</li>
+	<li>Nested models; the topmost SLIM-enabled model will group all descendants together, ignoring their `Class.Model.LevelOfDetail|LevelOfDetail` settings.</li>
+	</ul>
+</Alert>
+
+<Alert severity="error">
+	<AlertTitle>Excluded Models</AlertTitle>
+	<ul>
+	<li style={{marginBottom: '10px'}}>Models modified at runtime (adding/removing children, changing properties, modifying geometry). </li>
+	<li style={{marginBottom: '10px'}}>Models using animations or physics.</li>
+	<li style={{marginBottom: '10px'}}>Models with a `Class.Humanoid`; use [SLIM avatars](#slim-for-avatars) for animated player characters.</li>
+	<li style={{marginBottom: '10px'}}>Models generated at runtime (SLIM only generates LODs for models present at edit time).</li>
+	<li style={{marginBottom: '10px'}}>Models with a `Class.Model.Scale|Scale` of `0`.</li>
+	<li style={{marginBottom: '10px'}}>`Class.ParticleEmitter|ParticleEmitters` (particles do not render when the parent model is streamed out).</li>
+	<li>See [additional limitations](#additional-limitations) for other exclusions.</li>
+	</ul>
+</Alert>
+
+### Usage
 
 To enable SLIM on a model, set its `Class.Model.LevelOfDetail|LevelOfDetail` property to `Enum.ModelLevelOfDetail.SLIM|SLIM` in the [Properties](../../studio/properties.md) window.
 
@@ -116,6 +141,65 @@ end
 
 </AccordionDetails>
 </BaseAccordion>
+
+### Best practices
+
+<GridContainer numColumns="2">
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Grouped.jpg" />
+	<Alert severity="success">
+	Prefer grouping many nearby models together under one SLIM-enabled model.
+	</Alert>
+	</CardContent>
+	</Card>
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Ungrouped.jpg" />
+	<Alert severity="error">
+	Avoid enabling SLIM on many individual models. Having thousands of SLIM objects can hurt performance.
+	</Alert>
+	</CardContent>
+	</Card>
+</GridContainer><br />
+
+<GridContainer numColumns="2">
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Close.jpg" />
+	<Alert severity="success">
+	Prefer grouping models together spatially.
+	</Alert>
+	</CardContent>
+	</Card>
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Spread.jpg" />
+	<Alert severity="error">
+	Avoid grouping far-apart models together under one SLIM model.
+	</Alert>
+	</CardContent>
+	</Card>
+</GridContainer><br />
+
+<GridContainer numColumns="2">
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Important.jpg" />
+	<Alert severity="success">
+	Prefer using SLIM on models that are large or important for gameplay.
+	</Alert>
+	</CardContent>
+	</Card>
+	<Card style={{height: '100%'}}>
+	<CardContent style={{paddingBottom:'0px'}}>
+	<img src="../../assets/optimization/streaming/SLIM-Models-Unimportant.jpg" />
+	<Alert severity="error">
+	Avoid using SLIM on small, insignificant props. If an object isn't important to see from afar, it probably doesn't need SLIM.
+	</Alert>
+	</CardContent>
+	</Card>
+</GridContainer>
 
 ## SLIM for avatars
 
@@ -178,8 +262,8 @@ With `Class.Workspace.EnableSLIMAvatars|EnableSLIMAvatars` enabled, the engine:
 <AlertTitle>Supported Avatars</AlertTitle>
 <ul>
 <li style={{marginBottom: '10px'}}>R15 avatars with a body, dynamic head, [standard](../../avatar/character-bodies/specifications.md#standard-r15-rigs) or [advanced](../../avatar/character-bodies/specifications.md#advanced-r15-rigs) R15 rig, and rigid/layered accessories.</li>
-<li>Avatar changes made between the `Class.Player.CharacterAdded|CharacterAdded` event and `Class.Player.CharacterAppearanceLoaded|CharacterAppearanceLoaded` event.</li>
-<li>Avatars defined by `StarterHumanoid` or `StarterCharacter` under the `Class.StarterPlayer` service.</li>
+<li style={{marginBottom: '10px'}}>Avatar changes made between the `Class.Player.CharacterAdded|CharacterAdded` event and `Class.Player.CharacterAppearanceLoaded|CharacterAppearanceLoaded` event.</li>
+<li style={{marginBottom: '10px'}}>Avatars defined by `StarterHumanoid` or `StarterCharacter` under the `Class.StarterPlayer` service.</li>
 </ul>
 </Alert>
 
@@ -189,8 +273,9 @@ With `Class.Workspace.EnableSLIMAvatars|EnableSLIMAvatars` enabled, the engine:
 	<li style={{marginBottom: '10px'}}>R6 avatars.</li>
 	<li style={{marginBottom: '10px'}}>NPC characters (even those with a standard or advanced R15 rig).</li>
 	<li style={{marginBottom: '10px'}}>Avatars with custom proportions, body scaling, or experience-applied avatar settings.</li>
-	<li>Avatar changes made after the `Class.Player.CharacterAppearanceLoaded|CharacterAppearanceLoaded` event (equipping tools, accessory changes, `Class.Highlight` additions, etc.).</li>
-	<li>Avatar changes made by `Class.StarterCharacterScripts`.</li>
+	<li style={{marginBottom: '10px'}}>Avatar changes made after the `Class.Player.CharacterAppearanceLoaded|CharacterAppearanceLoaded` event (equipping tools, accessory changes, `Class.Highlight` additions, etc.).</li>
+	<li style={{marginBottom: '10px'}}>Avatar changes made by `Class.StarterCharacterScripts`.</li>
+	<li style={{marginBottom: '10px'}}>See [additional limitations](#additional-limitations) for other exclusions.</li>
 	</ul>
 </Alert>
 
@@ -206,7 +291,7 @@ Note that avatars must have been transcoded in a SLIM-enabled game before they a
 </AccordionDetails>
 </BaseAccordion>
 
-## Limitations
+## Additional limitations
 
 <table>
 <thead>
@@ -218,31 +303,11 @@ Note that avatars must have been transcoded in a SLIM-enabled game before they a
 <tbody>
 	<tr>
 		<td>**Streaming required**</td>
-		<td>SLIM only functions with `Class.Workspace.StreamingEnabled|StreamingEnabled` set to `true`. Without streaming, SLIM‑eligible models fall back to traditional level‑of‑detail rendering.</td>
-	</tr>
-	<tr>
-		<td>**Static models only**</td>
-		<td>[Model SLIM](#slim-for-models) does not support models modified at runtime (parts added/removed, properties changed) or models that play animations.</td>
-	</tr>
-	<tr>
-		<td>**Humanoid&nbsp;instances**</td>
-		<td>The engine excludes models containing a `Class.Humanoid` from static [model SLIM](#slim-for-models) processing. Use [SLIM avatars](#slim-for-avatars) for animated player characters.</td>
-	</tr>
-	<tr>
-		<td>**Avatar restrictions**</td>
-		<td>[SLIM avatars](#slim-for-avatars) only support R15 player characters. R6 rigs, NPCs, and avatars with custom proportions fall back to default rendering.</td>
+		<td>SLIM only functions with `Class.Workspace.StreamingEnabled|StreamingEnabled` set to `true`. Without streaming, SLIM‑eligible models fall back to traditional rendering.</td>
 	</tr>
 	<tr>
 		<td>**Cloud dependency**</td>
 		<td>The cloud service generates and stores SLIM assets on the CDN. Offline or local testing without a published place does not produce SLIM results.</td>
-	</tr>
-	<tr>
-		<td>**Zero-scale models**</td>
-		<td>The engine excludes models with a `Class.Model.Scale|Scale` of `0` from SLIM processing.</td>
-	</tr>
-	<tr>
-		<td>**Platform&nbsp;availability**</td>
-		<td>On platforms where SLIM is not yet supported, models set to `Enum.ModelLevelOfDetail.SLIM|SLIM` fall back to `Enum.ModelLevelOfDetail.Disabled|Disabled`.</td>
 	</tr>
 </tbody>
 </table>

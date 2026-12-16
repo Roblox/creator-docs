@@ -15,30 +15,30 @@ title: "Roblox Studio",
 description: "The all-in-one IDE with generative AI technology for building, scripting, testing, and publishing Roblox experiences.",
 links: [
 { text: "Get Studio", href: "./studio/setup" },
-{ text: "Learn more", href: "./studio" }
+{ text: "View details", href: "./studio" }
 ]
 },
 {
 title: "Roblox Engine",
 description: "An advanced 3D engine with access to robust data storage, physics simulation, and standard primitives to build anything you can imagine.",
 links: [
-{ text: "API reference", href: "./reference/engine" },
-{ text: "Guides", href: "./creation" }
+{ text: "View API reference", href: "./reference/engine" },
+{ text: "View guides", href: "./creation" }
 ]
 },
 {
 title: "Open Cloud",
 description: "A set of web-based APIs that let you build tools and apps to access your creations.",
 links: [
-{ text: "API reference", href: "./cloud/" },
-{ text: "Guides", href: "./cloud/guides/" }
+{ text: "View API reference", href: "./cloud/" },
+{ text: "View guides", href: "./cloud/guides/" }
 ]
 },
 {
 title: "Creator Hub",
 description: "Manage your creations, view analytics, track earnings, and connect with the community, all from your web browser.",
 links: [
-{ text: "Go to Creator Hub", href: "https://create.roblox.com/" }
+{ text: "View", href: "https://create.roblox.com/" }
 ]
 }
 ]
@@ -48,7 +48,7 @@ title: "Large, multiplayer experiences on any device",
 description: "Experiences are the 3D worlds you create, including games, communication or learning environments, visual showcases, concerts, real life simulations, and more.",
 buttons: [
 { text: "Get started", href: "./experiences" },
-{ text: "Engine API", href: "./reference/engine/" }
+{ text: "View API reference", href: "./reference/engine/" }
 ],
 content: [
 {
@@ -73,22 +73,22 @@ title: "Expressive avatars for everyone",
 description: "Avatars persist across all Roblox experiences by default, allowing users to create unique characters and outfits to take with them wherever they go. Create anything from clothing, accessories, animations, and even complete characters.",
 buttons: [
 { text: "Get started", href: "./avatar" },
-{ text: "3D art resources", href: "./art" },
+{ text: "View 3D art resources", href: "./art" },
 ],
 content: [
 {
 title: "Fully customizable characters",
 description: "Create full characters or individual body parts that users can equip.",
 image: "/assets/modeling/meshes/Modeling-Requirements-Caps.png",
-links: [{ text: "Avatar characters", href: "./avatar/character-bodies" }]
+links: [{ text: "View", href: "./avatar/character-bodies" }]
 },
 {
 title: "Expressive body and face animations",
 description: "Animations let avatars move with their body and face.",
 image: "/assets/avatar/dynamic-heads/animating-dynamic-heads/Overview.png",
 links: [
-{ text: "Facial animation", href: "./avatar/dynamic-heads" },
-{ text: "Character animation", href: "./tutorials/use-case-tutorials/animation/create-an-animation" }
+{ text: "View facial animation", href: "./avatar/dynamic-heads" },
+{ text: "View character animation", href: "./tutorials/use-case-tutorials/animation/create-an-animation" }
 ]
 },
 {
@@ -96,8 +96,8 @@ title: "Layered clothing",
 description: "Clothing can layer on top of each other on a multitude of different body shapes and types.",
 image: "/assets/art/accessories/creating/Exporting-Clothing-in-Studio-Highlight.png",
 links: [
-{ text: "Guides", href: "./avatar/layered-accessories" },
-{ text: "Tutorial", href: "./art/accessories/creating" }
+{ text: "View guides", href: "./avatar/layered-accessories" },
+{ text: "View tutorial", href: "./art/accessories/creating" }
 ]
 }
 ]
@@ -106,22 +106,22 @@ links: [
 title: "Cloud-based asset management",
 description: "From 3D models to audio to plugins, create and share assets with the rest of the creator community to accelerate their productivity.",
 buttons: [
-{ text: "Learn more", href: "./assets" },
-{ text: "Go to Creator Store", href: "https://create.roblox.com/store" }
+{ text: "View details", href: "./assets" },
+{ text: "View store", href: "https://create.roblox.com/store" }
 ],
 content: [
 {
 title: "Publish and share",
 description: "From 3D models to audio to plugins, create and share assets with the rest of the creator community to accelerate their productivity.",
 image: "./assets/landing/assets.png",
-links: [{ text: "Guides", href: "./projects/assets" }]
+links: [{ text: "View guides", href: "./projects/assets" }]
 },
 {
 title: "Sell plugins",
 description: " The Creator Store lets you publish and sell plugins that increase Studio's functionality and feature set.",
 image: "./assets/landing/plugins.jpg",
 links: [
-{ text: "Create and sell plugins", href: "./studio/plugins" }
+{ text: "View details", href: "./studio/plugins" }
 ]
 },
 {
@@ -129,7 +129,7 @@ title: "Import assets",
 description: "Import assets from other digital creation apps for 3D art, images, audio, and video.",
 image: "./assets/landing/blender-logo.png",
 links: [
-{ text: "Third-party tools support", href: "./art/overview-dcc" }
+{ text: "View details", href: "./art/overview-dcc" }
 ]
 }
 ]
@@ -138,8 +138,8 @@ links: [
 title: "Extensive scale and monetization",
 description: "Reach a massive, global audience of hundreds of millions of users across 180 countries with efficient discovery and user acquisition.",
 buttons: [
-{ text: "Learn how to scale", href: "./scale" },
-{ text: "Learn how to monetize", href: "./monetize" }
+{ text: "Get started with scale", href: "./scale" },
+{ text: "Get started with monetization", href: "./monetize" }
 ],
 content: [
 {
@@ -172,7 +172,7 @@ variant="contained"
 color="secondary"
 size="large"
 href="https://www.youtube.com/watch?v=vIiVbFiDbBE" >
-Watch overview
+Play video
 </Button>
 </Grid>
 <Grid item xs={12} md={7}>

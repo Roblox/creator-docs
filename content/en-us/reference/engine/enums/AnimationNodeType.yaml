@@ -502,10 +502,11 @@ description: |
 
   ##### Properties
 
-  | Property   | Type                | Description                                                                                                            |
-  | ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-  | **Mask**   | `Class.ObjectValue` | A direct child of the Mask `AnimationNodeDefinition` that defines mask weights.                                        |
-  | **Invert** | Boolean             | When true, applies each weight as `1 - weight`, allowing the mask to be reused inversely without creating a new asset. |
+  | Property   | Type                | Description                                                                                                                                                                                         |
+  | ---------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | **Mask**   | `Class.ObjectValue` | A direct child of the Mask `AnimationNodeDefinition` that defines mask weights.                                                                                                                     |
+  | **Invert** | Boolean             | When true, applies each weight as `1 - weight`, allowing the mask to be reused inversely without creating a new asset.                                                                              |
+  | **Weight** | Number              | Multiplies every mask weight after **Invert** is applied, fading the whole mask in or out. At `1.0` (default), the mask applies as defined; at `0`, every joint is masked out. Clamped to `[0, 1]`. |
 
   **Mask** can define weights in either of the following ways:
 

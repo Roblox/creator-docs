@@ -36,6 +36,24 @@ The `Class.Atmosphere.Density|Density` property controls how many particles exis
 Density only **directly** affects objects and terrain; however, since you view a [skybox](../environment/skybox.md) through those objects and terrain, the visibility of a skybox is also affected.
 </Alert>
 
+### StartDistance
+
+The `Class.Atmosphere.StartDistance|StartDistance` property sets how far from the camera, in studs, the atmospheric fog begins to accumulate. Everything closer than this distance stays clear, while fog builds up beyond it according to the other atmosphere properties such as [Density](#density) and [Offset](#offset). The default value of `0` starts the fog right at the camera.
+
+At typical densities, haze builds over a few hundred studs, so values in the low hundreds produce a noticeable clear foreground with a foggy distance, whereas small values are more subtle.
+
+```lua
+local Lighting = game:GetService("Lighting")
+local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+
+-- Keep the nearest ~250 studs clear, then let fog build with distance
+atmosphere.StartDistance = 250
+```
+
+<Alert severity="info">
+`StartDistance` only applies to an `Class.Atmosphere` object under `Class.Lighting`. It doesn't affect the legacy `Class.Lighting.FogStart|FogStart` fog on `Class.Lighting`.
+</Alert>
+
 ### Offset
 
 The `Class.Atmosphere.Offset|Offset` property controls how light transmits between the camera and the sky background. When you increase this value, it creates a horizon silhouette; when you decrease this value, it blends distant objects into the sky for a seemingly endless and seamless open world.

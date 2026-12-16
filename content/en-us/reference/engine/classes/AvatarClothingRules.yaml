@@ -12,8 +12,10 @@ description: |
   tree, the scriptable counterpart of the **Clothing** section of
   [Avatar Settings](../../../studio/avatar-settings.md#clothing). It takes
   effect only as a child of an `Class.AvatarRules` that is applied to a
-  character with an R15 rig, and acts on the layered clothing the character
-  wears when the rules are applied.
+  character, and acts on the clothing the character wears when the rules are
+  applied. On an R6 rig, only the classic clothing overrides, such as
+  `Class.AvatarClothingRules.ClassicShirtOverride|ClassicShirtOverride`, take
+  effect.
 code_samples: []
 inherits:
   - Instance

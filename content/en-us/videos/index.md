@@ -8,6 +8,10 @@ These pages are spoken captions of videos from the [Roblox Creators YouTube chan
 
 ## 2026
 
+- [How to create infinite worlds on Roblox](./how-to-create-infinite-worlds-on-roblox.md)
+- [How Asset Drafts work on Roblox](./how-asset-drafts-work-on-roblox.md)
+- [Get your earnings with Roblox wallet](./get-your-earnings-with-roblox-wallet.md)
+- [How to make a 2.5D game on Roblox](./how-to-make-a-2-5d-game-on-roblox.md)
 - [Roblox made a friendslop template](./roblox-made-a-friendslop-template.md)
 - [How to add rain to Roblox games](./how-to-add-rain-to-roblox-games.md)
 - [Get a sneak peek at Bungie co-founder's new Roblox game](./get-a-sneak-peek-at-bungie-co-founders-new-roblox-game.md)

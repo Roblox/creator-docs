@@ -21,7 +21,7 @@ To create a badge:
 
    <img src="../../assets/creator-dashboard/Options-Button-Experience-Private.png" width="200" />
 
-1. On the create page, click the **Upload Image** button and then select/confirm the image you want to use as the badge's icon. When creating an image to use for a badge, consider the following:
+1. Optionally, on the create page, click the **Upload Image** button and then select/confirm the image you want to use as the badge's icon. If you don't upload an icon, the badge uses a default badge icon, and you can upload your own icon at any time from the badge's configuration page. Badge creation fees and the free badge quota are the same either way. When creating an image to use for a badge, consider the following:
 
    - Use a template of **512×512 pixels**.
    - The upload process trims and crops the badge image into a circular icon, so avoid putting important details outside of the circular boundaries.
@@ -117,7 +117,7 @@ end
 
 ### Check earned badges
 
-The following script checks when any player enters the game, then uses the `Class.BadgeService:UserHasBadgeAsync()` method to verify if that player owns the badge with the [matching ID](#locate-badge-ids) set in the variable `BADGE_ID`. You can also verify badge ownership in batches using the `Class.BadgeService:GetUserBadgesAsync()` method.
+The following script checks when any player enters the game, then uses the `Class.BadgeService:UserHasBadgeAsync()` method to verify if that player owns the badge with the [matching ID](#locate-badge-ids) set in the variable `BADGE_ID`. You can also verify badge ownership in batches of up to 100 badge IDs using the `Class.BadgeService:GetUserBadgesAsync()` method, which returns each owned badge as a dictionary with a `BadgeId` and an `AwardedDate` (a `Datatype.DateTime`) so you can show when a player earned it.
 
 ```lua
 local BadgeService = game:GetService("BadgeService")
@@ -163,10 +163,19 @@ if success then
 	print("Enabled:", result.IsEnabled)
 	print("Description:", result.Description)
 	print("Icon:", "rbxassetid://" .. result.IconImageId)
+	print(string.format("Rarity: %.1f%%, awarded %d times", result.Rarity * 100, result.AwardCount))
 else
 	warn("Error while fetching badge info:", result)
 end
 ```
+
+The returned dictionary also includes award statistics you can use to show how rare a badge is in your game:
+
+- `AwardCount` — The total number of times the badge has been awarded.
+- `PastDayAwardCount` — The number of times the badge was awarded in the past day.
+- `Rarity` — A value from 0.0 (0%) to 1.0 (100%) representing the percentage of visitors who earned the badge in the past day, not the percentage of all players who have ever earned it.
+
+These results are cached for a short time, so the statistics aren't real-time.
 
 ## Monitor badge requests
 
