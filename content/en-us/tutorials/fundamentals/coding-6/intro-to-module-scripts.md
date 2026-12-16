@@ -5,7 +5,7 @@ next: /tutorials/fundamentals/coding-6/create-with-module-scripts
 prev: /tutorials/fundamentals/coding-6/landing
 ---
 
-As projects become complex, it becomes important to think how scripts are organized. Good organization practices can ensure code isn't duplicated between scripts, or becomes hard to manage.
+As projects become complex, it becomes important to think about how scripts are organized. Good organization practices can ensure code isn't duplicated between scripts, or becomes hard to manage.
 
 A better way to organize and reuse code is with **module scripts**, a unique type of script that stores a set of functions and variables designed to meet a shared purpose, like managing player money or enemies. Code within module scripts can be used by other scripts. That way, you can call the same function that gives coins from multiple different scripts whenever a player finishes a quest or finds a pickup.
 
