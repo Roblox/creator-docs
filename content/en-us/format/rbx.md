@@ -63,11 +63,11 @@ The header defines the archive format and its configuration. It must appear exac
 {"kind":"header", "version":1, "digestAlgorithm":"<algorithm>"}
 ```
 
-| Field           | Type    | Description                                  |
-| --------------- | ------- | -------------------------------------------- |
-| kind            | String  | Must be header.                              |
-| version         | Integer | Archive format version, initially 1.         |
-| digestAlgorithm | String  | Algorithm used to calculate content digests. |
+| Field           | Type    | Description                                                                                            |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| kind            | String  | Must be header.                                                                                        |
+| version         | Integer | Archive format version, initially 1.                                                                   |
+| digestAlgorithm | String  | Algorithm used to calculate content digests. Currently, only `"sha-256"` and `"blake3-128"` are valid. |
 
 All embedded objects within an archive use the same hashing algorithm.
 
