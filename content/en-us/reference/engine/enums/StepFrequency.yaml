@@ -19,7 +19,7 @@ description: |
   periodic state checks. Because these callbacks run on the simulation step and
   can be replayed during client resimulation, avoid using them for actions that
   must occur exactly once, such as network replication. The default frequency
-  for `Class.RunService:BindToSimulation()` is `Enum.StepFrequency.Hz30`.
+  for `Class.RunService:BindToSimulation()` is `Enum.StepFrequency.Hz60`.
 code_samples: []
 tags: []
 deprecation_message: ''

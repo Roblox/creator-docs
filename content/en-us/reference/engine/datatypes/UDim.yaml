@@ -33,17 +33,17 @@ constructors:
     parameters:
       - name: Scale
         type: number
-        default:
+        default: 0
         summary: |
           The relative scale component, expressed as a fraction of the reference
           measurement (for example, `0.5` for 50% of the parent size along the
-          corresponding axis). Defaults to `0`.
+          corresponding axis).
       - name: Offset
         type: number
-        default:
+        default: 0
         summary: |
           The absolute pixel offset added after the scale is applied. Stored as
-          an integer. Defaults to `0`.
+          an integer.
     code_samples:
       - datatype-UDim-new
     tags: []

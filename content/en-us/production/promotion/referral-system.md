@@ -204,7 +204,7 @@ Players.PlayerAdded:Connect(onPlayerAdded)
 
 **Which games are eligible to use this feature?**
 
-This feature is open to any game that has been live for at least one day and that doesn't violate the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards).
+This feature is open to any game that has been live for at least one day and that doesn't violate the [Community Standards](https://about.roblox.com/community-standards).
 
 **Which players can take advantage of referrals?**
 

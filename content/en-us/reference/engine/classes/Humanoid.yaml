@@ -1439,11 +1439,12 @@ methods:
       end)
       ```
 
-      Applying rules doesn't change the character's rig type, and the properties
-      on the rules objects have no effect on an R6 rig. The rules aren't kept:
-      when the character respawns, or a `Class.HumanoidDescription` is applied
-      with `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` set
-      to `true`, the experience's Avatar Settings, or that description's own
+      Applying rules doesn't change the character's rig type, and on an R6 rig
+      only the body part and classic clothing overrides take effect. The rules
+      aren't kept: when the character respawns, or a `Class.HumanoidDescription`
+      is applied with
+      `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` set to
+      `true`, the experience's Avatar Settings, or that description's own
       `Class.AvatarRules` child, are used instead.
 
       This method raises an error if:
@@ -1528,6 +1529,14 @@ methods:
       in `Class.HumanoidDescription`. A copy of the passed
       `Class.HumanoidDescription` is cached as the `Class.HumanoidDescription`
       for the `Class.Humanoid`.
+
+      If the description's
+      `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` is `true`,
+      avatar rules are also applied: the description's `Class.AvatarRules` child
+      if it has one, or the experience's
+      [Avatar Settings](../../../studio/avatar-settings.md) otherwise. If it's
+      `false`, no avatar rules are applied and any `Class.AvatarRules` child is
+      ignored.
 
       This method is optimized through making the assumption that only this
       method is used to change the appearance of the character, and no changes

@@ -73,6 +73,297 @@ properties:
       can_save: true
     capabilities:
       - AvatarAppearance
+  - name: AvatarAnimationRules.ClimbAnimationOverride
+    summary: |
+      The asset ID override applied to the character's climbing animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      climbing:
+
+      - `-1`, the default: not overridden. The character plays whatever climbing
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 climbing animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.FallAnimationOverride
+    summary: |
+      The asset ID override applied to the character's falling animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      falling:
+
+      - `-1`, the default: not overridden. The character plays whatever falling
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 falling animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.IdleAltAnimationOverride
+    summary: |
+      The asset ID override applied to the character's alternate idle animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays for
+      its alternate idle animation:
+
+      - `-1`, the default: not overridden. The character plays whatever
+        alternate idle animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 alternate idle animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.IdleAnimationOverride
+    summary: |
+      The asset ID override applied to the character's idle animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      idle:
+
+      - `-1`, the default: not overridden. The character plays whatever idle
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 idle animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.JumpAnimationOverride
+    summary: |
+      The asset ID override applied to the character's jumping animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      jumping:
+
+      - `-1`, the default: not overridden. The character plays whatever jumping
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 jumping animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.MoodAnimationOverride
+    summary: |
+      The asset ID override applied to the character's mood animation.
+    description: |
+      Overrides the character's mood animation, an overlay the `Animate` script
+      layers on top of its other movement animations:
+
+      - `-1`, the default: not overridden. The character plays whatever mood
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 mood animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.RunAnimationOverride
+    summary: |
+      The asset ID override applied to the character's running animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      running:
+
+      - `-1`, the default: not overridden. The character plays whatever running
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 running animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.SwimAnimationOverride
+    summary: |
+      The asset ID override applied to the character's swimming animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      swimming:
+
+      - `-1`, the default: not overridden. The character plays whatever swimming
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 swimming animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.SwimIdleAnimationOverride
+    summary: |
+      The asset ID override applied to the character's idle-while-swimming
+      animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      idle in the water:
+
+      - `-1`, the default: not overridden. The character plays whatever
+        idle-while-swimming animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 idle-while-swimming animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
+  - name: AvatarAnimationRules.WalkAnimationOverride
+    summary: |
+      The asset ID override applied to the character's walking animation.
+    description: |
+      Overrides the animation clip the character's `Animate` script plays while
+      walking:
+
+      - `-1`, the default: not overridden. The character plays whatever walking
+        animation
+        `Class.AvatarAnimationRules.AnimationPacksMode|AnimationPacksMode`
+        selects.
+      - `0`: overridden with nothing. The character falls back to the standard
+        R15 walking animation.
+      - A positive animation asset ID: overridden with that clip.
+    code_samples: []
+    type: int64
+    tags:
+      - NotReplicated
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - AvatarAppearance
 methods: []
 events: []
 callbacks: []

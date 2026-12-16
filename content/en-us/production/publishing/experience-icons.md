@@ -3,6 +3,8 @@ title: Icons
 description: Icons are an important factor in helping users recognize your experience and grow its brand.
 ---
 
+import BroadAudienceMetadataGuidelines from '../../includes/publishing/broad-audience-metadata-guidelines.md'
+
 A high-quality **icon**, in addition to a showcase [thumbnail](thumbnails.md), is an important factor in helping users recognize your game and grow its brand. With prominent placement in various sections of the [Home](https://www.roblox.com/home) page, it's recommended that the icon expresses the theme, tone, and/or genre of the game.
 
 <GridContainer numColumns="3">
@@ -38,8 +40,12 @@ To upload a game icon:
    <img src="../../assets/creator-dashboard/Places-Start-Place-No-Icon.png" width="200" alt="Start place tile indicated in Places display on the Creator Dashboard" />
 
 1. In the place's left-hand navigation menu, select **Icon**.
-1. Set the media type to **Image** and click the **Change** button. Then, from the file browser, select and confirm the image you want to use as the icon. Note that all icon images must pass [moderation](../../projects/assets/index.md#asset-moderation) before they appear to others on the Roblox platform.
+1. Set the media type to **Image** and click the **Change** button. Then, from the file browser, select and confirm the image you want to use as the icon. Note that all icon images must meet Roblox's [content guidelines](#content-guidelines) and pass [moderation](../../projects/assets/index.md#asset-moderation) before they appear to others on the Roblox platform.
 1. If the preview icon appears as you expect, click **Save Changes**.
+
+## Content guidelines
+
+<BroadAudienceMetadataGuidelines components={props.components} />
 
 ## Best practices
 

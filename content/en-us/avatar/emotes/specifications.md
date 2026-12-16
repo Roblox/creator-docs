@@ -31,4 +31,4 @@ Emotes must meet the following requirements before you upload them to the Market
    </Alert>
 
 - Animation must be sourced from a `CurveAnimation`. For information on converting animation data, see [Import emotes - Generate asset ID](./import.md#generate-asset-id).
-- Animations must meet Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Marketplace policies](../../marketplace/marketplace-policy.md).
+- Animations must meet Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Marketplace policies](../../marketplace/marketplace-policy.md).

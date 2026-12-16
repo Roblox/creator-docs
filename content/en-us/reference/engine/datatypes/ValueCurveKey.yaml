@@ -49,11 +49,11 @@ constructors:
           Value of the new `Datatype.ValueCurveKey`.
       - name: Interpolation
         type: KeyInterpolationMode
-        default:
+        default: Enum.KeyInterpolationMode.Constant
         summary: |
           The interpolation mode for the curve segment starting at this key.
-          Defaults to `Enum.KeyInterpolationMode.Constant` if omitted.
-    code_samples: []
+    code_samples:
+      - datatype-ValueCurveKey-new
     tags: []
     deprecation_message: ''
 constants: []

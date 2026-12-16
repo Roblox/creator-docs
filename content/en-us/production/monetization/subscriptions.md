@@ -14,7 +14,7 @@ Subscriptions on Roblox have the following characteristics:
 
 ## Subscription guidelines
 
-Before creating your subscriptions, make sure they align with [Roblox's Terms of Use](https://en.help.roblox.com/hc/articles/19694609252884/) and comply with local laws. Any game that engages in scams, attempts to mislead users with false offerings, or otherwise violate our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) will be taken down.
+Before creating your subscriptions, make sure they align with [Roblox's Terms of Use](https://en.help.roblox.com/hc/articles/19694609252884/) and comply with local laws. Any game that engages in scams, attempts to mislead users with false offerings, or otherwise violate our [Community Standards](https://about.roblox.com/community-standards) will be taken down.
 
 You must also make sure your subscriptions follow these guidelines:
 

@@ -30,7 +30,7 @@ To find audio assets on the Creator Store:
 You can import custom audio through the [Asset Manager](../projects/assets/manager.md), Creator Dashboard, and Open Cloud API as long as your audio meets the following requirements:
 
 - You have the legal rights to that audio asset.
-- It adheres to the [Community Rules](https://en.help.roblox.com/hc/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+- It adheres to the [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 - It's a single track/stream in either `.mp3`, `.ogg`, `.wav` or `.flac` format.
 - It's less than 20 MB in size and 7 minutes in duration.
 - Its sample rate is less than or equal to 48 kHz.

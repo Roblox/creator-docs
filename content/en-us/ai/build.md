@@ -222,7 +222,7 @@ description: Turn your game ideas into playable Roblox games using AI, right fro
   <Typography variant='buttonLarge'>Why won't Build make the game I described?</Typography>
   </AccordionSummary>
   <AccordionDetails>
-  <p>All Build games must follow Roblox's <a href="https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards">Community Standards</a>, so some
+  <p>All Build games must follow Roblox's <a href="https://about.roblox.com/community-standards">Community Standards</a>, so some
   requests can't be created due to content rules, your account's age setting, or copyright/IP restrictions. Build will usually suggest an alternative. Try rephrasing your idea to be more original, then send it again.</p>
   </AccordionDetails>
   </BaseAccordion>

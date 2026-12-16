@@ -44,4 +44,4 @@ Roblox applies an edge fade so the background blends into surrounding UI, so it'
 
 ## Content requirements
 
-Like all avatar assets, backgrounds must follow Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Marketplace policies](../../marketplace/marketplace-policy.md).
+Like all avatar assets, backgrounds must follow Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Marketplace policies](../../marketplace/marketplace-policy.md).

@@ -90,7 +90,7 @@ You can enable strong language and relax the text chat filter in your games for 
 
 <img src="../assets/publishing/experiences-places-assets/Maturity-Label-Strong-Language.jpg" width="780" alt="Label indicating the game contains strong language" />
 
-Regardless of whether or not you activate the toggle, players do not face moderation consequences just for using strong language in chat or voice in games with a Restricted content maturity rating, but they cannot violate [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410#safety) and [Terms of Use](https://www.roblox.com/info/terms). For example, players can type an expletive if they are scared by a monster, but they cannot abuse another player using strong language or otherwise.
+Regardless of whether or not you activate the toggle, players do not face moderation consequences just for using strong language in chat or voice in games with a Restricted content maturity rating, but they cannot violate [Community Standards](https://about.roblox.com/community-standards#accordion-safety) and [Terms of Use](https://www.roblox.com/info/terms). For example, players can type an expletive if they are scared by a monster, but they cannot abuse another player using strong language or otherwise.
 
 <Alert severity="warning">
 In-game assets and game metadata cannot contain strong language, even if the toggle is on and your game has a Restricted content maturity rating. If you include strong language in your assets or game page, your game will be moderated.

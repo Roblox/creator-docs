@@ -37,7 +37,8 @@ items:
     summary: |
       Previously returned only items that have timed options available.
     value: 4
-    tags: []
+    tags:
+      - Deprecated
     deprecation_message: |
       Timed options are deprecated.
       `Class.AvatarEditorService:SearchCatalogAsync()` returns empty results for

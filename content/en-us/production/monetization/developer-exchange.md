@@ -15,7 +15,7 @@ The **Roblox Developer Exchange Program** (**DevEx**) is a program that allows e
 - Earnings from selling avatar items in the [Marketplace](../../marketplace/publish-to-marketplace.md)
 - Earnings from driving daily engagement and audience expansion ([Creator Rewards](../../creator-rewards.md))
 
-All Earned Robux must be in complete compliance with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://en.help.roblox.com/hc/articles/203313410). For example, Earned Robux does **not** include:
+All Earned Robux must be in complete compliance with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://about.roblox.com/community-standards). For example, Earned Robux does **not** include:
 
 - Direct Robux purchase
 - Monthly Robux grants as part of a Roblox subscription
@@ -55,7 +55,7 @@ To participate in the DevEx program, you must agree to the program's Terms of Us
 - Have a Roblox-verified email address
 - Have a valid DevEx portal account
 - Have either an IRS form W-9 (for U.S. taxpayers) or W-8 (for non-U.S. taxpayers) on file with Roblox
-- Be in complete compliance at all times with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://en.help.roblox.com/hc/articles/203313410)
+- Be in complete compliance at all times with Roblox's [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846) and [Community Standards](https://about.roblox.com/community-standards)
 
 For the complete list of DevEx eligibility requirements, see [Developer Exchange Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115005718246-Developer-Exchange-Terms-of-Use).
 
@@ -146,6 +146,7 @@ Roblox can reject DevEx requests for a variety of reasons, including but not lim
   - Attempts to exchange Robux for real currency other than through the DevEx program
   - Suspicious activity to exploit other Roblox users or features
   - Any illegal, unethical, or otherwise prohibited activities
+
 </AccordionDetails>
 </BaseAccordion>
 

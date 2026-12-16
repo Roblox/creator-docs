@@ -186,3 +186,47 @@ As noted in [ability definition](#ability-definition), the `Input` definition sp
 The CCL always `AND`s the generated input trigger into `StartsWhen`, and `Input.Mode` (not `RunsWhile`) controls how a `Hold` or `Toggle` ability starts and stops from that input. `RunsWhile` holds world conditions only; putting the input itself into `RunsWhile` throws an error. To make a `Hold` or `Toggle` ability outlast its input under a world condition, use `Input.OutlivesInputWhile` instead. For details and an example, see [inputs](./index.md#inputs).
 
 <ActionSlots components={props.components} />
+
+Use the following inputs to open, scroll through, and activate slots in the overflow menu:
+
+<table size="small">
+<thead>
+  <tr>
+    <th></th>
+    <th>Keyboard & Mouse</th>
+    <th>Gamepad</th>
+    <th>Touch</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Entry</td>
+    <td>`Enum.KeyCode.M|M`</td>
+    <td>`Enum.KeyCode.DPadUp|DPadUp`</td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <td>Exit</td>
+    <td>`Enum.KeyCode.M|M`</td>
+    <td>`Enum.KeyCode.ButtonB|ButtonB`</td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <td>Scroll through</td>
+    <td>`Enum.KeyCode.MouseLeftButton|MouseLeftButton` arrows UI</td>
+    <td>`Enum.KeyCode.ButtonL1|ButtonL1`/`Enum.KeyCode.ButtonR1|ButtonR1`</td>
+    <td>
+      <ul>
+        <li>Tap arrows UI</li>
+        <li>Scroll with finger</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>Activate</td>
+    <td>`Enum.KeyCode.MouseLeftButton|MouseLeftButton`</td>
+    <td>`Enum.KeyCode.ButtonA|ButtonA`</td>
+    <td>Tap</td>
+  </tr>
+</tbody>
+</table>

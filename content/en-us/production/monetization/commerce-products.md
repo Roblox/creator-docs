@@ -31,7 +31,7 @@ Eligible creators can add commerce products to their game. To be eligible, creat
   - **Creator Dashboard** — In [Account Information](https://create.roblox.com/dashboard/account-information), you must fill out the **Core Account** and **Legal** tabs. You can skip the Extended Services section under Core Account if it appears.
   - To submit business information on behalf of a group, creator must have **Configure and spend group revenue** enabled.
 - If accessing commerce settings on behalf of a group, your role must have **Create and edit community experiences** enabled.
-- Be in good standing with respect to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) on an on-going basis.
+- Be in good standing with respect to Roblox's [Community Standards](https://about.roblox.com/community-standards) on an ongoing basis.
 
 ### Game
 
@@ -39,7 +39,7 @@ Creators must ensure that games that host commerce features meet the following r
 
 - Game must be public.
 - Game has received [content ratings](../promotion/content-ratings.md) after completing the Content Ratings Questionnaire.
-- Game complies with Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards), [Advertising Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards#advertising), and [Commerce Standards](https://en.help.roblox.com/hc/articles/36495190721172) on an on-going basis.
+- Game complies with Roblox's [Community Standards](https://about.roblox.com/community-standards), [Advertising Standards](https://about.roblox.com/community-standards#advertising), and [Commerce Standards](https://en.help.roblox.com/hc/articles/36495190721172) on an ongoing basis.
 
 ### User
 
@@ -64,7 +64,7 @@ Certain creators may qualify to be able to bundle a digital benefit, such as an 
 
 If you qualify to bundle a digital benefit with your commerce product, each digital benefit must:
 
-- Comply with Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Advertising Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards#advertising), as an individual item and as the combination of the product and the bundled digital benefit in the context of the bundle.
+- Comply with Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Advertising Standards](https://about.roblox.com/community-standards#advertising), as an individual item and as the combination of the product and the bundled digital benefit in the context of the bundle.
 - Not be an item that was previously available for purchase before listing the bundle or separately made available for purchase with Robux.
 - Not be Robux or in-game currency.
 - Disclose with sufficient detail in the product listing on Roblox and must not be uncertain to the buyer.

@@ -123,7 +123,7 @@ From here, you can trigger your directional audio with scripts to either play as
 ### Text-to-speech
 
 <Alert severity="warning">
-All text for `Class.AudioTextToSpeech` objects must adhere to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+All text for `Class.AudioTextToSpeech` objects must adhere to Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 </Alert>
 
 **Text-to-speech** (**TTS**) is a form of assistive technology that converts text strings into speech sounds using an artificial voice. This type of audio requires five audio objects:
@@ -393,7 +393,7 @@ By default, Roblox automatically translates text inputs into the player's langua
 ### Speech-to-text
 
 <Alert severity="warning">
-All audio for `Class.AudioSpeechToText` objects must adhere to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+All audio for `Class.AudioSpeechToText` objects must adhere to Roblox's [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 </Alert>
 
 **Speech-to-text** (**STT**) is a form of technology that automatically generates text strings from speech sounds. This type of audio requires three audio objects:

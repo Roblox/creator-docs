@@ -4,7 +4,7 @@ description: Roblox is a 3D creation platform that provides everything you need 
 
 ---
 
-Creating a successful Roblox game goes beyond great gameplay; it involves building a safe and welcoming environment for all players. Creating a safe and welcoming platform is a collaborative partnership between Roblox and the developer community, and as a creator, you play a vital role in upholding our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410#safety). This guide provides an overview of Roblox's policies, essential safety tools, and design principles to help you foster a positive community.
+Creating a successful Roblox game goes beyond great gameplay; it involves building a safe and welcoming environment for all players. Creating a safe and welcoming platform is a collaborative partnership between Roblox and the developer community, and as a creator, you play a vital role in upholding our [Community Standards](https://about.roblox.com/community-standards#accordion-safety). This guide provides an overview of Roblox's policies, essential safety tools, and design principles to help you foster a positive community.
 
 ## Design your game with a safety-first mindset
 

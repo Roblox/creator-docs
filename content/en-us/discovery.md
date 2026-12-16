@@ -191,7 +191,7 @@ Benchmarks and benchmark games do not impact the Recommended for You algorithm i
 
 ## Best practices for discovery
 
-Your content must always adhere to Roblox's [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards). To increase your reach and help your game get discovered, make sure to also follow the best practices for discovery:
+Your content must always adhere to Roblox's [Community Standards](https://about.roblox.com/community-standards). To increase your reach and help your game get discovered, make sure to also follow the best practices for discovery:
 
 - **Be accurate** - Avoid using irrelevant keywords in your metadata and follow the [metadata best practices](./production/publishing/publish-games-and-places.md#publish-games).
 - **Build trust** - You should not rely on promotional monetary rewards to drive engagement. Instead, your metadata should reflect what your game is about.

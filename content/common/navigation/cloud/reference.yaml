@@ -22,6 +22,7 @@ navigation:
         path: /cloud/reference/scopes
       - title: Risk levels
         path: /cloud/reference/risk-levels
+  - include: /cloud/updates.yaml
   - heading: Authentication
   - title: API keys
     path: /cloud/auth/api-keys

@@ -40,15 +40,16 @@ constructors:
     parameters:
       - name: min
         type: Vector3
-        default:
+        default: Vector3.zero
         summary: |
           The lower corner of the rectangular volume.
       - name: max
         type: Vector3
-        default:
+        default: Vector3.zero
         summary: |
           The upper corner of the rectangular volume.
-    code_samples: []
+    code_samples:
+      - datatype-Region3-new
     tags: []
     deprecation_message: ''
 constants: []

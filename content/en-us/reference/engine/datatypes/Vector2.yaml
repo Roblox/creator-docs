@@ -56,19 +56,18 @@ constructors:
     summary: |
       Returns a `Datatype.Vector2` from the given x and y components.
     description: |
-      Returns a `Datatype.Vector2` from the given x and y components. Both
-      parameters default to `0` if not provided.
+      Returns a `Datatype.Vector2` from the given `x` and `y` components.
     parameters:
       - name: x
         type: number
-        default:
+        default: 0
         summary: |
-          The x-coordinate of the new vector (defaults to 0).
+          The `x`-coordinate of the new vector.
       - name: 'y'
         type: number
-        default:
+        default: 0
         summary: |
-          The y-coordinate of the new vector (defaults to 0).
+          The `y`-coordinate of the new vector.
     code_samples:
       - datatype-Vector2-new
     tags: []

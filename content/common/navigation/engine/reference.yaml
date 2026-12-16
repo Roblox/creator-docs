@@ -2263,6 +2263,11 @@ navigation:
                 type: engineapi
                 source: /reference/engine/classes/PluginMenu.yaml
                 ignoreTranslation: true
+              - title: PluginService
+                path: /reference/engine/classes/PluginService
+                type: engineapi
+                source: /reference/engine/classes/PluginService.yaml
+                ignoreTranslation: true
               - title: PluginToolbar
                 path: /reference/engine/classes/PluginToolbar
                 type: engineapi
@@ -3019,6 +3024,11 @@ navigation:
                     source: /reference/engine/classes/UIComponent.yaml
                     ignoreTranslation: true
                     section:
+                      - title: UIBlur
+                        path: /reference/engine/classes/UIBlur
+                        type: engineapi
+                        source: /reference/engine/classes/UIBlur.yaml
+                        ignoreTranslation: true
                       - title: UIConstraint
                         path: /reference/engine/classes/UIConstraint
                         type: engineapi
@@ -5176,6 +5186,11 @@ navigation:
         type: engineapi
         source: /reference/engine/enums/PlayerPlatformSpenderStatus.yaml
         ignoreTranslation: true
+      - title: PlayerPresence
+        path: /reference/engine/enums/PlayerPresence
+        type: engineapi
+        source: /reference/engine/enums/PlayerPresence.yaml
+        ignoreTranslation: true
       - title: PluginConnectionTargetType
         path: /reference/engine/enums/PluginConnectionTargetType
         type: engineapi
@@ -5925,6 +5940,11 @@ navigation:
         path: /reference/engine/enums/TweenStatus
         type: engineapi
         source: /reference/engine/enums/TweenStatus.yaml
+        ignoreTranslation: true
+      - title: UIBlurStrength
+        path: /reference/engine/enums/UIBlurStrength
+        type: engineapi
+        source: /reference/engine/enums/UIBlurStrength.yaml
         ignoreTranslation: true
       - title: UICaptureMode
         path: /reference/engine/enums/UICaptureMode

@@ -430,10 +430,10 @@ constructors:
     parameters:
       - name: unixTimestamp
         type: number
-        default:
+        default: 0
         summary: |
           The number of seconds since January 1st, 1970 at 00:00 UTC (the Unix
-          epoch). Must be between -17,987,443,200 and 253,402,300,799
+          epoch). Must be between `-17,987,443,200` and `253,402,300,799`
           (approximately years 1400 to 9999).
     code_samples:
       - datatype-DateTime-fromUnixTimestamp
@@ -449,11 +449,11 @@ constructors:
     parameters:
       - name: unixTimestampMillis
         type: number
-        default:
+        default: 0
         summary: |
           The number of milliseconds since January 1st, 1970 at 00:00 UTC (the
-          Unix epoch). Must be between -17,987,443,200,000 and
-          253,402,300,799,999 (approximately years 1400 to 9999).
+          Unix epoch). Must be between `-17,987,443,200,000` and
+          `253,402,300,799,999` (approximately years 1400 to 9999).
     code_samples:
       - datatype-DateTime-fromUnixTimestampMillis
     tags: []
@@ -588,7 +588,7 @@ constructors:
     parameters:
       - name: isoDate
         type: string
-        default:
+        default: ''
         summary: |
           An ISO 8601 date-time string in UTC, such as `"2020-01-02T10:30:45Z"`.
     code_samples:

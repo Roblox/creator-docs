@@ -1,9 +1,9 @@
 ---
 title: Connect to the Roblox Studio MCP server
-description: Learn how to connect your AI coding tools to Roblox Studio, enabling them to read your game structure, edit scripts, insert models, execute code, and control play mode.
+description: Learn how to connect your AI coding tools to Roblox Studio, enabling them to open places, read your game structure, edit scripts, insert models, execute code, and control play mode.
 ---
 
-The Roblox Studio MCP server is built into Roblox Studio. It implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), an open standard that lets AI tools securely communicate with external applications. Once connected, your AI client can interact directly with your open Studio session, exploring the data model, writing scripts, running Luau code, and testing your game in play mode.
+The Roblox Studio MCP server is built into Roblox Studio. It implements the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro), an open standard that lets AI tools securely communicate with external applications. Once connected, your AI client can interact directly with your open Studio session, exploring the data model, writing scripts, running Luau code, and testing your game in play mode. It can also open places from the Studio start page and close them to return there, so you don't need to have a place open first.
 
 This guide shows you how to connect the Studio MCP server to popular AI clients. While the setup varies by client, the core idea is the same: you configure your client to connect to the MCP server and then send commands from the client to your active Studio session.
 
@@ -193,8 +193,20 @@ The server provides the following tools:
 </thead>
 <tbody>
   <tr>
+    <td>`list_place`</td>
+    <td>Lists the places you can open, using the same lists as the Studio start page: recently opened places, recently opened local `.rbxl` and `.rbxlx` files, experiences you own, a group's experiences, experiences shared with you, groups you can create in, Studio templates, and all places in one experience. Supports filtering by name and paging through results. Only works from the start page, so if a place is open, the agent closes it first with `close_place`.</td>
+  </tr>
+  <tr>
+    <td>`open_place`</td>
+    <td>Opens a place the same way as choosing it on the start page: a Roblox place by its place ID, or a local `.rbxl` or `.rbxlx` file by its absolute path. Returns once the place is open and the other tools can work on it. Team Create places open in their Team Create session. A template ID from `list_place` opens a new unpublished place from that template. Each Studio instance can have only one place open at a time, so if the target instance already has a place open, the agent closes it first with `close_place`.</td>
+  </tr>
+  <tr>
     <td>`save_place`</td>
-    <td>Saves the open place the same way as **File** &rang; **Save**: as a new place version for places opened from Roblox, or back to the file for local `.rbx` and `.rbxlx` places. Works with Team Create. Doesn't open any dialogs. Never publishes, so players don't see changes until you publish. The agent can add a note to each save that appears in [version history](../projects/version-history.md). If the place has never been saved, you must save it once yourself before the agent can save it.</td>
+    <td>Saves the open place the same way as **File** &rang; **Save**: as a new place version for places opened from Roblox, or back to the file for local `.rbxl` and `.rbxlx` places. Works with Team Create. Doesn't open any dialogs. Never publishes, so players don't see changes until you publish. The agent can add a note to each save that appears in [version history](../projects/version-history.md). If the place has never been saved, you must save it once yourself before the agent can save it.</td>
+  </tr>
+  <tr>
+    <td>`close_place`</td>
+    <td>Closes the open place and returns Studio to the start page, so the agent can list and open another place. Team Create places keep their changes. If the place has other unsaved changes, Studio shows its save prompt and the tool waits up to 60 seconds for you to answer it. The agent can save first with `save_place` to skip the prompt. Closing a place can give the Studio instance a new Studio instance ID.</td>
   </tr>
 </tbody>
 <thead>
@@ -224,7 +236,7 @@ The server provides the following tools:
 </table>
 
 <Alert severity="info">
-Every tool call takes a `studio_id` parameter that names the Studio instance it targets, so agents address Studio instances explicitly instead of relying on session state. Use `list_roblox_studios` to look up the ID of the instance you want.
+Every tool call takes a `studio_id` parameter that names the Studio instance it targets, so agents address Studio instances explicitly instead of relying on session state. Use `list_roblox_studios` to look up the ID of the instance you want. A Studio instance can get a new ID when its place closes, so agents call `list_roblox_studios` again after closing a place.
 </Alert>
 
 Playtest automation works across teleports. During a playtest, an agent can teleport a player to another place in the same experience, read the destination server's output, and fix the issues it finds, all without publishing. For supported teleport methods and testing limitations, see [Test teleports in Studio](../projects/teleport.md#test-teleports-in-studio).
@@ -250,7 +262,7 @@ You can connect your client to the Studio MCP server using quick connect, a JSON
 The Studio MCP server works with any client that supports `stdio` transport. After adding the configuration, follow your client's documentation to complete setup, then restart the client to apply your changes.
 
 <Alert severity="warning">
-MCP clients can read and modify content in your open Roblox places. Make sure to only connect clients you trust.
+MCP clients can read and modify content in any place you can open in Studio, not only the place you have open. Make sure to only connect clients you trust.
 </Alert>
 
 ### Quick connect
@@ -322,7 +334,7 @@ cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat
 
 You can connect a single MCP client to multiple running instances of Studio at the same time. Every tool call includes a `studio_id` that identifies the Studio instance to target, which makes workflows with multiple Studio instances and multiple agents or clients reliable.
 
-Use `list_roblox_studios` to list the connected instances with their names, Studio instance IDs, and place IDs. Then pass the ID of the instance you want as `studio_id` on subsequent calls.
+Use `list_roblox_studios` to list the connected instances with their names, Studio instance IDs, and place IDs. Then pass the ID of the instance you want as `studio_id` on subsequent calls. Place tools act only on that instance. For example, `open_place` opens the place in the Studio instance that `studio_id` names, and leaves your other Studio instances as they are.
 
 ## Verify your connection
 

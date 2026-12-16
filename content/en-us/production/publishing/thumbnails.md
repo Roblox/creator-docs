@@ -3,13 +3,15 @@ title: Thumbnails
 description: Thumbnail images and videos appear on the Roblox home page and at the top of a game's detail page to showcase features and share information.
 ---
 
+import BroadAudienceMetadataGuidelines from '../../includes/publishing/broad-audience-metadata-guidelines.md'
+
 Thumbnails appear on Roblox's [Home](https://www.roblox.com/home) page and at the top of your game's detail page, allowing you to showcase your game's features and announce updates or events.
 
 <figure>
 <img src="../../assets/publishing/experiences-places-assets/Experience-Page-Example.jpg" width="1120" />
 </figure>
 
-You can feature up to 10 images or videos for each of your games' detail pages. All uploaded images and videos are moderated to make sure they adhere to the [Community Rules](https://en.help.roblox.com/hc/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+You can feature up to 10 images or videos for each of your games' detail pages. All uploaded images and videos are moderated to make sure they adhere to the [Community Rules](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 
 <table>
 <thead>
@@ -68,7 +70,7 @@ To upload a video thumbnail for your game:
 2. In the left-hand navigation, navigate to **Configurations** > **Places** and select a place.
 3. Click **Videos** in the left nav.
 
-Video thumbnails should be **authentic** and [accurately portray in-game content](#video-accuracy) without misleading alterations. **All videos will be reviewed** to ensure they accurately reflect the game and do not violate the [Community Rules](https://en.help.roblox.com/hc/articles/203313410) or [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+Video thumbnails should be **authentic** and [accurately portray in-game content](#video-accuracy) without misleading alterations. **All videos will be reviewed** to ensure they accurately reflect the game and do not violate the [Community Rules](https://about.roblox.com/community-standards) or [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 
 Certain modifications are acceptable, as long as they don't misrepresent the core game:
 
@@ -201,6 +203,10 @@ After a few hours, the **Thumbnail Performance** table in the **Home Page** tab 
 </table>
 
 You can also use the **Impressions by thumbnail** and the **Qualified play through rate by thumbnail** graphs to further analyze the performance of your personalized thumbnails over time.
+
+## Content guidelines
+
+<BroadAudienceMetadataGuidelines components={props.components} />
 
 ## Best practices
 

@@ -61,15 +61,16 @@ constructors:
     parameters:
       - name: min
         type: Vector3int16
-        default:
+        default: Vector3int16.new(0, 0, 0)
         summary: |
           The lower bound of the region.
       - name: max
         type: Vector3int16
-        default:
+        default: Vector3int16.new(0, 0, 0)
         summary: |
           The upper bound of the region.
-    code_samples: []
+    code_samples:
+      - datatype-Region3int16-new
     tags: []
     deprecation_message: ''
 constants: []

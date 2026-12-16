@@ -1,6 +1,37 @@
 {
   "retired": [
     {
+      "retiredAt": "2026-12-09",
+      "reason": "In the December 2026 best-practices eval, agents with the entry built less creative UI than agents without it, so the entry did more harm than good.",
+      "feature": {
+        "id": "ui-styling",
+        "name": "UI Styling (StyleSheet, StyleRule, StyleQuery)",
+        "status": "stable",
+        "area": "ui",
+        "releasedAt": "2026-01-20",
+        "summary": "A StyleSheet holds StyleRules that set properties on every matching GuiObject by class, tag, name, or state, applied through a StyleLink. Rules can tween state changes with transitions and switch by input or screen size with StyleQuery, with no scripts.",
+        "apis": [
+          "StyleSheet",
+          "StyleRule",
+          "StyleLink",
+          "StyleRule:SetProperties()",
+          "StyleRule:SetPropertyTransitions()",
+          "StyleQuery",
+          "StyleDerive",
+          "Instance:ResetPropertyToDefault()"
+        ],
+        "replaces": [
+          "Per-GuiObject colors and fonts",
+          "TweenService hover tweens",
+          "Scripts that loop over UI to restyle or theme it",
+          "PreferredInput or AbsoluteSize listeners that swap UI properties"
+        ],
+        "guidance": "With execute_luau, put a StyleSheet in ReplicatedStorage, add StyleRules (Selector: \"TextButton\", \".Tag\", \"#Name\", \":Hover\", \":Press\", \"::UICorner\", \"@PreferredInputTouch\") and SetProperties, then parent a StyleLink to each ScreenGui; it shows in Edit. One sheet per tree; share with StyleDerive. A property set on the instance beats styles, so leave it unset or call ResetPropertyToDefault. Animate hover and press with SetPropertyTransitions, not TweenService.",
+        "docsUrl": "https://create.roblox.com/docs/ui/styling.md",
+        "announcementUrl": "https://devforum.roblox.com/t/4275082"
+      }
+    },
+    {
       "retiredAt": "2026-12-03",
       "reason": "Agents already grant developer products once per PurchaseId in ProcessReceipt without the feed. In the December 2026 best-practices eval (Opus 5.5 and Sonnet 5.5, 2 prompts x 2 reps per model), 8 of 8 runs did without the entry and 8 of 8 with it. The eval didn't test the policy that hides listed products whose receipt handling is broken.",
       "feature": {

@@ -49,11 +49,11 @@ constructors:
           Value of the new `Datatype.FloatCurveKey`.
       - name: Interpolation
         type: KeyInterpolationMode
-        default:
+        default: Enum.KeyInterpolationMode.Cubic
         summary: |
           The interpolation mode for the curve segment starting at this key.
-          Defaults to `Enum.KeyInterpolationMode|Cubic` when omitted.
-    code_samples: []
+    code_samples:
+      - datatype-FloatCurveKey-new
     tags: []
     deprecation_message: ''
 constants: []

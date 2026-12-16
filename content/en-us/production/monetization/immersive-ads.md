@@ -92,7 +92,7 @@ For your game to be eligible to serve ads, your account and game must meet the f
   - The questionnaire must be reviewed and approved by Roblox before the game is eligible to serve ads. If the review status is **Pending**, you can request a re-review from the game's advertising eligibility page under **Monetization** ⟩ **Ads** ⟩ **Eligibility**. You'll receive a response within 24 hours.
 - Your game must maintain **2,000 unique visitors per month**.
   - This is calculated and updated monthly, based on visitor data. Bots are not included in visitor counts.
-- You must comply with the [Roblox terms of use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use), [community standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards), and [publisher integrity requirements](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards#publisher-integrity).
+- You must comply with the [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use), [Community Standards](https://about.roblox.com/community-standards), and [publisher integrity requirements](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards#publisher-integrity).
 
 <Alert severity="info">
   Resubmitting your **Content Rating Questionnaire** will temporarily remove your ads eligibility while the questionnaire is under review. To avoid repeated interruptions, only resubmit the questionnaire when you publish a game update that changes your previous responses.

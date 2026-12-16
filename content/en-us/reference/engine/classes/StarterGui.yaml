@@ -212,8 +212,7 @@ properties:
       the virtual cursor is always active regardless of this property's value.
     code_samples: []
     type: VirtualCursorMode
-    tags:
-      - NotScriptable
+    tags: []
     deprecation_message: ''
     security:
       read: None
@@ -225,6 +224,7 @@ properties:
       can_save: true
     capabilities:
       - UI
+      - PluginOrOpenCloud
 methods:
   - name: StarterGui:GetCore
     summary: |

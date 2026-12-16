@@ -15,6 +15,11 @@ navigation:
             path: /production/publishing/thumbnails
           - title: Badges
             path: /production/publishing/badges
+            section:
+              - title: Overview
+                path: /production/publishing/badges
+              - title: Observability
+                path: /production/publishing/badge-observability
       - title: Events
         path: /production/promotion/experience-events
       - title: Recommendation systems

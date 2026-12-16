@@ -21,7 +21,7 @@ description: Today's Picks on Marketplace is a curated sort with items selected 
     <h2>Eligibility</h2>
     <ul>
       <li>Be 17+ and ID-verified</li>
-      <li>Meet our [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410-Roblox-Community-Standards) and [Marketplace Policy](../marketplace/marketplace-policy.md)</li>
+      <li>Meet our [Community Standards](https://about.roblox.com/community-standards) and [Marketplace Policy](../marketplace/marketplace-policy.md)</li>
     </ul>
     <h2>How to apply</h2>
     <p>Fill out the survey below to nominate your item. We review new submissions every week. Due to the high volume of applicants, only those selected for Today's Picks on Marketplace will be contacted. If you don't hear back, we encourage you to reapply when you have new items to submit.</p>

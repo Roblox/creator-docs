@@ -1458,12 +1458,33 @@ properties:
       - AvatarAppearance
   - name: HumanoidDescription.UseAvatarSettings
     summary: |
-      When `true`, applying this description also applies the experience's
-      Avatar Settings to the resulting model. Defaults to `false`.
+      When `true`, applying this description also applies avatar rules: its
+      `Class.AvatarRules` child if it has one, or the experience's Avatar
+      Settings. `Class.Player:LoadCharacterWithHumanoidDescriptionAsync()`
+      applies avatar rules either way. Defaults to `false`.
     description: |
-      When true, `Humanoid:ApplyDescriptionAsync` or
-      `Players:CreateHumanoidModelFromDescriptionAsync` will also apply the
-      Avatar Settings set for the universe to the model.
+      Controls whether avatar rules are applied along with this description, and
+      whether the description's `Class.AvatarRules` child is used:
+
+      - `Class.Humanoid:ApplyDescriptionAsync()`,
+        `Class.Humanoid:ApplyDescriptionResetAsync()` and
+        `Class.Players:CreateHumanoidModelFromDescriptionAsync()` apply avatar
+        rules only when this is `true`. They use the description's
+        `Class.AvatarRules` child if it has one, or the experience's
+        [Avatar Settings](../../../studio/avatar-settings.md) otherwise. When
+        this is `false`, the character matches the description exactly and any
+        `Class.AvatarRules` child is ignored.
+      - `Class.Player:LoadCharacterWithHumanoidDescriptionAsync()` always
+        applies avatar rules. When this is `true`, the description's
+        `Class.AvatarRules` child, if it has one, is used in place of the
+        experience's Avatar Settings. When this is `false`, the experience's
+        Avatar Settings are applied and any `Class.AvatarRules` child is
+        ignored.
+
+      A description can have at most one `Class.AvatarRules` child. When this is
+      `true`, a second child, or a child that isn't a valid tree, makes these
+      methods raise an error. See `Class.AvatarRules` for what a valid tree
+      contains.
     code_samples: []
     type: boolean
     tags: []

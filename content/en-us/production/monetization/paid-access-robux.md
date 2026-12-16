@@ -112,7 +112,7 @@ If a demo player purchases access during the same session, run the ownership che
 
 Robux paid access games must:
 
-- Follow the [Community Standards](https://en.help.roblox.com/hc/en-us/articles/203313410) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
+- Follow the [Community Standards](https://about.roblox.com/community-standards) and [Terms of Use](https://en.help.roblox.com/hc/articles/115004647846).
 - Be public and available to all users.
 - Not have [private servers](../monetization/private-servers.md).
 - Not allow users to download copies of any places within the game. Copying a game is automatically disabled when you enable paid access.

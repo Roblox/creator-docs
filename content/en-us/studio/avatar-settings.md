@@ -178,6 +178,10 @@ The **Accessories** tab contains settings related to accessories in your game.
     <td>**Accessory Behaviors**</td>
     <td>Controls to enable/disable accessory behaviors like **VFX**, **Sound**, and **Emissives**.</td>
   </tr>
+  <tr>
+    <td>**Enable Spawn Effects**</td>
+    <td>Controls whether players' equipped **Spawn Effects**, which are short animations that play when an avatar enters or respawns in a game, play in your game. Enabled by default, including in existing games. Disabling this setting stops equipped Spawn Effects from playing in your game, but doesn't unequip them from players' avatars.</td>
+  </tr>
 </tbody>
 </table>
 
