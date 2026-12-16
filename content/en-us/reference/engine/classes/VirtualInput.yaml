@@ -27,6 +27,11 @@ description: |
   inside that window can be passed directly. Input sent to a plugin window never
   reaches `Class.CoreGui`, so the `Class.CoreGui` checks mentioned above are
   skipped for it.
+
+  All input methods throw a runtime error if this `Class.VirtualInput`'s
+  `Class.DataModel` is no longer receiving input (for example, while an
+  interstitial ad is showing or when another `Class.DataModel` owns the input
+  pipeline in Studio), or if its `target` window has been destroyed.
 code_samples: []
 inherits:
   - Object
@@ -35,7 +40,59 @@ tags:
   - NotCreatable
   - NotReplicated
 deprecation_message: ''
-properties: []
+properties:
+  - name: VirtualInput.ScreenInsets
+    summary: |
+      The screen area that position arguments are measured from.
+    description: |
+      This property sets the screen area that the `position` arguments of
+      `Class.VirtualInput:SendMousePosition()|SendMousePosition()`,
+      `Class.VirtualInput:SendMouseButton()|SendMouseButton()`, and
+      `Class.VirtualInput:SendPointerAction()|SendPointerAction()` are measured
+      from. Position `(0, 0)` is the top-left corner of that area:
+
+      - `Enum.ScreenInsets.None` (default) — The full screen.
+      - `Enum.ScreenInsets.DeviceSafeInsets` — The area inside device cutouts
+        such as a notch, matching a `Class.ScreenGui` with
+        `Class.ScreenGui.IgnoreGuiInset|IgnoreGuiInset` set to `true`.
+      - `Enum.ScreenInsets.CoreUISafeInsets` — The area inside device cutouts
+        and Roblox UI such as the top bar. This is the area that
+        `Class.GuiObject.AbsolutePosition` and `Class.InputObject.Position` are
+        measured from.
+      - `Enum.ScreenInsets.TopbarSafeInsets` — The unobstructed area within the
+        top bar, clear of device cutouts. This area is dynamic and can change as
+        Roblox UI opens and closes.
+
+      To simulate input on a `Class.GuiObject`, set this property to
+      `Enum.ScreenInsets.CoreUISafeInsets` and pass the object's
+      `Class.GuiObject.AbsolutePosition` directly. Unlike manually adding
+      `Class.GuiService:GetGuiInset()` with the default
+      `Enum.ScreenInsets.None`, this also accounts for device cutouts such as
+      notches.
+
+      Relative amounts such as the
+      `Class.VirtualInput:SendMouseDelta()|SendMouseDelta()` movement and the
+      `Wheel`, `Pan`, and `Pinch` values of
+      `Class.VirtualInput:SendPointerAction()|SendPointerAction()` are not
+      affected.
+
+      This property only applies to the main viewport. When this
+      `Class.VirtualInput` targets a plugin window, positions are already
+      measured from the window's top-left corner, so the position methods throw
+      a runtime error unless this property is `Enum.ScreenInsets.None`.
+    code_samples: []
+    type: ScreenInsets
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities: []
 methods:
   - name: VirtualInput:SendKey
     summary: |
@@ -107,8 +164,7 @@ methods:
       position.
     description: |
       This method injects a mouse button press or release event at the given
-      screen-space position, processed identically to a real hardware mouse
-      event.
+      position, processed identically to a real hardware mouse event.
 
       Only `Enum.UserInputType.MouseButton1`, `Enum.UserInputType.MouseButton2`,
       and `Enum.UserInputType.MouseButton3` are supported; passing any other
@@ -122,13 +178,18 @@ methods:
       the specified button is already in the requested state, for example
       pressing a button that is already pressed. None of these checks apply when
       this `Class.VirtualInput` targets a plugin window.
+
+      Throws a runtime error if `position` (after
+      `Class.VirtualInput.ScreenInsets|ScreenInsets` conversion) is not finite
+      or exceeds ±1,000,000 pixels on either axis.
     code_samples: []
     parameters:
       - name: position
         type: Vector2
         default:
         summary: |
-          The screen-space position in pixels at which to inject the event.
+          The position in pixels at which to inject the event, measured from the
+          area set by `Class.VirtualInput.ScreenInsets|ScreenInsets`.
       - name: button
         type: UserInputType
         default:
@@ -191,8 +252,7 @@ methods:
       Moves the virtual mouse cursor to the specified absolute screen position.
     description: |
       This method moves the virtual mouse cursor to the specified absolute
-      screen-space position, processed identically to a real hardware mouse-move
-      event.
+      position, processed identically to a real hardware mouse-move event.
 
       This method throws a runtime error when the specified position overlaps an
       interactive Roblox UI element (such as a button or active overlay in the
@@ -203,13 +263,18 @@ methods:
 
       To inject relative mouse movement while the cursor is locked, use
       `Class.VirtualInput:SendMouseDelta()|SendMouseDelta()` instead.
+
+      Throws a runtime error if `position` (after
+      `Class.VirtualInput.ScreenInsets|ScreenInsets` conversion) is not finite
+      or exceeds ±1,000,000 pixels on either axis.
     code_samples: []
     parameters:
       - name: position
         type: Vector2
         default:
         summary: |
-          The target screen-space position in pixels.
+          The target position in pixels, measured from the area set by
+          `Class.VirtualInput.ScreenInsets|ScreenInsets`.
     returns:
       - type: ()
         summary: ''
@@ -223,8 +288,8 @@ methods:
       Injects a scroll wheel, trackpad pan, or pinch gesture event at the
       specified screen position.
     description: |
-      This method injects a pointer action event at the given screen-space
-      position. The `pointerAction` dictionary accepts the following keys:
+      This method injects a pointer action event at the given position. The
+      `pointerAction` dictionary accepts the following keys:
 
       - `Wheel` (number) — Scroll wheel delta. Positive values scroll forward,
         negative values scroll backward.
@@ -239,20 +304,26 @@ methods:
       the cursor is locked to the center of the screen, it also throws if the
       center overlaps such an element, since the event lands there. Neither
       check applies when this `Class.VirtualInput` targets a plugin window.
+
+      Throws a runtime error if `position` (after
+      `Class.VirtualInput.ScreenInsets|ScreenInsets` conversion) is not finite
+      or exceeds ±1,000,000 pixels on either axis.
     code_samples: []
     parameters:
       - name: position
         type: Vector2
         default:
         summary: |
-          The screen-space position in pixels at which to inject the event.
+          The position in pixels at which to inject the event, measured from the
+          area set by `Class.VirtualInput.ScreenInsets|ScreenInsets`.
       - name: pointerAction
         type: VirtualInputPointerAction
         default:
         summary: |
           A dictionary describing the pointer action to inject. Accepted keys
           are `Wheel` (number), `Pan` (`Datatype.Vector2`), and `Pinch`
-          (number). At least one key must have a non-zero value.
+          (number). Any omitted key defaults to zero; if all values are zero, no
+          event is injected.
     returns:
       - type: ()
         summary: ''

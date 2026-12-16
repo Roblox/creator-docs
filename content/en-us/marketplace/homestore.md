@@ -1,6 +1,6 @@
 ---
 title: UGC Homestore
-description: Showcase and sell your published avatar items in a easily customizable shop template.
+description: Showcase and sell your published avatar items in an easily customizable shop template.
 ---
 
 <iframe width="800" height="450" src="https://www.youtube-nocookie.com/embed/6MPWLQmIKLk" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>

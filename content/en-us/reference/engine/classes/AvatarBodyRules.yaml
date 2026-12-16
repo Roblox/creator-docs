@@ -11,8 +11,10 @@ description: |
   **AvatarBodyRules** holds the body settings of an `Class.AvatarRules` tree,
   the scriptable counterpart of the **Body** section of
   [Avatar Settings](../../../studio/avatar-settings.md#body). It takes effect
-  only as a child of an `Class.AvatarRules` that is applied to a character with
-  an R15 rig.
+  only as a child of an `Class.AvatarRules` that is applied to a character.
+  Apart from `Class.AvatarBodyRules.AvatarType|AvatarType`, which picks the rig
+  a character spawns with, only the body part overrides, such as
+  `Class.AvatarBodyRules.HeadOverride|HeadOverride`, take effect on an R6 rig.
 
   Body rules apply in two steps:
 
@@ -31,8 +33,7 @@ deprecation_message: ''
 properties:
   - name: AvatarBodyRules.AvatarType
     summary: |
-      The rig type a character is morphed to when these rules are applied
-      through the experience's Avatar Settings.
+      The rig type a new character spawns with under these rules.
     description: |
       When this `Class.AvatarBodyRules` is used as the experience's Avatar
       Settings, determines the rig type a new character spawns with:
@@ -40,10 +41,11 @@ properties:
       `Enum.GameAvatarType.PlayerChoice`, which keeps the player's own choice.
       Defaults to `Enum.GameAvatarType.R15`.
 
-      Applying the tree to an existing character with
-      `Class.Humanoid:ApplyAvatarRulesAsync()|ApplyAvatarRulesAsync()` or
       `Class.Player:LoadCharacterWithAvatarRulesAsync()|LoadCharacterWithAvatarRulesAsync()`
-      can't change its rig type. If this property doesn't match the character's
+      also spawns the character with this rig type. Applying the tree to an
+      existing character with
+      `Class.Humanoid:ApplyAvatarRulesAsync()|ApplyAvatarRulesAsync()` can't
+      change its rig type. If this property doesn't match the character's
       existing rig, it's ignored and the engine logs a warning.
     code_samples: []
     type: GameAvatarType
