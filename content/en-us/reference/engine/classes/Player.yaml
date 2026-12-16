@@ -2469,16 +2469,19 @@ methods:
       `Class.Player:LoadCharacterAsync()|LoadCharacterAsync()`, with the
       player's own avatar, but applies `avatarRules` in place of the
       experience's [Avatar Settings](../../../studio/avatar-settings.md). A
-      category that `avatarRules` omits uses that category's default values. It
-      can only be called from the server.
+      category that `avatarRules` omits uses that category's default values,
+      except the rig type described below. It can only be called from the
+      server.
 
       `avatarRules` can be an `Class.AvatarRules` instance or a table with the
       same structure, keyed by class and property name, as described in
       `Class.Humanoid:ApplyAvatarRulesAsync()`. The method raises an error if
       `avatarRules` is `nil` or isn't a valid tree.
 
-      Without a `StarterCharacter`, the character is always loaded as R15. The
-      rules aren't applied when `Class.StarterPlayer.LoadCharacterAppearance` or
+      Without a `StarterCharacter`, the character's rig type follows
+      `Class.AvatarBodyRules.AvatarType` in `avatarRules`, or the experience's
+      avatar type when `avatarRules` has no `Class.AvatarBodyRules`. The rules
+      aren't applied when `Class.StarterPlayer.LoadCharacterAppearance` or
       `Class.Player.CanLoadCharacterAppearance|CanLoadCharacterAppearance` is
       `false`, or when the experience uses a `StarterCharacter`. The rules apply
       to this spawn only: later spawns, including automatic respawns, use the
@@ -2550,6 +2553,15 @@ methods:
     description: |
       This method spawns a player character with everything equipped in the
       passed in `Class.HumanoidDescription`.
+
+      This method always applies avatar rules to the character. If the
+      description's
+      `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` is `true`
+      and it has an `Class.AvatarRules` child, that child is used in place of
+      the experience's [Avatar Settings](../../../studio/avatar-settings.md).
+      Otherwise, including whenever `UseAvatarSettings` is `false`, the
+      experience's Avatar Settings are applied and any `Class.AvatarRules` child
+      is ignored.
 
       After calling this method for an individual player, it is not recommended
       to call it again for the same player until after that player's

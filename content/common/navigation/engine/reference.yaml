@@ -2263,6 +2263,11 @@ navigation:
                 type: engineapi
                 source: /reference/engine/classes/PluginMenu.yaml
                 ignoreTranslation: true
+              - title: PluginService
+                path: /reference/engine/classes/PluginService
+                type: engineapi
+                source: /reference/engine/classes/PluginService.yaml
+                ignoreTranslation: true
               - title: PluginToolbar
                 path: /reference/engine/classes/PluginToolbar
                 type: engineapi

@@ -157,7 +157,7 @@ To create an ad campaign:
       </tr>
       <tr>
          <td>**New Players**</td>
-         <td>Show ad to players who have never played your game, or who haven’t played it in 180+ days.</td>
+         <td>Show ad to players who have never played your game.</td>
       </tr>
       <tr>
          <td>**Recent Players**</td>
@@ -165,7 +165,7 @@ To create an ad campaign:
       </tr>
       <tr>
          <td>**Lapsed Players**</td>
-         <td>Show ad to players who played your game 30 to 180 days ago but haven’t returned. Only available for games with 20,000 lapsed players or more.</td>
+         <td>Show ad to players who have played your game but not in the last 30 days. Only available for games with 20,000 lapsed players or more.</td>
       </tr>
       </tbody>
       </table>

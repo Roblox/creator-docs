@@ -571,6 +571,14 @@ methods:
       Returns a character `Class.Model` equipped with everything specified in
       the passed in `Class.HumanoidDescription`, and is R6 or R15 as specified
       by `rigType`.
+
+      If the description's
+      `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` is `true`,
+      avatar rules are also applied to the model: the description's
+      `Class.AvatarRules` child if it has one, or the experience's
+      [Avatar Settings](../../../studio/avatar-settings.md) otherwise. If it's
+      `false`, no avatar rules are applied and any `Class.AvatarRules` child is
+      ignored.
     code_samples:
       - create-humanoid-model-from-description
     parameters:

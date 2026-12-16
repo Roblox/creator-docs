@@ -13,6 +13,10 @@
 /tools/checks/utils/allowedHttpLinks.txt                    @Roblox/creator-knowledge @Roblox/documentation
 /tools/checks/utils/do-not-machine-translate.txt            @Roblox/creator-knowledge @Roblox/documentation
 /STYLE.md                                                   @Roblox/documentation
+/tools/release-notes/src/openCloud/                         @Roblox/creator-knowledge @Roblox/creator-services-platform
+/content/en-us/cloud/updates/                               @Roblox/documentation @Roblox/creator-services-platform
+/content/common/navigation/cloud/updates.yaml               @Roblox/documentation @Roblox/creator-services-platform
+/content/en-us/cloud/reference/features/*/updates.json      @Roblox/documentation @Roblox/creator-services-platform
 
 # Machine translations: BuilderAI can satisfy code-owner review only on these
 # locale paths and the generated manifest above. Keep human owners as fallback.

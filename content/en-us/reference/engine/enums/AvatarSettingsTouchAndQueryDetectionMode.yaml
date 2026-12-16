@@ -5,8 +5,8 @@
 name: AvatarSettingsTouchAndQueryDetectionMode
 type: enum
 summary: |
-  Whether a character's parts or its single collider detect touches and spatial
-  queries.
+  Whether a character's parts, its single collider, or a separate hitbox detect
+  touches and spatial queries.
 description: |
   Used by `Class.AvatarCollisionRules.TouchAndQueryDetectionMode` to determine
   which parts of a character have `Class.BasePart.CanTouch` and
@@ -33,8 +33,9 @@ items:
     deprecation_message: ''
   - name: UseHitbox
     summary: |
-      Has no effect yet. Behaves the same as
-      `Enum.AvatarSettingsTouchAndQueryDetectionMode.UseParts`.
+      Only a separate, noncolliding, massless hitbox sized by
+      `Class.AvatarCollisionRules.HitboxSize` detects touches and spatial
+      queries.
     value: 2
     tags: []
     deprecation_message: ''

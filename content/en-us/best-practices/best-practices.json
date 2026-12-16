@@ -1,7 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-15",
   "features": [
+    {
+      "id": "player-presence",
+      "name": "Player.Presence and pre-roll ads (wait for players to load)",
+      "status": "stable",
+      "area": "players",
+      "releasedAt": "2026-12-14",
+      "summary": "Mobile players in free-to-play games can see a skippable pre-roll video ad while the game loads, so PlayerAdded fires well before they can play. Player.Presence becomes Connected once their device has loaded the game and any ad has ended; start gameplay only then.",
+      "apis": [
+        "Player.Presence",
+        "Enum.PlayerPresence.Loading",
+        "Enum.PlayerPresence.Connected",
+        "Instance:GetPropertyChangedSignal()",
+        "Players.CharacterAutoLoads",
+        "Player:LoadCharacterAsync()"
+      ],
+      "replaces": [
+        "Starting rounds, timers, or tutorials on Players.PlayerAdded",
+        "Client RemoteEvent fired on game:IsLoaded() or DataModel.Loaded",
+        "Spawn invincibility to cover loading"
+      ],
+      "guidance": "On the server, start gameplay once player.Presence == Enum.PlayerPresence.Connected: check in PlayerAdded, else wait on GetPropertyChangedSignal(\"Presence\"). Until then, keep the player in a neutral state with no invincibility. It doesn't wait for assets or streaming, so keep any PreloadAsync gate. An auto-loaded first character can come later; wait for both, or turn off CharacterAutoLoads and LoadCharacterAsync() on Connected. Have the user test with Player Emulator's Show Preroll Ad.",
+      "docsUrl": "https://create.roblox.com/docs/reference/engine/classes/Player.md",
+      "announcementUrl": "https://devforum.roblox.com/t/5032249"
+    },
     {
       "id": "avatar-joint-upgrade",
       "name": "Avatar Joint Upgrade (AnimationConstraint joints)",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-15",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -76,7 +76,7 @@
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
       "likes": 85,
-      "replies": 67,
+      "replies": 69,
       "tags": ["studio", "linux"]
     },
     {
@@ -260,8 +260,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 112,
-      "replies": 180
+      "likes": 117,
+      "replies": 183
     },
     {
       "audience": "community",
@@ -311,7 +311,7 @@
       "date": "2026-11-17",
       "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
       "hue": 68,
-      "likes": 65,
+      "likes": 66,
       "replies": 28,
       "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
@@ -388,7 +388,7 @@
       "date": "2026-11-01",
       "href": "https://devforum.roblox.com/t/physbone-streamlined-bone-simulation-plugin/4969167",
       "hue": 88,
-      "likes": 29,
+      "likes": 30,
       "replies": 9,
       "tags": ["animation", "physics", "bone"]
     },
@@ -586,7 +586,7 @@
       "date": "2026-09-26",
       "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
       "hue": 328,
-      "likes": 33,
+      "likes": 34,
       "replies": 3
     },
     {
@@ -604,6 +604,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4893234",
+      "title": "XSF: a free FPS framework",
+      "description": "1 now. I keep this post up to date with the current version, and the replies below have the notes for each update. If you’re new here: XSF (Xypher’s Shooter Framework) is a shooter…",
+      "author": "Xypher",
+      "date": "2026-09-25",
+      "href": "https://devforum.roblox.com/t/xsf-a-free-fps-framework/4893234",
+      "hue": 114,
+      "likes": 66,
+      "replies": 37,
+      "tags": ["scripting", "modeling", "fps", "guns", "arena-shooter"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4877313",
       "title": "Optimization Encyclopedia — TNLØ™",
       "description": "Optimization Encyclopedia — TNLØ ™ This post will grow into an insanely large encyclopedia of Luau optimization. For now, we start with one simple rule. CONCAT (~x2 speed boost) Wh…",
@@ -614,19 +627,6 @@
       "likes": 32,
       "replies": 11,
       "tags": ["scripting", "optimization", "tutorials"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4928171",
-      "title": "R15 Ragdoll [AnimationConstraint compatible]",
-      "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
-      "author": "yeIIow",
-      "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/r15-ragdoll-animationconstraint-compatible/4928171",
-      "hue": 252,
-      "likes": 19,
-      "replies": 10,
-      "tags": ["physics", "ragdoll"]
     }
   ]
 }

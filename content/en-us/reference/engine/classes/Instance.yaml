@@ -347,6 +347,7 @@ descendants:
   - InstanceFileSyncService
   - PluginConnectionService
   - PluginManagementService
+  - PluginService
   - ReflectionMetadata
   - ReflectionMetadataCallbacks
   - ReflectionMetadataClasses
