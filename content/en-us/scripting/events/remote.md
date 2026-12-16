@@ -145,6 +145,10 @@ You can use a `Class.LocalScript` to trigger an event on the [server](../../proj
   </tr>
 </table>
 
+<Alert severity="warning">
+The server can't trust anything a client sends through `Class.RemoteEvent:FireServer()|FireServer()` or `Class.RemoteFunction:InvokeServer()|InvokeServer()`, because exploiters can call them with any arguments. The `FireServer()` and `InvokeServer()` server samples on this page only check argument types. Real code should also check values, such as ranges, distances, and permissions. See [Validating remote inputs](../security/client-server-boundary.md#validating-remote-inputs).
+</Alert>
+
 The following `Class.Script` connects an event handler to `Class.RemoteEvent.OnServerEvent|OnServerEvent` that creates a new `Class.Part` on the server. The accompanying `Class.LocalScript` then calls `Class.RemoteEvent:FireServer()|FireServer()` on the `Class.RemoteEvent` instance with the desired `Class.BasePart.Color|Color` and `Class.BasePart.Position|Position` for the part.
 
 ```lua title="Event Connection - Script"
@@ -155,6 +159,10 @@ local Workspace = game:GetService("Workspace")
 local remoteEvent = ReplicatedStorage:FindFirstChildOfClass("RemoteEvent")
 
 local function onCreatePart(player, partColor, partPosition)
+	-- Clients can send any values, so check the types before using them
+	if typeof(partColor) ~= "Color3" or typeof(partPosition) ~= "Vector3" then
+		return
+	end
 	print(player.Name .. " fired the RemoteEvent")
 	local newPart = Instance.new("Part")
 	newPart.Color = partColor
@@ -325,6 +333,10 @@ local remoteFunction = ReplicatedStorage:FindFirstChildOfClass("RemoteFunction")
 
 -- Callback function
 local function createPart(player, partColor, partPosition)
+	-- Clients can send any values, so check the types before using them
+	if typeof(partColor) ~= "Color3" or typeof(partPosition) ~= "Vector3" then
+		return nil
+	end
 	print(player.Name .. " requested a new part")
 	local newPart = Instance.new("Part")
 	newPart.Color = partColor
@@ -347,7 +359,11 @@ local remoteFunction = ReplicatedStorage:FindFirstChildOfClass("RemoteFunction")
 local newPart = remoteFunction:InvokeServer(Color3.fromRGB(255, 0, 0), Vector3.new(0, 25, -20))
 
 -- Output the returned part reference
-print("The server created the requested part:", newPart)
+if newPart then
+	print("The server created the requested part:", newPart)
+else
+	warn("No part reference was returned")
+end
 ```
 
 ### Server&nbsp;→ client&nbsp;→ server
