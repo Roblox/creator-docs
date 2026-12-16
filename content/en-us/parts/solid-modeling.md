@@ -401,7 +401,7 @@ To get this example running in Studio:
 		
 		   -- Subtract the sweep from the hit instance
 		   local subtractSuccess, newParts = pcall(function()
-			  r eturn GeometryService:SubtractAsync(hitInstance, {sweptPart})
+			  return GeometryService:SubtractAsync(hitInstance, {sweptPart})
 		   end)
 		   if subtractSuccess and newParts then
 			   for _, newPart in pairs(newParts) do

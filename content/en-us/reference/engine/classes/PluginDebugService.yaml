@@ -30,6 +30,181 @@ tags:
   - NotReplicated
 deprecation_message: ''
 properties: []
-methods: []
+methods:
+  - name: PluginDebugService:DebugPluginAsync
+    summary: |
+      Loads a local plugin, or a cloud plugin the user can edit, as a debuggable
+      plugin under this service.
+    description: |
+      Loads a plugin as debuggable, so that its `Class.Plugin` is a child of
+      `Class.PluginDebugService` named after the plugin's ID. Edit the plugin's
+      instances there, run them with
+      `Class.PluginDebugService:ReloadPluginAsync()`, and save them with
+      `Class.PluginDebugService:SavePluginAsync()`. Unlike
+      `Class.Studio.PluginDebuggingEnabled`, which makes every local plugin
+      debuggable when Studio starts with it on, this method debugs an individual
+      local or cloud plugin. If the plugin is already debuggable, the call does
+      nothing.
+
+      Once it returns, the plugin's scripts have started; errors those scripts
+      raise don't fail the call, but appear in `Class.LogService.MessageOut`.
+
+      A cloud plugin runs from a copy of its current published version, such
+      that the installed copy is never changed directly. It keeps running that
+      copy, even when a new version is installed, until
+      `Class.PluginDebugService:DiscardPluginAsync()` is called.
+
+      While `Class.Studio.ReloadLocalPluginsOnChange` is on, an external change
+      to a debugged local plugin's file drops the plugin's unsaved changes and
+      reloads it from the file.
+
+      This method is temporary and may change or be removed in any release.
+    code_samples: []
+    parameters:
+      - name: pluginId
+        type: string
+        default:
+        summary: |
+          The ID of a local plugin, a draft from
+          `Class.PluginService:CreatePluginAsync()`, or an installed cloud
+          plugin the user can edit. See `Class.PluginService` for the ID
+          formats.
+    returns:
+      - type: ()
+        summary: ''
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
+  - name: PluginDebugService:DiscardPluginAsync
+    summary: |
+      Reloads a debugged plugin from its saved version, dropping its unsaved
+      changes.
+    description: |
+      Drops a debugged plugin's unsaved changes and reloads it. Local and cloud
+      plugins stay debuggable after the call, while drafts that were never saved
+      are dropped and unloaded.
+
+      Once it returns, the reloaded plugin's scripts have started; errors those
+      scripts raise don't fail the call, but appear in
+      `Class.LogService.MessageOut`.
+
+      This method is temporary and may change or be removed in any release.
+    code_samples: []
+    parameters:
+      - name: pluginId
+        type: string
+        default:
+        summary: |
+          The ID of the debugged plugin, or of a draft from
+          `Class.PluginService:CreatePluginAsync()`.
+    returns:
+      - type: ()
+        summary: ''
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
+  - name: PluginDebugService:ReloadPluginAsync
+    summary: |
+      Reruns a debugged plugin from its instances under this service, without
+      saving them.
+    description: |
+      Reruns a debugged plugin from its current instances under
+      `Class.PluginDebugService`, so you can test edits before saving them.
+
+      Once it returns, the plugin's scripts have started; errors those scripts
+      raise don't fail the call, but appear in `Class.LogService.MessageOut`.
+
+      If the modified instances fail to load, the call will error, and the
+      plugin will continue running its previous version. For example, a plugin
+      stored as a `.lua` file must remain a single `Class.Script` with no
+      children and non-empty source. If the plugin no longer satisfies that when
+      reloaded, it will fail to load, and will error with `LuaPluginShape` or
+      `EmptyPlugin`.
+
+      This method is temporary and may change or be removed in any release.
+    code_samples: []
+    parameters:
+      - name: pluginId
+        type: string
+        default:
+        summary: |
+          The ID of a plugin that `Class.PluginDebugService:DebugPluginAsync()`
+          loaded.
+    returns:
+      - type: ()
+        summary: ''
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
+  - name: PluginDebugService:SavePluginAsync
+    summary: |
+      Saves a debugged plugin's instances under this service to disk, and
+      returns the file's new revision.
+    description: |
+      Saves a debugged plugin's current instances under
+      `Class.PluginDebugService` to its file. Fails with a `RevisionMismatch`
+      error, unless the file is at `expectedRevision` before saving, so that it
+      never unintentionally overwrites changes made since that revision was
+      read. Without `expectedRevision`, it saves only if the file doesn't exist
+      yet, as for a cloud plugin or a draft from
+      `Class.PluginService:CreatePluginAsync()`.
+
+      Saving does not reload the plugin. To run the instances you saved, call
+      `Class.PluginDebugService:ReloadPluginAsync()`.
+
+      A cloud plugin is saved to a new local plugin named after it, and the
+      cloud plugin keeps running. Note that saving a cloud plugin doesn't
+      publish it; to update the cloud plugin, publish a new version with
+      `Class.AssetService:CreateAssetVersionAsync()`.
+
+      Errors if the plugin has no instances to save. A plugin stored as a `.lua`
+      file must also remain a single `Class.Script` with no children and
+      non-empty source.
+
+      This method is temporary and may change or be removed in any release.
+    code_samples: []
+    parameters:
+      - name: pluginId
+        type: string
+        default:
+        summary: |
+          The ID of a plugin that `Class.PluginDebugService:DebugPluginAsync()`
+          loaded.
+      - name: expectedRevision
+        type: string?
+        default:
+        summary: |
+          The revision the plugin's file must be at, from
+          `Class.PluginService:GetLocalPluginRevisionAsync()` or an earlier
+          save. Pass `nil` to save a draft for the first time, or to save a
+          cloud plugin.
+    returns:
+      - type: (string, string)
+        summary: |
+          A tuple of the file's new revision and the ID of the plugin it saved
+          to.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Assistant
+    release_state: Ephemeral
 events: []
 callbacks: []

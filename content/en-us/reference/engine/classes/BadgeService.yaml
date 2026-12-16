@@ -151,6 +151,7 @@ methods:
           the requesting experience.
     tags:
       - Yields
+      - Deprecated
     deprecation_message: |
       Use `Class.BadgeService:GetUserBadgesAsync()|GetUserBadgesAsync()`
       instead, which also returns the date each badge was awarded.

@@ -444,6 +444,26 @@ A metric is statistically significant when the confidence interval for its perce
 
 For convenience, the results page lets you replace the default config value with one of the variants from the experiment.
 
+### Segment results
+
+Segments break each metric's [daily results](#daily-results) down by a group of players, so you can see whether a variant affects some players differently than others. For example, a variant might improve playtime for new players but have no effect on returning players.
+
+To view segments:
+
+1. In the **Results** tab, open the **Breakdown by** dropdown and select a dimension, such as age group, gender, new or returning players, payer status, or engagement level. Select **None** to turn segments off.
+1. Click the arrow next to a metric to expand it. Each segment appears as a row under the metric, with the value for the control and each variant, and the number of players in the segment next to its name.
+
+A segment needs enough players in every variant to show data. If a segment has too few players, its values show **N/A**, and an info icon next to its name explains that there aren't enough players to show data.
+
+The **Breakdown by** dropdown doesn't appear while [early harm metrics](#early-harm-metrics) are showing or when a [sample ratio mismatch](#sample-ratio-mismatch) is detected. It also leaves out any dimension that the experiment [targets](#target-experiments-to-specific-audiences), because all enrolled players fall into the same segment.
+
+Segment availability depends on the type of experiment and when it started:
+
+- Segments are available for all non-ads experiments that started after November 20, 2026.
+- Ads experiments that started between November 20, 2026 and December 11, 2026 have only the age group, gender, new or returning players, payer status, and platform spender status segments.
+- Ads experiments that started on or after December 12, 2026 have all segments.
+- Custom metrics don't have segments.
+
 ### Sample ratio mismatch
 
 If your experiment is failing to enroll users into the variants in the expected proportions, an alert banner for **Sample Ratio Mismatch (SRM)** will appear in the experiment results tab. If SRM is detected, it is recommended to stop and restart your experiment.

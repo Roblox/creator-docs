@@ -781,6 +781,54 @@ properties:
       can_save: true
     capabilities:
       - Players
-methods: []
+methods:
+  - name: StarterPlayer:GetLoadCharacterLayeredClothing
+    summary: |
+      Returns whether characters that spawn into the experience have layered
+      clothing equipped.
+    description: |
+      Reads `Class.StarterPlayer.LoadCharacterLayeredClothing`, which isn't
+      scriptable yet. This is a temporary API and will be removed once that
+      property is scriptable. Errors if it isn't enabled yet.
+    code_samples: []
+    parameters: []
+    returns:
+      - type: LoadCharacterLayeredClothing
+        summary: |
+          The current `Enum.LoadCharacterLayeredClothing` value.
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Players
+      - PluginOrOpenCloud
+    release_state: Ephemeral
+  - name: StarterPlayer:SetLoadCharacterLayeredClothing
+    summary: |
+      Sets whether characters that spawn into the experience have layered
+      clothing equipped.
+    description: |
+      Writes `Class.StarterPlayer.LoadCharacterLayeredClothing`, which isn't
+      scriptable yet. This is a temporary API and will be removed once that
+      property is scriptable. Errors if it isn't enabled yet.
+    code_samples: []
+    parameters:
+      - name: mode
+        type: LoadCharacterLayeredClothing
+        default:
+        summary: |
+          The new `Enum.LoadCharacterLayeredClothing` value.
+    returns:
+      - type: ()
+        summary: ''
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - Players
+      - PluginOrOpenCloud
+    release_state: Ephemeral
 events: []
 callbacks: []

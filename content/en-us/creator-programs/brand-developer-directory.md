@@ -27,7 +27,7 @@ The Brand Developer Directory promotes developers with a history of creating eng
 
 A member of our team will reach out to you with the next steps via the contact information you provided. For more information, check out [Roblox for Brands](https://brands.roblox.com/).
 
-<Button href="https://survey.roblox.com/jfe/form/SV_802xyrv9VHb7VHM" size='large' variant='contained' style={{width:200}}>Apply</Button>
+<Button href="https://survey.roblox.com/jfe/form/SV_802xyrv9VHb7VHM" size='large' variant='contained' style={{width:240}}>Send application</Button>
 
 ## Contact info
 

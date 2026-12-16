@@ -78,6 +78,13 @@ hideInPageNavigation: true
   .hud-acc-panel { max-height: 0; overflow: hidden; transition: max-height 280ms ease; }
   .hud-acc-item.open .hud-acc-panel { max-height: 900px; }
   .hud-acc-panel-inner { padding: 14px 22px 20px; line-height: 1.6; }
+  .hud-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border-radius: 14px;
+    border: 1px solid var(--color-stroke-default);
+  }
   .hud-code {
     font-family: var(--config-code-font, monospace);
     font-size: 0.92em;
@@ -98,7 +105,10 @@ hideInPageNavigation: true
 export const accent = 'var(--color-system-emphasis)';
 export const darkSurface = 'var(--color-surface-200)';
 export const darkBorder = 'var(--color-stroke-default)';
-export const SIGNUP_URL = `https://docs.google.com/forms/d/e/1FAIpQLSeWkr6Uyt8h8O4Pu6VQVFTT9nRivl6p6TZ0_gv2DgUQLsKQjQ/viewform`;
+export const FORM_URL = `https://docs.google.com/forms/d/e/1FAIpQLSfTXaGmF5gUxXnOfOw9c6sEZBcG5yDM2KAYhM1Kcj1sfgh-QQ/viewform`;
+export const FULL_INSTRUCTIONS_URL = '/production/promotion/rewarded-hud-installation-guide';
+export const TEMPLATE_URL = '../../assets/monetization/rewarded-video-huds-preview/Single_Ad_Reward_HUD.rbxm';
+export const INSTALL_VIDEO_EMBED_URL = `https://www.youtube-nocookie.com/embed/lSMbObih238`;
 export const extendedFont = "'Builder Extended', var(--config-text-font, 'Builder Sans'), sans-serif";
 export const h2Style = { fontFamily: extendedFont, fontSize: 32, fontWeight: 700, marginBottom: 8 };
 export const blueBtn = { backgroundColor: accent, color: 'var(--color-extended-white-100)' };
@@ -106,15 +116,15 @@ export const blueBtn = { backgroundColor: accent, color: 'var(--color-extended-w
 export const DATA = {
 hero: {
 title: 'Get early access to Rewarded Video templates',
-description: 'Add Rewarded Video to your game with a drag-and-drop HUD template in minutes, no code needed. Sign up by December 18 to be eligible for $100 in ad credits.',
-cta: { label: 'Join the Beta', href: SIGNUP_URL },
+description: 'Add Rewarded Video to your game with a drag-and-drop HUD template in minutes, no coding needed. Implement and run 1,000 impressions by December 31 to be eligible for $100 in ad credits.',
+cta: { label: 'Start now', href: FORM_URL },
 image: { src: '../../assets/monetization/rewarded-video-huds-preview/flare-reward-hud.png', alt: 'In-game Rewarded HUD prompt offering a Flare item unlock with a Watch Ad button' },
 },
 credit: {
 title: 'Earn $100 in Roblox Ads Manager credit',
 steps: [
-{ date: 'December 18', label: 'Sign-up deadline', title: 'Join beta and get starter package', body: 'Register to get beta access, a live demo place, and the HUD template with an install guide.' },
-{ date: 'December 31', label: 'Delivery deadline', title: 'Implement the HUD', body: 'To qualify, your game must record at least 1,000 Rewarded Video ad impressions by December 31.' },
+{ date: 'December 31', label: 'Implementation deadline', title: 'Join beta and implement', body: 'Self-serve using the [implementation guide](' + FULL_INSTRUCTIONS_URL + ') below.' },
+{ date: 'December 31', label: 'Confirmation deadline', title: 'Confirm implementation', body: 'Submit the implementation form to confirm that you\'ve successfully implemented. To qualify, your game must record at least 1,000 Rewarded Video ad impressions by December 31.' },
 { date: 'January 31', label: 'Ad credit payout', title: 'Receive $100 credit', body: 'After Roblox verifies your December impressions, $100 in Ads Manager credit lands in your account by January 31.' },
 ],
 },
@@ -124,24 +134,24 @@ stats: [
 ],
 setup: {
 title: 'Set up in Studio in 5 minutes',
-intro: 'Everything ships self-contained inside a single `Class.ScreenGui` named `Single_Ad_Reward`, with `Shared`, `ServerCode`, and `ClientCode` folders pre-wired.',
+intro: 'Get everything you need to set up the HUD here: the [HUD Placement Installation Guides](' + FULL_INSTRUCTIONS_URL + '), the [Single_Ad_Reward HUD template](' + TEMPLATE_URL + '), and the installation video. Questions? Contact [adproductops@roblox.com](mailto:adproductops@roblox.com).',
 stepsTitle: 'Setup steps',
 steps: [
-{ title: 'Drop into StarterGui', body: 'Place `Single_Ad_Reward` directly inside `Class.StarterGui` without splitting its internal folders.' },
-{ title: 'Set DevProductId and PlacementId', body: 'Create a developer product in Game Settings, then set `DevProductId` to its numeric ID and `PlacementId` to your ad placement ID from the Creator Hub.' },
-{ title: 'Verify ProcessReceipt and publish', body: 'Make sure your existing `Class.MarketplaceService.ProcessReceipt` callback grants the developer product reward when the ad completes.' },
+{ title: 'Check ad eligibility', body: 'Open the Creator Hub and check your game\'s ad eligibility status (for example, under Monetization > Ads > Eligibility or the Immersive Ads eligibility tab). Only eligible creators and experiences can take part in the beta.' },
+{ title: 'Implement templates', body: 'Everything ships self-contained inside a single `Class.ScreenGui` named `Single_Ad_Reward`, with `Shared`, `ServerCode`, and `ClientCode` folders pre-wired. Drop it directly into `Class.StarterGui` without splitting its internal folders, then set `DevProductId` to your developer product\'s numeric ID and `PlacementId` to your ad placement ID from the Creator Hub. Make sure your existing `Class.MarketplaceService.ProcessReceipt` callback grants the reward when the ad completes.' },
+{ title: 'Submit the implementation form', body: '[Submit the implementation form](' + FORM_URL + ') once you\'ve successfully implemented the HUD, with your email and Universe ID (not your Place ID), so we can track your implementation and follow up with you.' },
 ],
 },
-join: {
-title: 'Join the closed beta today',
-description: 'Register by December 18 to get early access to HUD templates and be eligible for $100 in ad credits.',
-cta: { label: 'Join the Beta', href: SIGNUP_URL },
+confirm: {
+title: 'Confirm your Rewarded Video implementation',
+description: 'Submit the implementation form after you\'ve implemented the Rewarded HUD in your experience. To qualify for $100 in Ads Manager credit, your game must record at least 1,000 Rewarded Video ad impressions by December 31.',
+cta: { label: 'Open the implementation form', href: FORM_URL },
 image: { src: '../../assets/monetization/rewarded-video-huds-preview/red-buddy-reward-hud.png', alt: 'In-game Rewarded HUD prompt offering a Red Buddy reward with a Watch Ad button' },
 },
 faq: {
 title: 'Frequently asked questions',
 items: [
-{ q: 'How do I qualify for the $100 Ads Manager credit?', a: 'Join the closed beta by December 18 using the registration form, then implement the HUD: drop the `Single_Ad_Reward` `Class.ScreenGui` into `Class.StarterGui` and set your `DevProductId` and `PlacementId`. Serve 1,000 Rewarded Video impressions by December 31, 2026. Once delivery is verified through your `PlacementId` telemetry, you receive $100 in Roblox Ads Manager credit by January 31.' },
+{ q: 'How do I qualify for the $100 Ads Manager credit?', a: 'Implement the HUD: drop the `Single_Ad_Reward` `Class.ScreenGui` into `Class.StarterGui` and set your `DevProductId` and `PlacementId`. Then [submit the implementation form](' + FORM_URL + ') to confirm. Your game must record at least 1,000 Rewarded Video ad impressions by December 31, 2026. Once delivery is verified via your `PlacementId` telemetry, you\'ll receive $100 in Roblox Ads Manager credit by January 31.' },
 { q: 'Can I earn multiple credits if I have more than one eligible experience?', a: 'No. The $100 Ads Manager credit is limited to one per creator account. If you run Rewarded HUD placements across multiple universes, they all count toward the same account, which can receive the credit only once.' },
 { q: 'When will Rewarded HUD be available to all creators?', a: 'Joining this limited beta gives you early access to Rewarded HUD ahead of its planned general release to all creators in 2027.' },
 { q: 'Do I need to remove my existing Rewarded Billboards?', a: 'No. Rewarded HUD is a separate system with its own save data (`SingleAdRewardHUDData`), so you can run Rewarded HUD placements and Rewarded Billboards side by side in the same game.' },
@@ -164,7 +174,11 @@ const href = '/reference/engine/' + apiFolders[m[1]] + '/' + m[2] + (m[3] ? '#' 
 return <Link key={key} href={href}><code className="hud-code">{code.slice(m[1].length + 1)}</code></Link>;
 };
 
-const renderInline = (s) => s.split('`').map((part, i) => (i % 2 ? renderCode(part, i) : part));
+const renderInline = (s) => s.split(/(`[^`]+`|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+if (part.startsWith('`')) return renderCode(part.slice(1, -1), i);
+const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+return link ? <Link key={i} href={link[2]} rel="noopener">{link[1]}</Link> : part;
+});
 
 const SectionHeader = ({ title, description }) => (
 
@@ -233,6 +247,8 @@ const Setup = ({ title, intro, stepsTitle, steps }) => (
 
 <div style={mb(72)}>
 <SectionHeader title={title} description={intro} />
+<div className="hud-grid-setup" style={{ alignItems: 'start' }}>
+<div>
 <Typography component="h3" variant="h5" style={mb(16)}>{stepsTitle}</Typography>
 <div style={{ ...flexCol, gap: 20 }}>
 {steps.map((s, i) => (
@@ -246,9 +262,12 @@ const Setup = ({ title, intro, stepsTitle, steps }) => (
 ))}
 </div>
 </div>
+<iframe className="hud-video" src={INSTALL_VIDEO_EMBED_URL} title="Rewarded HUD installation video" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+</div>
+</div>
 );
 
-const Join = ({ title, description, cta, image }) => (
+const Confirm = ({ title, description, cta, image }) => (
 
 <div className="hud-grid-setup" style={{ ...card, borderRadius: 16, padding: 'clamp(24px, 4vw, 40px)', ...mb(72) }}>
 <img className="hud-img" src={image.src} alt={image.alt} />
@@ -287,7 +306,7 @@ return (<>
 <Credit {...DATA.credit} />
 <Stats stats={DATA.stats} />
 <Setup {...DATA.setup} />
-<Join {...DATA.join} />
+<Confirm {...DATA.confirm} />
 <FAQ {...DATA.faq} />
 </>);
 })()}

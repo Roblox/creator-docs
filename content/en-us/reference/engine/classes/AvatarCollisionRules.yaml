@@ -138,8 +138,9 @@ properties:
       - AvatarAppearance
   - name: AvatarCollisionRules.TouchAndQueryDetectionMode
     summary: |
-      Whether the body parts or the single collider detect touches and spatial
-      queries when `Class.AvatarCollisionRules.CollisionMode|CollisionMode` is
+      Whether the body parts, the single collider, or a separate hitbox detect
+      touches and spatial queries when
+      `Class.AvatarCollisionRules.CollisionMode|CollisionMode` is
       `Enum.AvatarSettingsCollisionMode.SingleCollider`.
     description: |
       Determines which parts of the character have
@@ -152,6 +153,10 @@ properties:
         doesn't.
       - `Enum.AvatarSettingsTouchAndQueryDetectionMode.UseCollider`: only
         `CollisionPart` detects touches and queries.
+      - `Enum.AvatarSettingsTouchAndQueryDetectionMode.UseHitbox`: only a
+        separate hitbox named `HitboxPart`, sized by
+        `Class.AvatarCollisionRules.HitboxSize|HitboxSize`, detects touches and
+        queries. The hitbox is removed when the character dies.
 
       This property is ignored in other collision modes.
     code_samples: []

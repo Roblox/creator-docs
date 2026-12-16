@@ -206,8 +206,7 @@ properties:
       ```
     code_samples: []
     type: float
-    tags:
-      - NotBrowsable
+    tags: []
     deprecation_message: ''
     security:
       read: None

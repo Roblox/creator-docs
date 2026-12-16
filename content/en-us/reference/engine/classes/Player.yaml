@@ -996,6 +996,79 @@ properties:
       can_save: false
     capabilities:
       - Players
+  - name: Player.Presence
+    summary: |
+      Indicates whether the player's device has finished loading the experience.
+    description: |
+      This read-only property holds an `Enum.PlayerPresence` value indicating
+      whether the player's device has finished loading the experience. A
+      `Class.Player` exists, and `Class.Players.PlayerAdded` fires, as soon as
+      the player starts joining, which can be some time before the experience
+      appears on their screen. Use this property to wait until it has, for
+      example before starting a round timer or adding the player to a match.
+
+      When a player joins, the server sets this property to
+      `Enum.PlayerPresence.Loading`. It changes to
+      `Enum.PlayerPresence.Connected` once the player's device has finished
+      loading the experience and nothing else is shown in front of it. For
+      example, if the player sees a pre-roll ad while joining, the property
+      usually stays `Enum.PlayerPresence.Loading` until the ad ends, even if the
+      experience has already loaded behind it. It changes at most once per join
+      and never returns to `Enum.PlayerPresence.Loading`. To react to the
+      change, check the current value and then connect to
+      `Class.Instance:GetPropertyChangedSignal()`, as the code samples show.
+
+      `Enum.PlayerPresence.Connected` reflects what the server can tell about
+      the player's device. Some devices, such as those running older versions of
+      the Roblox app, don't report when they've finished loading, so their
+      players are `Enum.PlayerPresence.Connected` without waiting for it. If the
+      server never hears back from a device, the player becomes
+      `Enum.PlayerPresence.Connected` after a few minutes. Like
+      `Class.DataModel.Loaded`, it doesn't wait for every asset or for streamed
+      `Class.Workspace` content to load.
+
+      #### Characters
+
+      This property describes the player, not their `Class.Player.Character`.
+      When `Class.Players.CharacterAutoLoads` is `true`, the player's first
+      character can be added before or after the player becomes
+      `Enum.PlayerPresence.Connected`, depending on how long their device takes
+      to load. Code that needs both should run when the later of the two
+      happens. If your experience needs the character to appear only once the
+      player's device has finished loading, set
+      `Class.Players.CharacterAutoLoads` to `false` and call
+      `Class.Player:LoadCharacterAsync()` when the player becomes
+      `Enum.PlayerPresence.Connected`. You then also respawn characters
+      yourself.
+
+      #### Studio
+
+      In Studio playtests, players usually become
+      `Enum.PlayerPresence.Connected` shortly after they're added, because the
+      local device loads the experience quickly. To test a player who stays
+      `Enum.PlayerPresence.Loading` for longer, turn on **Show Preroll Ad** in
+      the Player Emulator before you start the playtest. Studio then shows a
+      simulated pre-roll ad while the player joins, and the player stays
+      `Enum.PlayerPresence.Loading` until the ad ends. Loading times on real
+      devices can still differ from Studio's.
+
+      This property is set by the server and cannot be changed by scripts.
+    code_samples:
+      - Player-Presence
+      - Player-Presence-LoadCharacter
+    type: PlayerPresence
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: RobloxEngineSecurity
+    thread_safety: ReadSafe
+    category: Data
+    serialization:
+      can_load: false
+      can_save: false
+    capabilities:
+      - Players
   - name: Player.ReplicationFocus
     summary: |
       Sets the part to focus replication around.
@@ -2396,16 +2469,19 @@ methods:
       `Class.Player:LoadCharacterAsync()|LoadCharacterAsync()`, with the
       player's own avatar, but applies `avatarRules` in place of the
       experience's [Avatar Settings](../../../studio/avatar-settings.md). A
-      category that `avatarRules` omits uses that category's default values. It
-      can only be called from the server.
+      category that `avatarRules` omits uses that category's default values,
+      except the rig type described below. It can only be called from the
+      server.
 
       `avatarRules` can be an `Class.AvatarRules` instance or a table with the
       same structure, keyed by class and property name, as described in
       `Class.Humanoid:ApplyAvatarRulesAsync()`. The method raises an error if
       `avatarRules` is `nil` or isn't a valid tree.
 
-      Without a `StarterCharacter`, the character is always loaded as R15. The
-      rules aren't applied when `Class.StarterPlayer.LoadCharacterAppearance` or
+      Without a `StarterCharacter`, the character's rig type follows
+      `Class.AvatarBodyRules.AvatarType` in `avatarRules`, or the experience's
+      avatar type when `avatarRules` has no `Class.AvatarBodyRules`. The rules
+      aren't applied when `Class.StarterPlayer.LoadCharacterAppearance` or
       `Class.Player.CanLoadCharacterAppearance|CanLoadCharacterAppearance` is
       `false`, or when the experience uses a `StarterCharacter`. The rules apply
       to this spawn only: later spawns, including automatic respawns, use the
@@ -2477,6 +2553,15 @@ methods:
     description: |
       This method spawns a player character with everything equipped in the
       passed in `Class.HumanoidDescription`.
+
+      This method always applies avatar rules to the character. If the
+      description's
+      `Class.HumanoidDescription.UseAvatarSettings|UseAvatarSettings` is `true`
+      and it has an `Class.AvatarRules` child, that child is used in place of
+      the experience's [Avatar Settings](../../../studio/avatar-settings.md).
+      Otherwise, including whenever `UseAvatarSettings` is `false`, the
+      experience's Avatar Settings are applied and any `Class.AvatarRules` child
+      is ignored.
 
       After calling this method for an individual player, it is not recommended
       to call it again for the same player until after that player's
