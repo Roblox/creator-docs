@@ -39,7 +39,7 @@ To add a button to the face of a part:
 
 ## Button appearance
 
-Both `Class.TextButton` and `Class.ImageButton` inherit from `Class.GuiObject` which contains properties like `Class.GuiObject.BackgroundColor3|BackgroundColor3`, `Class.GuiObject.Rotation|Rotation`, and `Class.GuiObject.Size|Size`. Buttons also accept the [appearance modifiers](./appearance-modifiers.md) common to most UI objects.
+Both `Class.TextButton` and `Class.ImageButton` inherit from `Class.GuiButton`, which inherits from `Class.GuiObject`, which contains properties like `Class.GuiObject.BackgroundColor3|BackgroundColor3`, `Class.GuiObject.Rotation|Rotation`, and `Class.GuiObject.Size|Size`. Buttons also accept the [appearance modifiers](./appearance-modifiers.md) common to most UI objects.
 
 Unique to `Class.TextButton` are various properties to change its visual appearance:
 
