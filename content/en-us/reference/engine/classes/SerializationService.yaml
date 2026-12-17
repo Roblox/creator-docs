@@ -77,6 +77,45 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - PluginOrOpenCloud
+  - name: SerializationService:DeserializeValue
+    summary: |
+      Turns a serialized `Library.buffer` back into the value it holds.
+    description: |
+      Turns a serialized `Library.buffer` back into the value it holds. Any
+      script can call this method, and it doesn't yield.
+
+      The buffer must hold exactly one serialized value. This method throws an
+      error if the buffer is empty, truncated, corrupted, has extra bytes after
+      the value, or holds a value nested deeper or with more table entries than
+      `Class.SerializationService:SerializeValue()|SerializeValue()` allows.
+      Wrap the call in `Global.LuaGlobals.pcall()` when the buffer comes from
+      storage or another source you don't control.
+
+      Each call returns new tables, so a table that appeared more than once in
+      the original value comes back as separate copies.
+    code_samples:
+      - SerializationService-DeserializeValue
+    parameters:
+      - name: buffer
+        type: buffer
+        default:
+        summary: |
+          The buffer to deserialize.
+      - name: format
+        type: SerializationFormat
+        default: Binary
+        summary: |
+          The `Enum.SerializationFormat` the buffer was written in. Only
+          `Enum.SerializationFormat.Binary|Binary` is supported.
+    returns:
+      - type: Variant
+        summary: |
+          The value the buffer holds.
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities: []
   - name: SerializationService:SerializeInstancesAsync
     summary: |
       Serializes a list of `Class.Instance|instances` to the `.rbxm` format,
@@ -117,5 +156,71 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - PluginOrOpenCloud
+  - name: SerializationService:SerializeValue
+    summary: |
+      Turns a value, such as a Roblox datatype or a table of them, into a
+      `Library.buffer`.
+    description: |
+      Turns a value into a `Library.buffer`. Pass the buffer to
+      `Class.SerializationService:DeserializeValue()|DeserializeValue()` to get
+      the value back. Any script can call this method, and it doesn't yield.
+      Buffers stay readable in later engine versions, so you can save them and
+      load them later.
+
+      The value can be a boolean, number, string, `Library.buffer`, any of the
+      following datatypes, or an array or dictionary with string keys whose
+      values are any of these, including more tables:
+
+      | Category              | Datatypes                                                                                                                                    |
+      | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Vectors and positions | `Datatype.Vector2`, `Datatype.Vector2int16`, `Datatype.Vector3`, `Datatype.Vector3int16`, `Datatype.CFrame`                                  |
+      | Regions and ranges    | `Datatype.Ray`, `Datatype.Rect`, `Datatype.Region3`, `Datatype.Region3int16`, `Datatype.NumberRange`                                         |
+      | Color                 | `Datatype.Color3`, `Datatype.BrickColor`                                                                                                     |
+      | Sequences             | `Datatype.ColorSequence`, `Datatype.ColorSequenceKeypoint`, `Datatype.NumberSequence`, `Datatype.NumberSequenceKeypoint`                     |
+      | UI and text           | `Datatype.UDim`, `Datatype.UDim2`, `Datatype.Path2DControlPoint`, `Datatype.Font`                                                            |
+      | Other                 | `Datatype.EnumItem`, `Datatype.Axes`, `Datatype.Faces`, `Datatype.PhysicalProperties`, `Datatype.SecurityCapabilities`, `Datatype.TweenInfo` |
+
+      This method throws an error if the value is `nil`, or if it contains an
+      `Class.Instance`, a function, a table that contains itself, or any other
+      type, such as `Datatype.DateTime`, `Datatype.Content` or `Datatype.Enum`.
+
+      Use arrays or dictionaries with string keys. A table that mixes array and
+      dictionary entries keeps only its array entries, an array with `nil` gaps
+      can lose the entries after a gap, and other key types are converted to
+      strings. Metatables aren't saved.
+
+      Each value has the following limits. Going over any of them throws an
+      error and returns nothing:
+
+      - Tables can be nested up to 100 levels deep.
+      - A value can hold up to 250,000 table entries in total.
+      - A value can hold up to 4 MiB of variable-length data, such as strings,
+        buffers, `Datatype.Font` names and keys, in total.
+    code_samples:
+      - SerializationService-SerializeValue
+    parameters:
+      - name: value
+        type: Variant
+        default:
+        summary: |
+          The value to serialize.
+      - name: format
+        type: SerializationFormat
+        default: Binary
+        summary: |
+          The `Enum.SerializationFormat` to write. Only
+          `Enum.SerializationFormat.Binary|Binary` is supported.
+    returns:
+      - type: buffer
+        summary: |
+          A `Library.buffer` that
+          `Class.SerializationService:DeserializeValue()|DeserializeValue()`
+          turns back into the value.
+    tags:
+      - CustomLuaState
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities: []
 events: []
 callbacks: []

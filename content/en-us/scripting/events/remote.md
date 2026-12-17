@@ -146,7 +146,7 @@ You can use a `Class.LocalScript` to trigger an event on the [server](../../proj
 </table>
 
 <Alert severity="warning">
-The server can't trust anything a client sends through `Class.RemoteEvent:FireServer()|FireServer()` or `Class.RemoteFunction:InvokeServer()|InvokeServer()`, because exploiters can call them with any arguments. The `FireServer()` and `InvokeServer()` server samples on this page only check argument types. Real code should also check values, such as ranges, distances, and permissions. See [Validating remote inputs](../security/client-server-boundary.md#validating-remote-inputs).
+The server can't trust anything a client sends through `Class.RemoteEvent:FireServer()|FireServer()` or `Class.RemoteFunction:InvokeServer()|InvokeServer()`, because exploiters can call them with any arguments. The server scripts in the following sample and in [client&nbsp;→ server&nbsp;→ client](#client-server-client) only check argument types. Real code should also check values, such as ranges, distances, permissions, and [NaN or infinite numbers](../security/client-server-boundary.md#the-danger-of-nan). See [Validating remote inputs](../security/client-server-boundary.md#validating-remote-inputs).
 </Alert>
 
 The following `Class.Script` connects an event handler to `Class.RemoteEvent.OnServerEvent|OnServerEvent` that creates a new `Class.Part` on the server. The accompanying `Class.LocalScript` then calls `Class.RemoteEvent:FireServer()|FireServer()` on the `Class.RemoteEvent` instance with the desired `Class.BasePart.Color|Color` and `Class.BasePart.Position|Position` for the part.
@@ -321,6 +321,10 @@ You can use a `Class.LocalScript` to call a function on the [server](../../proje
     <td>`RemoteFunction.OnServerInvoke = function(player, args)`</td>
   </tr>
 </table>
+
+<Alert severity="warning">
+As with [remote events](#client-server), the server can't trust the arguments a client passes to `Class.RemoteFunction:InvokeServer()|InvokeServer()`. The following sample only checks their types. See [Validating remote inputs](../security/client-server-boundary.md#validating-remote-inputs).
+</Alert>
 
 The following `Class.Script` defines the callback function via `Class.RemoteFunction.OnServerInvoke|OnServerInvoke` and returns the requested `Class.Part` through its `return` value. The accompanying `Class.LocalScript` then calls `Class.RemoteFunction:InvokeServer()|InvokeServer()` with extra arguments defining the requested part color and position.
 

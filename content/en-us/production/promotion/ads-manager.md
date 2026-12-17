@@ -1,17 +1,13 @@
 ---
 title: Ads Manager
-description: The Ads Manager is where you can manage ad campaigns, ads reporting, and ads billings and payments in one place.
+description: Use Ads Manager to choose a goal, create and manage campaigns, and track results and billing in one place.
 ---
 
-The **Ads Manager** offers you control over your ad campaigns, empowering you to create, optimize, and measure ads effectively while reaching your campaign objectives. You can use this tool to manage your ad campaigns, ads reporting, and ads billings in one place.
-
-<br />
-
-<iframe width="800" height="450" src="https://www.youtube-nocookie.com/embed/5HcH-9E7USc?si=IDla-YBxiO_E-O0q" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+Ads Manager is where you create, run, and measure ad campaigns for your games. Each campaign has a goal, so you can reach the most players, find players likely to play longer when you playtest a new game or update, grow earnings, or qualify for Roblox Kids and Select. Track results, billing, and payments in one place.
 
 ## Getting started
 
-To access the Ads Manager, you must be aged 13 years or older and use a Roblox account with a verified email address.
+You need to be 13 or older and have a Roblox account with a verified email address to use Ads Manager.
 
 To get started:
 
@@ -23,124 +19,151 @@ To get started:
    1. Go to **Billing & payments** > **Payment settings**.
    2. Click **Add Payment Method**.
    3. Attach a credit or debit card to your account or buy ad credits.
-      - To add a card to your account, select the **Card** tab, enter your information, and click **Save and Authenticate**. This option is available for users 18 and above. A temporary $1.00 USD hold will be placed on the card and refunded after verification is complete within 7 business days.
-      - To buy ad credits, select the **Robux Ad Credit** tab, enter the amount of credits you want to purchase, and click **Buy**. You must buy a minimum of 1 ad credit. Converting Robux into ad credits to fund your campaigns is available for all users 13 and up.
+      - To add a card to your account, select the **Card** tab, enter your information, and click **Save and Authenticate**. This option is available if you're 18 or older. Roblox places a temporary $1.00 USD hold on the card and refunds it within seven business days after verification.
+      - To buy ad credits, select the **Robux Ad Credit** tab, enter the amount of credits you want to purchase, and click **Buy**. The minimum is one ad credit. Anyone 13 or older can convert Robux into ad credits to fund campaigns.
 
 <h5 style={{marginTop: '36px'}}>Robux to ad credit conversion</h5>
 
 <Alert severity="error">
-   Converting Robux to ad credit is a permanent and irreversible action. Once you convert Robux to ad credits, you can only spend your ad credits on ad campaigns within the Ads Manager.
+   Converting Robux to ad credits can't be undone. Once you convert, you can only spend those ad credits on campaigns in Ads Manager.
 </Alert>
 
-Any Roblox user aged 13 and above can convert Robux to ad credits and use it for running ads. This accessibility ensures that a wide range of creators can participate in the advertising ecosystem.
+Anyone 13 or older can convert Robux to ad credits and use them to run ads.
 
-When converting Robux to ad credits, consider the following:
+Before you convert, keep these in mind:
 
-- Robux earned at the U.S. 18+ exchange rate are converted first. You will see a preview of the exact conversion details.
-- 1 ad credit is the minimum conversion requirement.
+- Robux earned at the U.S. 18+ exchange rate convert first. You'll see a preview of the exact conversion details.
+- The minimum conversion is one ad credit.
 
-This minimum conversion requirement streamlines the conversion process, prevents inaccuracies, and makes sure that you have enough ad credits to support meaningful advertising campaigns.
+This minimum keeps conversions accurate and makes sure you have enough ad credits to run a campaign.
 
 <img src="../../assets/promotion/ads-manager/Ad-Credits-2026.png" width="780" />
 
 ## Manage your ads
 
-Use the Ads Manager to create and manage ad campaigns for your games. With this tool, you can set budgets, select creatives, and control delivery settings while monitoring and adjusting your campaigns over time.
+Use Ads Manager to create and manage ad campaigns for your games. You can set budgets, choose creatives, and control delivery, then track and adjust your campaigns over time.
 
-Ads Manager supports group-owned games. Use the Creator Hub group switcher to select a group, then choose a time zone for the group's ad account after reviewing the [Roblox advertising terms](https://en.help.roblox.com/hc/articles/15494846263060). Review the Ads Manager [permissions guide](#group-permissions) to learn more about giving users in your group access to Ads Manager.
+Ads Manager supports group-owned games. Use the Creator Hub group switcher to select a group, choose a time zone for the group's ad account, and review the [Roblox advertising terms](https://en.help.roblox.com/hc/articles/15494846263060). See the Ads Manager [permissions guide](#group-permissions) to give people in your group access to Ads Manager.
 
 ### Ad campaign components
 
-Ad campaigns are made up of a few core components that control how your ads are delivered, how much you spend, and what players see.
+Campaigns have a few parts that control how your ads run, how much you spend, and what players see.
 
 <h5 style={{marginTop: '36px'}}>Goals</h5>
 
-Each ad campaign has a single goal that determines who Roblox shows the campaign to and how its performance is measured. Choose the goal that matches what you're trying to achieve with the campaign.
+Each ad campaign has one goal that determines who sees your ads and how Roblox measures results. In Ads Manager, goals are grouped under **Maximize for** (All plays, Only longer plays, and Earnings) and **Qualify for** (Roblox Kids and Select). You can't change a campaign's goal after you publish it, so start a new campaign to use a different goal.
 
-- **Plays**
+- **All plays** (formerly Plays)
 
-  The **Plays** objective reaches players who are most likely to start a session in your game. Use it when you want broad distribution, are testing new ideas with a wide audience, or want initial traffic that can help your game get considered for Recommended For You.
+  All plays reaches the most players for your budget, including players of all ages. Use it when you want the broadest reach, such as for a game aimed at a large audience or to test a new thumbnail. It works and is priced the same way Plays did, and existing Plays campaigns keep running under the new name.
 
-- **Earnings** (Limited)
+- **Only longer plays** (Beta)
 
-  The Earnings objective reaches players who are most likely to spend Robux in your game. Use it to increase earnings by acquiring new high-value players, especially if your game has a well-developed in-game economy.
+  Only longer plays (Beta) finds players likely to play longer in your game and works to leave out players likely to leave quickly. It's a strong fit for playtesting a new game or update, because players who stay longer give you clearer feedback.
 
-- **Qualify for Kids and Select**
+  To comply with Roblox policies, this goal primarily reaches players 18 and older who've opted in to personalized ads. Because we know more about these players, we can better match your game with players likely to stay. In Search, it can also reach players who aren't eligible for personalized ads, including those under 13. Expect fewer players at a higher cost per play than All plays. Age targeting isn't available with this goal during the beta, and games restricted to 17+ stay restricted to 17+. For more information, see [Ads Preferences](https://en.help.roblox.com/hc/en-us/articles/28943243301780-Ads-Preferences).
 
-  The **Qualify for Kids and Select** objective reaches age-checked Highly Engaged Players whose sessions count toward your Highly Engaged Player threshold for [Roblox Kids and Select](../publishing/kids-and-select.md). Use it if you want a more direct path toward meeting the threshold.
+  Only longer plays doesn't count toward the Roblox Kids and Select threshold. You can run it alongside All plays as separate campaigns, each with its own budget.
 
-  Many games reach the threshold organically over time, so using the Qualify for Kids and Select objective is optional.
+- **Earnings**
 
-  When using the Qualify for Kids and Select objective, keep the following in mind:
+  Earnings reaches players who are most likely to spend Robux in your game, measured by return on ad spend (ROAS). Use it to grow earnings with new high-value players, especially if your game has a well-developed in-game economy.
 
-  - **Expect a higher cost per play (CPP).** The Highly Engaged Player audience is smaller than the Plays audience, which typically results in a higher CPP.
-  - **Set a separate budget.** Fund your Qualify for Kids and Select campaign on its own instead of moving budget out of your Plays campaigns, since each goal does a different job.
-  - **Track your progress.** Go to Creator Hub > your game > Publish Settings > Manage Audience to see how close your game is to the threshold. The campaign stops automatically once it reaches your goal. To keep reaching players after that, create a new campaign with a different objective.
-  - **Allow time for results.** Most campaigns require several days to produce meaningful results. If you don't see progress after 3–5 days, consider improving your game's onboarding and first-time user experience before continuing.
+- **Roblox Kids and Select**
+
+  The [Roblox Kids and Select](../publishing/kids-and-select.md) goal, under **Qualify for**, reaches age-checked Highly Engaged Players whose sessions count toward your Highly Engaged Player threshold for Roblox Kids and Select. Use it if you want a more direct path toward meeting the threshold.
+
+  Many games reach the threshold organically over time, so this goal is optional. If you use this goal, keep the following in mind:
+
+  - **Expect a higher cost per play (CPP).** The Highly Engaged Player audience is smaller than the All plays audience, which typically results in a higher CPP.
+  - **Set a separate budget.** Fund your Roblox Kids and Select campaign on its own instead of moving budget out of your All plays campaigns, since each goal does a different job.
+  - **Track your progress.** Go to Creator Hub > your game > Publish Settings > Manage Audience to see how close your game is to the threshold. The campaign stops automatically once it reaches your goal. To keep reaching players after that, create a new campaign with All plays or Only longer plays.
+  - **Allow time for results.** Most campaigns need several days to show results. If you don't see progress after 3 to 5 days, improve your game's onboarding for new players before you continue.
+
+<h5 style={{marginTop: '36px'}}>Choose a goal</h5>
+
+Choose a goal for what you want to do:
+
+- **Playtest a new game or update:** Only longer plays (Beta) finds players likely to play longer.
+- **Reach the most players or test a thumbnail:** All plays reaches the most players for your budget.
+- **Grow earnings:** Earnings finds players likely to spend Robux. It's available for eligible games.
+- **Meet the Kids and Select requirement:** Roblox Kids and Select stops once your game qualifies.
+
+You can run All plays and Only longer plays at the same time, as separate campaigns.
+
+<h5 style={{marginTop: '36px'}}>Guided setup for new games</h5>
+
+Some new games see a guided setup the first time they create a campaign. You pick what you want to do, such as playtest your game or find your best thumbnail, and Ads Manager picks the goal, audience, and budget for you.
+
+Guided setup is rolling out first to some recently published games that haven't run ads yet.
 
 <h5 style={{marginTop: '36px'}}>Automated bidding</h5>
 
-With auto-bidding, you set an ad budget and duration and Roblox automatically calculates the bid that will get you the best performance at the lowest cost. If your game is engaging for users, you can get even better performance through ads system discounts designed for games that make Roblox overall healthier.
+With automated bidding, you set a budget and duration, and Roblox sets the bid that gets you the best results at the lowest cost. If players find your game engaging, you can get even better results through ads system discounts for games that make Roblox healthier overall.
 
 <h5 style={{marginTop: '36px'}}>Budgets</h5>
 
-When you create an ad campaign, you must set budgeting parameters to control campaign spending. There are two different types of budgets:
+When you create a campaign, you set a budget to control spending. There are two types:
 
 - A **daily budget** is the maximum amount you pay for your ads per day.
 - A **lifetime budget** is the maximum amount you pay for your ads for the entire duration of the campaign.
 
-You can pay for campaign budgets using either your debit or credit card on file, or your personal ad credit balance. For group-owned games, you can also select the group's ad credit balance. If you have unused ad credits after your campaign ends, those credits are refunded to your account.
+You can pay with the debit or credit card on file or with your personal ad credit balance. For group-owned games, you can also use the group's ad credit balance. Unused ad credits go back to your account when your campaign ends.
 
 <Alert severity='warning'>
-The payment method cannot be changed after a campaign is published.
+After you publish a campaign, you can't change its payment method.
 </Alert>
 
-During campaign creation, you can enable **auto-reload** to automatically purchase ad credits when your account runs out. When auto-reload is triggered, Roblox reloads one day's worth of ad credits, and continues to reload daily as needed to keep your campaign running.
+When you create a campaign, you can turn on auto-reload to buy ad credits automatically when your account runs out. Auto-reload adds one day's worth of ad credits and keeps reloading daily as needed to keep your campaign running.
 
-Converting group earnings to ad credit and enabling auto-reload on group-funded campaigns require the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission. Group roles and permissions can be configured in [Creator Hub](https://create.roblox.com/dashboard/group/roles).
+Converting group earnings to ad credit and enabling auto-reload on group-funded campaigns require the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission. You can set group roles and permissions in [Creator Hub](https://create.roblox.com/dashboard/group/roles).
 
 <h5 style={{marginTop: '36px'}}>Creatives</h5>
 
-An ad creative is the thumbnail that appears on a player's Home page when you sponsor a game. You can include up to 10 thumbnails in a campaign, which are evenly distributed across players. After creating a campaign, you can enable or disable individual thumbnails at any time.
+An ad creative is the thumbnail that appears in your sponsored tile on Home and in Search. You can include up to 25 thumbnails in a campaign, and Roblox shows them evenly across players. After creating a campaign, you can turn individual thumbnails on or off at any time.
 
-You can use existing thumbnails you've already uploaded to Creator Hub, upload new images specifically for the campaign, or create new thumbnails with the **AI generate** option. AI generate creates three thumbnail variations from a text description that you provide.
+You can use thumbnails you've already uploaded to Creator Hub, upload new images for the campaign, or make new thumbnails with **AI generate**, which creates three variations from a text description.
 
-All thumbnails are displayed on the Home page with a 16:9 aspect ratio. Images that don't match this aspect ratio are automatically resized.
+All thumbnails display at a 16:9 aspect ratio. Roblox automatically resizes images that don't match.
 
 ### Create an ad campaign
 
 <Alert severity="info">
-Your ad campaign is automatically shown on both the Home page and in search results. On Home, your sponsored tile and your game's Recommended For You tile can both show to the same user, spaced apart on the page. Running ads does not affect how your game ranks in Recommended For You.
+Your campaign automatically shows on Home and in search results. On Home, your sponsored tile and your game's Recommended For You tile can both show to the same player, spaced apart on the page. Running ads doesn't change how Recommended For You ranks your game. Engagement, retention, and spending from players who arrive through ads are left out of Recommended For You ranking signals.
 </Alert>
 
 <Alert severity="warning">
-Ad campaigns for games that are not unique can result in **no ad spend** and **no conversions**.
+Campaigns for games that aren't unique can end up with no ad spend and no conversions.
 
-Games with metadata and place files that closely resemble existing games on Roblox are not prioritized for recommendations and might rank lower in search results. Campaigns for these games might not be effective.
+Games with metadata and place files that closely resemble existing games on Roblox aren't prioritized for recommendations and might rank lower in search results, so campaigns for them might not work well.
 </Alert>
 
 To create an ad campaign:
 
 1. Go to **Manage Ads** and click **Create Campaign**.
 2. Under **Experience**:
-   1. Select the game you want players to join when they click on your ad.
+   1. Select the game you want players to join when they click your ad.
    2. Enter a name for the campaign.
    3. <Chip label="OPTIONAL" size="small" variant="outlined" /> Select **Advanced options** to send players to a specific place in your game when they click your ad. For more information, see [Advanced join options](#advanced-join-options).
-3. Under **Goal**, select an objective for the ad campaign:
+3. Under **Goal**, select a goal for the ad campaign:
 
    <table>
    <tbody>
    <tr>
-      <td>**Plays**</td>
-      <td>Find the most players for your game.</td>
+      <td>**All plays**</td>
+      <td>Reach the most players for your budget.</td>
    </tr>
    <tr>
-      <td>(Limited) **Earnings**</td>
+      <td>**Only longer plays** (Beta)</td>
+      <td>Find players likely to play longer. Costs more per play.</td>
+   </tr>
+   <tr>
+      <td>**Earnings**</td>
       <td>Reach the players most likely to spend money inside your game.</td>
    </tr>
    <tr>
-      <td>**Qualify for Kids and Select**</td>
-      <td>Grow the number of Highly Engaged Players in your game. Stops once your game meets the threshold.</td>
+      <td>**Roblox Kids and Select**</td>
+      <td>Grow the number of Highly Engaged Players in your game. The campaign stops once your game meets the threshold.</td>
    </tr>
    </tbody>
    </table>
@@ -172,26 +195,28 @@ To create an ad campaign:
 
       <Alert severity="info">
       To comply with Roblox policies, the **New Players**, **Recent Players**, and **Lapsed Players** audiences, as well as genre and gender targeting, only reach players who are eligible for personalized ads. For more information, see [Ads Preferences](https://en.help.roblox.com/hc/en-us/articles/28943243301780-Ads-Preferences).
+
+      On All plays, these options cut reach sharply, since they leave out players who aren't eligible for personalized ads.
       </Alert>
 
-   2. <Chip label="OPTIONAL" size="small" variant="outlined" /> Under **Advanced Targeting**, narrow down your audience by customizing settings like location, age, gender, genre, and device type.
+   2. <Chip label="OPTIONAL" size="small" variant="outlined" /> Under **Advanced Targeting**, narrow your audience by location, age, gender, genre, and device type.
 
 5. Under **Budget & Duration**:
    1. Choose between a **Daily Budget** and a **Lifetime Budget**.
-   2. Select a **Payment Method**. If you're using ad credits, make sure the campaign budget does not exceed the available ad credits in your account.
+   2. Select a **Payment Method**. If you're using ad credits, make sure the campaign budget doesn't exceed the ad credits in your account.
    3. Set a **Start Date** and a **Start Time** for your campaign.
    4. Set a **Duration** for your campaign.
-   5. <Chip label="OPTIONAL" size="small" variant="outlined" />If you're using ad credits, enable **auto-reload** to automatically add ad credits to the campaign when your budget runs out.
-6. Under **Creatives**, choose up to 10 thumbnails to show players. You can click **Add creative** to upload your own thumbnails or click **AI generate** to generate thumbnails from a description.
-7. Click **Publish** and confirm submission. Your ad campaign will go live after it's approved by the moderation team.
+   5. <Chip label="OPTIONAL" size="small" variant="outlined" /> If you're using ad credits, enable **auto-reload** to automatically add ad credits to the campaign when your budget runs out.
+6. Under **Creatives**, choose up to 25 thumbnails to show players. Click **Add creative** to upload your own thumbnails, or click **AI generate** to create them from a description.
+7. Click **Publish** and confirm. Your campaign goes live after the moderation team approves it.
 
 <Alert severity="info">
-   Roblox tries to complete moderation within 24 hours for each ad submitted. Ads that do not pass moderation show the status of **rejected**.
+Roblox aims to moderate each ad within 24 hours. Ads that don't pass moderation show a **Rejected** status.
 </Alert>
 
 ### Edit an ad campaign
 
-After a campaign is published, you can edit some fields while others are fixed:
+After you publish a campaign, you can change some fields, but others are fixed:
 
 <table>
 <thead>
@@ -220,40 +245,42 @@ After a campaign is published, you can edit some fields while others are fixed:
 </tbody>
 </table>
 
+Existing Plays campaigns keep running under the new name, All plays. To use a different goal, start a new campaign.
+
 ### Cancel an ad campaign
 
-You can cancel a campaign up to 6 hours before the campaign's scheduled start time.
+You can cancel a campaign up to six hours before its scheduled start time.
 
-Cancelling a campaign automatically cancels any associated ads, returns any ad credits you spent back to your account, and prevents your credit or debit card from being charged.
+Canceling a campaign cancels its ads, returns any ad credits you spent to your account, and makes sure your credit or debit card isn't charged.
 
 ### Advanced join options
 
-Advanced join options let you control where users land in your game when they click your ad. You can also include launch data to identify which players joined through a specific ad campaign, allowing you to personalize a player's experience or trigger custom effects when they join.
+Advanced join options let you control where players land in your game when they click your ad. You can also add launch data to see which players joined through a specific campaign, so you can personalize what they see or trigger custom effects when they join.
 
 <Alert severity="info">
-  Launch data appears in the join URL and isn’t hidden. Users can share the URL and join your game with the same launch data, so joins using your campaign’s launch data might not exactly match your game’s sponsored tile play metrics.
+Launch data appears in the join URL and isn't hidden. Players can share the URL and join your game with the same launch data, so joins with your campaign's launch data might not exactly match your sponsored tile play metrics.
 </Alert>
 
 By identifying which players joined through a specific ad, you can:
 
-- **Tailor onboarding**: Adjust the player's introduction based on the audience targeted by the ad. For example, players from a **New Players** campaign can be shown tutorial steps, while **Lapsed Players** can receive a "Welcome back" message.
-- **Customize spawn locations**: Spawn players in a location related to the ad they clicked instead of the default spawn point. For example, if the ad promotes a specific map, players can spawn at the beginning of that map.
-- **Offer ad-only rewards**: Grant small cosmetic items or limited-time currency boosts to players who join through an ad. Exclusive rewards are a good way to increase campaign conversion.
+- **Tailor onboarding:** Adjust the player's introduction based on the audience targeted by the ad. For example, players from a **New Players** campaign can be shown tutorial steps, while **Lapsed Players** can receive a "Welcome back" message.
+- **Customize spawn locations:** Spawn players in a location related to the ad they clicked instead of the default spawn point. For example, if the ad promotes a specific map, players can spawn at the beginning of that map.
+- **Offer ad-only rewards:** Grant small cosmetic items or limited-time currency boosts to players who join through an ad. Exclusive rewards are a good way to increase campaign conversion.
 
 To customize your campaign's join options:
 
 1. During campaign creation, click **Advanced options** to open the **Advanced join options** panel.
-2. Select the start place you want to send players to when they click your ad. If you don't select a start place, players are sent to your game's default spawn location.
+2. Select the start place you want to send players to when they click your ad. If you don't select a start place, players go to your game's default spawn location.
 3. Set launch data parameters.
 4. Use the launch URL to test the join implementation before launching the campaign.
 
 <Alert severity="info">
-  Both selecting a start place and setting launch data parameters are optional and independent of each other. You can customize a player's start place without using launch data, or use launch data to run custom logic while sending players to the default start place.
+Start places and launch data are optional and work independently. You can customize a player's start place without using launch data, or use launch data to run custom logic while sending players to the default start place.
 </Alert>
 
-If you set launch data parameters, you must open Roblox Studio and update `Class.Player.GetJoinData|GetJoinData` in your game's `onPlayerAdded` function to retrieve the launch data. You can then check whether a player joined through the specific ad campaign associated with those parameters and run custom logic, such as granting rewards or triggering other in-game effects.
+If you set launch data parameters, open Roblox Studio and update `Class.Player.GetJoinData|GetJoinData` in your game's `onPlayerAdded` function to retrieve the launch data. Then check whether a player joined through the campaign that uses those parameters, and run custom logic, such as granting rewards or triggering other in-game effects.
 
-The following example updates the `onPlayerAdded` function to retrieve and check the launch data parameters you defined when creating the campaign.
+This example updates the `onPlayerAdded` function to retrieve and check the launch data parameters you set when you created the campaign.
 
 ```lua
 local Players = game:GetService("Players")
@@ -275,9 +302,9 @@ Players.PlayerAdded:Connect(onPlayerAdded)
 
 ## Asset library
 
-The **asset library** is a centralized hub for uploading, storing, and reusing creative assets across multiple campaigns. Instead of re-uploading the same images or videos every time you create a campaign, you can build a portfolio of pre-moderated assets that are ready to use at any time.
+The asset library is where you upload, store, and reuse creative assets across campaigns. Instead of uploading the same images or videos for every campaign, you can build a set of pre-moderated assets that are ready to use at any time.
 
-You can add assets to the asset library by manually uploading files or by generating thumbnails with AI.
+You can add assets by uploading files or by generating thumbnails with AI.
 
 To upload assets manually:
 
@@ -294,29 +321,31 @@ To generate assets with AI:
 4. Select one or more of the generated images.
 5. Click **Save creatives**.
 
-All assets are automatically submitted for moderation when uploaded. Moderation is typically completed within 48 hours. If your asset is rejected, you can appeal that status by clicking **Appeal**.
+Roblox sends every asset to moderation when you upload it, and moderation usually takes up to 48 hours. If an asset is rejected, click **Appeal** to appeal the decision.
 
-To archive an asset you no longer need, click **&vellip;** > **Archive**. Archived assets aren't available during campaign creation, but their performance history is retained.
+To archive an asset you no longer need, click **&vellip;** > **Archive**. You can't use archived assets in new campaigns, but their performance history stays.
 
 <Alert severity="warning">
-You cannot archive assets that are currently tied to a live or processing campaign.
+You can't archive assets that a live or processing campaign is using.
 </Alert>
 
 ## Reporting
 
-Reports provide insights into the overall effectiveness of your ad campaigns. You can use reporting data to compare performance across campaigns and identify opportunities to optimize.
+Reports show how your campaigns perform. Use them to compare campaigns and find what to improve.
 
 To view your reports, go to **Manage Ads** and select the date range and game you want to analyze.
 
-Impressions and clicks are reported in real time. Reporting on plays and earnings, however, relies on **attribution** and can include events that occur up to 30 days after an ad is served.
+Impressions and clicks update in real time. Plays and earnings rely on attribution and can include events up to 30 days after an ad is served.
 
-Data can also take up to 48 hours to appear in reports. This delay is most noticeable for post-click metrics such as plays and earnings, which require additional processing and verification before credit can be assigned to the correct events.
+Plays and earnings need extra processing before Roblox can credit them to the right events, so data can take up to 48 hours to appear, and the most recent day can still change as data comes in. We're rolling out faster reporting, so plays and cost per play show up within hours for some advertisers, and we'll make it available to more advertisers over time.
 
-The goal of attribution is to assign credits to Ads Manager based on the role advertising plays in acquiring users and driving conversions. This helps you understand how your ad spend contributes to your growth and earnings.
+Attribution credits your ads for the players and conversions they bring in, so you can see how your ad spend contributes to your growth and earnings.
+
+Each campaign shows average session time, so you can see how long players from your ads stay. For Day 1 and Day 7 retention, check Creator Analytics. Those numbers cover all your players, not only players from a campaign.
 
 ### Reporting views
 
-**Reporting views** break down attribution across different types of users, helping you understand the impact of your campaigns according to their objectives.
+These views break down attribution by type of user, so you can see how your campaigns perform against their goals.
 
 The reporting views include:
 
@@ -357,14 +386,14 @@ The reporting views include:
 </tbody>
 </table>
 
-The following examples show you how attribution works across different user types and reporting views:
+Here's how attribution works for different types of users:
 
-- If a user last played less than 7 days ago from another source, the ad is only credited for that play and any Robux generated during that session.
+- If a user last played less than seven days ago from another source, the ad is only credited for that play and any Robux generated during that session.
 - If a user joins your game for the first time through an ad, their plays and Robux spend are credited to that ad for the next 30 days.
-- If a user comes back through an ad after not playing for at least 7 days, they're considered resurrected by the ad. Their plays and Robux spend are then credited to that ad for the next 7 days.
+- If a user comes back through an ad after not playing for at least seven days, they're considered resurrected by the ad. Their plays and Robux spend are then credited to that ad for the next seven days.
 
 <Alert severity='warning'>
-In some cases, campaign performance in the **All Users** view might appear low for objectives like retention, plays, or Robux revenue. Switch to **Recent Users** or **Resurrected Users** to better understand impact on those specific user groups.
+Sometimes campaign performance looks low in the **All Users** view for outcomes like retention, plays, or Robux revenue. Switch to **Recent Users** or **Resurrected Users** to see the impact on those groups.
 </Alert>
 
 ### Metric cards
@@ -434,7 +463,7 @@ The reporting table includes:
   </tr>
   <tr>
     <td>**Clicks**</td>
-    <td>The number of times players clicked on your ad on the Home and Search pages.</td>
+    <td>The number of times players clicked on your ad on Home and in Search.</td>
   </tr>
   <tr>
     <td>**Plays**</td>
@@ -447,6 +476,10 @@ The reporting table includes:
   <tr>
     <td>**Playtime**</td>
     <td>How much time players spent in your game as a result of your campaign.</td>
+  </tr>
+  <tr>
+    <td>**Average session time**</td>
+    <td>The average time players from your campaign spend in your game per session.</td>
   </tr>
   <tr>
     <td>**Earnings**</td>
@@ -516,65 +549,65 @@ The reporting table includes:
 
 ### Campaign details
 
-Click a campaign name in the reporting table to open a view of its details. The details view shows more about a campaign's performance beyond the summary row, including a breakdown of your metrics at the asset level. Use this breakdown to compare how each creative in the campaign performed and adjust your creatives accordingly.
+Click a campaign name in the reporting table to see its details, including metrics for each creative. Use this breakdown to compare how each creative performed and adjust your creatives.
 
-The campaign details view also includes a chart of your campaign's key metric over time. **Plays** campaigns show daily plays, and **Earnings** campaigns show daily earnings, so you can see how performance trends across the campaign's duration. For dates that are still accruing data, the chart shows a dotted line.
+The details view also charts your campaign's key metric over time. All plays and Only longer plays campaigns show daily plays, and Earnings campaigns show daily earnings. Dates that are still collecting data show as a dotted line.
 
 <h5 style={{marginTop: '36px'}}>Return on ad spend (Earnings campaigns)</h5>
 
-Earnings campaigns include a **ROAS** (return on ad spend) metric. ROAS is the USD value of the earnings attributed to your campaign divided by the amount you spent over the selected period.
+Earnings campaigns include a ROAS (return on ad spend) metric. ROAS is the USD value of the earnings attributed to your campaign divided by the amount you spent over the selected period.
 
-While a campaign's attribution window is still open and earnings are still accruing, the card shows **Estimated ROAS** instead, an estimate of what your ROAS will be once earnings are fully accrued.
+While the attribution window is open and earnings are still coming in, the card shows **Estimated ROAS**, an estimate of your final ROAS.
 
 ## Group permissions
 
-Group roles and permissions are managed in [Creator Hub](https://create.roblox.com/dashboard/group/roles).
+You manage group roles and permissions in [Creator Hub](https://create.roblox.com/dashboard/group/roles).
 
-To grant a user in your group access to Ads Manager, add the **<Translation keyName='Group.AdManager.Label' />** permission to a role, then add that role to the desired user.
+To give someone in your group access to Ads Manager, add the **<Translation keyName='Group.AdManager.Label' />** permission to a role, then assign that role to them.
 
 ### Group ad credit
 
-The **<Translation keyName='Group.GroupRevenueManager.Label' />** permission allows the user to convert group-earned Robux to group ad credit. Once group ad credit is available, it can be used to fund campaigns by any user with the **<Translation keyName='Group.AdManager.Label' />** permission. The only exception is enabling auto-reload on a group-funded campaign; enabling auto-reload also requires the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission.
+The **<Translation keyName='Group.GroupRevenueManager.Label' />** permission lets someone convert group-earned Robux to group ad credit. Anyone with the **<Translation keyName='Group.AdManager.Label' />** permission can then use that credit to fund campaigns. Turning on auto-reload for a group-funded campaign also requires the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission.
 
 <img src="../../assets/promotion/ads-manager/group-permissions.png" width="780" />
 
 ## Billing
 
-The ads billing tool charges you for ad placements on Roblox using the payment method you have on file. To view billing information, go to **Billing & payments** > **Payment activity**.
+Ads Manager charges your ads to the payment method you have on file. To see billing details, go to **Billing & payments** > **Payment activity**.
 
 <h5 style={{marginTop: '36px'}}>Credit and debit cards</h5>
 
 <Alert severity='warning'>
-For first-time credit card users, \$5 USD will be charged upon campaign submission and used toward your first bill. Any unused balance will be refunded.
+The first time you use a credit card, Roblox charges \$5 USD when you submit a campaign and applies it to your first bill. Any unused balance is refunded.
 </Alert>
 
-You can get charged at two different points when you use a credit or debit card:
+With a credit or debit card, you're charged at one of two points:
 
 - When you reach your payment threshold
 - On the first of the month if the payment threshold isn't reached
 
-Your account has a payment threshold that increases as you spend more on ads. When your ad spend reaches this threshold, your payment method on file is charged automatically.
+Your account has a payment threshold that increases as you spend more on ads. When your ad spend reaches it, Roblox charges your payment method automatically.
 
-For example, if your account has a threshold of \$100 USD, your payment method is charged when your accrued ad spend reaches \$100. If you don't reach the threshold by the end of the month, any remaining balance is charged at the close of the monthly billing cycle.
+For example, say your account has a \$100 USD threshold.
 
-This means that if your campaigns reach the \$100 threshold on May 7, your payment method is charged \$100 on May 7. If your spend stays below $100, you're charged the outstanding amount at the end of the month instead.
+If your campaigns reach \$100 in spend on May 7, you're charged \$100 on May 7. If your spend stays below \$100, you're charged the remaining balance at the end of the monthly billing cycle.
 
 <h5 style={{marginTop: '36px'}}>Ad credits</h5>
 
-Ad credits are deducted in real time as your campaigns spend. Once per day, the total ad credit spend across all of your campaigns is combined into a **single daily charge**, which appears in your ad credit transaction history. Until this daily charge is finalized, any ad credit spend appears as **Pending** in your transaction history.
+As your campaigns spend, ad credits come out of your balance in real time. Once a day, Roblox combines your ad credit spend across all campaigns into one daily charge in your ad credit transaction history. Until that charge is final, the spend shows as **Pending**.
 
 Ad credits can have the following states:
 
-- **Purchased Ad Credit:** Transactions related to converting Robux into ad credit. This transparent categorization makes sure that you can easily track your ad credit acquisition.
-- **Funded:** Ad credit allocated towards a campaign. Tracking this allocation allows you to monitor your campaign budget and spending.
-- **Unused:** Ad credit allocated to a specific campaign but not used, which is returned on the campaign end date. This feature makes sure that your ad credits are used efficiently and returned when appropriate.
-- **Ad Fraud Refund:** Any refunds applied back to your account. Refunds credited for a specific campaign remain locked to that campaign, not credited at the account level.
+- **Purchased Ad Credit:** Robux you converted into ad credit.
+- **Funded:** Ad credit set aside for a campaign.
+- **Unused:** Ad credit set aside for a campaign but not spent. It's returned on the campaign's end date.
+- **Ad Fraud Refund:** Refunds applied for invalid traffic. A refund for a specific campaign stays locked to that campaign instead of going to your account balance.
 
 <h5 style={{marginTop: '36px'}}>Ad fraud protection</h5>
 
-Roblox uses advanced detection methods for bots and other fraudulent activities to make sure that you don't pay for fraudulent traffic, and regularly adjusts billing and reporting to safeguard their interests. After 14 days from the campaign end date, campaigns are analyzed for fraudulent traffic, and transaction amounts are refunded accordingly. If invalid traffic is detected, refunds are applied 16 days after the campaign end date. This proactive approach helps maintain the integrity of your campaigns and ensures fair spending.
+To make sure you don't pay for invalid traffic, Roblox detects bots and other fraudulent activity and adjusts billing and reporting to protect you. It checks each campaign for fraudulent traffic 14 days after the campaign ends. If it finds invalid traffic, the refund is applied 16 days after the campaign end date.
 
-Accounts responsible for ad fraud have their accounts suspended to prevent ongoing abuse. In addition, Roblox might suspend ad campaigns or advertiser accounts for non-payment of services properly rendered. Roblox expects you to act with integrity and follow the [advertising standards](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards).
+Roblox suspends accounts responsible for ad fraud and might suspend campaigns or advertiser accounts for nonpayment. Make sure you follow the [advertising standards](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards).
 
 ## API and MCP
 
@@ -585,6 +618,8 @@ Some setup tasks are available only in Ads Manager. Before you use the API or MC
 ### Ads API
 
 The Ads API is part of [Open Cloud](../../cloud/index.md). Use it to create campaigns, add creatives, update budgets, and read campaign status and billing information from your own scripts and tools. Requests use an [API key](../../cloud/auth/api-keys.md) or an OAuth token that acts as your user.
+
+API reporting covers spend, clicks, and impressions. Check plays, cost per play, playtime, average session time, and earnings in Ads Manager.
 
 For the required scopes, step-by-step flows, and examples, see the [Advertising API guide](../../cloud/guides/advertising.md). For each endpoint and field, see the [Advertising API reference](/cloud/reference/features/advertising).
 
@@ -632,12 +667,12 @@ The following table shows the permissions that ad tasks use. Enable only the per
   <tr>
     <td>**Look at your game**</td>
     <td>`universe:read`</td>
-    <td>Read the name and owner of the experience that you advertise.</td>
+    <td>Read the name and owner of the game that you advertise.</td>
   </tr>
   <tr>
     <td>**Look at your game**</td>
     <td>`universe.analytics:read`</td>
-    <td>Optional. Read experience analytics to help your client plan campaigns.</td>
+    <td>Optional. Read game analytics to help your client plan campaigns.</td>
   </tr>
   <tr>
     <td>**Publish & manage assets**</td>
@@ -656,10 +691,10 @@ The following table shows the permissions that ad tasks use. Enable only the per
 `ad.campaign:write` lets your client create and fund campaigns that spend your ad credits or charge your payment method. Review each campaign before your client submits it, and disable the permission when you finish.
 </Alert>
 
-To manage campaigns for a group-owned experience, your group role must have the **<Translation keyName='Group.AdManager.Label' />** permission. If your client doesn't select the group's billing account, the campaign uses your personal billing account, even for a group-owned experience. To make the group pay, tell your client to use the group's ad account. To buy group ad credit or turn on auto-reload for a campaign that the group pays for, your role must also have the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission. For more information, see [Group permissions](#group-permissions).
+To manage campaigns for a group-owned game, your group role must have the **<Translation keyName='Group.AdManager.Label' />** permission. If your client doesn't select the group's billing account, the campaign uses your personal billing account, even for a group-owned game. To make the group pay, tell your client to use the group's ad account. To buy group ad credit or turn on auto-reload for a campaign that the group pays for, your role must also have the **<Translation keyName='Group.GroupRevenueManager.Label' />** permission. For more information, see [Group permissions](#group-permissions).
 
 After you enable the permissions, prompt your client. For example:
 
-> Create a seven-day plays campaign for this game with a \$10 USD daily budget, help me choose creatives, and show me the campaign before you submit it.
+> Create a seven-day All plays campaign for this game with a \$10 USD daily budget, help me choose creatives, and show me the campaign before you submit it.
 
 For more information about MCP permissions, upload folders, and troubleshooting, see [Use Open Cloud with the Studio MCP server](../../studio/mcp-open-cloud.md).

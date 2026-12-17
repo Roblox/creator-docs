@@ -646,6 +646,322 @@ methods:
     thread_safety: Unsafe
     capabilities:
       - AssetCreateUpdate
+  - name: AssetService:CreatePlatformContentAsync
+    summary: |
+      Publishes an object as a new Roblox asset, or as a new version of an
+      existing asset, and returns `Datatype.Content` pinned to the created
+      version.
+    description: |
+      Publishes `object` as a new Roblox asset of type `assetType`, or as a new
+      version of the asset given by `options.UpdateTarget`. The method returns
+      `Datatype.Content` pinned to the version it created, such as
+      `rbxassetid://123&version=1`. You can assign the result to a
+      `Datatype.Content` property such as `Class.MeshPart.MeshContent`, pass it
+      to another API that accepts `Datatype.Content`, or pass it back as
+      `UpdateTarget`.
+
+      This method replaces `Class.AssetService:CreateAssetAsync()` and
+      `Class.AssetService:CreateAssetVersionAsync()`. It doesn't prompt the user
+      before it uploads, except for the one-time permission prompt for Creator
+      Store plugins (see **Security**).
+
+      A successful call returns one new asset or version of `assetType`, and
+      also publishes the assets described in
+      [Derived Data and Nested Content](#derived-data-and-nested-content).
+
+      #### Asset Types
+
+      | `assetType` | `object`                  | New asset   | `UpdateTarget`    |
+      | ----------- | ------------------------- | ----------- | ----------------- |
+      | Model       | any `Class.Instance`      | Yes         | Studio only       |
+      | Plugin      | any `Class.Instance`      | Yes         | Studio only       |
+      | Animation   | any `Class.AnimationClip` | Yes         | Studio only       |
+      | Mesh        | `Class.EditableMesh`      | Yes         | Not yet supported |
+      | Image       | `Class.EditableImage`     | Yes         | Not yet supported |
+      | Audio       | `Class.AudioTextToSpeech` | Studio only | Not yet supported |
+
+      `UpdateTarget` on a type that doesn't support versions yet raises
+      `InvalidArgument`.
+
+      #### Publishing a New Version
+
+      Set `options.UpdateTarget` to the asset that gets the new version:
+
+      - `UpdateTarget` accepts a URI-backed `Datatype.Content` or an
+        `rbxassetid` string. Only the asset ID is used; any `&version=` is
+        ignored, so you can pass an earlier result of this method or the value
+        of a `Datatype.Content` property directly.
+      - A non-URI `Datatype.Content`, a scheme other than `rbxassetid`, or a URI
+        without a positive asset ID raises `InvalidArgument`.
+      - `UpdateTarget` isn't available in Open Cloud Luau tasks yet and raises
+        `UnsupportedContext` there; Open Cloud pipelines should keep using
+        `Class.AssetService:CreateAssetVersionAsync()` for new versions for now.
+      - The caller needs permission to edit the target asset. A target that the
+        caller can't edit, or that doesn't exist, raises `PermissionDenied`. A
+        target of a different type than `assetType` raises `InvalidArgument`
+        with `Argument` set to `"UpdateTarget"`.
+      - The new version keeps the asset's creator, name, description, and
+        package setting. The engine uses the target asset's creator for
+        permission checks and as the owner of any side assets and nested assets
+        it publishes.
+
+      #### Security
+
+      | Caller                                       | Access                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+      | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | Command bar                                  | Allowed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | Local plugins                                | Allowed when the Studio setting **Allow Local Plugins To Create Assets** is on. The setting is off by default and covers all local plugins.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+      | Creator Store plugins                        | Allowed after the user allows the plugin. The first call raises `NotAllowed` with `Reason` set to `"Prompted"`, and Studio asks the user whether to allow the plugin to create and update assets on Roblox. The call doesn't wait for the answer. Calls made while the prompt is open raise `NotAllowed` with `Reason` set to `"Declined"`. After the user selects **Allow**, later calls succeed. Dismissing the prompt counts as **Don't allow**. Studio saves the answer per user and plugin, and the user can change it in **Manage Plugins**. The answer also applies to `Class.AssetService:CreateAssetAsync()` and `Class.AssetService:CreateAssetVersionAsync()`. |
+      | MCP                                          | Follows the user's Open Cloud `asset:write` permission in Assistant permissions for the current experience, which the default Balanced preset includes. When it isn't granted, this method raises `NotAllowed` with `Reason` set to `"Declined"` (`"Unavailable"` when Studio can't read the user's Assistant permissions), and `Class.AssetService:CreateAssetAsync()` and `Class.AssetService:CreateAssetVersionAsync()` raise a string error; both messages name `asset:write`.                                                                                                                                                                                        |
+      | Roblox built-in plugins, including Assistant | Allowed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+      | Open Cloud Luau tasks                        | Allowed. The task publishes with its own credentials, and `CreatorId` is required for new assets.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+      | Experiences                                  | Not available. The call raises `UnsupportedContext`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+      #### Errors
+
+      Failures inside the method raise a Structured Error: a table with a `Code`
+      string, a `Message` string, and the extra fields listed below. Call the
+      method with `pcall()` and branch on `Code`. `Message` gives the detail,
+      including the reason the Roblox backend returned. Its text may change, so
+      don't parse it.
+
+      | `Code`               | When                                                                                                                                                                                                                                                                                                               | Extra fields                                                                                                                                                                                                                                     |
+      | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+      | `UnsupportedContext` | The call isn't made in Studio's Edit or Standalone `Class.DataModel` or in an Open Cloud Luau task, for example in an experience or a play test. Also raised for callers that run with an execution grant, such as some MCP executions, for Audio outside Studio, and for `UpdateTarget` in Open Cloud Luau tasks. |                                                                                                                                                                                                                                                  |
+      | `NotAllowed`         | The local-plugin setting is off, the user hasn't allowed this Creator Store plugin, or MCP code runs without `asset:write`.                                                                                                                                                                                        | `Reason`: `"SettingOff"`, `"Prompted"`, `"Declined"`, or `"Unavailable"` (Studio couldn't load a plugin's saved answers, or couldn't read the user's Assistant permissions for MCP code).                                                        |
+      | `InvalidArgument`    | An unsupported pair of object and asset type, an unknown, mistyped, or inapplicable option, a missing name or creator, an invalid `UpdateTarget`, or nested content that can't be published.                                                                                                                       | `Argument`: `"object"` for a `nil` object, a mismatch between object and type, or rejected nested content; `"assetType"` for an unsupported type; otherwise the name of the option at fault.                                                     |
+      | `RateLimited`        | Studio's per-minute upload limit is reached, or the Roblox backend rate-limited the request. The Studio limit is shared by all callers in the session, and Audio has a lower limit of its own.                                                                                                                     | `RetryAfter`: a `number` of seconds until Studio's per-minute limit admits the upload. Not set when the backend rate-limited the request.                                                                                                        |
+      | `TooLarge`           | The upload exceeds the size limit of the current context or of the backend. In Open Cloud Luau tasks, an upload of 20 MiB or more raises this error.                                                                                                                                                               |                                                                                                                                                                                                                                                  |
+      | `PermissionDenied`   | The Roblox backend refused the request: the caller can't create assets for that creator, or can't edit or find the `UpdateTarget` asset.                                                                                                                                                                           |                                                                                                                                                                                                                                                  |
+      | `ContentRejected`    | Validation or moderation rejected the asset during upload. Moderation after the call works as for any other asset.                                                                                                                                                                                                 |                                                                                                                                                                                                                                                  |
+      | `UploadFailed`       | A backend or network failure.                                                                                                                                                                                                                                                                                      | `Retryable`: a best-effort hint. `true` when the upload failed before the backend could accept it; `false` when the backend may have accepted it, so a retry could create a second asset, for example when checking the upload status timed out. |
+
+      Some calls are rejected before the method runs and raise a string error
+      instead: a script without the `AssetCreateUpdate` capability, and a call
+      with an argument of the wrong Luau type.
+
+      ```lua
+      local AssetService = game:GetService("AssetService")
+
+      local function publishModel(model: Model): Content?
+      	for _ = 1, 3 do
+      		local ok, result = pcall(AssetService.CreatePlatformContentAsync, AssetService, model, Enum.AssetType.Model, {
+      			Name = model.Name,
+      		})
+      		if ok then
+      			return result
+      		end
+      		if typeof(result) ~= "table" then
+      			warn(`publish rejected: {result}`)
+      			return nil
+      		end
+      		if result.Code == "RateLimited" then
+      			task.wait(result.RetryAfter or 60)
+      		elseif result.Code == "UploadFailed" and result.Retryable then
+      			task.wait(5)
+      		elseif result.Code == "NotAllowed" and result.Reason == "Prompted" then
+      			warn("Allow this plugin to create assets, then try again.")
+      			return nil
+      		else
+      			warn(`publish failed: {result.Code}: {result.Message}`)
+      			return nil
+      		end
+      	end
+      	return nil
+      end
+
+      local treeContent = publishModel(workspace.Tree)
+      if treeContent then
+      	print(treeContent.Uri) -- rbxassetid://123&version=1
+
+      	local ok, newVersion = pcall(AssetService.CreatePlatformContentAsync, AssetService, workspace.Tree,
+      		Enum.AssetType.Model, { UpdateTarget = treeContent })
+      	if ok then
+      		print(newVersion.Uri) -- rbxassetid://123&version=2
+      	end
+      end
+      ```
+
+      #### Derived Data and Nested Content
+
+      The method works on its copy of `object`. It never changes an instance in
+      your `Class.DataModel` or an `Class.EditableImage` or `Class.EditableMesh`
+      that the tree uses. Your instances keep their references. To point your
+      own tree at the new assets, assign them in a separate step.
+
+      **Derived data** is data the engine or Studio generates from the object to
+      store or render it: the geometry of unions, `Class.SurfaceAppearance`
+      texture packs, layered clothing data such as hidden surface removal and
+      temporary cages, and `Class.WrapDeformer` data. The engine publishes it as
+      side assets, in Studio and in Open Cloud Luau tasks, after the nested
+      content below. Side assets are owned by the same creator, except hidden
+      surface removal data, which the hidden surface removal service publishes.
+      If an item of derived data can't be uploaded at all, for example because
+      hidden surface removal data can't be generated or the item is too large,
+      the method skips that item, uploads the rest of the asset, and prints one
+      warning to the Output window for each skipped item, naming the instance
+      and the reason. In Open Cloud Luau tasks, the warnings appear in the
+      task's logs. If an upload of derived data fails, the call fails with that
+      upload's error before it uploads the root, as for nested content. Assets
+      the call already created stay, and a retry uploads them again.
+
+      **Nested content** is content in the tree that could be an asset by
+      itself. When `object` is an `Class.Instance` tree, the engine publishes
+      each nested item as a new asset before it uploads the root, and replaces
+      the reference in its copy with the new asset's URI: the pinned
+      `rbxassetid://<id>&version=1` for Image and Mesh assets, and
+      `rbxassetid://<id>` for TexturePack assets, which have no versions:
+
+      | Nested content                                                                                                                                                                                                                                                           | Result                                                                                                                                                                                                                                                                                                                                                                                                           |
+      | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | An `Class.EditableImage` in any `Datatype.Content` property, such as `Class.ImageLabel.ImageContent` or `Class.MeshPart.TextureContent`                                                                                                                                  | One new Image asset per distinct image. Images with identical size and pixels share one asset.                                                                                                                                                                                                                                                                                                                   |
+      | An `Class.EditableMesh` in any `Datatype.Content` property, such as `Class.MeshPart.MeshContent`                                                                                                                                                                         | One new Mesh asset per distinct `Class.EditableMesh`.                                                                                                                                                                                                                                                                                                                                                            |
+      | Opaque `Datatype.Content` with mesh, image, or texture pack data, such as a result of `Class.AssetService:CreateDataModelContentAsync()`                                                                                                                                 | One new Mesh, Image, or TexturePack asset per distinct `Datatype.Content`.                                                                                                                                                                                                                                                                                                                                       |
+      | An `Class.EditableMesh` or opaque mesh `Datatype.Content` on a `Class.WrapDeformer`, or on a `Class.MeshPart` or wrap that a `Class.WrapDeformer` deforms                                                                                                                | Not published as its own asset. The `Class.WrapDeformer` output replaces it and is published as derived data. If the `Class.WrapDeformer` can't publish, for example because its `Class.MeshPart` has no `Class.WrapTarget` or `Class.WrapLayer` for it to deform, the method skips its output with a warning and publishes the mesh as ordinary nested content. If its output fails to publish, the call fails. |
+      | Opaque `Datatype.Content` that the engine can't copy into an asset, such as text, a kind of content other than mesh, image, or texture pack, image data that isn't PNG, or `Datatype.Content` that can't be loaded into an `Class.EditableImage` or `Class.EditableMesh` | Skipped with a warning. The property is empty in the uploaded asset.                                                                                                                                                                                                                                                                                                                                             |
+      | An `Class.EditableMesh` with no faces, or any other object in a `Datatype.Content` property                                                                                                                                                                              | `InvalidArgument`                                                                                                                                                                                                                                                                                                                                                                                                |
+
+      The method checks all nested content when it copies `object`, before it
+      uploads anything. A rejection raises `InvalidArgument` with `Argument` set
+      to `"object"`, and `Message` names each rejected property by its path from
+      `object`, such as `Crate.Body.MeshContent`. Each skipped item prints one
+      warning to the Output window, naming the property by the same path; in
+      Open Cloud Luau tasks, the warnings appear in the task's logs.
+
+      - **Ownership** - Nested assets belong to the root asset's creator:
+        `CreatorId` and `CreatorType` for a new asset, or the target asset's
+        creator with `UpdateTarget`. Nested content is always published as new
+        assets, never as new versions, including when you use `UpdateTarget`.
+      - **Names** - Each nested asset uses the `Name` option, or else
+        `object.Name`, or else its asset type (`"Image"`, `"Mesh"`, or
+        `"TexturePack"`) when both are empty. It uses the `Description` option,
+        or else the default description. With `UpdateTarget`, that means
+        `object.Name` and the default description. Validation and moderation
+        apply to each nested asset as to any new asset.
+      - **Snapshot** - The engine encodes each `Class.EditableImage` and
+        `Class.EditableMesh` when it copies `object`, so later edits don't
+        affect the upload.
+      - **Open Cloud Luau tasks** - Creating an `Class.EditableImage` or
+        `Class.EditableMesh` in a task has the same requirements as anywhere
+        else (see `Class.EditableImage` and `Class.EditableMesh`). To give a
+        `Class.SurfaceAppearance` Editable maps in a task, create it with
+        `Class.AssetService:CreateSurfaceAppearanceAsync()`; its map properties
+        can't be set directly, because they need the Plugin capability.
+      - **Result** - The method returns only the root asset's
+        `Datatype.Content`. To reuse one `Class.EditableImage` or
+        `Class.EditableMesh` across several assets, publish it with its own call
+        and assign the result to your instances.
+      - **Limits** - In Studio, each nested asset counts as one upload against
+        the per-minute limit when it is uploaded; side assets for derived data
+        don't count. An opaque texture pack also counts one upload for each
+        runtime map it publishes as an Image asset first; maps that are already
+        assets, or that the call already uploads as an Image, don't count again.
+        If the limit is reached partway through, the call raises `RateLimited`
+        with `RetryAfter` and doesn't upload the root; nested assets already
+        created stay. Size limits (`TooLarge`) apply to each nested asset; in
+        Open Cloud Luau tasks the method checks the 20 MiB limit for every
+        nested asset before it uploads anything.
+      - **Failures** - If a nested upload fails, the method doesn't upload the
+        root and raises that upload's `Code`, and `Message` names an instance
+        that references the failed content. Nested assets created before a
+        failure, including a failed root upload, stay in the creator's
+        inventory. An `UploadFailed` from a nested upload has `Retryable` set to
+        `true`, because the root wasn't submitted. A retry publishes all nested
+        content again.
+
+      #### Migrating from CreateAssetAsync
+
+      `Class.AssetService:CreateAssetAsync()` and
+      `Class.AssetService:CreateAssetVersionAsync()` return a tuple of
+      `Enum.CreateAssetResult` and an asset ID, version number, or error
+      message. This method returns one `Datatype.Content` and raises all
+      failures, so check for errors with `pcall()` only. To publish a version,
+      pass the asset as `UpdateTarget`. A version takes no creation options, so
+      `Name`, `Description`, `CreatorId`, `CreatorType`, and `IsPackage` are
+      dropped.
+
+      ```lua
+      -- Before
+      local result, assetIdOrError = AssetService:CreateAssetAsync(model, Enum.AssetType.Model, { Name = "Tree" })
+      local result2, versionOrError = AssetService:CreateAssetVersionAsync(model, Enum.AssetType.Model, assetId, {
+      	CreatorId = groupId,
+      	CreatorType = Enum.AssetCreatorType.Group,
+      })
+
+      -- After, inside pcall()
+      local content = AssetService:CreatePlatformContentAsync(model, Enum.AssetType.Model, { Name = "Tree" })
+      local updated = AssetService:CreatePlatformContentAsync(model, Enum.AssetType.Model, {
+      	UpdateTarget = "rbxassetid://" .. assetId,
+      })
+
+      -- If a pipeline still needs the numeric asset ID
+      local newAssetId = tonumber(string.match(content.Uri :: string, "^rbxassetid://(%d+)"))
+      ```
+    code_samples: []
+    parameters:
+      - name: object
+        type: Object
+        default:
+        summary: |
+          The object to publish. The engine uploads a copy of it taken at call
+          time, so later edits don't affect the upload. The accepted object
+          depends on `assetType`:
+
+          - `Enum.AssetType.Model` – any `Class.Instance`.
+          - `Enum.AssetType.Plugin` – any `Class.Instance`.
+          - `Enum.AssetType.Animation` – any `Class.AnimationClip`, such as a
+            `Class.KeyframeSequence`.
+          - `Enum.AssetType.Mesh` – an `Class.EditableMesh`.
+          - `Enum.AssetType.Image` – an `Class.EditableImage`.
+          - `Enum.AssetType.Audio` – an `Class.AudioTextToSpeech`. Studio only.
+      - name: assetType
+        type: AssetType
+        default:
+        summary: |
+          The type of asset to create. It is required because one
+          `Class.Instance` can be published as a Model, a Plugin, or an
+          Animation. See `object` for the supported types.
+      - name: options
+        type: Dictionary?
+        default:
+        summary: |
+          Optional dictionary with the following keys. Every key is optional:
+
+          - `Name` – A `string`. Name of a new asset. Defaults to `object.Name`.
+            Required when `object` is an `Class.EditableMesh` or
+            `Class.EditableImage`.
+          - `Description` – A `string`. Description of a new asset. Defaults to
+            `"Created with CreatePlatformContentAsync"`.
+          - `CreatorId` – A `number`. ID of the user or group that owns a new
+            asset. Defaults to the logged-in Studio user. Required in Open Cloud
+            Luau tasks and when `CreatorType` is `Enum.AssetCreatorType.Group`.
+          - `CreatorType` – An `Enum.AssetCreatorType`. Type of the owner of a
+            new asset. Defaults to `Enum.AssetCreatorType.User`.
+          - `IsPackage` – A `boolean`. Whether a new Model asset is a package.
+            Defaults to `true`.
+          - `UpdateTarget` – A `string` or `Datatype.Content` that identifies an
+            existing asset, such as `"rbxassetid://123"` or an earlier result of
+            this method. When set, the method publishes a new version of that
+            asset instead of a new asset. See **Publishing a New Version**.
+
+          An unknown or mistyped key raises `InvalidArgument`. A key that
+          doesn't apply to the call also raises `InvalidArgument`: `Name`,
+          `Description`, `CreatorId`, `CreatorType`, or `IsPackage` together
+          with `UpdateTarget`; `IsPackage` for any type other than Model; and
+          any key other than `Name` for a new Audio asset.
+    returns:
+      - type: Content
+        summary: |
+          A URI-backed `Datatype.Content` pinned to the created version, in the
+          form `rbxassetid://<assetId>&version=<n>`. A new asset returns
+          `version=1`.
+    tags:
+      - Yields
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities:
+      - AssetCreateUpdate
   - name: AssetService:CreateSurfaceAppearanceAsync
     summary: |
       Creates a new `Class.SurfaceAppearance` object using the provided content

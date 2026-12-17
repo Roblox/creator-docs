@@ -19,15 +19,15 @@ There are a variety of item types that are paid random items, including but not 
 </thead>
 <tbody>
 	<tr>
-		<td><b>Capsule items</b></td>
+		<td><b>Capsule type items</b></td>
 		<td><ul><li>Spin a wheel for a prize</li><li>Hatch an egg for a pet</li><li>Open a chest for loot</li></ul></td>
 	</tr>
 	<tr>
-		<td><b>Enhancement items</b></td>
+		<td><b>Enhancement type items</b></td>
 		<td><ul><li>Potion for ability with random duration</li><li>Upgrade spell with some chance of working</li></ul></td>
 	</tr>
 	<tr>
-		<td><b>Combination items</b></td>
+		<td><b>Combination type items</b></td>
 		<td><ul><li>Consuming or synthesizing two rare eggs for a better chance of a higher-quality result</li></ul></td>
 	</tr>
 	<tr>
@@ -39,7 +39,7 @@ There are a variety of item types that are paid random items, including but not 
 
 ## Item odds disclosures
 
-Under Roblox's [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use) and [Community Standards](https://about.roblox.com/community-standards#roblox-economy-paid-random-items), if you offer paid random items that users can purchase with Robux or other in-game currency purchasable with Robux, you must indicate all possible outcomes and the actual numerical odds of what they may receive.
+Under Roblox's [Terms of Use](https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use) and [Community Standards](https://about.roblox.com/community-standards#roblox-economy-paid-random-items), if you offer paid randomized virtual items that users can purchase with Robux (or other in-game currency purchasable with Robux), you must indicate all possible outcomes and the actual numerical odds of what they may receive.
 
 <img src="../../assets/policy/paid-random-items/Prize-wheel.png" width="70%" alt="An example prize wheel with numerical odds of what users may receive." />
 
@@ -51,7 +51,7 @@ In addition:
 
 - If many items within a list have the same individual odds, it is acceptable to disclose at the beginning of the list of items "Odds for each item listed below: X%"
 
-- If users can only obtain one instance of an outcome, the odds for the remaining obtainable outcomes must be updated to reflect up-to-date remaining odds for that user.
+- If players can only obtain one instance of an outcome, the odds for the remaining obtainable outcomes must be updated to reflect up-to-date remaining odds for that user.
 
 <figure>
 <img width="70%" src="../../assets/policy/paid-random-items/Before-Outcome.png" />
@@ -64,7 +64,7 @@ In addition:
 </figure>
 
 <Alert severity="warning">
-This policy also applies to indirect purchases. For example, if a user uses their Robux to purchase keys to open boxes, re-roll tokens, or spin tickets, you must disclose the odds of their potential award before they spend the in-game currency on the random outcome.
+This policy also applies to indirect purchases. For example, if a player uses their Robux to purchase keys to open boxes, re-roll tokens, or spin tickets, you must disclose the odds of their potential award before they spend the in-game currency on the random outcome.
 </Alert>
 
 Paid items that augment the odds of other random outcomes must also be explained before purchase. For example, if a user can purchase a "lucky potion" or "magic fishing rod" that improves the odds of more unlikely outcomes, these impacts must be numerically explained. The new odds of the enhanced random items must also be dynamically updated when these items are active to show the user's true odds.
@@ -75,7 +75,7 @@ If your game offers randomized virtual rewards in exchange for completing an act
 
 ## Per-user regulations
 
-To help you determine how to handle virtual items in your game per user, use the `Class.PolicyService.GetPolicyInfoForPlayerAsync|PolicyService:GetPolicyInfoForPlayerAsync()` method. Specifically, the structure of the returned dictionary includes `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed`.
+To help you determine how to handle virtual items in your experience per user, use the `Class.PolicyService.GetPolicyInfoForPlayerAsync|PolicyService:GetPolicyInfoForPlayerAsync()` method. Specifically, the structure of the returned dictionary includes `ArePaidRandomItemsRestricted` and `IsPaidItemTradingAllowed`.
 
 ### ArePaidRandomItemsRestricted
 
@@ -123,3 +123,59 @@ For ineligible users defined by the API, creators must apply one of these treatm
 When `IsPaidItemTradingAllowed` is **true**, the user can trade virtual items that they purchased with game currency or Robux.
 
 For ineligible users defined by the API, creators must not allow them to access the ability to trade the resulting outcome of a paid random item or other paid items.
+
+## FAQ
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">Can I reward paid random items for watching video ads?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+Even though a free reward isn't a paid random item, the Roblox Advertising Standards separately prohibit rewarding users with randomized items for completing video ads.
+</AccordionDetails>
+</BaseAccordion>
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">Can the odds for the same lootbox change over time, such as different odds on weekdays and weekends?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+Yes, but all possible rates and conditions must be clearly disclosed to the user at the point of purchase. Odds must be displayed as percentages that add up to 100%. If rounding causes a small discrepancy, round to at least four places past the first non-zero digit and add a disclaimer such as "Probabilities are rounded and may not sum to exactly 100%."
+</AccordionDetails>
+</BaseAccordion>
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">Is a sequence of deterministic purchases that ends in a free random item considered a paid random item?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+Yes. If a sequence of paid purchases ends in a random item, the entire sequence is a paid random item, even if the final item is described as free.
+</AccordionDetails>
+</BaseAccordion>
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">Is a paid random shop refresh considered a paid random item?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+Yes. Treat a paid shop refresh as a paid random item. Before purchase, make the possible outcomes and their odds clear to the user. If the full item pool is too large to show at once, provide an accessible "Info" or "Details" view before purchase. For large or uniform item pools, such as hexadecimal colors, dynamic disclosures like pop-ups or tooltips are acceptable prior to purchase, provided all outcomes and their precise individual probabilities are clearly stated. For example: "Randomly awards 1 of 16,777,216 standard hexadecimal colors. Each individual color variant has a 0.00000596% probability of selection."
+</AccordionDetails>
+</BaseAccordion>
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">How should I display odds if my paid random item uses a pity system?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+If each purchase changes the odds of the next paid random item, display the updated odds before each purchase. If the odds stay fixed until the pity threshold is reached, disclose the number of purchases required to trigger the change.
+</AccordionDetails>
+</BaseAccordion>
+
+<BaseAccordion>
+<AccordionSummary>
+<Typography variant="buttonLarge">Can a paid random item include a skin for a weapon that the user doesn't already own?</Typography>
+</AccordionSummary>
+<AccordionDetails>
+No. All purchases must result in a non-zero benefit for the user. If the user doesn't own the base weapon, receiving a skin for it from a paid random item provides zero benefit, since the skin can't be used.
+</AccordionDetails>
+</BaseAccordion>

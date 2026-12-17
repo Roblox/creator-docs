@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -23,7 +23,7 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 136,
+      "likes": 137,
       "replies": 24,
       "tags": ["vfx"]
     },
@@ -36,8 +36,8 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 109,
-      "replies": 28,
+      "likes": 110,
+      "replies": 29,
       "tags": ["studio", "icon", "icons"]
     },
     {
@@ -75,7 +75,7 @@
       "date": "2026-11-08",
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
-      "likes": 85,
+      "likes": 86,
       "replies": 69,
       "tags": ["studio", "linux"]
     },
@@ -131,19 +131,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4875225",
-      "title": "Roswaal 1.0.3 - Visual Scripting for Luau, Reimagined. Completely Free. Forever",
-      "description": "Roswaal is a free visual scripting tool for Luau. You build scripts as node graphs in your browser or in a local app, and Roswaal compiles them to plain, readable .luau. No plugin…",
-      "author": "Maybelline",
-      "date": "2026-09-16",
-      "href": "https://devforum.roblox.com/t/roswaal-103-visual-scripting-for-luau-reimagined-completely-free-forever/4875225",
-      "hue": 104,
-      "likes": 61,
-      "replies": 39,
-      "tags": ["scripting", "tools", "rendering", "open-source", "github"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4923129",
       "title": "Pixelated Roblox Materials",
       "description": "I’m in the process of making a game right now, and I’ve decided a pixelated look would be far better for it. As such, I decided to start pixelating the Pre-2022 materials, and I do…",
@@ -182,6 +169,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4998408",
+      "title": "Flux - A reactive UI library for Luau",
+      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
+      "author": "Kohl",
+      "date": "2026-11-21",
+      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
+      "hue": 168,
+      "likes": 54,
+      "replies": 16,
+      "tags": ["scripting", "gui"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4894055",
       "title": "Roblox-brain | A Roblox skill library for AI coding agents",
       "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: GitHub - TabooHarmony/roblox-brain: The Roblox Studio knowledge your coding agent is missing. Skill l…",
@@ -192,19 +192,6 @@
       "likes": 75,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4998408",
-      "title": "Flux - A reactive UI library for Luau",
-      "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
-      "author": "Kohl",
-      "date": "2026-11-21",
-      "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
-      "hue": 168,
-      "likes": 53,
-      "replies": 16,
-      "tags": ["scripting", "gui"]
     },
     {
       "audience": "community",
@@ -240,6 +227,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 124,
+      "replies": 189
+    },
+    {
+      "audience": "community",
       "id": "devforum-4903133",
       "title": "Arc | A VFX Animation Plugin",
       "description": "Arc is a Roblox Studio plugin that lets you animate VFX the same way you animate a character. You move parts, add keyframes, emit particles at exact frames and add screen effects.…",
@@ -250,18 +249,6 @@
       "likes": 45,
       "replies": 14,
       "tags": ["animations", "plugin", "animator", "vfx", "effects"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 117,
-      "replies": 183
     },
     {
       "audience": "community",
@@ -330,6 +317,31 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4969167",
+      "title": "PhysBone - Streamlined Bone Simulation Plugin",
+      "description": "PhysBone PhysBone adds secondary motion to skinned meshes in Roblox. Hair sways when a character turns, tails swing behind them, capes and flags ripple in the wind, and ears bounce…",
+      "author": "Celnak",
+      "date": "2026-11-01",
+      "href": "https://devforum.roblox.com/t/physbone-streamlined-bone-simulation-plugin/4969167",
+      "hue": 88,
+      "likes": 30,
+      "replies": 9,
+      "tags": ["animation", "physics", "bone"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5028947",
+      "title": "AddService - REVOLUTIONARY Invention for Roblox developers",
+      "description": "We have designed for tens of hours. We have coded for days without break. We are happy to present AddService: A carefully crafted module, designed to save users time from writing c…",
+      "author": "axgam190",
+      "date": "2026-12-12",
+      "href": "https://devforum.roblox.com/t/addservice-revolutionary-invention-for-roblox-developers/5028947",
+      "hue": 228,
+      "likes": 76,
+      "replies": 22
+    },
+    {
+      "audience": "community",
       "id": "devforum-4906646",
       "title": "Infinite Ocean v1.4.0 | An open source, endless, scriptable ocean module, plus a Studio plugin to set it up",
       "description": "Documentation | Module source (MIT) | Showcase place | Studio plugin | Discord v1.4.0 - performance update The waves are now drawn in parallel on Actors, the physics starts before…",
@@ -378,19 +390,6 @@
       "likes": 51,
       "replies": 19,
       "tags": ["studio", "building", "modeling"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4969167",
-      "title": "PhysBone - Streamlined Bone Simulation Plugin",
-      "description": "PhysBone PhysBone adds secondary motion to skinned meshes in Roblox. Hair sways when a character turns, tails swing behind them, capes and flags ripple in the wind, and ears bounce…",
-      "author": "Celnak",
-      "date": "2026-11-01",
-      "href": "https://devforum.roblox.com/t/physbone-streamlined-bone-simulation-plugin/4969167",
-      "hue": 88,
-      "likes": 30,
-      "replies": 9,
-      "tags": ["animation", "physics", "bone"]
     },
     {
       "audience": "community",
@@ -553,6 +552,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4896808",
+      "title": "Server Authority: Best Practices!",
+      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
+      "author": "Noctua",
+      "date": "2026-09-26",
+      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
+      "hue": 328,
+      "likes": 34,
+      "replies": 3
+    },
+    {
+      "audience": "community",
       "id": "devforum-4973070",
       "title": "[PLUGIN] ProjectComplete - Auto Completer!",
       "description": "NOTE: This plugin is coming to its completion and I have no idea what else I should add! If you think you have an idea then please say it here! =) Hello! I have realised that alot…",
@@ -576,18 +587,6 @@
       "likes": 27,
       "replies": 22,
       "tags": ["scripting", "opensource", "luau", "guide", "documentation"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4896808",
-      "title": "Server Authority: Best Practices!",
-      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
-      "author": "Noctua",
-      "date": "2026-09-26",
-      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
-      "hue": 328,
-      "likes": 34,
-      "replies": 3
     },
     {
       "audience": "community",
@@ -627,6 +626,19 @@
       "likes": 32,
       "replies": 11,
       "tags": ["scripting", "optimization", "tutorials"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4928171",
+      "title": "R15 Ragdoll [AnimationConstraint compatible]",
+      "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
+      "author": "yeIIow",
+      "date": "2026-10-11",
+      "href": "https://devforum.roblox.com/t/r15-ragdoll-animationconstraint-compatible/4928171",
+      "hue": 252,
+      "likes": 19,
+      "replies": 10,
+      "tags": ["physics", "ragdoll"]
     }
   ]
 }

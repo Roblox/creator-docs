@@ -2218,6 +2218,11 @@ methods:
       When implementing `IsVerified`, exercise caution to ensure that the
       implementation does not inadvertently block all unverified users.
 
+      If a player doesn't meet the level that a feature requires, tell them that
+      the feature needs a verified account and that they can verify from
+      **Settings** > **Account Info** on Roblox. See `Enum.VerifiedLevel` for
+      what each level means.
+
       Note that the method can only be called on the backend server. Calling it
       client-side results in an error. Additionally, this method will always
       return `false` in Studio.

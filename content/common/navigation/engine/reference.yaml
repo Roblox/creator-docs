@@ -5396,6 +5396,11 @@ navigation:
         type: engineapi
         source: /reference/engine/enums/ReplicateInstanceDestroySetting.yaml
         ignoreTranslation: true
+      - title: ReplicationMode
+        path: /reference/engine/enums/ReplicationMode
+        type: engineapi
+        source: /reference/engine/enums/ReplicationMode.yaml
+        ignoreTranslation: true
       - title: ResamplerMode
         path: /reference/engine/enums/ResamplerMode
         type: engineapi
@@ -5565,6 +5570,11 @@ navigation:
         path: /reference/engine/enums/SensorUpdateType
         type: engineapi
         source: /reference/engine/enums/SensorUpdateType.yaml
+        ignoreTranslation: true
+      - title: SerializationFormat
+        path: /reference/engine/enums/SerializationFormat
+        type: engineapi
+        source: /reference/engine/enums/SerializationFormat.yaml
         ignoreTranslation: true
       - title: ServiceVisibility
         path: /reference/engine/enums/ServiceVisibility

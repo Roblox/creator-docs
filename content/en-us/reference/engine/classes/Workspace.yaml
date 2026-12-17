@@ -932,6 +932,88 @@ properties:
       can_save: true
     capabilities:
       - Physics
+  - name: Workspace.ReplicationFrequency
+    summary: |
+      Controls how often the server sends replicated state updates to clients.
+    description: |
+      Sets the maximum rate at which the server sends replicated
+      `Class.Workspace` state updates to clients.
+      `Enum.ReplicationMode.Automatic|Automatic` (the default) lets the engine
+      pick the rate itself. `Enum.ReplicationMode.Low|Low`,
+      `Enum.ReplicationMode.Medium|Medium`, and `Enum.ReplicationMode.High|High`
+      each use a progressively higher fixed rate.
+
+      This property only applies when
+      `Class.Workspace.NextGenerationReplication|NextGenerationReplication` is
+      enabled. The server reads it once when it starts, so a change takes effect
+      in the next server session.
+
+      Whichever rate is in effect, the server prioritizes which instances,
+      properties, and attributes to update first, such as those closest to a
+      player or with the largest motion, and keeps replicating until clients
+      reach the final state, even if some updates are delayed.
+
+      #### See also
+
+      - `Class.Workspace.ReplicationThroughput`
+      - `Class.Workspace.NextGenerationReplication`
+      - `Class.Workspace.AuthorityMode`
+    code_samples: []
+    type: ReplicationMode
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Behavior
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - PluginOrOpenCloud
+  - name: Workspace.ReplicationThroughput
+    summary: |
+      Controls how much per-player bandwidth the server uses to replicate state.
+    description: |
+      Sets the per-player bandwidth budget the server uses when replicating
+      `Class.Workspace` state to clients.
+      `Enum.ReplicationMode.Automatic|Automatic` (the default) lets the engine
+      pick the budget itself. `Enum.ReplicationMode.Low|Low`,
+      `Enum.ReplicationMode.Medium|Medium`, and `Enum.ReplicationMode.High|High`
+      each use a progressively higher fixed budget.
+
+      This property only applies when
+      `Class.Workspace.NextGenerationReplication|NextGenerationReplication` is
+      enabled. The server reads it once when it starts, so a change takes effect
+      in the next server session.
+
+      When there is more data to replicate than the budget allows, the server
+      prioritizes the most important updates, such as instances closest to a
+      player or with the largest motion. A low budget means nearby instances
+      keep updating frequently while distant instances update less often. The
+      server keeps replicating until clients reach the final state once changes
+      stop.
+
+      #### See also
+
+      - `Class.Workspace.ReplicationFrequency`
+      - `Class.Workspace.NextGenerationReplication`
+      - `Class.Workspace.AuthorityMode`
+    code_samples: []
+    type: ReplicationMode
+    tags: []
+    deprecation_message: ''
+    security:
+      read: None
+      write: None
+    thread_safety: ReadSafe
+    category: Behavior
+    serialization:
+      can_load: true
+      can_save: true
+    capabilities:
+      - PluginOrOpenCloud
   - name: Workspace.Retargeting
     summary: |
       Controls whether animation retargeting is enabled for character

@@ -69,3 +69,11 @@ The method also accepts an optional `Enum.VerifiedLevel` parameter if you want t
 - `Enum.VerifiedLevel.High` — Useful for gating high-stakes features such as ranked matchmaking queues, where you want the highest degree of integrity.
 
 If you don't pass a parameter, the method defaults to `Enum.VerifiedLevel.Low`, so existing implementations continue to work without changes.
+
+Each level is a threshold that Roblox evaluates from how a player has verified their account, using real-world signals such as a phone number or government ID. `Enum.VerifiedLevel.High` requires stronger verification than `Enum.VerifiedLevel.Low`, so a player who meets `High` also meets `Low`. Methods that count for various verification levels may change over time.
+
+### Tell players how to verify
+
+When a player doesn't meet the level that a feature requires, tell them that the feature needs a verified account and that they can verify from **Settings** > **Account Info** on Roblox. Make the requirement clear at the points where players run into it, such as when they first join, try to use a gated feature, or enter a restricted area.
+
+Don't promise that a specific method, such as adding a phone number, unlocks the feature, because one method might not meet the level you check.

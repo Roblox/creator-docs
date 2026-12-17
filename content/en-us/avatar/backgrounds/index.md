@@ -15,7 +15,7 @@ Backgrounds display differently depending on if a user is looking at the backgro
 
 ### 3D viewer
 
-Roblox projects the image onto a **cyclorama**, which is a curved plane behind an avatar. The curve hides the seam between the wall and the floor, in the same way a photo studio backdrop does. The avatar renders in 3D, standing in front of the cyclorama. As the camera moves, different parts of the image come into view.
+Roblox projects the image onto a **cyclorama**, which is a backdrop behind an avatar where the floor curves up into the wall. The curve hides the seam between the wall and the floor, in the same way a photo studio backdrop does. The avatar renders in 3D, standing in front of the cyclorama. As the camera moves, different parts of the image come into view.
 
 To demonstrate this concept, review the following images of how a cat avatar displays as the camera moves closer to the cyclorama. When the camera is far away, the whole background is visible, but when the camera zooms in closer, only a small view of the background is visible.
 
@@ -27,6 +27,15 @@ To demonstrate this concept, review the following images of how a cat avatar dis
 The web profile page displays the image as a flat picture behind the avatar thumbnail. It has no 3D scene and no camera, so the image appears closer to the file you exported. The avatar thumbnail still covers the center of the frame, so keep important content in the safe area.
 
 <img src="../../assets/avatar/backgrounds/Web-profile.png" width="100%" alt="" />
+
+## Templates
+
+Download the [background template](../../assets/avatar/backgrounds/Background-Template.zip) to check the size and placement of your background before you upload it. The `.zip` file includes:
+
+- **A Blender file** (`.blend`) with the cyclorama backdrop and the camera from the 3D viewer, including a camera animation that shows three zoom positions.
+- **Two 2D textures** (`.png`): a horizon and perspective grid image, and a transparency image that shows the alpha fade area.
+
+Use the Blender file to preview how your background looks on the cyclorama at different zoom levels before you export and upload your final image.
 
 ## Template zones
 
@@ -84,7 +93,8 @@ In addition, consider the following best practice guidance:
 
 To create a background for avatars:
 
-1. Review the previous [template zones](#template-zones) as you decide on your design, and reference all [file specifications](./specifications.md).
+1. Use the [template](#templates) to check the size and placement of your design before you finalize it.
+1. Review the [template zones](#template-zones) as you decide on your design, and reference all [file specifications](./specifications.md).
 1. Create the image using your favorite 2D editing software, such as Procreate or GIMP.
 1. Export a flattened file in the sRGB color space that meets the specifications.
 1. [Upload](#upload-backgrounds) the background in the Creator Hub.
@@ -92,7 +102,7 @@ To create a background for avatars:
 
 ## Upload backgrounds
 
-To upload backgrounds, you must verify your account through your own [government ID](../../production/publishing/account-verification.md#verify-through-government-id) or a linked [parental account](https://about.roblox.com/parental-controls) with government ID verification, and have 200 Robux for the upload fee. There is an upload limit of 1 background per day.
+To upload backgrounds, you must verify your account through your own [government ID](../../production/publishing/account-verification.md#verify-through-government-id) or a linked [parental account](https://about.roblox.com/parental-controls) with government ID verification, and have 200 Robux for the upload fee.
 
 To upload a background for avatars:
 

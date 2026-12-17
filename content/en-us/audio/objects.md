@@ -494,3 +494,34 @@ end)
 ```
 
 For more complex code samples to trigger audio, such as for gameplay feedback, UI interactions, and looping background noise, see the [Add 2D audio](../tutorials/use-case-tutorials/audio/add-2D-audio.md), [Add 3D audio](../tutorials/use-case-tutorials/audio/add-3D-audio.md), and [Add text-to-speech](../tutorials/use-case-tutorials/audio/add-text-to-speech.md) tutorials.
+
+## Debug audio
+
+Studio includes two built-in tools that help you find and debug audio sources. Both work only in Studio, so nothing appears in your live experience.
+
+### Audio viewport visualizations
+
+Audio viewport visualizations show where each `Class.Sound` and `Class.AudioEmitter` sits in the 3D world, along with its hearing range and output level. They work in both edit and play mode.
+
+To turn them on, open the **Visualization Modes** menu at the top-right of the viewport, then in the **Audio** section:
+
+- Turn on **Show sources** to show the visualizations.
+- Turn on **Show inactive sources** to also show sources that aren't playing. Turn it off to show only audible sources.
+
+When you turn them on:
+
+- Each `Class.Sound` and `Class.AudioEmitter` appears as a speaker icon at its position. Hover over or select an icon, or play a visible source, to show a panel that lists every audio source at that spot. Louder sources appear first. Click a name to select that instance in the **Explorer**.
+- Overlapping icons merge into a single icon that shows a count. Select the merged icon to select all of its sources and split it back into separate icons. Icons behind walls and other geometry fade out.
+- Icons and names are colored by playback state and volume. **Grey** means the source isn't playing, **green** means it's playing, **yellow** means it's close to clipping, and **red** means it's likely clipping. Colors stay on screen for a moment after the level drops, so you can still see brief peaks.
+- Select a single source to show rolloff spheres for its distance attenuation. For a `Class.Sound`, the spheres show `Class.Sound.RollOffMinDistance|RollOffMinDistance` and `Class.Sound.RollOffMaxDistance|RollOffMaxDistance`. For an `Class.AudioEmitter`, they follow the range of its **DistanceAttenuation** curve. Rings show where the spheres meet the ground or terrain. Spheres appear for only one selected source at a time.
+- Select a source and press <kbd>F</kbd> (**Zoom To**) to frame the camera on it, even if it has no physical part.
+
+### Audio activity monitor
+
+To open the **Audio Activity Monitor**, go to **Window** ⟩ **Audio** ⟩ **Audio Activity Monitor**. The window shows a table with a row for each playing audio instance:
+
+- Output nodes such as `Class.AudioEmitter` and `Class.AudioDeviceOutput` appear first, and the source nodes that feed them, such as `Class.AudioPlayer` and `Class.AudioDeviceInput`, appear under them. The table also lists copies of `Class.Sound` instances that play through APIs such as `Class.Sound.PlayOnRemove` and `Class.SoundService:PlayLocalSound()`.
+- Click a row to select that instance. Clicking an output node also expands it to show its source nodes. Your selection stays in sync with the **Explorer** and the audio viewport visualizations.
+- The **Metering** column shows live amplitude bars from 0 to 1.5 for each instance's volume, measured at the source. To show an estimate of the final volume instead, right-click the column header and choose a different **Metering mode**, such as **Source x est. gain** or **Source x total attenuation**.
+- Hover over a column header to see a description of the column. Click a header to sort by that column, and drag the divider between headers to resize a column. Right-click the header to show or hide columns, including some that are hidden by default.
+- Click the play/pause button at the top-left of the window to stop collecting data on the current frame. Then scrub along the volume graph next to the button to check the data from earlier frames.

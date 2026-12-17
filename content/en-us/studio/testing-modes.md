@@ -156,17 +156,22 @@ You can adjust the number of local test players at any time using Studio's [Serv
 
 ## Collaborative testing
 
-If you're working on a game with others in [collaboration](../projects/collaboration.md) mode, you can test with other collaborators as follows:
+If you're working on a game with others in [collaboration](../projects/collaboration.md) mode, each collaborator can run their own Team Test session at the same time or join an existing session in the same place.
 
-1. Select **Team Test** in the dropdown menu and press the **Play** button to open a new Studio session with your character inserted.
+To start a new Team Test:
 
-   <img src="../assets/studio/general/Mezzanine-Testing-Mode-Team-Test.png" width="800" alt="Team Test option in the testing modes dropdown of Studio's mezzanine." />
+1. Open the testing modes dropdown in the mezzanine, select **New Team Test**, and press the **Play** button. Studio saves the place and starts a Team Test on its own server, named after you.
 
-1. Other collaborators can then join by pressing the **Play** button from the mezzanine in their Studio session.
+   <img src="../assets/studio/general/Mezzanine-Testing-Mode-Team-Test.png" width="640" alt="Testing modes dropdown showing New Team Test, a running Team Test under Team Tests, and its hover tooltip." />
 
-   <Alert severity="info">
-   Only one team test session can run at any given time. To close a session and kick out all testers, click the **End&nbsp;Session** button.
-   </Alert>
+To join a running Team Test:
+
+1. Open the testing modes dropdown to view running Team Tests under **Team Tests**. Each entry shows the session name, player count, and runtime; hover over an entry to see who is in it.
+1. Select a Team Test and press the **Play** button to join. Full sessions are disabled.
+
+<Alert severity="info">
+A Team Test runs the version of the place saved when it started. While you're in a Team Test, the testing modes dropdown is disabled until you click **Stop** to leave the session (or **End&nbsp;Session** to close it for all testers). Each account can be in one Team Test at a time per place, and up to the place's server size can join a session.
+</Alert>
 
 ### Collaborator logs
 

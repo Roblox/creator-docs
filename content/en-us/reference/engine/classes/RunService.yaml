@@ -845,7 +845,8 @@ methods:
 events:
   - name: RunService.Heartbeat
     summary: |
-      Fires every frame, after the physics simulation has completed.
+      Fires once per frame at the end of the frame, with the real time elapsed
+      since the previous frame.
     description: |
       The `Heartbeat` event fires every frame, after the physics simulation has
       completed. The `deltaTime` argument indicates the time that has elapsed
@@ -980,13 +981,14 @@ events:
       - PluginOrOpenCloud
   - name: RunService.PostSimulation
     summary: |
-      Fires every frame, after the physics simulation has completed.
+      Fires after the physics simulation step completes, with the simulated time
+      that step advanced.
     description: |
-      The `PostSimulation` event fires every frame, after the physics simulation
-      has completed. The `deltaTimeSim` argument indicates the time that the
-      current frame has stepped the physics simulation, not accounting for
-      physics throttling. This may deviate from the actual time between frames
-      in Studio edit mode or when framerate is very low.
+      The `PostSimulation` event fires after the physics simulation step
+      completes. The `deltaTimeSim` argument indicates the time that the current
+      frame has stepped the physics simulation, not accounting for physics
+      throttling. This may deviate from the actual time between frames in Studio
+      edit mode or when framerate is very low.
 
       This event is useful for making final adjustments to the outcome of the
       simulation. Following this phase, the engine triggers the
