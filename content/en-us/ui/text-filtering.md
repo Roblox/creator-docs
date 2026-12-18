@@ -81,7 +81,7 @@ local function getFilterResult(text, fromUserId)
 	end
 end
 
--- Longest input the server accepts
+-- Max input size in bytes
 local MAX_INPUT_LENGTH = 200
 
 -- Fired when client submits input from the TextBox

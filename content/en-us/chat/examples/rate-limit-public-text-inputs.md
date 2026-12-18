@@ -19,7 +19,7 @@ postNoteEvent.Parent = ReplicatedStorage
 
 -- Rate limit of one note per minute per player
 local COOLDOWN_TIME = 60 -- Time in seconds
-local MAX_NOTE_LENGTH = 200 -- Longest note a player can post
+local MAX_NOTE_LENGTH = 200 -- Max note size in bytes
 local lastPostTime = {}
 
 local function canPlayerPost(player)

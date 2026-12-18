@@ -48,7 +48,7 @@ local remoteFunction = Instance.new("RemoteFunction")
 remoteFunction.Name = "TranslateTextFunction"
 remoteFunction.Parent = ReplicatedStorage
 
--- Longest text the server sends for translation
+-- Max text size in bytes sent for translation
 local MAX_TEXT_LENGTH = 500
 
 remoteFunction.OnServerInvoke = function(player, text, locale, uni)
