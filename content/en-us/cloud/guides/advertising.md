@@ -34,7 +34,7 @@ Onboarding, payment methods, and ad credit purchases are available only in Ads M
 - **Billing accounts.** A billing account owns and pays for campaigns. Every user who advertises has a personal account. A group that advertises has its own account. On list endpoints and on creatives requests (`POST /creatives`, `GET /creatives/{id}`, and `PATCH /creatives/{id}`), the `groupId` query parameter selects the group's account. Without `groupId`, the request uses your personal account.
 - **Status and delivery status.** `status` is the lifecycle state that you control: `ACTIVE`, `PAUSED`, or `CANCELLED`, which is permanent. `deliveryStatus` is read-only and tells you whether the campaign is serving. See [Track review and delivery](#track-review-and-delivery).
 - **Campaigns, ads, and creatives.** A creative is a Roblox image asset that is registered in a billing account. A campaign advertises one experience with one or more creatives. The campaign has one ad for each creative, and you can pause each ad separately.
-- **Objectives.** A campaign has one objective: `PLAYS`, `ENGAGEMENT`, or `ROBUX_SPEND`. Not every objective is available for every experience, and `ENGAGEMENT` doesn't accept targeting. Always read the objectives that `campaign-options` returns for the experience.
+- **Objectives.** A campaign has one objective: `PLAYS`, `ENGAGEMENT`, `ROBUX_SPEND`, or `LONG_PLAYS`. In Ads Manager, `PLAYS` is **All plays**, `LONG_PLAYS` is **Only longer plays**, `ROBUX_SPEND` is **Earnings**, and `ENGAGEMENT` is **Roblox Kids and Select** (formerly **Qualify for Kids and Select**). Not every objective is available for every experience or account. `ENGAGEMENT` doesn't accept targeting, and `LONG_PLAYS` doesn't accept age targeting. Always read the objectives that `campaign-options` returns for the experience.
 - **IDs and money.** Campaign and billing account IDs are UUIDs. Roblox IDs (experience, asset, and group IDs) and money amounts are decimal strings. Money is in micro-USD, in fields that end in `Micros`: `"5000000"` is $5.00. Performance estimate fields end in `MicroUsd` instead. Send amounts and IDs as JSON strings. A JSON number returns `400`.
 - **Times.** Times are RFC 3339 UTC strings. Budget days and campaign end times use the billing account's time zone, in `timeZone`.
 - **Forward compatibility.** Responses can get new fields and new enum values. Ignore the values that your client doesn't know.
@@ -270,7 +270,7 @@ Remember these rules for the request:
 
 - **Budget.** `amountMicros` must be at least the minimum in `budgetConstraints`. `budget.type` is `DAILY` or `LIFETIME`, and you can't change it later.
 - **Schedule.** `startTime` must not be in the past. Set the length with `durationInDays`, up to `3650`. `endTime` is read-only, and a request that contains it returns `400`. The campaign ends one second before midnight, in the account's time zone, at the end of the last day.
-- **Targeting.** Omit `targeting`, or send an empty object, to reach all audiences. An empty array in a dimension means all values. Use only the values in `targetingDimensions`. For `ENGAGEMENT`, omit `targeting` or set only `audienceType` to `ALL_PLAYERS`.
+- **Targeting.** Omit `targeting`, or send an empty object, to reach all audiences. An empty array in a dimension means all values. Use only the values in `targetingDimensions`. For `ENGAGEMENT`, omit `targeting` or set only `audienceType` to `ALL_PLAYERS`. For `LONG_PLAYS`, omit `ageGroups`.
 - **Regions and countries.** Use `targeting.countries` for single countries, and `targeting.regions` for aggregate regions, such as `WESTERN_EUROPE` or `ROW`. Don't combine the region `ALL` with countries, and don't list a country together with the region that contains it.
 
 ### Use a new idempotency key for each new request body
@@ -381,7 +381,7 @@ The ad `id` from `GET /campaigns/{campaignId}/ads` matches the `AdId` dimension 
 
 When you compare campaigns:
 
-- Judge each objective by the result that it optimizes for. The Sponsored Ads metrics report clicks, impressions, and spend, not plays or later actions, so cost per click is only a proxy. `ENGAGEMENT` and `ROBUX_SPEND` campaigns optimize for actions after the click, so they usually cost more per click. Don't choose between objectives on cost per click alone.
+- Judge each objective by the result that it optimizes for. The Sponsored Ads metrics report clicks, impressions, and spend, not plays or later actions, so cost per click is only a proxy. `ENGAGEMENT`, `ROBUX_SPEND`, and `LONG_PLAYS` campaigns optimize for actions after the click, so they usually cost more per click. Don't choose between objectives on cost per click alone.
 - Don't judge a campaign while `deliveryStatusReasons` contains `LEARNING`. Delivery and cost change while it ramps up. Compare campaigns over the same dates, after all of them have left learning.
 
 ## Handle errors

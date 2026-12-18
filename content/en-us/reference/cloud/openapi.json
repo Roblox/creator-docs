@@ -87995,12 +87995,12 @@
         "x-roblox-stability": "EXPERIMENTAL",
         "x-roblox-rate-limits": {
           "perApiKeyOwner": {
-            "period": "MINUTE",
-            "maxInPeriod": 30
+            "period": "SECOND",
+            "maxInPeriod": 100
           },
           "perIpApiKeyOverride": {
-            "period": "MINUTE",
-            "maxInPeriod": 1000
+            "period": "SECOND",
+            "maxInPeriod": 100
           }
         },
         "x-roblox-scopes": [

@@ -2,7 +2,7 @@
 title: include
 ---
 
-As with [Player Invite Prompts](../../production/promotion/invite-prompts.md), you must create and edit your notification strings in the [Creator Dashboard](https://create.roblox.com/dashboard/creations). **There is no default game notification string, so this step is required.**
+As with [Player Invite Prompts](../../production/promotion/invite-prompts.md), you must create and edit your notification strings in the [Creator Dashboard](https://create.roblox.com/dashboard/creations). **There is no default game notification string, so this step is required to send or schedule a notification.**
 
 1. Navigate to the [Creator Dashboard](https://create.roblox.com/dashboard/creations).
 1. Similar to [badges](../../production/publishing/badges.md), notification strings are tied to a **specific game**. Locate that game's thumbnail and click on it.

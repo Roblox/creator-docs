@@ -88,10 +88,10 @@ SLIM works best on models that represent **static world geometry**, such as buil
 <Alert severity="success">
 	<AlertTitle>Supported Models</AlertTitle>
 	<ul>
-	<li style={{marginBottom: '10px'}}>Models with `Class.Part|Parts`, `Class.MeshPart|MeshParts`, `Class.Decal|Decals`, `Class.Truss|Trusses`, `Class.SpecialMesh|SpecialMeshes`, or `Class.PartOperation|PartOperations`.</li>
+	<li style={{marginBottom: '10px'}}>Models with `Class.Part|Parts`, `Class.MeshPart|MeshParts`, `Class.Decal|Decals`, `Class.TrussPart|TrussParts`, `Class.SpecialMesh|SpecialMeshes`, or `Class.PartOperation|PartOperations`.</li>
 	<li style={{marginBottom: '10px'}}>Models with all descendants `Class.BasePart.Anchored|Anchored`.</li>
-	<li style={{marginBottom: '10px'}}>Models moved with `Class.Model.MoveTo|MoveTo` or `Class.PVInstance.PivotTo|PivotTo`. Only the topmost model can be moved.</li>
-	<li>Nested models; the topmost SLIM-enabled model will group all descendants together, ignoring their `Class.Model.LevelOfDetail|LevelOfDetail` settings.</li>
+	<li style={{marginBottom: '10px'}}>Models moved with `Class.Model.MoveTo|MoveTo` or `Class.PVInstance.PivotTo|PivotTo`. Only the root model can be moved.</li>
+	<li>Nested models; the root SLIM-enabled model will group all descendants together, ignoring their `Class.Model.LevelOfDetail|LevelOfDetail` settings.</li>
 	</ul>
 </Alert>
 
@@ -100,7 +100,7 @@ SLIM works best on models that represent **static world geometry**, such as buil
 	<ul>
 	<li style={{marginBottom: '10px'}}>Models modified at runtime (adding/removing children, changing properties, modifying geometry). </li>
 	<li style={{marginBottom: '10px'}}>Models using animations or physics.</li>
-	<li style={{marginBottom: '10px'}}>Models with a `Class.Humanoid`; use [SLIM avatars](#slim-for-avatars) for animated player characters.</li>
+	<li style={{marginBottom: '10px'}}>Models with a `Class.Humanoid`; use [SLIM avatars](#slim-for-avatars) for animated player characters. NPCs are not yet supported.</li>
 	<li style={{marginBottom: '10px'}}>Models generated at runtime (SLIM only generates LODs for models present at edit time).</li>
 	<li style={{marginBottom: '10px'}}>Models with a `Class.Model.Scale|Scale` of `0`.</li>
 	<li style={{marginBottom: '10px'}}>`Class.ParticleEmitter|ParticleEmitters` (particles do not render when the parent model is streamed out).</li>
@@ -144,62 +144,62 @@ end
 
 ### Best practices
 
+<Card style={{height: '100%', marginBottom: '20px'}}>
+<CardContent>
 <GridContainer numColumns="2">
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Grouped.jpg" />
-	<Alert severity="success">
-	Prefer grouping many nearby models together under one SLIM-enabled model.
-	</Alert>
-	</CardContent>
-	</Card>
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Ungrouped.jpg" />
-	<Alert severity="error">
-	Avoid enabling SLIM on many individual models. Having thousands of SLIM objects can hurt performance.
-	</Alert>
-	</CardContent>
-	</Card>
-</GridContainer><br />
-
-<GridContainer numColumns="2">
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Close.jpg" />
-	<Alert severity="success">
-	Prefer grouping models together spatially.
-	</Alert>
-	</CardContent>
-	</Card>
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Spread.jpg" />
-	<Alert severity="error">
-	Avoid grouping far-apart models together under one SLIM model.
-	</Alert>
-	</CardContent>
-	</Card>
-</GridContainer><br />
-
-<GridContainer numColumns="2">
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Important.jpg" />
-	<Alert severity="success">
-	Prefer using SLIM on models that are large or important for gameplay.
-	</Alert>
-	</CardContent>
-	</Card>
-	<Card style={{height: '100%'}}>
-	<CardContent style={{paddingBottom:'0px'}}>
-	<img src="../../assets/optimization/streaming/SLIM-Models-Unimportant.jpg" />
-	<Alert severity="error">
-	Avoid using SLIM on small, insignificant props. If an object isn't important to see from afar, it probably doesn't need SLIM.
-	</Alert>
-	</CardContent>
-	</Card>
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Grouped.jpg" />
+		<Alert severity="success">
+		Prefer grouping many nearby models together under one SLIM-enabled model.
+		</Alert>
+	</figure>
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Ungrouped.jpg" />
+		<Alert severity="error">
+		Avoid enabling SLIM on many individual models. Having thousands of SLIM objects can hurt performance.
+		</Alert>
+	</figure>
 </GridContainer>
+</CardContent>
+</Card>
+
+<Card style={{height: '100%', marginBottom: '20px'}}>
+<CardContent>
+<GridContainer numColumns="2">
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Close.jpg" />
+		<Alert severity="success">
+		Prefer grouping models together spatially.
+		</Alert>
+	</figure>
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Grouping-Spread.jpg" />
+		<Alert severity="error">
+		Avoid grouping far-apart models together under one SLIM model.
+		</Alert>
+	</figure>
+</GridContainer>
+</CardContent>
+</Card>
+
+<Card style={{height: '100%', marginBottom: '20px'}}>
+<CardContent>
+<GridContainer numColumns="2">
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Important.jpg" />
+		<Alert severity="success">
+		Prefer using SLIM on models that are large or important for gameplay.
+		</Alert>
+	</figure>
+	<figure>
+		<img src="../../assets/optimization/streaming/SLIM-Models-Unimportant.jpg" />
+		<Alert severity="error">
+		Avoid using SLIM on small, insignificant props. If an object isn't important to see from afar, it probably doesn't need SLIM.
+		</Alert>
+	</figure>
+</GridContainer>
+</CardContent>
+</Card>
 
 ## SLIM for avatars
 

@@ -47,22 +47,6 @@ To verify your account with a government-issued ID:
 
 Within a `Class.Script`, the `Class.Player:IsVerified()` method lets you check the verification status of users accessing your games, allowing you to limit access to specific content, ranked queues, or even the game itself. Because users that verify their accounts connect their Roblox identity to their real-world identity, it's much less likely they will cheat, spam, or otherwise risk being blocked from your game, making this method especially useful for competitive and ranked games.
 
-The following script checks the verification status of each player as they join the game. If they have verified their account, the console prints `true`.
-
-```lua
-local Players = game:GetService("Players")
-
-local function onPlayerAdded(player)
-	print(player:IsVerified())
-end
-
-for _, player in Players:GetPlayers() do
-	onPlayerAdded(player)
-end
-
-Players.PlayerAdded:Connect(onPlayerAdded)
-```
-
 The method also accepts an optional `Enum.VerifiedLevel` parameter if you want to do more granular gating:
 
 - `Enum.VerifiedLevel.Low` — Useful for gating standard features such as in-game trading, where the goal is to deter alternate accounts.
@@ -71,6 +55,31 @@ The method also accepts an optional `Enum.VerifiedLevel` parameter if you want t
 If you don't pass a parameter, the method defaults to `Enum.VerifiedLevel.Low`, so existing implementations continue to work without changes.
 
 Each level is a threshold that Roblox evaluates from how a player has verified their account, using real-world signals such as a phone number or government ID. `Enum.VerifiedLevel.High` requires stronger verification than `Enum.VerifiedLevel.Low`, so a player who meets `High` also meets `Low`. Methods that count for various verification levels may change over time.
+
+The following script checks each player against both levels as they join the game. It checks `High` first because a player who meets `High` also meets `Low`, then prints the highest level the player meets. Because `Class.Player:IsVerified()` always returns `false` in Studio, test the script in a live server.
+
+```lua
+local Players = game:GetService("Players")
+
+local function onPlayerAdded(player)
+	if player:IsVerified(Enum.VerifiedLevel.High) then
+		-- Grant access to high-stakes features, such as ranked matchmaking
+		print(player.Name .. " meets the High verification level")
+	elseif player:IsVerified(Enum.VerifiedLevel.Low) then
+		-- Grant access to standard features, such as in-game trading
+		print(player.Name .. " meets the Low verification level")
+	else
+		-- Tell the player that gated features need a verified account
+		print(player.Name .. " isn't verified")
+	end
+end
+
+for _, player in Players:GetPlayers() do
+	onPlayerAdded(player)
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+```
 
 ### Tell players how to verify
 

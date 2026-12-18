@@ -29,9 +29,75 @@ To run ad integrations in your game, you must:
 - Register every ad asset as an [impression source](#impression-measurement) so that qualified visits can be measured.
 - Not include misleading or deceptive content to encourage user engagement (for example, offering free Robux).
 - Only show [rewarded video ads](./rewarded-video-ads.md) to users 13 and older.
+- Only offer and grant ad rewards to players 13 and older, and declare the reward when you register the campaign. Roblox then limits that campaign to players 13 and older. See [Campaign registration](#campaign-registration).
+- Only show or give an ad reward when the [Ads Integrations API](#user-eligibility) says the player is eligible, and not give a player under 13 a reward because someone else interacted with an ad. See [Rewarded ads](#rewarded-ads).
 
 <Alert severity="warning">
 Any violation of these requirements may lead to moderation actions, including (but not limited to) account suspension, removal of content, or loss of eligibility to publish ads.
+</Alert>
+
+## Rewarded ads
+
+A prize a player gets for interacting with an ad is an **ad reward**, called an **Advertising Reward Mechanism** in the [Advertising Standards](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards#:~:text=ad%2Drelated%20payouts.-,Advertising%20Integrations,-Ad%20Fraud). You can offer ad rewards only to players 13 and older. Declare the reward when you register the campaign, and give it only to players the eligibility check approves.
+
+### The 4-question check
+
+Ask these questions in order. Stop at the first **no**. Anything that gets a **no** isn't an ad reward, and you can offer it to players of any age.
+
+1. **Is it an ad?** See the [Is your content advertising?](#is-your-content-advertising) section for details on how Roblox classifies content as an ad.
+2. **Does the player get it because they interacted with the ad?** Interacting includes watching or clicking ad integration assets, finishing a task or quest, visiting a branded ad integration area, and actions outside Roblox like following a brand, joining a group, sharing, or using a referral code. Giving a branded or campaign item to every player during the campaign also counts.
+3. **Is it free or cheaper than normal?** If the player pays the normal price with Robux, in-game currency, or real money, the answer is no.
+4. **Does it have value, and does the player keep it?**
+   - **Value includes**:
+     - **In game**: In-game currency, developer products and subscriptions, boosts, and free access to limited items, maps, or features
+     - **On Roblox**: Marketplace items
+     - **Outside Roblox**: Coupons, discounts, subscriptions, physical goods, and digital goods or currency in other games or apps
+   - **Keeping the reward**: The player keeps it if they still have it after the campaign ends. That includes anything they can trade or convert into something they keep, and anything whose effects last after the campaign, even if the item itself expires. Points, ranks, and perks that end with the campaign and can't be converted into anything aren't kept.
+
+If every answer is yes, it's an ad reward, and only players 13 and older can get it. Put it in its own campaign and check the rewards box. See [Campaign registration](#campaign-registration).
+
+### Age group guidance
+
+Players under 13 can still play your integration and see branded items. For each mechanic, give them the version in the **OK for all ages** column.
+
+<table>
+<thead>
+  <tr>
+    <th>**13 and older only (gated)**</th>
+    <th>**OK for all ages**</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>A free branded UGC or in-game item for completing a task</td>
+    <td>A purchasable branded UGC or in-game item</td>
+  </tr>
+  <tr>
+    <td>Unlock access to more gameplay not associated with the campaign</td>
+    <td>Unlock access to additional campaign quests only</td>
+  </tr>
+  <tr>
+    <td>A free boost usable during or after the campaign</td>
+    <td>A free boost usable only within the campaign mechanic that also ends with the campaign</td>
+  </tr>
+  <tr>
+    <td>A prize for top rank on a leaderboard associated with the campaign</td>
+    <td>Ranking on a leaderboard associated with the campaign, with no prize</td>
+  </tr>
+</tbody>
+</table>
+
+### Gate rewards
+
+1. Register two campaigns, one with the reward and one without it for players under 13.
+2. For the campaign with the reward, include **Rewarded campaign 13+** in the campaign name and check the rewards box under **Integration details**. Roblox limits that campaign to players 13 and older.
+3. Check eligibility for your reward campaign with the [Ads Integrations API](#user-eligibility) before you show or give a reward. Only give the reward when the check says the player is eligible.
+4. If the check doesn't say the player is eligible, show the integration without the reward.
+5. Check eligibility when the player interacts. A player who becomes eligible later doesn't get rewards they missed.
+6. Only the player who interacted gets the reward.
+
+<Alert severity="warning">
+If a campaign breaks these rules, you may be subject to removal of the Ad Integration content, suspension of the game, or suspension of the associated accounts, among other penalties.
 </Alert>
 
 ## Submit your ad integration
@@ -67,6 +133,13 @@ To register your ad integration campaign:
 6. Click **Register**.
 
 <img src="../../assets/promotion/ad-integrations/AdIntegrations-Registration.png" width="80%" />
+
+If your integration includes an [ad reward](#rewarded-ads) (Advertising Reward Mechanism):
+
+1. Register the assets associated with the Advertising Reward Mechanism in their own campaign, separate from your all-ages campaign.
+2. Under **Integration details**, check the rewards box before the campaign starts. You can't remove it after the campaign starts.
+3. Roblox limits that campaign to players 13 and older. Keep everything else in your all-ages campaign.
+4. In your game, check eligibility for the reward campaign for each player, and only show or give the reward when the player is eligible.
 
 As you fill out the form, the **Your revenue share** box displays an estimated revenue share cost for each selected game and the campaign total. For more details, see [Revenue share](#revenue-share).
 
@@ -819,3 +892,9 @@ If your estimated campaign cost is higher than the amount you're able to charge 
 **Is there a maximum cost for deals?**
 
 Yes. All campaigns in 2027 have a hard cap of $400,000.
+
+<br /><br />
+
+**Is this a new rule?**
+
+No. Ad rewards have never been allowed for players under 13. The May 2026 Ad Integrations update made that explicit, and the guidance above makes it clearer.

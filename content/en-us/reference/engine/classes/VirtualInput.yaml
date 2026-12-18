@@ -6,12 +6,12 @@ name: VirtualInput
 type: class
 memory_category: Instances
 summary: |
-  Simulates mouse, keyboard, and pointer input as if it were performed by a real
-  player.
+  Simulates mouse, keyboard, pointer, and touch input as if it were performed by
+  a real player.
 description: |
-  `Class.VirtualInput` simulates mouse, keyboard, and pointer input as if it
-  were performed by a real player. It is intended for **testing purposes only**
-  and can only be obtained by calling
+  `Class.VirtualInput` simulates mouse, keyboard, pointer, and touch input as if
+  it were performed by a real player. It is intended for **testing purposes
+  only** and can only be obtained by calling
   `Class.UserInputService:CreateVirtualInput()`.
 
   All input methods throw a runtime error if the simulated input would interact
@@ -47,9 +47,10 @@ properties:
     description: |
       This property sets the screen area that the `position` arguments of
       `Class.VirtualInput:SendMousePosition()|SendMousePosition()`,
-      `Class.VirtualInput:SendMouseButton()|SendMouseButton()`, and
-      `Class.VirtualInput:SendPointerAction()|SendPointerAction()` are measured
-      from. Position `(0, 0)` is the top-left corner of that area:
+      `Class.VirtualInput:SendMouseButton()|SendMouseButton()`,
+      `Class.VirtualInput:SendPointerAction()|SendPointerAction()`, and
+      `Class.VirtualInput:SendTouch()|SendTouch()` are measured from. Position
+      `(0, 0)` is the top-left corner of that area:
 
       - `Enum.ScreenInsets.None` (default) — The full screen.
       - `Enum.ScreenInsets.DeviceSafeInsets` — The area inside device cutouts
@@ -354,6 +355,68 @@ methods:
         default:
         summary: |
           The string to inject as text input.
+    returns:
+      - type: ()
+        summary: ''
+    tags: []
+    deprecation_message: ''
+    security: None
+    thread_safety: Unsafe
+    capabilities: []
+  - name: VirtualInput:SendTouch
+    summary: |
+      Queues one touch event for one finger, as a touch screen would.
+    description: |
+      This method queues one touch event for the finger labelled `touchId`, the
+      same as one event from a real touch screen. Fingers with different labels
+      that are down at the same time are separate touches, so gestures such as
+      pinch and rotate are made from several labels. The event is processed on a
+      later frame, so yield with `task.wait()` before checking the result, and
+      between events when timing or speed matters, such as for a long press or a
+      swipe.
+
+      This method throws a runtime error if:
+
+      - `touchId` is not positive, or `state` is not `Begin`, `Change`, or
+        `End`.
+      - `state` is `Begin` and `touchId` is already down, or `state` is `Change`
+        or `End` and `touchId` is not down.
+      - `state` is `Begin` and this `Class.VirtualInput` already has 32 fingers
+        down.
+      - `position` is not a finite number, or is more than 1,000,000 pixels from
+        the top-left corner of the screen on either axis.
+      - `state` is `Begin` and the touch would land on interactive
+        `Class.CoreGui`. `Change` and `End` are not checked, since a finger
+        stays with the element it touched down on.
+      - This `Class.VirtualInput` targets a plugin window, or its experience is
+        not currently receiving input. Touch input always goes to the main
+        viewport.
+
+      If this `Class.VirtualInput` is destroyed while fingers are still down and
+      its experience is still receiving input, they are lifted with `End`.
+    code_samples: []
+    parameters:
+      - name: touchId
+        type: int
+        default:
+        summary: |
+          A positive whole number that labels one finger from
+          `Enum.UserInputState.Begin` to `Enum.UserInputState.End`. Labels
+          belong to this `Class.VirtualInput`, so two `Class.VirtualInput`
+          objects can both use `1`. Fractional values are rounded.
+      - name: state
+        type: UserInputState
+        default:
+        summary: |
+          `Enum.UserInputState.Begin` to touch down,
+          `Enum.UserInputState.Change` to move, or `Enum.UserInputState.End` to
+          lift.
+      - name: position
+        type: Vector2
+        default:
+        summary: |
+          Where the finger is, measured from the area set by
+          `Class.VirtualInput.ScreenInsets|ScreenInsets`.
     returns:
       - type: ()
         summary: ''

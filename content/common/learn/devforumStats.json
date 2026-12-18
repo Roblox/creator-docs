@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "articles": {
     "devforum-4996848": { "likes": 27, "replies": 2 },
     "devforum-4974220": { "likes": 89, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
-      "likes": 141,
+      "likes": 144,
       "replies": 16,
       "tags": ["collectionservice", "collections"]
     },
@@ -35,7 +35,7 @@
     "devforum-3266163": { "likes": 466, "replies": 13, "tags": ["ui"] },
     "devforum-3226801": { "likes": 256, "replies": 8, "tags": ["studio"] },
     "devforum-3215844": {
-      "likes": 188,
+      "likes": 189,
       "replies": 12,
       "tags": ["ai", "generation"]
     },
@@ -44,7 +44,7 @@
     "devforum-3171223": { "likes": 68, "replies": 5, "tags": ["3d-art"] },
     "devforum-3145609": { "likes": 110, "replies": 6, "tags": ["building"] },
     "devforum-3127146": {
-      "likes": 1383,
+      "likes": 1384,
       "replies": 74,
       "tags": ["scripting", "building"]
     },
@@ -80,7 +80,7 @@
       "replies": 11,
       "tags": ["studio", "building", "modeling"]
     },
-    "devforum-2964543": { "likes": 836, "replies": 98, "tags": ["scripting"] },
+    "devforum-2964543": { "likes": 837, "replies": 98, "tags": ["scripting"] },
     "devforum-2963814": {
       "likes": 122,
       "replies": 10,
@@ -95,7 +95,7 @@
     "devforum-2884177": { "likes": 69, "replies": 8, "tags": ["art"] },
     "devforum-2883381": { "likes": 41, "replies": 7, "tags": ["art"] },
     "devforum-2876495": {
-      "likes": 87,
+      "likes": 88,
       "replies": 11,
       "tags": ["physics", "touched"]
     },

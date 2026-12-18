@@ -1986,7 +1986,7 @@ methods:
       - CustomLuaState
     deprecation_message: ''
     security: None
-    thread_safety: Unsafe
+    thread_safety: Safe
     capabilities: []
     simulationAccess: true
   - name: Instance:Remove

@@ -618,15 +618,15 @@ properties:
 methods:
   - name: UserInputService:CreateVirtualInput
     summary: |
-      Creates a `Class.VirtualInput` object for simulating mouse, keyboard, and
-      pointer input.
+      Creates a `Class.VirtualInput` object for simulating mouse, keyboard,
+      pointer, and touch input.
     description: |
       This method creates a `Class.VirtualInput` object for simulating mouse,
-      keyboard, and pointer input as if it were performed by a real user. It is
-      intended for testing and automation workflows that need to simulate user
-      interaction inside a running experience. Simulated input is restricted to
-      the experience's own UI elements and cannot interact with arbitrary or
-      system-level GUI.
+      keyboard, pointer, and touch input as if it were performed by a real user.
+      It is intended for testing and automation workflows that need to simulate
+      user interaction inside a running experience. Simulated input is
+      restricted to the experience's own UI elements and cannot interact with
+      arbitrary or system-level GUI.
 
       This method throws a runtime error if `Class.VirtualInput` is not
       supported in the current context, if the `Class.DataModel` is unavailable,
