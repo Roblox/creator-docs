@@ -81,8 +81,16 @@ local function getFilterResult(text, fromUserId)
 	end
 end
 
+-- Longest input the server accepts
+local MAX_INPUT_LENGTH = 200
+
 -- Fired when client submits input from the TextBox
 local function onInputReceived(player, text)
+	-- Clients can send any value, so check the type and length before using it
+	if typeof(text) ~= "string" or #text > MAX_INPUT_LENGTH then
+		return
+	end
+
 	if text ~= "" then
 		local filterResult = getFilterResult(text, player.UserId)
 		if filterResult then
