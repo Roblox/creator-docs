@@ -3926,11 +3926,6 @@ navigation:
         type: engineapi
         source: /reference/engine/enums/AvatarSettingsTouchAndQueryDetectionMode.yaml
         ignoreTranslation: true
-      - title: AvatarUnificationMode
-        path: /reference/engine/enums/AvatarUnificationMode
-        type: engineapi
-        source: /reference/engine/enums/AvatarUnificationMode.yaml
-        ignoreTranslation: true
       - title: Axis
         path: /reference/engine/enums/Axis
         type: engineapi

@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-18",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
+    {
+      "id": "nat_sounds",
+      "feedType": "YouTubeVideo",
+      "title": "Natural sounds",
+      "titleKey": "Heading.NatSounds",
+      "description": "Learn how to make character footsteps and animations sound like the material they’re interacting with.",
+      "descriptionKey": "Description.NatSounds",
+      "authorName": "RobloxLearn",
+      "duration": "2:55",
+      "url": "https://www.youtube.com/watch?v=B3bZHRfnwdo",
+      "thumbnails": {
+        "default": {
+          "url": "https://prod.docsiteassets.roblox.com/assets/feeds/nat_sounds.webp"
+        }
+      }
+    },
     {
       "id": "animating3",
       "feedType": "YouTubeVideo",
@@ -105,7 +121,7 @@
           "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/a/4/6/1/a461a2952e9fc19385a04a0ce695cbb09908c4de.jpeg"
         }
       },
-      "likeCount": 90,
+      "likeCount": 91,
       "commentCount": 7
     },
     {
@@ -1283,7 +1299,7 @@
           "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/4/2/6/f/426fae3a91991d9cf850dac11235bda0bfe4ef2a.png"
         }
       },
-      "likeCount": 233,
+      "likeCount": 234,
       "commentCount": 13
     },
     {

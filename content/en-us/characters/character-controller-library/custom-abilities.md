@@ -144,7 +144,7 @@ Registration of custom abilities for each player character must occur on the ser
 
 1. Place a new `Class.Script` inside `Class.ServerScriptService`.
 2. Rename it to `RegisterCustomAbilities` (this script can be used to register multiple abilities in a loop).
-3. Paste the following code into the script. Note that abilities are added per-character by passing the [ability module](#ability-module) as the second parameter of `addAbilityForCharacter()`, not by calling `Global.LuaGlobals.require()` on the module.
+3. Paste the following code into the script. Note that abilities are added per-character by passing the [ability module](#ability-module) as the first argument to `AddAbility()` on the character's `AbilityManager`, obtained through `AvatarAbilities.waitForAbilityManager()`.
 
 ```lua title="Script in ServerScriptService"
 local Players = game:GetService("Players")
@@ -158,12 +158,11 @@ local CUSTOM_ABILITIES = {
 }
 
 local function onCharacterAdded(character: Model)
-	local actor = character:WaitForChild("AbilityManagerActor", 10)
-	if not actor then return end
-	while not actor:IsDescendantOf(game) do actor.AncestryChanged:Wait() end
+	local abilityManager = AvatarAbilities.waitForAbilityManager(character, 10)
+	if not abilityManager then return end
 
 	for _, abilityModule in CUSTOM_ABILITIES do
-		AvatarAbilities.addAbilityForCharacter(character, abilityModule)
+		abilityManager:AddAbility(abilityModule)
 	end
 end
 
@@ -177,7 +176,113 @@ for _, player in Players:GetPlayers() do
 end
 ```
 
+<Alert severity="info">
+`AvatarAbilities.addAbilityForCharacter()` and `removeAbilityForCharacter()` are deprecated. Instead, get the character's `AbilityManager` with `getAbilityManager()` or `waitForAbilityManager()`, then call its `AddAbility()` or `RemoveAbility()` methods.
+</Alert>
+
 Although registration occurs on the server, ability callbacks run in both the predicted client simulation and the authoritative server simulation. Keep callback behavior deterministic so both simulations produce the same result.
+
+## Extend built-in abilities
+
+To customize a built-in ability, or any other ability definition, call `AvatarAbilities.extendAbility(entry, overrides)`. It returns a modified **copy** of the ability and never changes the original. The `entry` can be a built-in ability's name, such as `Identifiers.Ability.Jumping`, an ability `Class.ModuleScript`, or an ability definition table.
+
+The `overrides` table uses the same fields as an ability definition, all optional. How each field combines with the base ability depends on its type:
+
+<table>
+<thead>
+  <tr>
+    <th>Field Type</th>
+    <th>Behavior</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Settings tables such as `Configuration`, `State`, `Input`, `ExclusiveGroup`, and `TimedLabels`</td>
+    <td>Merge key by key. Name only the keys you want to change.</td>
+  </tr>
+  <tr>
+    <td>Lists such as `Labels`, `Blocks`, `Stops`, and `Suspends`</td>
+    <td>Replace the base list. Include `Rule.Super` in the list to keep the base list's items at that position.</td>
+  </tr>
+  <tr>
+    <td>Conditions (`StartsWhen`, `RunsWhile`)</td>
+    <td>Replace the base condition. Use `Rule.Super` inside the new condition to include the base condition, for example `All(Super, "Extra")`.</td>
+  </tr>
+  <tr>
+    <td>Lifecycle callbacks such as `OnStart`</td>
+    <td>Replace the base callback. Your callback receives the base callback as an extra last argument, `super`. The base behavior runs only if you call `super`.</td>
+  </tr>
+</tbody>
+</table>
+
+For example, the following override makes the built-in **Jumping** ability jump higher, and blocks it while the custom dash ability's `Dashing` label is present, in addition to its existing blocks:
+
+```lua
+local AvatarAbilities = require("@rbx/AvatarAbilities")
+
+local Ability = AvatarAbilities.Identifiers.Ability
+local Super = AvatarAbilities.Rule.Super
+
+local HighJumping = AvatarAbilities.extendAbility(Ability.Jumping, {
+	Blocks = { Super, "Dashing" },
+	Configuration = { JumpHeight = 12 },
+})
+```
+
+## Ability presets
+
+`AvatarAbilities.Presets` contains ready-made ability lists for common character setups:
+
+<table>
+<thead>
+  <tr>
+    <th>Preset</th>
+    <th>Abilities</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>`Presets.Abilities.Default`</td>
+    <td>All built-in abilities.</td>
+  </tr>
+  <tr>
+    <td>`Presets.Abilities.HumanoidParity`</td>
+    <td>The abilities that match legacy `Class.Humanoid` behavior: every built-in ability except **Crouching**, **Sprinting**, and the abilities for grabbing, holding, and throwing objects.</td>
+  </tr>
+  <tr>
+    <td>`Presets.Abilities.None`</td>
+    <td>No abilities, so the character is an inert rigid body.</td>
+  </tr>
+</tbody>
+</table>
+
+`Presets.Default`, `Presets.HumanoidParity`, and `Presets.Bare` are full character configurations built from these lists.
+
+To set the abilities that every character starts with, add a `Class.ModuleScript` named `AbilityManagerCharacterConfig` to `Class.ReplicatedStorage`. It returns a character configuration whose `Abilities` list can mix built-in ability names, ability modules, and definition tables such as the output of `extendAbility()`. The following module starts from the legacy humanoid preset and swaps **Jumping** for the extended version above:
+
+```lua title="ModuleScript (AbilityManagerCharacterConfig) in ReplicatedStorage"
+local AvatarAbilities = require("@rbx/AvatarAbilities")
+
+local Ability = AvatarAbilities.Identifiers.Ability
+local Presets = AvatarAbilities.Presets
+local Super = AvatarAbilities.Rule.Super
+
+local HighJumping = AvatarAbilities.extendAbility(Ability.Jumping, {
+	Blocks = { Super, "Dashing" },
+	Configuration = { JumpHeight = 12 },
+})
+
+local abilities = {}
+for _, ability in Presets.Abilities.HumanoidParity do
+	table.insert(abilities, if ability == Ability.Jumping then HighJumping else ability)
+end
+
+return {
+	Abilities = abilities,
+}
+```
+
+The module lives in `Class.ReplicatedStorage`, not in the character, so the server and every client read the same configuration.
 
 ## Input definition
 

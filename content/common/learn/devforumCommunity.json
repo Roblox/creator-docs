@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-18",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -75,7 +75,7 @@
       "date": "2026-11-08",
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
-      "likes": 86,
+      "likes": 87,
       "replies": 69,
       "tags": ["studio", "linux"]
     },
@@ -141,18 +141,6 @@
       "likes": 65,
       "replies": 13,
       "tags": ["materials"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4878064",
-      "title": "How to Color Folders in Roblox Studio",
-      "description": "This is a very recent feature (added a day ago from this post from what I can tell), so I’m just shedding light on it. It’s very simple, every Folder has a “IconTint” property on t…",
-      "author": "auns wife",
-      "date": "2026-09-17",
-      "href": "https://devforum.roblox.com/t/how-to-color-folders-in-roblox-studio/4878064",
-      "hue": 304,
-      "likes": 82,
-      "replies": 17
     },
     {
       "audience": "community",
@@ -234,8 +222,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 125,
-      "replies": 189
+      "likes": 130,
+      "replies": 192
     },
     {
       "audience": "community",
@@ -272,9 +260,22 @@
       "date": "2026-11-14",
       "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
       "hue": 236,
-      "likes": 65,
+      "likes": 68,
       "replies": 25,
       "tags": ["studio", "plugin", "icons"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4994228",
+      "title": "[Winter Sale] 117 R15 Fantasy RPG Combat Animations Made with Roblox’s Clip Editor",
+      "description": "WINTER SALE 2026 — LIMITED-TIME OFFER! Want to use these animations in your game? 72 R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99 → $12.99 USD) 45 R15 Fantasy…",
+      "author": "GAMESBOY",
+      "date": "2026-11-17",
+      "href": "https://devforum.roblox.com/t/winter-sale-117-r15-fantasy-rpg-combat-animations-made-with-robloxs-clip-editor/4994228",
+      "hue": 68,
+      "likes": 69,
+      "replies": 29,
+      "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
       "audience": "community",
@@ -288,19 +289,6 @@
       "likes": 33,
       "replies": 11,
       "tags": ["scripting", "studio", "help"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4994228",
-      "title": "[117 R15 Combat Animations] I Made Two Fantasy RPG Packs Using Roblox’s Clip Editor",
-      "description": "WINTER SALE 2026 — LIMITED-TIME OFFER! Want to use these animations in your game? 72 R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99 → $12.99 USD) 45 R15 Fantasy…",
-      "author": "GAMESBOY",
-      "date": "2026-11-17",
-      "href": "https://devforum.roblox.com/t/117-r15-combat-animations-i-made-two-fantasy-rpg-packs-using-robloxs-clip-editor/4994228",
-      "hue": 68,
-      "likes": 66,
-      "replies": 28,
-      "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
       "audience": "community",
@@ -337,7 +325,7 @@
       "date": "2026-12-12",
       "href": "https://devforum.roblox.com/t/addservice-revolutionary-invention-for-roblox-developers/5028947",
       "hue": 228,
-      "likes": 77,
+      "likes": 78,
       "replies": 22
     },
     {
@@ -514,6 +502,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4896808",
+      "title": "Server Authority: Best Practices!",
+      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
+      "author": "Noctua",
+      "date": "2026-09-26",
+      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
+      "hue": 328,
+      "likes": 35,
+      "replies": 3
+    },
+    {
+      "audience": "community",
       "id": "devforum-4908183",
       "title": "Engine v1.2.0 | Extend Roblox with custom services, systems and packages",
       "description": "This project is currently private and no longer public. Engine has been in the making for a long time, and today v1.0.0 is out for everyone. Engine is a framework by Arthonier that…",
@@ -549,18 +549,6 @@
       "hue": 32,
       "likes": 34,
       "replies": 15
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4896808",
-      "title": "Server Authority: Best Practices!",
-      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
-      "author": "Noctua",
-      "date": "2026-09-26",
-      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
-      "hue": 328,
-      "likes": 34,
-      "replies": 3
     },
     {
       "audience": "community",
@@ -616,19 +604,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4877313",
-      "title": "Optimization Encyclopedia — TNLØ™",
-      "description": "Optimization Encyclopedia — TNLØ ™ This post will grow into an insanely large encyclopedia of Luau optimization. For now, we start with one simple rule. CONCAT (~x2 speed boost) Wh…",
-      "author": "GrandiusOptimizus",
-      "date": "2026-09-17",
-      "href": "https://devforum.roblox.com/t/optimization-encyclopedia-%E2%80%94-tnl%C3%B8%E2%84%A2/4877313",
-      "hue": 32,
-      "likes": 32,
-      "replies": 11,
-      "tags": ["scripting", "optimization", "tutorials"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4928171",
       "title": "R15 Ragdoll [AnimationConstraint compatible]",
       "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
@@ -639,6 +614,32 @@
       "likes": 19,
       "replies": 10,
       "tags": ["physics", "ragdoll"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5004789",
+      "title": "Solara injection detection using Stats",
+      "description": "Today me and my friend @uh_0wen figured out that when solara injects into roblox, they add ONE more instance into the game, and you may be wondering, how are we gonn…",
+      "author": "quivings",
+      "date": "2026-11-25",
+      "href": "https://devforum.roblox.com/t/solara-injection-detection-using-stats/5004789",
+      "hue": 68,
+      "likes": 29,
+      "replies": 14,
+      "tags": ["anti-exploit", "antihack"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4938199",
+      "title": "Potassium detection on injection after their latest patch",
+      "description": "PATCHED PATCHED PATCHED (they finally managed to fix it, they generate a random marker every time now) hey, after the '' trigger from the original post stopped working, i found a d…",
+      "author": "minnie",
+      "date": "2026-10-16",
+      "href": "https://devforum.roblox.com/t/potassium-detection-on-injection-after-their-latest-patch/4938199",
+      "hue": 320,
+      "likes": 17,
+      "replies": 9,
+      "tags": ["anti-exploit", "exploit", "antihack", "detection"]
     }
   ]
 }

@@ -100,6 +100,34 @@ curl --location 'https://apis.roblox.com/cloud/v2/users/${UserId}/notifications'
 }'
 ```
 
+### Schedule notifications
+
+To send a notification at a future time instead of right away, set the optional `payload.scheduleTime` field to a future UTC timestamp in ISO 8601 format, such as `2027-06-01T18:00:00Z`. If you leave it out, Roblox sends the notification immediately. If the timestamp isn't in the future when the request is processed, the API returns HTTP 400 (Bad Request).
+
+```bash title="Schedule an experience notification"
+curl --location 'https://apis.roblox.com/cloud/v2/users/${UserId}/notifications' \
+--header 'x-api-key: ${ApiKey}' \
+--header 'Content-Type: application/json' \
+--data '{
+	"source": {
+		"universe": "universes/${UniverseID}"
+	},
+	"payload": {
+		"message_id": "${AssetID}",
+		"type": "MOMENT",
+		"scheduleTime": "${ScheduleTime}"
+	}
+}'
+```
+
+Keep the following in mind when scheduling notifications:
+
+- Each user can have up to **3** pending scheduled notifications per experience. A slot frees up once a notification is delivered or canceled.
+- Opt-in status and daily limits are checked again at delivery time. A scheduled notification might not be sent if the user has opted out or reached the daily limit by then.
+- If you send the same notification string (`message_id`) to the same user in the same experience more than once within about 2 minutes, Roblox treats the requests as duplicates and schedules only one.
+
+To manage scheduled notifications, see [List scheduled notifications](../../production/promotion/experience-notifications.md#list-scheduled-notifications), [Cancel a scheduled notification](../../production/promotion/experience-notifications.md#cancel-a-scheduled-notification), and [Check notification opt-in](../../production/promotion/experience-notifications.md#check-notification-opt-in). Listing and checking opt-in require the `user.user-notification:read` permission; creating and canceling require `user.user-notification:write`.
+
 ## Rate limits and delivery
 
 Each user can receive **one** notification per day from a given experience, and you receive transparent feedback when a user's throttle limit is reached.

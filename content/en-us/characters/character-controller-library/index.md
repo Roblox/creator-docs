@@ -50,12 +50,16 @@ Structurally, an ability is a self-contained Luau table that primarily specifies
     <td>The input which triggers the ability. `Input.Mode` controls how the input starts and stops the ability; `RunsWhile` holds world conditions only, never the input itself; see [inputs](#inputs).</td>
   </tr>
   <tr>
-    <td>`Config`, `State`</td>
-    <td>Default configuration values and replicated state for each ability registration. Callbacks read configuration from `abilityCtx.Config` and read or write replicated state through `abilityCtx.State`.</td>
+    <td>`Configuration`, `State`</td>
+    <td>Default configuration values and replicated state for each ability registration. Callbacks read configuration from `abilityCtx.Configuration` and read or write replicated state through `abilityCtx.State`.</td>
   </tr>
   <tr>
     <td>`OnSetup`, `OnStart`, `OnStop`, `OnUpdate`, `OnTeardown`</td>
     <td>Lifecycle callbacks where the ability's actual behavior is scripted; see [callbacks](#callbacks).</td>
+  </tr>
+  <tr>
+    <td>`TrackUIState`, `GetUIStateOverride`</td>
+    <td>Whether the ability publishes a UI state for buttons and other UI, and an optional callback to customize it; see [UI state](#ui-state).</td>
   </tr>
 </tbody>
 </table>
@@ -474,7 +478,7 @@ Each callback function's first parameter, `managerCtx`, is a `ManagerContext` ob
 
 The second parameter, `abilityCtx`, is an `AbilityContext` object with engine-managed tables for the current ability registration:
 
-- `abilityCtx.Config` — Read-only configuration values for this ability registration.
+- `abilityCtx.Configuration` — Read-only configuration values for this ability registration.
 - `abilityCtx.State` — Mutable state that replicates through the DataModel. [Server Authority](../../projects/server-authority/index.md) restores these values during rollback and resimulation.
 - `abilityCtx.Local` — Mutable scratch state that doesn't replicate or participate in rollback.
 
@@ -483,3 +487,82 @@ Store custom callback data in `abilityCtx.State` or `abilityCtx.Local`. Writing 
 <Alert severity="warning">
 Callbacks must **never** yield as they run inside the engine's synchronous step and yielding breaks the frame. Do **not** include any yielding functions such as `Library.task.wait()` or `Class.Instance:WaitForChild()|WaitForChild()`. Simulation callbacks also restrict some DataModel operations, including `Class.Instance:Destroy()|Destroy()`. You can set attributes and update physics in a callback. For instance lifecycle or other restricted work, set an attribute in the callback and respond to it from a regular script.
 </Alert>
+
+### UI state
+
+To drive UI such as a touch button from an ability, set `TrackUIState = true` in its definition. The ability then publishes a `UIState` integer attribute in its `SyncedState`, which you can read with `AvatarAbilities.getAbilitySyncedStateForCharacter()`. Built-in abilities such as **Jumping**, **Sprinting**, and **Crouching** already track their UI state.
+
+By default, the value combines whether the ability is enabled, active, and (with `Input.TrackValidity`) able to start, as one of the values in `AvatarAbilities.UIState`:
+
+<table>
+<thead>
+  <tr>
+    <th>Value</th>
+    <th>Integer</th>
+    <th>Meaning</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>`UIState.Hidden`</td>
+    <td>`0`</td>
+    <td>The ability is disabled. A disabled ability always publishes this value.</td>
+  </tr>
+  <tr>
+    <td>`UIState.Disabled`</td>
+    <td>`1`</td>
+    <td>The ability can't be used right now.</td>
+  </tr>
+  <tr>
+    <td>`UIState.Normal`</td>
+    <td>`2`</td>
+    <td>The ability is ready to use.</td>
+  </tr>
+  <tr>
+    <td>`UIState.Active`</td>
+    <td>`3`</td>
+    <td>The ability is in use.</td>
+  </tr>
+</tbody>
+</table>
+
+To customize the value, add a `GetUIStateOverride(managerCtx, abilityCtx, uiState)` callback. It receives the default value and returns the value to publish, so return `uiState` unchanged for any state you don't customize. It can return any integer, which lets your UI show game-specific states such as a cooldown. The callback should only read state, not change it, and it isn't called while the ability is disabled.
+
+```lua title="Show a dash as disabled during its cooldown"
+local Dash: AvatarAbilities.AbilityDefinition = {
+	Name = "Dash",
+	-- ...
+	TrackUIState = true,
+}
+
+function Dash.GetUIStateOverride(managerCtx, abilityCtx, uiState)
+	if uiState == AvatarAbilities.UIState.Normal and managerCtx.AbilityManager:HasLabel("DashCooldown") then
+		return AvatarAbilities.UIState.Disabled
+	end
+	return uiState
+end
+```
+
+To update UI when the value changes, connect to the attribute's changed signal:
+
+```lua title="LocalScript"
+local Players = game:GetService("Players")
+local AvatarAbilities = require("@rbx/AvatarAbilities")
+
+local function onCharacterAdded(character: Model)
+	if not AvatarAbilities.waitForAbility(character, "Dash", 10) then return end
+
+	local syncedState = AvatarAbilities.getAbilitySyncedStateForCharacter(character, "Dash")
+	if not syncedState then return end
+
+	syncedState:GetAttributeChangedSignal("UIState"):Connect(function()
+		local uiState = syncedState:GetAttribute("UIState")
+		print("Dash UI state:", uiState)
+	end)
+end
+
+Players.LocalPlayer.CharacterAdded:Connect(onCharacterAdded)
+if Players.LocalPlayer.Character then
+	onCharacterAdded(Players.LocalPlayer.Character)
+end
+```

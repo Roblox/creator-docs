@@ -38,7 +38,7 @@ Any violation of these requirements may lead to moderation actions, including (b
 
 ## Rewarded ads
 
-A prize a player gets for interacting with an ad is an **ad reward**, called an **Advertising Reward Mechanism** in the [Advertising Standards](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards#:~:text=ad%2Drelated%20payouts.-,Advertising%20Integrations,-Ad%20Fraud). You can offer ad rewards only to players 13 and older. Declare the reward when you register the campaign, and give it only to players the eligibility check approves.
+A prize a player gets for interacting with an ad is an **ad reward**, called an **Advertising Reward Mechanism** in the [Advertising Standards](https://en.help.roblox.com/hc/en-us/articles/13722260778260-Advertising-Standards#:~:text=Rewarded%20Ad%20Integrations). You can offer ad rewards only to players 13 and older. Declare the reward when you register the campaign, and give it only to players the eligibility check approves.
 
 ### The 4-question check
 

@@ -227,7 +227,7 @@ To address these challenges, the [Character Controller Library](../characters/ch
 
 When you opt in to CCL in [Avatar Settings](../studio/avatar-settings.md), you can experiment with ability configurations as your game is running and modify specific controllers to adjust the physical simulation of the character and its interaction with the environment, such as the character's base movement speed.
 
-<img src="../assets/studio/general/Avatar-Settings-CCL.png" width="50%" alt="Character Controller Library toggle in the Avatar Settings window" />
+<img src="../assets/studio/general/Avatar-Settings-Motion-System.png" width="50%" alt="Movement tab of the Avatar Settings window, with Classic Movement selected" />
 
 ### SLIM for rendering
 

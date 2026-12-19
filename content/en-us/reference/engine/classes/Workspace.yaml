@@ -169,31 +169,6 @@ properties:
       can_save: true
     capabilities:
       - Basic
-  - name: Workspace.AvatarUnificationMode
-    summary: |
-      Enables the R6 to R15 adapter, allowing R15 avatars to join R6
-      experiences.
-    description: |
-      When `Enum.AvatarUnificationMode.Enabled`, R15 avatars can join R6
-      experiences via the R6 to R15 adapter. R15 characters receive invisible
-      adapter parts with R6-compatible names welded to their corresponding R15
-      parts, preserving R6-like scale and movement while enabling R15 features
-      such as layered clothing and animatable heads. Only relevant when the
-      experience's avatar type is set to R6.
-    code_samples: []
-    type: AvatarUnificationMode
-    tags:
-      - NotScriptable
-    deprecation_message: ''
-    security:
-      read: None
-      write: None
-    thread_safety: ReadSafe
-    category: Behavior
-    serialization:
-      can_load: true
-      can_save: true
-    capabilities: []
   - name: Workspace.ClientAnimatorThrottling
     summary: |
       Specifies the animation throttling mode for the local client.

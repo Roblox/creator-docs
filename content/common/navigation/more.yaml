@@ -5,3 +5,5 @@ navigation:
     path: /learn/more/rounded-corners
   - title: How Lua became Luau
     path: /learn/more/luau
+  - title: 'The space between: 2.5D on Roblox'
+    path: /learn/more/2-5d

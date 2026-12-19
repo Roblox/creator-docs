@@ -19,6 +19,10 @@ To upload an avatar asset to the Marketplace, you must:
 
 In general, upload fees are not refunded if an item is rejected through moderation. If your asset clears the uploading process, your asset is ready to publish to the Marketplace.
 
+<Alert severity="warning">
+To publish an item to the Marketplace and keep it on-sale, the individual creator or group owner must have a [Roblox Plus](../production/monetization/roblox-plus.md) or [Premium 1000/2200](https://en.help.roblox.com/hc/en-us/articles/360024256251-Roblox-Premium-Membership) membership. Make sure your account meets all [creator requirements](./marketplace-policy.md#creator-requirements) before paying any upload fees.
+</Alert>
+
 ## Publishing advance
 
 A publishing advance is a refundable upfront fee that you pay at the time of publishing an item. The publishing advance does not apply for **free Limited items** which require a [per-unit fee](#per-unit-fee). Items taken off-sale and put back on-sale do not require another publishing advance.

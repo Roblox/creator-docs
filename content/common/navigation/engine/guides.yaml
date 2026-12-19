@@ -117,6 +117,8 @@ navigation:
         path: /parts/terrain
       - title: Custom terrain materials
         path: /parts/custom-terrain-materials
+      - title: Voxel buffers (early access)
+        path: /parts/terrain-voxel-buffers
       - title: Physics
         path: /physics/
         section:

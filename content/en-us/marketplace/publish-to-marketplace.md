@@ -10,6 +10,10 @@ In order to publish and sell assets on the Marketplace, your account or group mu
 1. [Upload the asset](#upload-an-asset) through Studio for validation and moderation.
 2. [Publish the asset](#publish-an-asset) to the Marketplace after configuring metadata and Marketplace settings.
 
+<Alert severity="warning">
+To publish an item to the Marketplace and keep it on-sale, the individual creator or group owner must have a [Roblox Plus](../production/monetization/roblox-plus.md) or [Premium 1000/2200](https://en.help.roblox.com/hc/en-us/articles/360024256251-Roblox-Premium-Membership) membership. Make sure your account meets all [creator requirements](./marketplace-policy.md#creator-requirements) before paying any upload fees.
+</Alert>
+
 <Alert severity = 'info'>
 The following publishing instructions apply to 3D accessories and clothing assets. For other asset types:
 
