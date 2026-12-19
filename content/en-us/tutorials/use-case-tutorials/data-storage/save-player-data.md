@@ -244,7 +244,7 @@ To save and load the character's position:
 5. Add another helper function called **loadPosition** to load the saved coordinates for a player in the PlayerPosition data store. Use **`Class.PVInstance.PivotTo|PivotTo`** to restore the character's position in the world. Since the player's saved position is returned as a table, you have to rebuild a **Vector3** and then convert it to a **CFrame** to move the character.
 
    ```lua
-   local function loadPosition(userId, character)
+   local function loadPosition(player, character)
       local userId = player.UserId
 
       local success, savedCoords = pcall(function()
