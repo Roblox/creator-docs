@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-21",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -11,8 +11,8 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/ive-uncopylocked-my-games-asimo3089/4908296",
       "hue": 176,
-      "likes": 195,
-      "replies": 31
+      "likes": 199,
+      "replies": 32
     },
     {
       "audience": "community",
@@ -23,7 +23,7 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 137,
+      "likes": 142,
       "replies": 24,
       "tags": ["vfx"]
     },
@@ -36,7 +36,7 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 111,
+      "likes": 113,
       "replies": 29,
       "tags": ["studio", "icon", "icons"]
     },
@@ -49,8 +49,8 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 81,
-      "replies": 38,
+      "likes": 86,
+      "replies": 42,
       "tags": ["textures", "materials", "2016"]
     },
     {
@@ -75,9 +75,21 @@
       "date": "2026-11-08",
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
-      "likes": 87,
+      "likes": 88,
       "replies": 69,
       "tags": ["studio", "linux"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4922518",
+      "title": "Imgui-luau: Dear ImGui for Roblox",
+      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
+      "author": "Bug",
+      "date": "2026-10-09",
+      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
+      "hue": 118,
+      "likes": 77,
+      "replies": 29
     },
     {
       "audience": "community",
@@ -91,18 +103,6 @@
       "likes": 79,
       "replies": 25,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4922518",
-      "title": "Imgui-luau: Dear ImGui for Roblox",
-      "description": "Dear ImGui is the immediate-mode GUI library behind debug tools and editors across much of the games industry. This is a near line-by-line port of it to Luau (docking branch, 1.93)…",
-      "author": "Bug",
-      "date": "2026-10-09",
-      "href": "https://devforum.roblox.com/t/imgui-luau-dear-imgui-for-roblox/4922518",
-      "hue": 118,
-      "likes": 76,
-      "replies": 29
     },
     {
       "audience": "community",
@@ -151,7 +151,7 @@
       "date": "2026-09-23",
       "href": "https://devforum.roblox.com/t/v013-bloodfx-%E2%80%94-part-based-blood-for-roblox/4890207",
       "hue": 328,
-      "likes": 53,
+      "likes": 54,
       "replies": 11,
       "tags": ["scripting", "opensource"]
     },
@@ -164,7 +164,7 @@
       "date": "2026-11-21",
       "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
       "hue": 168,
-      "likes": 54,
+      "likes": 55,
       "replies": 16,
       "tags": ["scripting", "gui"]
     },
@@ -180,6 +180,18 @@
       "likes": 75,
       "replies": 16,
       "tags": ["studio", "roblox", "ai", "skills"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 133,
+      "replies": 200
     },
     {
       "audience": "community",
@@ -212,18 +224,6 @@
         "optimization",
         "performance"
       ]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 130,
-      "replies": 192
     },
     {
       "audience": "community",
@@ -330,6 +330,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4980118",
+      "title": "ZCheat — A simple but powerful anti-exploit",
+      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
+      "author": "Nicollas09777",
+      "date": "2026-11-07",
+      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
+      "hue": 118,
+      "likes": 102,
+      "replies": 41,
+      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4906646",
       "title": "Infinite Ocean v1.4.0 | An open source, endless, scriptable ocean module, plus a Studio plugin to set it up",
       "description": "Documentation | Module source (MIT) | Showcase place | Studio plugin | Discord v1.4.0 - performance update The waves are now drawn in parallel on Actors, the physics starts before…",
@@ -355,19 +368,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4980118",
-      "title": "ZCheat — A simple but powerful anti-exploit",
-      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
-      "author": "Nicollas09777",
-      "date": "2026-11-07",
-      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
-      "hue": 118,
-      "likes": 100,
-      "replies": 41,
-      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4970170",
       "title": "AcesBrush - paint foliage, rocks and props onto anything [Plugin]",
       "description": "Stop placing trees one by one. AcesBrush turns set dressing into painting. Pick your trees, rocks, grass and props, then sweep the brush across your map and watch it fill with natu…",
@@ -378,6 +378,19 @@
       "likes": 51,
       "replies": 19,
       "tags": ["studio", "building", "modeling"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4985352",
+      "title": "LUI - Code in the same language you make games with, but for apps!",
+      "description": "Update (November 28): LUI Preview 5 is now available! Preview 5 moves LUI toward a general-purpose Luau runtime with expanded filesystem access, experimental native FFI bindings, S…",
+      "author": "lowwhy",
+      "date": "2026-11-10",
+      "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
+      "hue": 72,
+      "likes": 44,
+      "replies": 32,
+      "tags": ["scripting", "opensource"]
     },
     {
       "audience": "community",
@@ -439,19 +452,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4985352",
-      "title": "LUI - Code in the same language you make games with, but for apps!",
-      "description": "Update (November 28): LUI Preview 5 is now available! Preview 5 moves LUI toward a general-purpose Luau runtime with expanded filesystem access, experimental native FFI bindings, S…",
-      "author": "lowwhy",
-      "date": "2026-11-10",
-      "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
-      "hue": 72,
-      "likes": 34,
-      "replies": 28,
-      "tags": ["scripting", "opensource"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4929093",
       "title": "[Paid] Cat Controller - 7 Playable Cats, Ledge Jumping & Emotes",
       "description": "I’ve released a cat controller for Roblox, with seven playable cats and a movement system built around their animations. Key Features WASD movement with walking, jogging, and runni…",
@@ -509,7 +509,7 @@
       "date": "2026-09-26",
       "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
       "hue": 328,
-      "likes": 35,
+      "likes": 36,
       "replies": 3
     },
     {
@@ -552,6 +552,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5004789",
+      "title": "Solara injection detection using Stats",
+      "description": "Today me and my friend @uh_0wen figured out that when solara injects into roblox, they add ONE more instance into the game, and you may be wondering, how are we gonn…",
+      "author": "quivings",
+      "date": "2026-11-25",
+      "href": "https://devforum.roblox.com/t/solara-injection-detection-using-stats/5004789",
+      "hue": 68,
+      "likes": 30,
+      "replies": 14,
+      "tags": ["anti-exploit", "antihack"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4973070",
       "title": "[PLUGIN] ProjectComplete - Auto Completer!",
       "description": "NOTE: This plugin is coming to its completion and I have no idea what else I should add! If you think you have an idea then please say it here! =) Hello! I have realised that alot…",
@@ -575,6 +588,19 @@
       "likes": 27,
       "replies": 22,
       "tags": ["scripting", "opensource", "luau", "guide", "documentation"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4938199",
+      "title": "Potassium detection on injection after their latest patch",
+      "description": "PATCHED PATCHED PATCHED (they finally managed to fix it, they generate a random marker every time now) hey, after the '' trigger from the original post stopped working, i found a d…",
+      "author": "minnie",
+      "date": "2026-10-16",
+      "href": "https://devforum.roblox.com/t/potassium-detection-on-injection-after-their-latest-patch/4938199",
+      "hue": 320,
+      "likes": 18,
+      "replies": 9,
+      "tags": ["anti-exploit", "exploit", "antihack", "detection"]
     },
     {
       "audience": "community",
@@ -614,32 +640,6 @@
       "likes": 19,
       "replies": 10,
       "tags": ["physics", "ragdoll"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5004789",
-      "title": "Solara injection detection using Stats",
-      "description": "Today me and my friend @uh_0wen figured out that when solara injects into roblox, they add ONE more instance into the game, and you may be wondering, how are we gonn…",
-      "author": "quivings",
-      "date": "2026-11-25",
-      "href": "https://devforum.roblox.com/t/solara-injection-detection-using-stats/5004789",
-      "hue": 68,
-      "likes": 29,
-      "replies": 14,
-      "tags": ["anti-exploit", "antihack"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4938199",
-      "title": "Potassium detection on injection after their latest patch",
-      "description": "PATCHED PATCHED PATCHED (they finally managed to fix it, they generate a random marker every time now) hey, after the '' trigger from the original post stopped working, i found a d…",
-      "author": "minnie",
-      "date": "2026-10-16",
-      "href": "https://devforum.roblox.com/t/potassium-detection-on-injection-after-their-latest-patch/4938199",
-      "hue": 320,
-      "likes": 17,
-      "replies": 9,
-      "tags": ["anti-exploit", "exploit", "antihack", "detection"]
     }
   ]
 }

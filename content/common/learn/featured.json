@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-21",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
     {
@@ -121,7 +121,7 @@
           "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/a/4/6/1/a461a2952e9fc19385a04a0ce695cbb09908c4de.jpeg"
         }
       },
-      "likeCount": 91,
+      "likeCount": 94,
       "commentCount": 7
     },
     {
@@ -1207,7 +1207,7 @@
           "url": "https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/5/1/5/a/515aaead4f596258e9d054c35a19ef40f2d181d1.jpeg"
         }
       },
-      "likeCount": 1606,
+      "likeCount": 1616,
       "commentCount": 75
     },
     {

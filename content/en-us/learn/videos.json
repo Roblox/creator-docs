@@ -22,6 +22,29 @@
     }
   },
   "videos": {
+    "yatnHuHf2ak": {
+      "title": "Finding the Drive: Making a High-Fidelity Racing Game on Roblox",
+      "description": "What does it take to build a high-fidelity racing game on Roblox? Michael, developer of Ignition Switch and Octane, shares the wins, challenges, and surprises he encountered along…",
+      "date": "2026-12-18",
+      "duration": "3:32",
+      "image": "https://img.youtube.com/vi/yatnHuHf2ak/hq720.jpg",
+      "channel": true
+    },
+    "B3bZHRfnwdo": {
+      "title": "How to make natural sounds on Roblox",
+      "description": "Learn how to make character footsteps and animations sound like the material they're interacting with.",
+      "date": "2026-12-18",
+      "duration": "2:56",
+      "image": "https://img.youtube.com/vi/B3bZHRfnwdo/hq720.jpg",
+      "links": {
+        "https://github.com/Roblox/resources/blob/main/experiences/animation-events/AnimationEvents.rbxl": {
+          "kind": "code",
+          "title": "AnimationEvents.rbxl"
+        }
+      },
+      "channel": true,
+      "playlists": ["PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"]
+    },
     "N7n1xb3ucGU": {
       "title": "How to Make A Simple R15 Rig with IK Legs In Blender",
       "description": "In this video, we'll be going over how you can make yourself a super simple R15 rig that includes IK legs! I recommend you follow along, as you should hopefully feel a bit more com…",
@@ -99,6 +122,12 @@
       "date": "2026-12-02",
       "duration": "9:22",
       "image": "https://img.youtube.com/vi/FsLTH64iWPw/hq720.jpg",
+      "links": {
+        "https://github.com/Roblox/resources/tree/main/experimental/2.5d-demo": {
+          "kind": "code",
+          "title": "2.5d demo"
+        }
+      },
       "channel": true,
       "playlists": ["PLMneGxZNs3ZbZU-uwTgeK2yKXzu2jkct3"]
     },
@@ -2383,6 +2412,7 @@
           "kind": "docs",
           "title": "Start learning with tutorials"
         },
+        "/assistant/guide": { "kind": "docs", "title": "Assistant for Studio" },
         "/get-started": { "kind": "docs", "title": "Get Started" }
       },
       "channel": true

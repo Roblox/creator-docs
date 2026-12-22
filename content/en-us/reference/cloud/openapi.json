@@ -21354,6 +21354,181 @@
         }
       }
     },
+    "/core-content/v1/allowlist-self-enrollment-eligibility": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Checks whether a universe is eligible for self-enrollment in the Core Content allowlist.\nThe universe must not already have an active universe bypass, expedited bypass, or expedited deposit.\nThe acting user must be the resolved owner or have publish / view-analytics access.\nEligibility follows the resolved owner user id (user owner, or group owner for group universes).",
+        "operationId": "CoreContent_GetAllowlistSelfEnrollmentEligibility",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetAllowlistSelfEnrollmentEligibilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetAllowlistSelfEnrollmentEligibility"
+        }
+      }
+    },
+    "/core-content/v1/creator-eligibility/{userId}": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Get the eligibility status of a single creator.",
+        "operationId": "CoreContent_GetCreatorEligibility",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCreatorEligibilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "user.publish-eligibility:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetCreatorEligibility"
+        }
+      }
+    },
     "/core-content/v1/metadata": {
       "get": {
         "tags": ["Metadata"],
@@ -21741,6 +21916,537 @@
         "x-roblox-primary-feature": "Universes",
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContentTransaction_GetStatus"
+        }
+      }
+    },
+    "/core-content/v1/universe-eligibility/batch": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Batch get the eligibility status of multiple universes.",
+        "operationId": "CoreContent_BatchGetUniversePublishEligibility",
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BatchGetUniversePublishEligibilityRequest"
+                  }
+                ],
+                "description": "Request to batch get universe publish eligibility for multiple users."
+              }
+            },
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BatchGetUniversePublishEligibilityRequest"
+                  }
+                ],
+                "description": "Request to batch get universe publish eligibility for multiple users."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BatchGetUniversePublishEligibilityRequest"
+                  }
+                ],
+                "description": "Request to batch get universe publish eligibility for multiple users."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/BatchGetUniversePublishEligibilityRequest"
+                  }
+                ],
+                "description": "Request to batch get universe publish eligibility for multiple users."
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchGetUniversePublishEligibilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_BatchGetUniversePublishEligibility"
+        }
+      }
+    },
+    "/core-content/v1/universe-eligibility/{universeId}/creator-eligibility": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Get the creator eligibility for the owner of a universe.\nRequires either GranularEdit access or ViewAnalytics access on the universe for the acting user.",
+        "operationId": "CoreContent_GetUniverseCreatorEligibility",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUniverseCreatorEligibilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "universe-eligibility",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetUniverseCreatorEligibility"
+        }
+      }
+    },
+    "/core-content/v2/universe/{universeId}/age-estimation-status": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Gets whether the universe owner's AMP age estimation (FAE) is verified\nand whether they can invite playtesters.\nRequires publish access or analytics view access on the universe.",
+        "operationId": "CoreContent_GetUniverseAgeEstimationStatus",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUniverseAgeEstimationStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetUniverseAgeEstimationStatus"
+        }
+      }
+    },
+    "/core-content/v2/universe/{universeId}/audience-reach": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Gets the effective audience reach for a universe.",
+        "operationId": "CoreContent_GetUniverseAudienceReach",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUniverseAudienceReachResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetUniverseAudienceReach"
+        }
+      }
+    },
+    "/core-content/v2/universe/{universeId}/chip-status": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Gets the playability and audience chip status for a universe.",
+        "operationId": "CoreContent_GetUniverseChipStatus",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUniverseChipStatusResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.publish-eligibility:read",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetUniverseChipStatus"
+        }
+      }
+    },
+    "/core-content/v2/user/{userId}/publish-permissions": {
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Gets backend-derived publish permissions for a creator.",
+        "operationId": "CoreContent_GetCreatorPublishPermissions",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatorPublishPermissionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoreContentApi.ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "user.publish-eligibility:read",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CoreContent_GetCreatorPublishPermissions"
         }
       }
     },
@@ -25780,6 +26486,79 @@
         "x-roblox-primary-feature": "Notifications",
         "externalDocs": {
           "url": "https://create.roblox.com/docs/cloud/reference/features/notifications#post_creator_settings_v1_notifications_settings"
+        }
+      }
+    },
+    "/creator-transparency-service/v1/restriction": {
+      "get": {
+        "description": "Returns restriction information for the given content.",
+        "operationId": "CreatorTransparencyService_GetRestriction",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "content_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "content_type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetRestrictionResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "summary": "GetRestriction",
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 500
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.access-restriction:read",
+            "targetResourceSpecifier": "",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "tags": ["Universes"],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#CreatorTransparencyService_GetRestriction"
         }
       }
     },
@@ -50711,6 +51490,290 @@
         }
       }
     },
+    "/preset-chat/v2/creator/universe/{universeId}/preset-chat": {
+      "delete": {
+        "tags": ["Universes"],
+        "summary": "Reverts the universe to Roblox default presets.\nTransitions the most recent PUBLISHED version to REVOKED_DEFAULT_RESET and clears isLive.",
+        "operationId": "V2Creator_RevertToDefaults",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevertToDefaultsResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 10
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.preset-chat:write",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#V2Creator_RevertToDefaults"
+        }
+      },
+      "get": {
+        "tags": ["Universes"],
+        "summary": "Returns the current preset chat state for a universe, including overall status\nand per-preset statuses. Used by Creator Hub to render the preset management UI.",
+        "operationId": "V2Creator_GetUniversePresetState",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetUniversePresetStateResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 1000
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.preset-chat:read",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#V2Creator_GetUniversePresetState"
+        }
+      }
+    },
+    "/preset-chat/v2/creator/universe/{universeId}/preset-chat/draft": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Creates or updates a draft preset configuration for the universe.\nFull-replace model: if a DRAFT already exists it is overwritten; otherwise a new one is created.\nBlocks if a version is currently in PENDING_TRANSLATIONS or PENDING_SAFETY.",
+        "operationId": "V2Creator_UpsertPresetDraft",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertPresetDraftRequest"
+                  }
+                ],
+                "description": "UpsertPresetDraftRequest carries a full-replace draft preset configuration for a universe."
+              }
+            },
+            "text/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertPresetDraftRequest"
+                  }
+                ],
+                "description": "UpsertPresetDraftRequest carries a full-replace draft preset configuration for a universe."
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/UpsertPresetDraftRequest"
+                  }
+                ],
+                "description": "UpsertPresetDraftRequest carries a full-replace draft preset configuration for a universe."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpsertPresetDraftResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 30
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 300
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.preset-chat:write",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#V2Creator_UpsertPresetDraft"
+        }
+      }
+    },
+    "/preset-chat/v2/creator/universe/{universeId}/preset-chat/publish": {
+      "post": {
+        "tags": ["Universes"],
+        "summary": "Publishes the current DRAFT version, triggering translation and safety validation.\nReturns quickly — full validation is asynchronous.\nRate-limited to 3 successful publishes per universe per 24 hours.",
+        "operationId": "V2Creator_PublishPresetVersion",
+        "parameters": [
+          {
+            "name": "universeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishPresetVersionResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-roblox-stability": "EXPERIMENTAL",
+        "x-roblox-rate-limits": {
+          "perApiKeyOwner": {
+            "period": "MINUTE",
+            "maxInPeriod": 10
+          },
+          "perIpApiKeyOverride": {
+            "period": "MINUTE",
+            "maxInPeriod": 100
+          }
+        },
+        "x-roblox-scopes": [
+          {
+            "name": "universe.preset-chat:write",
+            "targetResourceSpecifier": "universe",
+            "firstPartyOAuthOnly": true
+          }
+        ],
+        "x-roblox-engine-usability": {
+          "apiKeyWithHttpService": false
+        },
+        "security": [
+          {
+            "roblox-legacy-cookie": []
+          },
+          {
+            "roblox-api-key": []
+          }
+        ],
+        "x-roblox-primary-feature": "Universes",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/universes#V2Creator_PublishPresetVersion"
+        }
+      }
+    },
     "/price-experimentation-api/v2/universes/{universeId}/experiments/{experimentId}/product-details": {
       "get": {
         "tags": ["Experiments"],
@@ -51057,6 +52120,7 @@
     },
     "/profile-insights-api/v1/multiProfileInsights": {
       "post": {
+        "tags": ["User profiles"],
         "operationId": "ProfileInsightsApi_Get",
         "requestBody": {
           "content": {
@@ -51126,7 +52190,8 @@
         },
         "x-roblox-scopes": [
           {
-            "name": "user.profile-insight:read"
+            "name": "user.profile-insight:read",
+            "firstPartyOAuthOnly": true
           }
         ],
         "x-roblox-engine-usability": {
@@ -51139,7 +52204,11 @@
           {
             "roblox-api-key": []
           }
-        ]
+        ],
+        "x-roblox-primary-feature": "User profiles",
+        "externalDocs": {
+          "url": "https://create.roblox.com/docs/cloud/reference/features/user-profiles#ProfileInsightsApi_Get"
+        }
       }
     },
     "/research-api/v1/research/query": {
@@ -116005,6 +117074,11 @@
         "additionalProperties": false,
         "description": "Standard error response model."
       },
+      "AgeBracketEnum": {
+        "enum": ["Unknown", "Under13", "Between13And18", "Over18"],
+        "type": "string",
+        "description": "Age bracket derived from request context age for the authenticated subject."
+      },
       "AgeGuidelinesInsight": {
         "type": "object",
         "properties": {
@@ -116141,6 +117215,11 @@
         },
         "additionalProperties": false,
         "description": "Webhook notification settings for an alert. When set, each webhook in the\n`receivers` list will be called whenever the alert fires or resolves.\nSet to `null` to disable webhook notifications for the alert."
+      },
+      "AllowlistTypeEnum": {
+        "enum": ["UniverseBypass", "TemporaryExpeditedFeeBypass"],
+        "type": "string",
+        "description": "Universe allowlist types used to override eligibility constraints."
       },
       "AnalyticsAlertControlPlane.Models.AlertConditionInput": {
         "type": "object",
@@ -117900,6 +118979,49 @@
           }
         }
       },
+      "AudienceReachNoticeKeyEnum": {
+        "enum": [
+          "underReview",
+          "expeditedPending",
+          "expeditedCompleted",
+          "restricted",
+          "discoveryBlocked",
+          "unrated",
+          "publishingTierAtRisk",
+          "expandReach",
+          "thresholdAtRisk",
+          "expeditedUpsell",
+          "allowlistSelfEnrollment",
+          "publishingFeeUpsell",
+          "textLimited"
+        ],
+        "type": "string"
+      },
+      "AudienceReachNoticeKeyEnumNotice": {
+        "required": ["key"],
+        "type": "object",
+        "properties": {
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AudienceReachNoticeKeyEnum"
+              }
+            ],
+            "description": "Canonical notice identifier."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Optional notice-specific metadata. Omitted from serialization when unused.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A notice to surface to a creator, with optional metadata."
+      },
       "Audio": {
         "type": "object",
         "allOf": [
@@ -118327,6 +119449,37 @@
             }
           }
         }
+      },
+      "BatchGetUniversePublishEligibilityRequest": {
+        "required": ["universeIds"],
+        "type": "object",
+        "properties": {
+          "universeIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "The list of universe IDs to check eligibility for."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request to batch get universe publish eligibility for multiple users."
+      },
+      "BatchGetUniversePublishEligibilityResponse": {
+        "required": ["universeEligibilities"],
+        "type": "object",
+        "properties": {
+          "universeEligibilities": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/UniverseEligibility"
+            },
+            "description": "Map of universe ID to its publishing eligibility. Keys are universe IDs."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for batch getting universe publish eligibility."
       },
       "BatchGrantPermissionsRequest": {
         "type": "object",
@@ -119770,6 +120923,62 @@
         "additionalProperties": false,
         "description": "Represents the review categories such as upvote, downvote, and star ratings.\nEach category contains a list of review options with IDs and labels."
       },
+      "CategoryGroupOutput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryOutput"
+            },
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "CategoryGroupOutput is a high-level grouping of preset categories in universe state."
+      },
+      "CategoryOutput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresetOutput"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "violation": {
+            "type": "string",
+            "description": "Why this category failed. Absent when this scan found no failure for it. A partial rejection\ncan set this while state stays APPROVED, for the language that was blocked. Uses the vocabulary\non PresetOutput.violation.",
+            "nullable": true
+          },
+          "hasViolation": {
+            "type": "boolean",
+            "description": "Gets whether the \"violation\" field is set",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "CategoryOutput is a preset category with its presets in universe state."
+      },
       "CategoryResponse": {
         "type": "object",
         "properties": {
@@ -120325,6 +121534,22 @@
           "HasPermissionReasonUnspecified"
         ],
         "type": "string"
+      },
+      "ChipStatusEnum": {
+        "enum": [
+          "Playtest",
+          "AllAges",
+          "Ages5Plus",
+          "Ages9Plus",
+          "Ages13Plus",
+          "Ages16Plus",
+          "Ages17Plus",
+          "Ages18Plus",
+          "NeedsAttention",
+          "Unplayable"
+        ],
+        "type": "string",
+        "description": "Summary status displayed for a universe publishing chip."
       },
       "ClientLog": {
         "required": [
@@ -121492,6 +122717,46 @@
         "additionalProperties": false,
         "description": "Usages of a consumer, e.g. my cool universe."
       },
+      "ContentMaturity": {
+        "required": [
+          "contentMaturity",
+          "descriptors",
+          "isUnrated",
+          "minimumAge"
+        ],
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "nullable": true
+          },
+          "minimumAge": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "descriptors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contentMaturity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContentMaturityEnum"
+              }
+            ]
+          },
+          "isUnrated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContentMaturityEnum": {
+        "enum": ["Unrated", "Minimal", "Mild", "Moderate", "Restricted"],
+        "type": "string"
+      },
       "ContentMessage": {
         "type": "object",
         "properties": {
@@ -121539,7 +122804,7 @@
         "type": "string",
         "description": "Content type supported for the outgoing webhook message."
       },
-      "CoreContentTransactionApi.ErrorResponse": {
+      "CoreContentApi.ErrorResponse": {
         "required": ["code"],
         "type": "object",
         "properties": {
@@ -121547,6 +122812,57 @@
             "allOf": [
               {
                 "$ref": "#/components/schemas/ErrorCodeEnum"
+              }
+            ],
+            "description": "The error code."
+          },
+          "message": {
+            "type": "string",
+            "description": "The error message.",
+            "nullable": true
+          },
+          "field": {
+            "type": "string",
+            "description": "Field on which endpoint failed.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Standard error response model."
+      },
+      "CoreContentTransactionApi.ErrorCodeEnum": {
+        "enum": [
+          "InternalError",
+          "NotAuthenticated",
+          "UnauthorizedUserAccess",
+          "FeatureDisabled",
+          "NotUniverseCreator",
+          "UniverseNotFound",
+          "TransactionNotFound",
+          "UpstreamDependencyFailure",
+          "InsufficientFunds",
+          "AlreadyPaid",
+          "RefundableTransactionNotFound",
+          "RefundableTransactionDoesNotExist",
+          "RefundAlreadyProcessed",
+          "RefundNotEligibleYet",
+          "PendingTransactionDoesNotExist",
+          "PendingTransactionConflict",
+          "PendingTransactionNotStale",
+          "PendingTransactionNotEligibleYet",
+          "PartialRefundConflict"
+        ],
+        "type": "string",
+        "description": "Error code for CoreContentTransactionApi.Models.Enums.ErrorCodeEnum."
+      },
+      "CoreContentTransactionApi.ErrorResponse": {
+        "required": ["code"],
+        "type": "object",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoreContentTransactionApi.ErrorCodeEnum"
               }
             ],
             "description": "The error code."
@@ -123108,6 +124424,30 @@
         "additionalProperties": false,
         "description": "Standard error response model."
       },
+      "CreatorEligibilityEnum": {
+        "enum": [
+          "AgeEstimationVerified",
+          "IdVerified",
+          "HasRobloxPremium",
+          "Has2SVEnabled",
+          "ModerationStatusOk",
+          "HasActiveSubscription",
+          "PhoneVerified"
+        ],
+        "type": "string",
+        "description": "Requirements for a creator to be eligible."
+      },
+      "CreatorEligibilityWarningEnum": {
+        "enum": [
+          "parentLinkExpiration",
+          "plusExpiration",
+          "plusGrantEndingSoon",
+          "plusGrantGracePeriod",
+          "plusGrantExpired"
+        ],
+        "type": "string",
+        "description": "Warnings for creator eligibility."
+      },
       "CreatorInvoiceReadinessRequirement": {
         "enum": ["invalid", "accountInfo", "invoicingContact"],
         "type": "string"
@@ -123159,6 +124499,43 @@
         "additionalProperties": false,
         "description": "Model representing a creator.",
         "nullable": true
+      },
+      "CreatorNoticeKeyEnum": {
+        "enum": [
+          "parentLinkExpiration",
+          "plusEligibility",
+          "currentTierAllowlisted",
+          "plusGrantGracePeriod",
+          "plusGrantEndingSoon",
+          "plusGrantExpired"
+        ],
+        "type": "string",
+        "description": "Canonical keys for creator notices."
+      },
+      "CreatorNoticeKeyEnumNotice": {
+        "required": ["key"],
+        "type": "object",
+        "properties": {
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorNoticeKeyEnum"
+              }
+            ],
+            "description": "Canonical notice identifier."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Optional notice-specific metadata. Omitted from serialization when unused.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A notice to surface to a creator, with optional metadata."
       },
       "CreatorNotification": {
         "type": "object",
@@ -123242,6 +124619,142 @@
         },
         "additionalProperties": false,
         "description": "Standard error response model."
+      },
+      "CreatorPublishPermissionRequirement": {
+        "required": ["id", "isCompleted", "isEnabled", "tierRequirements"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorEligibilityEnum"
+              }
+            ],
+            "description": "Canonical requirement identifier."
+          },
+          "isCompleted": {
+            "type": "boolean",
+            "description": "Whether the creator has completed this check."
+          },
+          "isEnabled": {
+            "type": "boolean",
+            "description": "Whether this check is live. `false` means the frontend should treat it as coming soon."
+          },
+          "tierRequirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorPublishPermissionTierRequirement"
+            },
+            "description": "Whether this requirement applies to each publish-permission column."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A creator publish-permission requirement and its current completion state."
+      },
+      "CreatorPublishPermissionTierRequirement": {
+        "required": ["isRequired", "tier"],
+        "type": "object",
+        "properties": {
+          "tier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorTierEnum"
+              }
+            ],
+            "description": "Publish-permission column."
+          },
+          "isRequired": {
+            "type": "boolean",
+            "description": "Whether the requirement is required for the column."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Whether one requirement applies to one publish-permission tier."
+      },
+      "CreatorPublishPermissionsResponse": {
+        "required": [
+          "ageBracket",
+          "countryCode",
+          "currentTier",
+          "notices",
+          "requirements",
+          "tierOrder"
+        ],
+        "type": "object",
+        "properties": {
+          "currentTier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorTierEnum"
+              }
+            ],
+            "description": "Tier the frontend should highlight as current.\nCoreContentApi.Models.Enums.CreatorTierEnum.Blocked is not in CoreContentApi.Models.Responses.CreatorPublishPermissionsResponse.TierOrder\nand should not highlight a column."
+          },
+          "tierOrder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorTierEnum"
+            },
+            "description": "Publish-permission columns in display order."
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorPublishPermissionRequirement"
+            },
+            "description": "Requirement rows for the creator's country matrix."
+          },
+          "ageBracket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgeBracketEnum"
+              }
+            ],
+            "description": "Age bracket used by clients to select localized copy and actions."
+          },
+          "countryCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Country code used to select the requirement matrix."
+          },
+          "hasExemptSubscription": {
+            "type": "boolean",
+            "description": "Whether the creator has an active Plus subscription\n(CoreContentApi.Models.Enums.CreatorEligibilityEnum.HasActiveSubscription) that exempts them\nfrom the publish fee.\nOmitted from serialization when `false`."
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorNoticeKeyEnumNotice"
+            },
+            "description": "Notices to surface as alerts or banners.\nOrder: parent-link expiration, Plus eligibility, then current-tier allowlist."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Semantic creator publish-permissions configuration and current creator state."
+      },
+      "CreatorReach": {
+        "required": ["canManage", "creatorTier", "isCreator", "isGroupOwned"],
+        "type": "object",
+        "properties": {
+          "creatorTier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorTierEnum"
+              }
+            ],
+            "description": "Publish permission tier derived from <seealso cref=\"T:CoreContentApi.Models.Enums.CreatorEligibilityEnum\" /> requirements fulfilled by the Creator."
+          },
+          "isGroupOwned": {
+            "type": "boolean"
+          },
+          "isCreator": {
+            "type": "boolean"
+          },
+          "canManage": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
       },
       "CreatorStoreAsset": {
         "required": ["asset"],
@@ -123442,6 +124955,11 @@
         },
         "additionalProperties": false,
         "description": "Content displayed for a creator notification."
+      },
+      "CreatorTierEnum": {
+        "enum": ["Blocked", "Private", "Trusted", "Everyone"],
+        "type": "string",
+        "description": "Publish permission tier derived from <seealso cref=\"T:CoreContentApi.Models.Enums.CreatorEligibilityEnum\" /> requirements fulfilled by the Creator."
       },
       "CreatorType": {
         "enum": ["Invalid", "User", "Group"],
@@ -127226,25 +128744,13 @@
           "InternalError",
           "NotAuthenticated",
           "UnauthorizedUserAccess",
+          "TooManyUniverses",
           "FeatureDisabled",
-          "NotUniverseCreator",
-          "UniverseNotFound",
-          "TransactionNotFound",
-          "UpstreamDependencyFailure",
-          "InsufficientFunds",
-          "AlreadyPaid",
-          "RefundableTransactionNotFound",
-          "RefundableTransactionDoesNotExist",
-          "RefundAlreadyProcessed",
-          "RefundNotEligibleYet",
-          "PendingTransactionDoesNotExist",
-          "PendingTransactionConflict",
-          "PendingTransactionNotStale",
-          "PendingTransactionNotEligibleYet",
-          "PartialRefundConflict"
+          "InvalidRequest",
+          "UniverseNotFound"
         ],
         "type": "string",
-        "description": "Error code for CoreContentTransactionApi.Models.Enums.ErrorCodeEnum."
+        "description": "Error code for CoreContentApi.Models.Enums.ErrorCodeEnum."
       },
       "ErrorEnvelope": {
         "type": "object",
@@ -129895,6 +131401,18 @@
         "additionalProperties": false,
         "description": "Response object to get all Creator Notifications settings from Creator Hub."
       },
+      "GetAllowlistSelfEnrollmentEligibilityResponse": {
+        "required": ["isEligible"],
+        "type": "object",
+        "properties": {
+          "isEligible": {
+            "type": "boolean",
+            "description": "True when this universe may be self-enrolled: the owner user (or group owner) is on the Obelix\nuser-id list, and the universe is not already allowlisted or expedited."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Whether a universe's creator may self-enroll it in the Core Content allowlist."
+      },
       "GetAssetDependenciesPageResponse": {
         "required": ["results", "sourceAssetVersionNumber"],
         "type": "object",
@@ -130192,6 +131710,77 @@
         },
         "additionalProperties": false,
         "description": "GetCreatorDevexEligibleRobuxResponse"
+      },
+      "GetCreatorEligibilityResponse": {
+        "required": [
+          "ageBracket",
+          "allowlistTier",
+          "countryCode",
+          "creatorEligibility",
+          "creatorTier",
+          "everyoneTierWithoutSubscription",
+          "warningMetadata",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "creatorEligibility": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorEligibilityEnum"
+            },
+            "description": "The creator eligibility result."
+          },
+          "creatorTier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorTierEnum"
+              }
+            ],
+            "description": "The calculated tier, from matrix of requirements, that the Creator meets requirements for."
+          },
+          "ageBracket": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgeBracketEnum"
+              }
+            ],
+            "description": "Age bracket from the current request context when it matches the queried user; otherwise CoreContentApi.Models.Enums.AgeBracketEnum.Unknown."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorEligibilityWarningEnum"
+            },
+            "description": "List of warnings that could disqualify in the future - to be shown as alert"
+          },
+          "warningMetadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Warning metadata - arbitrary string - value pairs"
+          },
+          "allowlistTier": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatorTierEnum"
+            },
+            "description": "Allowlist tiers"
+          },
+          "everyoneTierWithoutSubscription": {
+            "type": "boolean",
+            "description": "AMP `CoreContentEveryoneTierWithoutSubscription`, excluding creators whose active subscription\nalready waives the publish fee."
+          },
+          "countryCode": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Country code string from AMP `CoreContentCountryCode` when present; otherwise empty."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for getting a single creator's eligibility."
       },
       "GetCreatorInvoiceReadinessResponse": {
         "required": [
@@ -131029,6 +132618,17 @@
         "additionalProperties": false,
         "description": "Contains the GetRequirementsResponse details."
       },
+      "GetRestrictionResponse": {
+        "properties": {
+          "is_restricted": {
+            "type": "boolean"
+          },
+          "restriction_message": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "GetSalesLimitInfoResponse": {
         "required": ["hasLimitBeenReached", "salesLimit"],
         "type": "object",
@@ -131239,6 +132839,132 @@
         "additionalProperties": false,
         "description": "Request model for getting the status of an operation."
       },
+      "GetUniverseAgeEstimationStatusResponse": {
+        "required": ["canInvitePlaytesters", "isAgeEstimationVerified"],
+        "type": "object",
+        "properties": {
+          "isAgeEstimationVerified": {
+            "type": "boolean",
+            "description": "True when the resolved owner is AMP age-estimation verified."
+          },
+          "canInvitePlaytesters": {
+            "type": "boolean",
+            "description": "True when the resolved owner is AMP age-estimation verified and at least 9."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Whether the universe owner's AMP age estimation (FAE) check is verified,\nand whether that owner may invite playtesters."
+      },
+      "GetUniverseAudienceReachResponse": {
+        "required": [
+          "contentMaturity",
+          "creatorReach",
+          "expeditedPublishingFee",
+          "highlyEngagedPlayers",
+          "notices",
+          "refundablePublishingFee",
+          "universeAudienceReach"
+        ],
+        "type": "object",
+        "properties": {
+          "universeAudienceReach": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UniverseAudienceReachEnum"
+              }
+            ]
+          },
+          "creatorReach": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorReach"
+              }
+            ]
+          },
+          "contentMaturity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContentMaturity"
+              }
+            ]
+          },
+          "refundablePublishingFee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublishingFee"
+              }
+            ]
+          },
+          "expeditedPublishingFee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublishingFee"
+              }
+            ]
+          },
+          "highlyEngagedPlayers": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HighlyEngagedPlayers"
+              }
+            ]
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudienceReachNoticeKeyEnumNotice"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetUniverseChipStatusResponse": {
+        "required": ["chipStatus", "iconName", "translatedStatus", "variant"],
+        "type": "object",
+        "properties": {
+          "chipStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ChipStatusEnum"
+              }
+            ],
+            "description": "Resolved universe chip status."
+          },
+          "iconName": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Icon name to display for the chip."
+          },
+          "translatedStatus": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Translated status text to display."
+          },
+          "variant": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Visual variant to apply to the chip."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Chip status and presentation metadata for a universe."
+      },
+      "GetUniverseCreatorEligibilityResponse": {
+        "required": ["creatorTier"],
+        "type": "object",
+        "properties": {
+          "creatorTier": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreatorTierEnum"
+              }
+            ],
+            "description": "The creator tier for the universe owner."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for getting a universe creator's eligibility."
+      },
       "GetUniverseEligibilityResponse": {
         "required": ["IsEligible"],
         "type": "object",
@@ -131250,6 +132976,46 @@
         },
         "additionalProperties": false,
         "description": "Contains the GetUniverseEligibilityResponse details."
+      },
+      "GetUniversePresetStateResponse": {
+        "type": "object",
+        "properties": {
+          "overallStatus": {
+            "type": "string",
+            "description": "DRAFT, PUBLISHING, APPROVED, FAILED_PUBLISH, FAILED_PIPELINE, REVOKED_SAFETY, or ROBLOX_DEFAULT.\nFAILED_PUBLISH is a safety rejection on publish. REVOKED_SAFETY is a later rescan taking\ndown an already-live set. FAILED_PIPELINE is an internal publish-path failure.",
+            "nullable": true
+          },
+          "categoryGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CategoryGroupOutput"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "remainingPublishes": {
+            "type": "integer",
+            "description": "Remaining submissions in the current publish quota window, shared by the universe.\nAbsent when limiting is disabled, the caller bypasses it, or usage is unavailable.",
+            "format": "int32"
+          },
+          "hasRemainingPublishes": {
+            "type": "boolean",
+            "description": "Gets whether the \"remaining_publishes\" field is set",
+            "readOnly": true
+          },
+          "setLevelViolation": {
+            "type": "string",
+            "description": "Why a check objected to the set as a whole. Absent when this scan found no set-level objection.\nUses the vocabulary on PresetOutput.violation. A preset whose own violation is PART_OF_SET\nfailed as a member of that set; show this reason in its place.",
+            "nullable": true
+          },
+          "hasSetLevelViolation": {
+            "type": "boolean",
+            "description": "Gets whether the \"set_level_violation\" field is set",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "GetUniversePresetStateResponse returns the current preset chat state for a universe."
       },
       "GetUpdateStatusResponse": {
         "required": ["updateStatusList"],
@@ -132244,6 +134010,59 @@
         ],
         "type": "string",
         "description": "All Head Shapes that are supported with swappable Dynamic Heads."
+      },
+      "HighlyEngagedPlayers": {
+        "required": [
+          "engagedPlayersCount",
+          "status",
+          "thresholdBarColor",
+          "thresholdReset",
+          "thresholdTrigger"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HighlyEngagedPlayersStatusEnum"
+              }
+            ]
+          },
+          "engagedPlayersCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "thresholdTrigger": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "thresholdReset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "graceDeadline": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "thresholdBarColor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ThresholdBarColorEnum"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "HighlyEngagedPlayersStatusEnum": {
+        "enum": ["Eligible", "NotEligible", "NotApplicable", "Exempt"],
+        "type": "string"
       },
       "Hold": {
         "required": [
@@ -139594,6 +141413,97 @@
         "type": "integer",
         "format": "int32"
       },
+      "PresetCategoryInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "presets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresetInput"
+            },
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "PresetCategoryInput is a category grouping in a draft preset configuration."
+      },
+      "PresetInput": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "PresetInput is a single preset message in a draft preset configuration."
+      },
+      "PresetOutput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "violation": {
+            "type": "string",
+            "description": "Why this preset failed. Absent when this scan found no failure for it. A partial rejection can\nset this while state stays APPROVED, for the language that was blocked. One reason: when more\nthan one language failed, the English reason is used, otherwise the first failing language in\nordinal order. The value is the roblox.universechat.universechatsafetyworker.v1beta1.ViolationType\nproto name with the VIOLATION_TYPE_ prefix removed. A number that enum does not define is\nreported as OTHER.",
+            "nullable": true
+          },
+          "hasViolation": {
+            "type": "boolean",
+            "description": "Gets whether the \"violation\" field is set",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "PresetOutput is a single preset message in universe state."
+      },
+      "PresetValidationError": {
+        "type": "object",
+        "properties": {
+          "categoryIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "presetIndex": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasPresetIndex": {
+            "type": "boolean",
+            "description": "Gets whether the \"preset_index\" field is set",
+            "readOnly": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "PresetValidationError describes a validation failure for a category or preset in a draft."
+      },
       "Preview": {
         "type": "object",
         "properties": {
@@ -140906,10 +142816,78 @@
         "additionalProperties": false,
         "description": "Response model for publishing a draft."
       },
+      "PublishPresetVersionResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "remainingPublishes": {
+            "type": "integer",
+            "description": "Remaining submissions in the current publish quota window, shared by the universe.\nAbsent when limiting is disabled, the caller bypasses it, or usage is unavailable.",
+            "format": "int32"
+          },
+          "hasRemainingPublishes": {
+            "type": "boolean",
+            "description": "Gets whether the \"remaining_publishes\" field is set",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "PublishPresetVersionResponse reports the status after initiating publish for a draft version."
+      },
       "PublishStatus": {
         "enum": [0, 1, 2],
         "type": "integer",
         "format": "int32"
+      },
+      "PublishingFee": {
+        "required": ["canPay", "canView", "forceGroupFunds", "status"],
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublishingFeeStatusEnum"
+              }
+            ]
+          },
+          "amount": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "refundAvailableAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "refundPeriodDays": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "canView": {
+            "type": "boolean"
+          },
+          "canPay": {
+            "type": "boolean"
+          },
+          "forceGroupFunds": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PublishingFeeStatusEnum": {
+        "enum": ["NotAvailable", "NotSubmitted", "Paid", "Exempt", "Refunded"],
+        "type": "string"
       },
       "PublishingModel": {
         "type": "object",
@@ -141415,6 +143393,11 @@
             "type": "string"
           }
         }
+      },
+      "ReasonEnum": {
+        "enum": ["Threshold", "CreatorEligibility", "Audience"],
+        "type": "string",
+        "description": "Reasons whether universe is at-risk of losing Select status, or why they are not eligible for Select status yet.\nref: https://docs.google.com/document/d/1ZyIlRevHZaGIvPdoyzzUf4l3SLrmDGOKBxgnoZU-IzM/edit?usp=sharing"
       },
       "ReasonType": {
         "enum": [0, 1, 2, 3, 4, 5],
@@ -142283,6 +144266,16 @@
         "enum": ["Day", "Week", "Month", "Year"],
         "type": "string",
         "description": "Valid time frames to get Robux revenue summary by."
+      },
+      "RevertToDefaultsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "RevertToDefaultsResponse reports whether the universe was reverted to Roblox default presets."
       },
       "ReviewCategoryType": {
         "enum": ["Undefined", "Upvote", "Downvote", "InExperience"],
@@ -165627,6 +167620,11 @@
         },
         "additionalProperties": {}
       },
+      "SelectStatusEnum": {
+        "enum": ["Eligible", "NotEligible", "NotApplicable"],
+        "type": "string",
+        "description": "Whether universe is eligible for Select publish audience.\nref: https://docs.google.com/document/d/1ZyIlRevHZaGIvPdoyzzUf4l3SLrmDGOKBxgnoZU-IzM/edit?usp=sharing"
+      },
       "SellerOnboardingModel": {
         "type": "object",
         "properties": {
@@ -167249,6 +169247,10 @@
         },
         "description": "The `Status` type defines a logical error model that is suitable for\ndifferent programming environments, including REST APIs and RPC APIs. It is\nused by [gRPC](https://github.com/grpc). Each `Status` message contains\nthree pieces of data: error code, error message, and error details.\n\nYou can find out more about this error model and how to work with it in the\n[API Design Guide](https://cloud.google.com/apis/design/errors)."
       },
+      "ThresholdBarColorEnum": {
+        "enum": ["Muted", "Green", "Yellow", "Blue"],
+        "type": "string"
+      },
       "Thumbnail": {
         "type": "object",
         "properties": {
@@ -168191,6 +170193,115 @@
           }
         },
         "additionalProperties": false
+      },
+      "UniverseAudienceReachEnum": {
+        "enum": [
+          "AllAges",
+          "Ages5Plus",
+          "Ages9Plus",
+          "Ages13Plus",
+          "Ages16Plus",
+          "Ages16PlusAndTrustedFriends",
+          "Ages17Plus",
+          "Ages18Plus",
+          "PersonalUse",
+          "Private"
+        ],
+        "type": "string"
+      },
+      "UniverseEligibility": {
+        "required": [
+          "gracePeriodDays",
+          "ownerEveryoneTierWithoutSubscription",
+          "publishedToGatedAudience",
+          "reasons",
+          "reasonsMetadata",
+          "selectStatus",
+          "thresholdReset",
+          "thresholdTrigger"
+        ],
+        "type": "object",
+        "properties": {
+          "selectStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SelectStatusEnum"
+              }
+            ],
+            "description": "Select status of the universe"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReasonEnum"
+            },
+            "description": "List of reasons the experience is at-risk of losing Select status, or Applicable and not yet eligible.\nEmpty when the caller does not have GranularPublish permission for the universe."
+          },
+          "indicator": {
+            "type": "number",
+            "description": "Relative indicator position towards eligibility",
+            "format": "double",
+            "nullable": true
+          },
+          "engagedPlayersCount": {
+            "type": "integer",
+            "description": "Raw engaged players count (QPP) from Frost for this universe.\nNull when the caller does not have GranularPublish permission for the universe.",
+            "format": "int64",
+            "nullable": true
+          },
+          "engagedPlayersUpdatedAt": {
+            "type": "string",
+            "description": "Date the engaged players count was last updated in Frost.\nNull when unavailable or when the caller does not have GranularPublish permission for the universe.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "thresholdTrigger": {
+            "type": "integer",
+            "description": "QPP high-water threshold at which the universe becomes eligible.",
+            "format": "int32"
+          },
+          "thresholdReset": {
+            "type": "integer",
+            "description": "QPP high-water threshold below which an eligible universe is at risk.",
+            "format": "int32"
+          },
+          "gracePeriodDays": {
+            "type": "integer",
+            "description": "Days a Select-eligible universe can stay below the at-risk QPP reset before losing eligibility.",
+            "format": "int32"
+          },
+          "publishedToGatedAudience": {
+            "type": "boolean",
+            "description": "True when CAS reports this universe as published under a trusted creator tier while it is not select eligible."
+          },
+          "reasonsMetadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Additional metadata keyed by reason name.\nExample: Threshold -> days-at-risk value."
+          },
+          "underReview": {
+            "type": "boolean",
+            "description": "Null when not select-eligible. For select-eligible universes:\ntrue means still under review; false means safety has passed and catalog is in Roblox Core.",
+            "nullable": true
+          },
+          "ownerEveryoneTierWithoutSubscription": {
+            "type": "boolean",
+            "description": "True when the owner of this universe passes AMP `CoreContentEveryoneTierWithoutSubscription`\n(i.e. would qualify for Everyone tier once the publish fee is covered by a deposit or active subscription).\nIndependent of the owner's current tier and active-subscription status.\nPopulated for all universe audience types."
+          },
+          "activeAllowlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllowlistTypeEnum"
+            },
+            "description": "Active allowlist types currently applied to this universe.\nOmitted from serialization when null or empty.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Fields pertaining to universe publish eligibility"
       },
       "UniverseExperimentMetric": {
         "enum": [
@@ -169512,6 +171623,44 @@
       "UpsertCreatorContactResponse": {
         "type": "object",
         "additionalProperties": false
+      },
+      "UpsertPresetDraftRequest": {
+        "type": "object",
+        "properties": {
+          "universeId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresetCategoryInput"
+            },
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "UpsertPresetDraftRequest carries a full-replace draft preset configuration for a universe."
+      },
+      "UpsertPresetDraftResponse": {
+        "type": "object",
+        "properties": {
+          "presetValidationErrors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PresetValidationError"
+            },
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "UpsertPresetDraftResponse reports the resulting draft status on a successful save (HTTP 200),\nor validation errors on a failed save (HTTP 400). The draft is not persisted when validation fails."
       },
       "User": {
         "type": "object",
@@ -173335,7 +175484,7 @@
     },
     {
       "name": "Universes",
-      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- Audience restrictions: Get and save an experience’s age and geographic restrictions; retrieve its age recommendation and detailed guidelines\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Subscription products: [List](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductsByUniverse), [retrieve](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductById), and [update](#DeveloperSubscriptionProducts_UpdateDeveloperSubscriptionProduct) products, [check prices](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionPricing) and [permissions](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionPermission), and [retrieve subscription analytics](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionsAnalytics)\n- Paid access: [check payout account status](#get_fiat_paid_access_service_v1_payout_account_status), [view available prices](#get_fiat_paid_access_service_v1_product_prices), [list a seller’s products](#get_fiat_paid_access_service_v1_product_seller), [list purchases](#get_fiat_paid_access_service_v1_purchase_list), and [check refund eligibility](#get_fiat_paid_access_service_v1_purchase_refund_eligibility)\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n- Experience and place creation: [Create an experience](#Places_CreateUniverse) from a template place and [add a place](#Places_CreatePlaceUserAuth) to an existing experience\n- Publishing deposit: [Create or resume a deposit](#CoreContentTransaction_Deposit), [check its status](#CoreContentTransaction_GetStatus), or [refund it](#CoreContentTransaction_Refund) for a universe\n- Packages: [List accessible packages](#SymbolicLinks_GetPackagesInUniverse) in an experience\n- Shops: List an experience's shops, retrieve a shop's creator configuration, and list items in a shop\n",
+      "description": "Manage experiences (universes), publish updates, and communicate with live servers. See the [Messaging Usage Guide](/cloud/guides/usage-messaging) and [Place Publishing Guide](/cloud/guides/usage-place-publishing).\n\nCommon use cases include:\n\n- Audience restrictions: Get and save an experience’s age and geographic restrictions; retrieve its age recommendation and detailed guidelines\n\n- **Cross-Server Messaging**: [Send announcements](#Cloud_PublishUniverseMessage), trigger events, or update all players across servers using the Messaging Service\n- User restrictions: [Ban or restrict users](#Cloud_UpdateUserRestriction__Using_Universes) from your experience at the universe or place level\n- Playtester access: [List](#develop_get_v1_universes__universeId__configuration_playtesters), [add](#develop_post_v1_universes__universeId__configuration_playtesters), or [remove](#develop_delete_v1_universes__universeId__configuration_playtesters) playtesters for a universe\n- Service configuration and usage: [Retrieve](#ServiceEfficiencyApi_GetConsumerConfigurationsByUniverse) or [update](#ServiceEfficiencyApi_UpdateConsumerConfigurationsByUniverse) consumer configuration, and [retrieve live monthly free-tier usage](#ServiceEfficiencyApi_GetConsumerUsages) for a universe\n- Subscription management: [Retrieve a subscription](#Cloud_GetSubscription) for a subscription product in your experience\n- Subscription products: [List](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductsByUniverse), [retrieve](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionProductById), and [update](#DeveloperSubscriptionProducts_UpdateDeveloperSubscriptionProduct) products, [check prices](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionPricing) and [permissions](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionPermission), and [retrieve subscription analytics](#DeveloperSubscriptionProducts_GetDeveloperSubscriptionsAnalytics)\n- Paid access: [check payout account status](#get_fiat_paid_access_service_v1_payout_account_status), [view available prices](#get_fiat_paid_access_service_v1_product_prices), [list a seller’s products](#get_fiat_paid_access_service_v1_product_seller), [list purchases](#get_fiat_paid_access_service_v1_purchase_list), and [check refund eligibility](#get_fiat_paid_access_service_v1_purchase_refund_eligibility)\n- Ownership transfer: [List permissible target groups](#User_ListPermissibleGroupsForExperienceTransfer), [check group eligibility](#Transfer_GetGroupEligibility), [get the latest transfer](#Transfer_GetLatestTransferForResource), [list invalid targets](#Transfer_ListInvalidTargetsForResource), and [cancel](#Transfer_CancelTransfer) or [reject](#Transfer_RejectTransfer) a transfer\n- Experience and place creation: [Create an experience](#Places_CreateUniverse) from a template place and [add a place](#Places_CreatePlaceUserAuth) to an existing experience\n- Publishing deposit: [Create or resume a deposit](#CoreContentTransaction_Deposit), [check its status](#CoreContentTransaction_GetStatus), or [refund it](#CoreContentTransaction_Refund) for a universe\n- Packages: [List accessible packages](#SymbolicLinks_GetPackagesInUniverse) in an experience\n- Shops: List an experience's shops, retrieve a shop's creator configuration, and list items in a shop\n- Publishing eligibility: Check whether a creator or experience is eligible to publish, list a user's publish permissions, and retrieve an experience's audience reach, content chip status, and age estimation status\n- Preset chat: Retrieve, save a draft of, publish, or delete an experience's preset chat configuration\n- Access restrictions: Retrieve whether your experiences have access restrictions and the restriction message shown to you\n",
       "x-roblox-tag-info": {
         "path": "universes",
         "content": "HTTP APIs for working with universes on Roblox Cloud, including subscriptions, place and instance updates, user restrictions, and more.",
@@ -173359,6 +175508,19 @@
           "CoreContentTransaction_Deposit",
           "CoreContentTransaction_GetStatus",
           "CoreContentTransaction_Refund",
+          "CoreContent_GetCreatorEligibility",
+          "CoreContent_GetUniverseCreatorEligibility",
+          "CoreContent_BatchGetUniversePublishEligibility",
+          "CoreContent_GetAllowlistSelfEnrollmentEligibility",
+          "CoreContent_GetCreatorPublishPermissions",
+          "CoreContent_GetUniverseAudienceReach",
+          "CoreContent_GetUniverseChipStatus",
+          "CoreContent_GetUniverseAgeEstimationStatus",
+          "V2Creator_GetUniversePresetState",
+          "V2Creator_UpsertPresetDraft",
+          "V2Creator_PublishPresetVersion",
+          "V2Creator_RevertToDefaults",
+          "CreatorTransparencyService_GetRestriction",
           "groups_get_v2__entityType___entityId__permissions_resolved",
           "Transfer_RejectTransfer",
           "Transfer_CancelTransfer",
@@ -173547,11 +175709,12 @@
     },
     {
       "name": "User profiles",
-      "description": "Access user profile pages. [Retrieve user descriptions](#users_get_v1_description), [badges](#badges_get_v1_users__userId__badges), [avatar configuration](#avatar_get_v1_users__userId__avatar), and [wearing items](#avatar_get_v1_users__userId__currently_wearing).\n",
+      "description": "Access user profile pages. [Retrieve user descriptions](#users_get_v1_description), [profile insights](#ProfileInsightsApi_Get), [badges](#badges_get_v1_users__userId__badges), [avatar configuration](#avatar_get_v1_users__userId__avatar), and [wearing items](#avatar_get_v1_users__userId__currently_wearing).\n",
       "x-roblox-tag-info": {
         "path": "user-profiles",
         "content": "HTTP APIs for working with user profiles on Roblox Cloud.",
         "ordering": [
+          "ProfileInsightsApi_Get",
           "accountinformation_get_v1_description",
           "accountinformation_post_v1_description",
           "accountinformation_get_v1_metadata",
