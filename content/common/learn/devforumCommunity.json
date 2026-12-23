@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -11,7 +11,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/ive-uncopylocked-my-games-asimo3089/4908296",
       "hue": 176,
-      "likes": 199,
+      "likes": 200,
       "replies": 32
     },
     {
@@ -23,7 +23,7 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 142,
+      "likes": 143,
       "replies": 24,
       "tags": ["vfx"]
     },
@@ -36,7 +36,7 @@
       "date": "2026-11-11",
       "href": "https://devforum.roblox.com/t/free-65-custom-folder-icons-no-longer-maintained/4986298",
       "hue": 178,
-      "likes": 113,
+      "likes": 114,
       "replies": 29,
       "tags": ["studio", "icon", "icons"]
     },
@@ -49,9 +49,22 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 86,
-      "replies": 42,
+      "likes": 97,
+      "replies": 49,
       "tags": ["textures", "materials", "2016"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4981423",
+      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "author": "cherrypathy",
+      "date": "2026-11-08",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "hue": 344,
+      "likes": 95,
+      "replies": 79,
+      "tags": ["studio", "linux"]
     },
     {
       "audience": "community",
@@ -65,19 +78,6 @@
       "likes": 107,
       "replies": 22,
       "tags": ["animation", "animation-editor"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
-      "author": "cherrypathy",
-      "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
-      "hue": 344,
-      "likes": 88,
-      "replies": 69,
-      "tags": ["studio", "linux"]
     },
     {
       "audience": "community",
@@ -101,7 +101,7 @@
       "href": "https://devforum.roblox.com/t/pixel-perfect-v297-where-ui-meets-perfection/4927833",
       "hue": 152,
       "likes": 79,
-      "replies": 25,
+      "replies": 26,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
@@ -190,8 +190,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 133,
-      "replies": 200
+      "likes": 135,
+      "replies": 201
     },
     {
       "audience": "community",
@@ -240,6 +240,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4989955",
+      "title": "[PLUGIN!] Auto Icon",
+      "description": "VERSION 1.1.0 - Auto assign icons to folder based on name!!! Please thank @C_LRH and @gameboy_six for these icons! They look great =) Any bugs please report it here! Sighhhhhh thes…",
+      "author": "Shucks",
+      "date": "2026-11-14",
+      "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
+      "hue": 236,
+      "likes": 69,
+      "replies": 25,
+      "tags": ["studio", "plugin", "icons"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4909886",
       "title": "[patched] Potassium detection on injection",
       "description": "The detection takes advantage of Potassium’s console handling. Under the right conditions, you can make it hide an error th…",
@@ -250,19 +263,6 @@
       "likes": 46,
       "replies": 14,
       "tags": ["anti-exploit", "exploit", "antihack", "detection"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4989955",
-      "title": "[PLUGIN!] Auto Icon",
-      "description": "VERSION 1.1.0 - Auto assign icons to folder based on name!!! Please thank @C_LRH and @gameboy_six for these icons! They look great =) Any bugs please report it here! Sighhhhhh thes…",
-      "author": "Shucks",
-      "date": "2026-11-14",
-      "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
-      "hue": 236,
-      "likes": 68,
-      "replies": 25,
-      "tags": ["studio", "plugin", "icons"]
     },
     {
       "audience": "community",
@@ -464,6 +464,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4896808",
+      "title": "Server Authority: Best Practices!",
+      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
+      "author": "Noctua",
+      "date": "2026-09-26",
+      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
+      "hue": 328,
+      "likes": 36,
+      "replies": 3
+    },
+    {
+      "audience": "community",
       "id": "devforum-4995903",
       "title": "RbxNative: an open source Roblox editor for Linux, macOS and Windows",
       "description": "I’ve been working on RbxNative, a Roblox editor written from scratch in Rust. It runs natively on Linux, macOS and Windows, with no Wine (unlike Vinegar) and no VM. Its code is ope…",
@@ -502,18 +514,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4896808",
-      "title": "Server Authority: Best Practices!",
-      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
-      "author": "Noctua",
-      "date": "2026-09-26",
-      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
-      "hue": 328,
-      "likes": 36,
-      "replies": 3
-    },
-    {
-      "audience": "community",
       "id": "devforum-4908183",
       "title": "Engine v1.2.0 | Extend Roblox with custom services, systems and packages",
       "description": "This project is currently private and no longer public. Engine has been in the making for a long time, and today v1.0.0 is out for everyone. Engine is a framework by Arthonier that…",
@@ -534,7 +534,7 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/ironbrew1-obfuscator/4926918",
       "hue": 318,
-      "likes": 87,
+      "likes": 88,
       "replies": 25,
       "tags": ["scripting", "luau", "security"]
     },
