@@ -1,6 +1,6 @@
 ---
-title: Avatar, a system of expression
-description: Create and upload avatar characters, cosmetics, clothing, and accessories to the Marketplace.
+title: grandmother
+description: curly hair and purple shirt and black pants
 
 hideInPageNavigation: true
 ---
