@@ -125,7 +125,7 @@ if not addSuccess then
 end
 
 local size
-local success, sizError = pcall(function()
+local success, sizeError = pcall(function()
 	size = queue:GetSizeAsync(true)
 end)
 

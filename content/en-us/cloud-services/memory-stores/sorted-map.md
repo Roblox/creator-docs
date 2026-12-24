@@ -287,7 +287,7 @@ if setSuccess then
 end
 
 local size
-local success, sizError = pcall(function()
+local success, sizeError = pcall(function()
 	size = sortedMap:GetSizeAsync()
 end)
 
