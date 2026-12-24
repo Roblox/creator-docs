@@ -127,7 +127,7 @@ To recreate the team voice chat in the sample [Gingerbread Island - Voice Chat](
       - Grouping players under their team on the leaderboard.
       - Tinting player names in the 3D space to their corresponding team color.
 
-      Using this service, the script creates two distinct `Class.Team` objects with different `Class.Team.Color|Color` properties values to represent each team: **bright red** for one team and **bright blue** for the other.
+      Using this service, the script creates two distinct `Class.Team` objects with different `Class.Team.TeamColor|TeamColor` properties values to represent each team: **bright red** for one team and **bright blue** for the other.
 
       The script then defines three functions where the bulk of the work occurs for setting up the team voice chat configuration:
 
