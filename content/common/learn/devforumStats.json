@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-23",
   "articles": {
-    "devforum-4996848": { "likes": 27, "replies": 2 },
-    "devforum-4974220": { "likes": 93, "replies": 6, "tags": ["scripting"] },
+    "devforum-4996848": { "likes": 29, "replies": 2 },
+    "devforum-4974220": { "likes": 96, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
       "likes": 144,
       "replies": 16,
@@ -44,7 +44,7 @@
     "devforum-3171223": { "likes": 68, "replies": 5, "tags": ["3d-art"] },
     "devforum-3145609": { "likes": 110, "replies": 6, "tags": ["building"] },
     "devforum-3127146": {
-      "likes": 1393,
+      "likes": 1394,
       "replies": 74,
       "tags": ["scripting", "building"]
     },
