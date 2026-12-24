@@ -1,4 +1,4 @@
----
+ه---
 title: Texturing setup
 description: Set up Blender to optimize your project for texturing the eyes and face of your template.
 next: /art/characters/creating/texturing-eyes
