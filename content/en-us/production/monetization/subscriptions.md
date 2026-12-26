@@ -339,6 +339,7 @@ The following code sample creates a `RemoteFunction` that the client can use to 
 
 ```lua
 --This code should run on the server
+local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 -- Create a RemoteFunction that the client can use to request the subscription status
@@ -357,6 +358,7 @@ end
 -- This code should run on the client
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local SUBSCRIPTION_ID = "EXP-11111111" -- Replace with your subscription ID
 

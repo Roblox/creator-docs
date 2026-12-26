@@ -220,6 +220,7 @@ To create a local script that will detect when the local player's character touc
    ```lua
    local Workspace = game:GetService("Workspace")
 
+   local localCharacter = script.Parent
    local animation = script:WaitForChild("Animation")
    local humanoid = script.Parent:WaitForChild("Humanoid")
    local animator = humanoid:WaitForChild("Animator")
