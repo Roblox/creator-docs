@@ -317,7 +317,7 @@ A sample is shown here.
 
 <video controls src="../../../assets/education/coding-4/CupCakeBloopers_Compressed.mp4" width="100%"></video>
 
-A code solution using cupcakes is included.
+A code solution using cupcakes is included. It expects a model named **Cupcake** in ServerStorage, with parts named **Cup** and **Frosting**.
 
 ```lua
 local numberOfBatches = 30
@@ -331,7 +331,7 @@ local function makeCupcake()
     local cupcake = ServerStorage.Cupcake:Clone()
     local cup = cupcake.Cup
     local frosting = cupcake.Frosting
-    cupcake:SetPrimaryPartCFrame(CFrame.new(0, 20, 0) * CFrame.Angles(0, 0, -90))
+    cupcake:PivotTo(CFrame.new(0, 20, 0) * CFrame.Angles(0, 0, math.rad(-90)))
     frosting.Color = frostingColor
     cup.Color = cupColor
     cupcake.Parent = workspace
