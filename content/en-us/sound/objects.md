@@ -260,7 +260,7 @@ Alternatively, if the place will feature multiple tracks, you can play a specifi
 local SoundService = game:GetService("SoundService")
 
 local musicTrack = SoundService:FindFirstChild("LucidDream")
-if musicTrack not musicTrack.IsPlaying then
+if musicTrack and not musicTrack.IsPlaying then
 	musicTrack:Play()
 end
 ```
