@@ -39,11 +39,11 @@ if finishTime < 5  then
 	-- Get a gold medal
 end
 
-if finishTime >= 5 and <= 10 then
+if finishTime >= 5 and finishTime <= 10 then
 	-- Get a silver medal
 end
 
-if finishTime > 10 and <= 15 then
+if finishTime > 10 and finishTime <= 15 then
 	-- Get a bronze medal
 end
 ```
@@ -53,9 +53,9 @@ A more readable and efficient way to code this is to use a single if statement a
 ```lua title="Uses elseif and else"
 if finishTime < 5  then
 	-- Get a gold medal
-elseif finishTime >= 5 and <= 10 then
+elseif finishTime >= 5 and finishTime <= 10 then
 	-- Get a silver medal
-elseif finishTime > 10 and <= 15 then
+elseif finishTime > 10 and finishTime <= 15 then
 	-- Get a bronze medal
 end
 ```
