@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-25",
   "articles": {
     "devforum-4996848": { "likes": 29, "replies": 2 },
     "devforum-4974220": { "likes": 96, "replies": 6, "tags": ["scripting"] },
@@ -22,12 +22,12 @@
     "devforum-4554927": { "likes": 56, "replies": 3, "tags": ["updates"] },
     "devforum-4549276": { "likes": 68, "replies": 6 },
     "devforum-4164379": {
-      "likes": 1669,
+      "likes": 1675,
       "replies": 102,
       "tags": ["chat", "matchmaking"]
     },
     "devforum-4139321": {
-      "likes": 365,
+      "likes": 366,
       "replies": 68,
       "tags": ["scripting", "anti-exploit", "game-engine"]
     },

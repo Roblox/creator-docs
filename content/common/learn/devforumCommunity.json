@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23",
+  "generatedAt": "2026-12-25",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -11,7 +11,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/ive-uncopylocked-my-games-asimo3089/4908296",
       "hue": 176,
-      "likes": 200,
+      "likes": 201,
       "replies": 32
     },
     {
@@ -23,7 +23,7 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 145,
+      "likes": 147,
       "replies": 24,
       "tags": ["vfx"]
     },
@@ -49,7 +49,7 @@
       "date": "2026-10-11",
       "href": "https://devforum.roblox.com/t/accurate-2016-roblox-materials/4927003",
       "hue": 284,
-      "likes": 97,
+      "likes": 99,
       "replies": 49,
       "tags": ["textures", "materials", "2016"]
     },
@@ -62,8 +62,8 @@
       "date": "2026-11-08",
       "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
       "hue": 344,
-      "likes": 100,
-      "replies": 80,
+      "likes": 101,
+      "replies": 81,
       "tags": ["studio", "linux"]
     },
     {
@@ -141,19 +141,6 @@
       "likes": 65,
       "replies": 13,
       "tags": ["materials"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4890207",
-      "title": "[v0.1.3] BloodFX — Part-based blood for Roblox",
-      "description": "GitHub | Wally | Playground Hey everyone! This is my first topic here, so any feedback would be appreciated. About BloodFX is a blood effect module for Roblox. Drops fly under grav…",
-      "author": "RedBull",
-      "date": "2026-09-23",
-      "href": "https://devforum.roblox.com/t/v013-bloodfx-%E2%80%94-part-based-blood-for-roblox/4890207",
-      "hue": 328,
-      "likes": 54,
-      "replies": 11,
-      "tags": ["scripting", "opensource"]
     },
     {
       "audience": "community",
@@ -247,7 +234,7 @@
       "date": "2026-11-14",
       "href": "https://devforum.roblox.com/t/plugin-auto-icon/4989955",
       "hue": 236,
-      "likes": 73,
+      "likes": 74,
       "replies": 26,
       "tags": ["studio", "plugin", "icons"]
     },
@@ -273,8 +260,8 @@
       "date": "2026-11-17",
       "href": "https://devforum.roblox.com/t/winter-sale-117-r15-fantasy-rpg-combat-animations-made-with-robloxs-clip-editor/4994228",
       "hue": 68,
-      "likes": 69,
-      "replies": 29,
+      "likes": 70,
+      "replies": 30,
       "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
@@ -368,6 +355,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5005552",
+      "title": "(FREE) 39 Themed asset packs (800+ props)",
+      "description": "I’ve released a couple of new packs recently, and I’ve decided to give every one of them a free version too. Every asset pack, paid and free, can be found here: (The website contai…",
+      "author": "BigLeaugesDev",
+      "date": "2026-11-26",
+      "href": "https://devforum.roblox.com/t/free-39-themed-asset-packs-800-props/5005552",
+      "hue": 352,
+      "likes": 24,
+      "replies": 9,
+      "tags": ["building", "modeling", "free"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4970170",
       "title": "AcesBrush - paint foliage, rocks and props onto anything [Plugin]",
       "description": "Stop placing trees one by one. AcesBrush turns set dressing into painting. Pick your trees, rocks, grass and props, then sweep the brush across your map and watch it fill with natu…",
@@ -401,9 +401,28 @@
       "date": "2026-10-25",
       "href": "https://devforum.roblox.com/t/sun-animator-animate-meshes-and-export-all-natively-and-more-ikfksnappinglattice-modifier/4957550",
       "hue": 110,
-      "likes": 89,
-      "replies": 47,
+      "likes": 92,
+      "replies": 48,
       "tags": ["studio", "modeling", "animations", "animation", "animator"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4898948",
+      "title": "BlinkBlox | Buffer networking that checks everything a client sends",
+      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. Discord · GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink…",
+      "author": "Chipato_BugMaker",
+      "date": "2026-09-27",
+      "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
+      "hue": 188,
+      "likes": 120,
+      "replies": 72,
+      "tags": [
+        "scripting",
+        "optimization",
+        "networking",
+        "open-source",
+        "network"
+      ]
     },
     {
       "audience": "community",
@@ -433,25 +452,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4898948",
-      "title": "BlinkBlox | Buffer networking that checks everything a client sends",
-      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. Discord · GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink…",
-      "author": "Chipato_BugMaker",
-      "date": "2026-09-27",
-      "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
-      "hue": 188,
-      "likes": 119,
-      "replies": 71,
-      "tags": [
-        "scripting",
-        "optimization",
-        "networking",
-        "open-source",
-        "network"
-      ]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4929093",
       "title": "[Paid] Cat Controller - 7 Playable Cats, Ledge Jumping & Emotes",
       "description": "I’ve released a cat controller for Roblox, with seven playable cats and a movement system built around their animations. Key Features WASD movement with walking, jogging, and runni…",
@@ -459,7 +459,7 @@
       "date": "2026-10-12",
       "href": "https://devforum.roblox.com/t/paid-cat-controller-7-playable-cats-ledge-jumping-emotes/4929093",
       "hue": 332,
-      "likes": 45,
+      "likes": 46,
       "replies": 6
     },
     {
@@ -486,6 +486,19 @@
       "hue": 328,
       "likes": 36,
       "replies": 3
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5042101",
+      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
+      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
+      "author": "yohei_yayoi",
+      "date": "2026-12-21",
+      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
+      "hue": 180,
+      "likes": 32,
+      "replies": 15,
+      "tags": ["scripting"]
     },
     {
       "audience": "community",
@@ -591,19 +604,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-5042101",
-      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
-      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
-      "author": "yohei_yayoi",
-      "date": "2026-12-21",
-      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
-      "hue": 180,
-      "likes": 27,
-      "replies": 13,
-      "tags": ["scripting"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4992636",
       "title": "Peek - Quickly Peek on anything",
       "description": "Peek is a plugin that makes it quick and easy to preview instances and assets directly inside Roblox Studio. To use Peek’s Instance preview, all you have to do is select an instanc…",
@@ -611,7 +611,7 @@
       "date": "2026-11-15",
       "href": "https://devforum.roblox.com/t/peek-quickly-peek-on-anything/4992636",
       "hue": 156,
-      "likes": 83,
+      "likes": 84,
       "replies": 20,
       "tags": ["plugin", "tools", "preview"]
     },
@@ -625,7 +625,7 @@
       "href": "https://devforum.roblox.com/t/xsf-a-free-fps-framework/4893234",
       "hue": 114,
       "likes": 66,
-      "replies": 37,
+      "replies": 38,
       "tags": ["scripting", "modeling", "fps", "guns", "arena-shooter"]
     },
     {
