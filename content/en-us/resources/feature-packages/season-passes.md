@@ -233,7 +233,7 @@ Additionally, you can find strings for translation broken out into one location:
 
 By modifying the package objects, such as colors, font, and transparency, you can adjust the visual presentation of your season pass prompts. However, keep in mind that if you move any of the objects around hierarchically, the code will not be able to find them, and you'll need to make adjustments to your code.
 
-A season is made up of the following high-level components that are programatically added to the **Missions Feature Package** UI components:
+A season is made up of the following high-level components that are programmatically added to the **Missions Feature Package** UI components:
 
 - `SeasonBottomFrame` – The frame that includes information about each track, a scrolling frame of the rewards for tiers, and tier data.
 - `SeasonDescriptionFrame` - The frame in the header that displays the season title, description and countdown.
