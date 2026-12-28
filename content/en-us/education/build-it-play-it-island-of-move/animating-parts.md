@@ -256,7 +256,7 @@ local partToTween = script.Parent
 local clickDetector = partToTween:FindFirstChildWhichIsA("ClickDetector")
 local inTween = false
 
--- Customizeable variables
+-- Customizable variables
 local TWEEN_TIME = 0.2
 local COLOR_ON_HIT = Color3.fromRGB(255, 0, 50)
 local hitCount = 0
