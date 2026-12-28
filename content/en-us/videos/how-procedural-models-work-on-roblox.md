@@ -46,7 +46,7 @@ A procedural model does all of the maintenance and updating of all of these whil
 
 You mentioned that the green one is built of a bunch of super tiny things, and you can move all of them at once because a script is changing all the subcomponents. But, how does that work? Like, how do you go further beyond the bevels in the green?
 
-All of these blocks here are procedural models, and I think it helps if I show how this is put together. There's a concept in 2D imaging called nine-slicing, where you bascially define where the corners are and what the edges look like. If I show you how these put together, if I jump over to them all over here where I got the parts from, you can see that these are the individual pieces that I'm assembling to make the bounds.
+All of these blocks here are procedural models, and I think it helps if I show how this is put together. There's a concept in 2D imaging called nine-slicing, where you basically define where the corners are and what the edges look like. If I show you how these put together, if I jump over to them all over here where I got the parts from, you can see that these are the individual pieces that I'm assembling to make the bounds.
 
 Oh, the puzzle pieces that you all put together? Yeah, over here we have the puzzle pieces that get put together to make up that box depending on how it's sized. So we have the edge piece here, we have the top edge, we have the rounded corner. So, all of these get copied and pasted when the procedural model is put together to get the final result.
 
