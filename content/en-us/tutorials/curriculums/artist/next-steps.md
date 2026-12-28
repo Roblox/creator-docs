@@ -37,7 +37,7 @@ width="100%"></video>
     <figcaption>Flipbooks</figcaption>
   </figure>
   <figure>
-    <img src="../../../assets/lighting-and-effects/light-sources/Showcase.jpg" alt="A far out view of a diner bulding in the middle of a nighttime city. The diner is utilizing several local light sources." width="800" />
+    <img src="../../../assets/lighting-and-effects/light-sources/Showcase.jpg" alt="A far out view of a diner building in the middle of a nighttime city. The diner is utilizing several local light sources." width="800" />
     <figcaption>Light sources</figcaption>
   </figure>
 </GridContainer>
