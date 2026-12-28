@@ -3629,7 +3629,7 @@ To apply your own terrain to the outdoor area:
 
    <video controls src="../../../assets/tutorials/environmental-art-curriculum/Section4/Terrain-9.mp4" width="100%"></video>
 
-1. **(Optiona)** Add and configure any applicable props to the outdoor space for visual variation.
+1. **(Optional)** Add and configure any applicable props to the outdoor space for visual variation.
 
    <img src="../../../assets/tutorials/environmental-art-curriculum/Section4/Terrain-10.jpg" width="100%"/>
 
