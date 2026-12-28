@@ -281,7 +281,7 @@ To save and load the character's position:
       end)
    end
 
-   Player.PlayerAdded:Connect(onPlayerAdded)
+   Players.PlayerAdded:Connect(onPlayerAdded)
 	```
 
 ## Final code

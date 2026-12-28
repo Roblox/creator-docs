@@ -176,7 +176,7 @@ CustomAnimate.SyncAnimations = function(character)
 
 	RunService:BindToSimulation(function(dt: number)
 		local walkTrack = getOrLoadTrack(animator, animations.WalkForward)
-		if not walkTrack.isPlaying then
+		if not walkTrack.IsPlaying then
 			walkTrack.Looped = true
 			walkTrack.Priority = Enum.AnimationPriority.Core
 			walkTrack:Play()
@@ -240,6 +240,8 @@ In a predicted simulation, it's possible to trigger effects or sounds for events
 A good strategy for rendering a predicted simulation is to synchronize a state machine pattern within the simulation loop and render changes to the state in a render step function. The following example simulates a grenade with a state machine pattern:
 
 ```lua title="Simple State Machine for Tracking a Grenade (ModuleScript)"
+local RunService = game:GetService("RunService")
+
 local module = {}
 
 module.GrenadeStates = {
@@ -382,7 +384,7 @@ module.Initialize = function()
 			end
 		end
 	end)
-end)
+end
 
 return module
 ```
