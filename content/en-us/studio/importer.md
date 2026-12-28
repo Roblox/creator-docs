@@ -80,7 +80,7 @@ Before importing a 3D object, ensure that the `.fbx`, `.gltf` or `.obj` meets St
   </tr>
   <tr>
     <td>**Mesh**</td>
-    <td>You can import meshes in the `.fbx`, `.obj`, or `.gltf` format. <br /><br />The `.fbx` and `.gltf` formats support multiple mesh objects and hierachies, basic and [PBR textures](../art/modeling/surface-appearance.md), cage mesh objects, [rigs](../art/modeling/rigging.md), [avatar components](../avatar/index.md), animation data, and [vertex colors](../art/blender.md#vertex-painting). </td>
+    <td>You can import meshes in the `.fbx`, `.obj`, or `.gltf` format. <br /><br />The `.fbx` and `.gltf` formats support multiple mesh objects and hierarchies, basic and [PBR textures](../art/modeling/surface-appearance.md), cage mesh objects, [rigs](../art/modeling/rigging.md), [avatar components](../avatar/index.md), animation data, and [vertex colors](../art/blender.md#vertex-painting). </td>
   </tr>
   <tr>
     <td>**Audio**</td>
