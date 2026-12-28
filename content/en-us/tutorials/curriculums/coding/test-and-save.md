@@ -75,7 +75,7 @@ Check the following:
 
 **Issue**: The book doesn't display the first sentence of your story.
 
-Check the `storyMaker:Write()` function to make sure the **story** variable is in between the parentesis.
+Check the `storyMaker:Write()` function to make sure the **story** variable is in between the parentheses.
 
 ## Publish to Roblox
 
