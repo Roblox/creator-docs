@@ -105,7 +105,7 @@ Basic parts include the following benefits:
 
 - You can quickly add and modify parts directly in Studio.
 - Parts are performant and work well with Roblox's native physics behavior.
-- You can quicly modify the surface appearance of parts using materials and textures.
+- You can quickly modify the surface appearance of parts using materials and textures.
 - In many cases, a mix of basic parts and advanced custom mesh and models can work together to quickly create an immersive and performant environment.
 
 For more information on using basic parts, as well as solid modeling operations, see [Parts](../parts/index.md).
