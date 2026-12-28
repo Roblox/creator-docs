@@ -149,7 +149,7 @@ Before selling the player the upgrade, you need to check if they have enough mon
    ```lua
    local function giveUpgrade(player)
       print("Someone clicked the button")
-      -- Get's the player's leaderboard to get other IntValues
+      -- Gets the player's leaderboard to get other IntValues
       local playerStats = player:FindFirstChild("leaderstats")
 
       if playerStats then
@@ -227,7 +227,7 @@ local upgradeCost = 100
 
 local function giveUpgrade(player)
 	print("Someone clicked the button")
-	-- Get's the player's leaderboard to get other IntValues
+	-- Gets the player's leaderboard to get other IntValues
 	local playerStats = player:FindFirstChild("leaderstats")
 
    if playerStats then
