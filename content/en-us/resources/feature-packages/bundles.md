@@ -7,7 +7,7 @@ The **Bundles** feature package offers out-of-the-box functionality to sell coll
 
 Using the package's customization options, you can tailor your bundles to meet the design and monetization goals of your games, such as:
 
-- Targetting a low [conversion rate](../../production/analytics/get-started.md#monetization-metrics) metric by offering discounted starter packs that provide value to new players and encourage early spend.
+- Targeting a low [conversion rate](../../production/analytics/get-started.md#monetization-metrics) metric by offering discounted starter packs that provide value to new players and encourage early spend.
 - Increasing [spend depth](../../production/analytics/get-started.md#monetization-metrics) by bundling items at various price points to appeal to a range of players.
 - Monetizing live operations (LiveOps) [events](../../production/game-design/liveops-essentials.md#content-cadence) by offering limited-time bundles of exclusive items.
 
@@ -363,7 +363,7 @@ You mainly need to hook up four things once dragging the **Bundles** feature pac
    ``` lua title="README"
    local function onPromptBundleXYZEvent(player: Player)
        -- Connect whatever game event you want to use to determine when a player gets prompted the bundle
-       -- ... This will be whenever you've met your elligibility criteria to prompt a player the bundle
+       -- ... This will be whenever you've met your eligibility criteria to prompt a player the bundle
        -- ... For example, if you want to prompt a bundle when a player joins, or when a player levels up
        task.spawn(Bundles.promptIfValidAsync, player, <Some_Bundle_Id>)
        -- ... If creating multiple bundles, using task.spawn() to wrap the above function call will minimize discrepancies between countdowns
