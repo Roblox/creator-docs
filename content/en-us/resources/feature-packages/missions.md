@@ -12,7 +12,7 @@ The **Missions** feature package offers out-of-the-box functionality to create m
 Using the package's customization options, you can personalize all missions to meet your unique gameplay requirements, such as:
 
 - Creating missions that [onboard](../../production/game-design/onboarding.md) new players into your game and improve [D1 retention](../../production/analytics/get-started.md#retention-metrics).
-- Targetting [D7 and D30 retention](../../production/analytics/get-started.md#retention-metrics) by adding mid- to long-term goals and a sense of progression.
+- Targeting [D7 and D30 retention](../../production/analytics/get-started.md#retention-metrics) by adding mid- to long-term goals and a sense of progression.
 - Increasing [engagement](../../production/analytics/get-started.md#engagement-metrics) by surfacing the various systems in your game and rewarding players for interacting with them.
 
 <img src="../../assets/resources/feature-packages/Missions/Missions-Intro.png" width="100%" />
