@@ -81,7 +81,7 @@ To recreate the looping 3D audio in the sample [Gingerbread House - Complete Aud
 
 1. Select the **AudioPlayer**, then in the **Properties** window,
    1. Set **AssetID** to `rbxassetid://1516791621` to play a rainy audio track.
-   1. Enable **Looping** so that the audio repeats seemlessly.
+   1. Enable **Looping** so that the audio repeats seamlessly.
 1. Select the **AudioEmitter**, then in the **Properties** window, set **DistanceAttenuation** to `{0: 1}, {20: 0.8}, {40: 0.4}, {80: 0}` so that the sound progressively decreases in volume every 20 studs away from the audio emitter.
 1. Select the **Wire**, then in the **Properties** window,
    1. Set **SourceInstance** to your new **AudioPlayer** to specify that you want the wire to carry audio from this specific audio player.
