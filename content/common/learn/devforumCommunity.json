@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-29",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -23,8 +23,8 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 147,
-      "replies": 24,
+      "likes": 160,
+      "replies": 26,
       "tags": ["vfx"]
     },
     {
@@ -56,15 +56,15 @@
     {
       "audience": "community",
       "id": "devforum-4981423",
-      "title": "TuxBlox - The New Way to Run Roblox Studio on Linux",
-      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for Roblox Studio. It runs the official, unmodified Roblox Windows client on Linu…",
+      "title": "TuxBlox - The New Way to Run Roblox on Linux",
+      "description": "What is TuxBlox? TuxBlox is an open-source (GPL-3.0 and LGPL-2.1) launcher and compatibility layer for the Roblox App and Studio. It runs the official, unmodified Roblox Windows an…",
       "author": "cherrypathy",
       "date": "2026-11-08",
-      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-studio-on-linux/4981423",
+      "href": "https://devforum.roblox.com/t/tuxblox-the-new-way-to-run-roblox-on-linux/4981423",
       "hue": 344,
-      "likes": 101,
-      "replies": 81,
-      "tags": ["studio", "linux"]
+      "likes": 104,
+      "replies": 82,
+      "tags": ["studio", "roblox-studio", "linux", "roblox-app"]
     },
     {
       "audience": "community",
@@ -94,14 +94,14 @@
     {
       "audience": "community",
       "id": "devforum-4927833",
-      "title": "Pixel Perfect (v2.9.7) | Where UI meets perfection!",
+      "title": "Pixel Perfect (v2.10) | Where UI meets perfection!",
       "description": "Pixel Perfect: Figma-style UI design, right inside Roblox Studio. The video shows only part of what’s inside. Get it on the Creator Store Want a demo? Try…",
       "author": "Riot",
       "date": "2026-10-11",
-      "href": "https://devforum.roblox.com/t/pixel-perfect-v297-where-ui-meets-perfection/4927833",
+      "href": "https://devforum.roblox.com/t/pixel-perfect-v210-where-ui-meets-perfection/4927833",
       "hue": 152,
-      "likes": 79,
-      "replies": 26,
+      "likes": 81,
+      "replies": 28,
       "tags": ["gui", "ui", "plugin", "tools", "figma"]
     },
     {
@@ -116,18 +116,6 @@
       "likes": 91,
       "replies": 22,
       "tags": ["studio", "plugin", "animation", "tools", "vfx"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4897459",
-      "title": "DevExplorer | Runtime Studio Explorer",
-      "description": "DevExplorer Inspired by runtime explorers like Dex, I wanted to create a tool built for developers, not exploiting. While tools like Dex offered amazing features for inspecting and…",
-      "author": "Triaal",
-      "date": "2026-09-27",
-      "href": "https://devforum.roblox.com/t/devexplorer-runtime-studio-explorer/4897459",
-      "hue": 260,
-      "likes": 53,
-      "replies": 19
     },
     {
       "audience": "community",
@@ -151,8 +139,8 @@
       "date": "2026-11-21",
       "href": "https://devforum.roblox.com/t/flux-a-reactive-ui-library-for-luau/4998408",
       "hue": 168,
-      "likes": 55,
-      "replies": 16,
+      "likes": 58,
+      "replies": 17,
       "tags": ["scripting", "gui"]
     },
     {
@@ -164,21 +152,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 136,
-      "replies": 201
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4894055",
-      "title": "Roblox-brain | A Roblox skill library for AI coding agents",
-      "description": "roblox-brain The Roblox Studio knowledge your coding agent is missing. GitHub: GitHub - TabooHarmony/roblox-brain: The Roblox Studio knowledge your coding agent is missing. Skill l…",
-      "author": "一一一一",
-      "date": "2026-09-25",
-      "href": "https://devforum.roblox.com/t/roblox-brain-a-roblox-skill-library-for-ai-coding-agents/4894055",
-      "hue": 336,
-      "likes": 75,
-      "replies": 16,
-      "tags": ["studio", "roblox", "ai", "skills"]
+      "likes": 140,
+      "replies": 202
     },
     {
       "audience": "community",
@@ -192,38 +167,6 @@
       "likes": 54,
       "replies": 17,
       "tags": ["gui"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4901073",
-      "title": "ZoneService v0.5.0 | 4M+ Zones at 240 FPS | Up To 1000x+ faster than ZonePlus",
-      "description": "ZoneService Download | Documentation | GitHub | Benchmarks About ZoneService is a simple and highly optimized solution for point-volume spatial queries while being very easy to use…",
-      "author": "aurafarmer278921",
-      "date": "2026-09-28",
-      "href": "https://devforum.roblox.com/t/zoneservice-v050-4m-zones-at-240-fps-up-to-1000x-faster-than-zoneplus/4901073",
-      "hue": 32,
-      "likes": 68,
-      "replies": 29,
-      "tags": [
-        "scripting",
-        "studio",
-        "modulescript",
-        "optimization",
-        "performance"
-      ]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4903133",
-      "title": "Arc | A VFX Animation Plugin",
-      "description": "Arc is a Roblox Studio plugin that lets you animate VFX the same way you animate a character. You move parts, add keyframes, emit particles at exact frames and add screen effects.…",
-      "author": "seven",
-      "date": "2026-09-29",
-      "href": "https://devforum.roblox.com/t/arc-a-vfx-animation-plugin/4903133",
-      "hue": 52,
-      "likes": 45,
-      "replies": 14,
-      "tags": ["animations", "plugin", "animator", "vfx", "effects"]
     },
     {
       "audience": "community",
@@ -253,19 +196,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4994228",
-      "title": "[Winter Sale] 117 R15 Fantasy RPG Combat Animations Made with Roblox’s Clip Editor",
-      "description": "WINTER SALE 2026 — LIMITED-TIME OFFER! Want to use these animations in your game? 72 R15 Fantasy RPG Combat Animation Pack — Vol. 1 ($14.99 → $12.99 USD) 45 R15 Fantasy…",
-      "author": "GAMESBOY",
-      "date": "2026-11-17",
-      "href": "https://devforum.roblox.com/t/winter-sale-117-r15-fantasy-rpg-combat-animations-made-with-robloxs-clip-editor/4994228",
-      "hue": 68,
-      "likes": 70,
-      "replies": 30,
-      "tags": ["studio", "animations", "animation", "animator", "r15"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4946987",
       "title": "How to optimize a game for 40+ CCU (Players) server",
       "description": "こんにちは! As the world progresses, I have seen many games with over 40 players - often with lag and server crashes. But why? As we strip away the same repeated words about optimizatio…",
@@ -273,9 +203,47 @@
       "date": "2026-10-20",
       "href": "https://devforum.roblox.com/t/how-to-optimize-a-game-for-40-ccu-players-server/4946987",
       "hue": 348,
-      "likes": 33,
+      "likes": 36,
       "replies": 11,
       "tags": ["scripting", "studio", "help"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4994228",
+      "title": "[R6 & R15] 240 Fantasy RPG Combat Animations — 7 Weapon Styles | New R6 Release!",
+      "description": "WINTER SALE 2026 — LIMITED-TIME OFFER! 240 Animations + 7 Bonus Combos • R6 & R15 • Fully Editable NEW RELEASE — R6 Fantasy RPG Combat Animation Pack 123 Animations • 7 Combat Styl…",
+      "author": "GAMESBOY",
+      "date": "2026-11-17",
+      "href": "https://devforum.roblox.com/t/r6-r15-240-fantasy-rpg-combat-animations-%E2%80%94-7-weapon-styles-new-r6-release/4994228",
+      "hue": 68,
+      "likes": 75,
+      "replies": 31,
+      "tags": ["studio", "animations", "animation", "animator", "r15"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5028947",
+      "title": "AddService - REVOLUTIONARY Invention for Roblox developers",
+      "description": "We have designed for tens of hours. We have coded for days without break. We are happy to present AddService: A carefully crafted module, designed to save users time from writing c…",
+      "author": "axgam190",
+      "date": "2026-12-12",
+      "href": "https://devforum.roblox.com/t/addservice-revolutionary-invention-for-roblox-developers/5028947",
+      "hue": 228,
+      "likes": 79,
+      "replies": 22
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4980118",
+      "title": "ZCheat — A simple but powerful anti-exploit",
+      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
+      "author": "Nicollas09777",
+      "date": "2026-11-07",
+      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
+      "hue": 118,
+      "likes": 104,
+      "replies": 41,
+      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
     {
       "audience": "community",
@@ -305,28 +273,16 @@
     },
     {
       "audience": "community",
-      "id": "devforum-5028947",
-      "title": "AddService - REVOLUTIONARY Invention for Roblox developers",
-      "description": "We have designed for tens of hours. We have coded for days without break. We are happy to present AddService: A carefully crafted module, designed to save users time from writing c…",
-      "author": "axgam190",
-      "date": "2026-12-12",
-      "href": "https://devforum.roblox.com/t/addservice-revolutionary-invention-for-roblox-developers/5028947",
-      "hue": 228,
-      "likes": 78,
-      "replies": 22
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4980118",
-      "title": "ZCheat — A simple but powerful anti-exploit",
-      "description": "This should be a localscript in ReplicatedFirst. set the name to nothing, litterally just “”, not even a space. --make script hide script.Parent = nil getfenv().script = nil if gam…",
-      "author": "Nicollas09777",
-      "date": "2026-11-07",
-      "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
-      "hue": 118,
-      "likes": 102,
-      "replies": 41,
-      "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
+      "id": "devforum-5005552",
+      "title": "(FREE) 39 Themed asset packs (800+ props)",
+      "description": "I’ve released a couple of new packs recently, and I’ve decided to give every one of them a free version too. Every asset pack, paid and free, can be found here: (The website contai…",
+      "author": "BigLeaugesDev",
+      "date": "2026-11-26",
+      "href": "https://devforum.roblox.com/t/free-39-themed-asset-packs-800-props/5005552",
+      "hue": 352,
+      "likes": 25,
+      "replies": 9,
+      "tags": ["building", "modeling", "free"]
     },
     {
       "audience": "community",
@@ -352,19 +308,6 @@
       "hue": 200,
       "likes": 34,
       "replies": 16
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5005552",
-      "title": "(FREE) 39 Themed asset packs (800+ props)",
-      "description": "I’ve released a couple of new packs recently, and I’ve decided to give every one of them a free version too. Every asset pack, paid and free, can be found here: (The website contai…",
-      "author": "BigLeaugesDev",
-      "date": "2026-11-26",
-      "href": "https://devforum.roblox.com/t/free-39-themed-asset-packs-800-props/5005552",
-      "hue": 352,
-      "likes": 24,
-      "replies": 9,
-      "tags": ["building", "modeling", "free"]
     },
     {
       "audience": "community",
@@ -401,28 +344,9 @@
       "date": "2026-10-25",
       "href": "https://devforum.roblox.com/t/sun-animator-animate-meshes-and-export-all-natively-and-more-ikfksnappinglattice-modifier/4957550",
       "hue": 110,
-      "likes": 92,
+      "likes": 94,
       "replies": 48,
       "tags": ["studio", "modeling", "animations", "animation", "animator"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4898948",
-      "title": "BlinkBlox | Buffer networking that checks everything a client sends",
-      "description": "BlinkBlox Buffer networking for Roblox whose server is safe to point at the open internet. Discord · GitHub · Documentation · Quick start First, a big thank you to @1Axen for Blink…",
-      "author": "Chipato_BugMaker",
-      "date": "2026-09-27",
-      "href": "https://devforum.roblox.com/t/blinkblox-buffer-networking-that-checks-everything-a-client-sends/4898948",
-      "hue": 188,
-      "likes": 120,
-      "replies": 72,
-      "tags": [
-        "scripting",
-        "optimization",
-        "networking",
-        "open-source",
-        "network"
-      ]
     },
     {
       "audience": "community",
@@ -439,6 +363,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5049237",
+      "title": "RIFT Engine | Custom Game Engine with a Roblox-Style API",
+      "description": "Two years later it has grown into a full game engine with its own editor, and also my graduation project. This is the fi…",
+      "author": "Samo_VR",
+      "date": "2026-12-26",
+      "href": "https://devforum.roblox.com/t/rift-engine-custom-game-engine-with-a-roblox-style-api/5049237",
+      "hue": 236,
+      "likes": 35,
+      "replies": 17,
+      "tags": ["scripting", "rendering", "game-engine"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4905086",
       "title": "Spray: The High Performance & Easy to Use 2D ParticleEmitter library",
       "description": "GitHub | Wally | Playground | Plugin Spray plays ParticleEmitters on GUI. You make a normal ParticleEmitter, put it inside a Frame, tune it in the Properties panel like any 3D effe…",
@@ -449,6 +386,19 @@
       "likes": 27,
       "replies": 12,
       "tags": ["scripting", "studio", "gui"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5042101",
+      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
+      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
+      "author": "yohei_yayoi",
+      "date": "2026-12-21",
+      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
+      "hue": 180,
+      "likes": 43,
+      "replies": 21,
+      "tags": ["scripting"]
     },
     {
       "audience": "community",
@@ -464,6 +414,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-4908183",
+      "title": "Engine v1.2.0 | Extend Roblox with custom services, systems and packages",
+      "description": "This project is currently private and no longer public. Engine has been in the making for a long time, and today v1.0.0 is out for everyone. Engine is a framework by Arthonier that…",
+      "author": "Onatic",
+      "date": "2026-10-01",
+      "href": "https://devforum.roblox.com/t/engine-v120-extend-roblox-with-custom-services-systems-and-packages/4908183",
+      "hue": 304,
+      "likes": 35,
+      "replies": 25,
+      "tags": ["scripting", "plugin", "tools", "engine", "framework"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4995903",
       "title": "RbxNative: an open source Roblox editor for Linux, macOS and Windows",
       "description": "I’ve been working on RbxNative, a Roblox editor written from scratch in Rust. It runs natively on Linux, macOS and Windows, with no Wine (unlike Vinegar) and no VM. Its code is ope…",
@@ -474,31 +437,6 @@
       "likes": 19,
       "replies": 10,
       "tags": ["scripting", "studio"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4896808",
-      "title": "Server Authority: Best Practices!",
-      "description": "It’s been a long time since I made my first post on Server Authority. It’s got quite a lot of attention, and I want to thank everyone for providing me feedback. Ever since my last…",
-      "author": "Noctua",
-      "date": "2026-09-26",
-      "href": "https://devforum.roblox.com/t/server-authority-best-practices/4896808",
-      "hue": 328,
-      "likes": 36,
-      "replies": 3
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5042101",
-      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
-      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
-      "author": "yohei_yayoi",
-      "date": "2026-12-21",
-      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
-      "hue": 180,
-      "likes": 32,
-      "replies": 15,
-      "tags": ["scripting"]
     },
     {
       "audience": "community",
@@ -524,19 +462,6 @@
       "hue": 288,
       "likes": 21,
       "replies": 14
-    },
-    {
-      "audience": "community",
-      "id": "devforum-4908183",
-      "title": "Engine v1.2.0 | Extend Roblox with custom services, systems and packages",
-      "description": "This project is currently private and no longer public. Engine has been in the making for a long time, and today v1.0.0 is out for everyone. Engine is a framework by Arthonier that…",
-      "author": "Onatic",
-      "date": "2026-10-01",
-      "href": "https://devforum.roblox.com/t/engine-v120-extend-roblox-with-custom-services-systems-and-packages/4908183",
-      "hue": 304,
-      "likes": 31,
-      "replies": 22,
-      "tags": ["scripting", "plugin", "tools", "engine", "framework"]
     },
     {
       "audience": "community",
@@ -598,7 +523,7 @@
       "date": "2026-10-16",
       "href": "https://devforum.roblox.com/t/potassium-detection-on-injection-after-their-latest-patch/4938199",
       "hue": 320,
-      "likes": 18,
+      "likes": 19,
       "replies": 9,
       "tags": ["anti-exploit", "exploit", "antihack", "detection"]
     },
@@ -617,19 +542,6 @@
     },
     {
       "audience": "community",
-      "id": "devforum-4893234",
-      "title": "XSF: a free FPS framework",
-      "description": "1 now. I keep this post up to date with the current version, and the replies below have the notes for each update. If you’re new here: XSF (Xypher’s Shooter Framework) is a shooter…",
-      "author": "Xypher",
-      "date": "2026-09-25",
-      "href": "https://devforum.roblox.com/t/xsf-a-free-fps-framework/4893234",
-      "hue": 114,
-      "likes": 66,
-      "replies": 38,
-      "tags": ["scripting", "modeling", "fps", "guns", "arena-shooter"]
-    },
-    {
-      "audience": "community",
       "id": "devforum-4928171",
       "title": "R15 Ragdoll [AnimationConstraint compatible]",
       "description": "I didn’t find many open-source R15 Ragdolls in the toolbox, so I made this custom Ragdoll System that works with the recent Avatar Joints Upgrade Update / AnimationConstraints! . S…",
@@ -640,6 +552,84 @@
       "likes": 19,
       "replies": 10,
       "tags": ["physics", "ragdoll"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5040103",
+      "title": "Penui | Make your AI good at Roblox UI",
+      "description": "I’d like some honest feedback. Harsh feedback a…",
+      "author": "StefNoob",
+      "date": "2026-12-19",
+      "href": "https://devforum.roblox.com/t/penui-make-your-ai-good-at-roblox-ui/5040103",
+      "hue": 344,
+      "likes": 61,
+      "replies": 20,
+      "tags": ["gui", "ui", "ui-design", "ai"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4987824",
+      "title": "[FREE] Animator: animate in its own window with IK that sticks, Blender-style Bezier smoothing, and an easy UI",
+      "description": "I made an animation plugin while working on my own game, and I’m giving it away for free to help the community. :3 The thing I wanted most was IK that actually stays where I put it…",
+      "author": "Paw",
+      "date": "2026-11-12",
+      "href": "https://devforum.roblox.com/t/free-animator-animate-in-its-own-window-with-ik-that-sticks-blender-style-bezier-smoothing-and-an-easy-ui/4987824",
+      "hue": 24,
+      "likes": 19,
+      "replies": 14,
+      "tags": ["studio", "gui"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-4976692",
+      "title": "Roblox Studio lua Certificate",
+      "description": "I know that one of the common points of disagreement among developers is how skilled someone really is at scripting. So, I have a suggestion: why not test your skills and get a PDF…",
+      "author": "amindez24",
+      "date": "2026-11-05",
+      "href": "https://devforum.roblox.com/t/roblox-studio-lua-certificate/4976692",
+      "hue": 292,
+      "likes": 35,
+      "replies": 36,
+      "tags": ["scripting", "studio", "lua", "badges"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5009887",
+      "title": "KeepBlox | Player data that survives crashes, outages and rollouts",
+      "description": "KeepBlox Player data for Roblox that loses nothing, fails loudly, and never stutters a frame. Discord · GitHub · Documentation · Quick start I built it for my own game, maybe it wi…",
+      "author": "Chipato_BugMaker",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/keepblox-player-data-that-survives-crashes-outages-and-rollouts/5009887",
+      "hue": 8,
+      "likes": 19,
+      "replies": 18,
+      "tags": ["datastores", "datastore", "data", "open-source", "saving"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5020958",
+      "title": "[FREE] #Include 1.6 — Write your own Luau macros in Roblox Studio",
+      "description": "[FREE] #Include 1.6 — Write your own Luau macros in Roblox Studio A year ago I posted a proof of concept that pasted headers into Roblox scripts. It did one thing, and I liked that…",
+      "author": "GrandiusOptimizus",
+      "date": "2026-12-06",
+      "href": "https://devforum.roblox.com/t/free-include-16-%E2%80%94-write-your-own-luau-macros-in-roblox-studio/5020958",
+      "hue": 158,
+      "likes": 18,
+      "replies": 9,
+      "tags": ["scripting", "studio", "code", "generation", "procedural"]
+    },
+    {
+      "audience": "community",
+      "id": "devforum-5045592",
+      "title": "[TNLØ] How to make AI write based code",
+      "description": "[TNLØ] How to make AI write based code I got tired of repeating the same Luau coding instructions to AI: use procedural code, keep state in typed arrays, stop wrapping small expres…",
+      "author": "GrandiusOptimizus",
+      "date": "2026-12-23",
+      "href": "https://devforum.roblox.com/t/tnl%C3%B8-how-to-make-ai-write-based-code/5045592",
+      "hue": 192,
+      "likes": 41,
+      "replies": 25,
+      "tags": ["scripting", "studio", "ai", "optimization", "code"]
     }
   ]
 }
