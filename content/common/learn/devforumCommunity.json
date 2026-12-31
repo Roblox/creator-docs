@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -23,7 +23,7 @@
       "date": "2026-12-07",
       "href": "https://devforum.roblox.com/t/prisma-3d-particle-emitters/5022516",
       "hue": 156,
-      "likes": 160,
+      "likes": 162,
       "replies": 26,
       "tags": ["vfx"]
     },
@@ -152,8 +152,8 @@
       "date": "2026-11-30",
       "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
       "hue": 124,
-      "likes": 140,
-      "replies": 202
+      "likes": 144,
+      "replies": 207
     },
     {
       "audience": "community",
@@ -324,6 +324,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5049237",
+      "title": "RIFT Engine | Custom Game Engine with a Roblox-Style API",
+      "description": "Two years later it has grown into a full game engine with its own editor, and also my graduation project. This is the fi…",
+      "author": "Samo_VR",
+      "date": "2026-12-26",
+      "href": "https://devforum.roblox.com/t/rift-engine-custom-game-engine-with-a-roblox-style-api/5049237",
+      "hue": 236,
+      "likes": 38,
+      "replies": 17,
+      "tags": ["scripting", "rendering", "game-engine"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-4985352",
       "title": "LUI - Code in the same language you make games with, but for apps!",
       "description": "Update (December 22nd): LUI Preview 6 is now available! Preview 5 moves LUI toward a general-purpose Luau runtime with expanded filesystem access, experimental native FFI bindings,…",
@@ -344,7 +357,7 @@
       "date": "2026-10-25",
       "href": "https://devforum.roblox.com/t/sun-animator-animate-meshes-and-export-all-natively-and-more-ikfksnappinglattice-modifier/4957550",
       "hue": 110,
-      "likes": 94,
+      "likes": 95,
       "replies": 48,
       "tags": ["studio", "modeling", "animations", "animation", "animator"]
     },
@@ -363,16 +376,16 @@
     },
     {
       "audience": "community",
-      "id": "devforum-5049237",
-      "title": "RIFT Engine | Custom Game Engine with a Roblox-Style API",
-      "description": "Two years later it has grown into a full game engine with its own editor, and also my graduation project. This is the fi…",
-      "author": "Samo_VR",
-      "date": "2026-12-26",
-      "href": "https://devforum.roblox.com/t/rift-engine-custom-game-engine-with-a-roblox-style-api/5049237",
-      "hue": 236,
-      "likes": 35,
-      "replies": 17,
-      "tags": ["scripting", "rendering", "game-engine"]
+      "id": "devforum-5042101",
+      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
+      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
+      "author": "yohei_yayoi",
+      "date": "2026-12-21",
+      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
+      "hue": 180,
+      "likes": 43,
+      "replies": 21,
+      "tags": ["scripting"]
     },
     {
       "audience": "community",
@@ -386,19 +399,6 @@
       "likes": 27,
       "replies": 12,
       "tags": ["scripting", "studio", "gui"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5042101",
-      "title": "Cull - Roblox cleanup library & Ultra fast and safer Janitor/Trove/Maid alternative",
-      "description": "Cull Cull isn’t designed to be the fastest cleanup library at all costs. Instead, it focuses on making cleanup operations predictable and reliable, ensuring that one failure doesn’…",
-      "author": "yohei_yayoi",
-      "date": "2026-12-21",
-      "href": "https://devforum.roblox.com/t/cull-roblox-cleanup-library-ultra-fast-and-safer-janitortrovemaid-alternative/5042101",
-      "hue": 180,
-      "likes": 43,
-      "replies": 21,
-      "tags": ["scripting"]
     },
     {
       "audience": "community",
@@ -555,6 +555,19 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5045592",
+      "title": "[TNLØ] How to make AI write based code",
+      "description": "[TNLØ] How to make AI write based code I got tired of repeating the same Luau coding instructions to AI: use procedural code, keep state in typed arrays, stop wrapping small expres…",
+      "author": "GrandiusOptimizus",
+      "date": "2026-12-23",
+      "href": "https://devforum.roblox.com/t/tnl%C3%B8-how-to-make-ai-write-based-code/5045592",
+      "hue": 192,
+      "likes": 42,
+      "replies": 26,
+      "tags": ["scripting", "studio", "ai", "optimization", "code"]
+    },
+    {
+      "audience": "community",
       "id": "devforum-5040103",
       "title": "Penui | Make your AI good at Roblox UI",
       "description": "I’d like some honest feedback. Harsh feedback a…",
@@ -608,28 +621,15 @@
     {
       "audience": "community",
       "id": "devforum-5020958",
-      "title": "[FREE] #Include 1.6 — Write your own Luau macros in Roblox Studio",
-      "description": "[FREE] #Include 1.6 — Write your own Luau macros in Roblox Studio A year ago I posted a proof of concept that pasted headers into Roblox scripts. It did one thing, and I liked that…",
+      "title": "[FREE] #Include 1.6.1 — Write your own Luau macros in Roblox Studio",
+      "description": "[FREE] #Include 1.6.1 — Write your own Luau macros in Roblox Studio A year ago I posted a proof of concept that pasted headers into Roblox scripts. It did one thing, and I liked th…",
       "author": "GrandiusOptimizus",
       "date": "2026-12-06",
-      "href": "https://devforum.roblox.com/t/free-include-16-%E2%80%94-write-your-own-luau-macros-in-roblox-studio/5020958",
+      "href": "https://devforum.roblox.com/t/free-include-161-%E2%80%94-write-your-own-luau-macros-in-roblox-studio/5020958",
       "hue": 158,
       "likes": 18,
       "replies": 9,
       "tags": ["scripting", "studio", "code", "generation", "procedural"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5045592",
-      "title": "[TNLØ] How to make AI write based code",
-      "description": "[TNLØ] How to make AI write based code I got tired of repeating the same Luau coding instructions to AI: use procedural code, keep state in typed arrays, stop wrapping small expres…",
-      "author": "GrandiusOptimizus",
-      "date": "2026-12-23",
-      "href": "https://devforum.roblox.com/t/tnl%C3%B8-how-to-make-ai-write-based-code/5045592",
-      "hue": 192,
-      "likes": 41,
-      "replies": 25,
-      "tags": ["scripting", "studio", "ai", "optimization", "code"]
     }
   ]
 }

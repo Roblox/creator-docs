@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "articles": {
-    "devforum-4996848": { "likes": 30, "replies": 2 },
+    "devforum-4996848": { "likes": 32, "replies": 2 },
     "devforum-4974220": { "likes": 100, "replies": 6, "tags": ["scripting"] },
     "devforum-4809143": {
       "likes": 144,
@@ -50,7 +50,7 @@
     },
     "devforum-3074034": { "likes": 228, "replies": 6, "tags": ["ui"] },
     "devforum-3064458": {
-      "likes": 102,
+      "likes": 103,
       "replies": 6,
       "tags": ["gamedesign", "analytics"]
     },
