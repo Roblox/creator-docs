@@ -160,7 +160,7 @@ When using custom modals, be sure to provide a way for players to close/hide the
 
 By default, the scavenger hunt hides all `Class.ScreenGui|ScreenGuis` and `Class.CoreGui|CoreGuis` (except for the player list) when the info modal or completion modal appears. If you want to override this auto-hiding behavior and programmatically decide which GUIs should remain visible, include the [hideOtherGuis](#hideotherguis) and [showOtherGuis](#showotherguis) callbacks and respond with your own custom logic.
 
-```lua title="LocalScript" highlight="24, 37"
+```lua title="LocalScript" highlight="24, 42"
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
@@ -188,7 +188,12 @@ ScavengerHunt.hideOtherGuis(function()
 	-- Hide all developer-defined screen GUIs
 	local instances = playerGui:GetChildren()
 	for _, instance in instances do
-		if instance:IsA("ScreenGui") and not instance.Name == "ScavengerHunt" and instance.Enabled then
+		if
+			instance:IsA("ScreenGui")
+			and instance.Name ~= "ScavengerHunt"
+			and instance ~= specialGuiInstance
+			and instance.Enabled
+		then
 			instance.Enabled = false
 			table.insert(hiddenInstances, instance)
 		end
