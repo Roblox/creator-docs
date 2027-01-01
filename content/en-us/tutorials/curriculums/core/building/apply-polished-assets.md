@@ -59,7 +59,7 @@ To get the asset library from your inventory into your game:
 
     <img src="../../../../assets/tutorials/core-building-and-scripting/Asset-Library-Complete.jpg" alt="All meshes from the asset library hover above the water. Some of the meshes are missing their textures so they appear gray." width="800" />
 
-3. A few meshes might look gray instead of textured becasue their materials reference `Class.MaterialVariant` objects that aren't installed yet. To fix this, drag **Moss_Lumpy_A** and **Moss_Strata_Noisy_A** from the asset library into the **MaterialService** container in the Explorer. The textures snap into place.
+3. A few meshes might look gray instead of textured because their materials reference `Class.MaterialVariant` objects that aren't installed yet. To fix this, drag **Moss_Lumpy_A** and **Moss_Strata_Noisy_A** from the asset library into the **MaterialService** container in the Explorer. The textures snap into place.
 
     <img src="../../../../assets/tutorials/core-building-and-scripting/Asset-Library-Complete-With-Materials.jpg" alt="All meshes from the asset library hover above the water, now complete with all of their textures." width="800" />
 

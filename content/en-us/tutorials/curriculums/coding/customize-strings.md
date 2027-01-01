@@ -61,7 +61,7 @@ To add a line break:
 
 ## Add more sentences
 
-Now that your first sentence includes punctation and any applicable line breaks, you can add more sentences to your story and ask players more questions for your placeholder words.
+Now that your first sentence includes punctuation and any applicable line breaks, you can add more sentences to your story and ask players more questions for your placeholder words.
 
 To add more sentences:
 

@@ -135,7 +135,7 @@ description: Learn to code a story game as part of the Hour of Code™ initiativ
 
 **Lesson 1: Create variables**
 
-- To help students better find the Story Manger script, draw the order on a display board: `StarterGUI` > `GameGUI` > `StoryManager`.
+- To help students better find the Story Manager script, draw the order on a display board: `StarterGUI` > `GameGUI` > `StoryManager`.
 - As students type in their first variable, make sure it's between the two dashed green lines. This will help avoid future errors.
 
 **Lesson 2: Get player answers**
