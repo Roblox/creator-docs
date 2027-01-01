@@ -1,48 +1,71 @@
----
-title: Roblox Studio setup
-description: Explains how to install Roblox Studio on your system.
----
 
-import StudioSystemReqs from '../includes/studio/system-reqs.md'
 
-Create immersive 3D games on Roblox with **Roblox Studio**, a free application available on Windows and Mac.
+local Players = game:GetService("Players")
+local Debris = game:GetService("Debris")
 
-<UseStudioButton variant='blueLogoIconButton' />
+local DAMAGE = 25
+local RANGE = 500
+local FIRE_RATE = 0.2
 
-## System requirements
+local function createGun(player)
+    local backpack = player:WaitForChild("Backpack")
 
-<StudioSystemReqs components={props.components} />
+    if backpack:FindFirstChild("Gun") then return end
 
-## Installation
+    local gun = Instance.new("Tool")
+    gun.Name = "Gun"
+    gun.RequiresHandle = true
+    gun.CanBeDropped = false
 
-1. <UseStudioButton variant="link">Download Studio</UseStudioButton>.
-1. In the pop-up dialog, click the **Download Studio** button.
-1. Find the Studio installer in your browser's download history and double-click the file.
+    local handle = Instance.new("Part")
+    handle.Name = "Handle"
+    handle.Size = Vector3.new(1, 1, 3)
+    handle.Color = Color3.fromRGB(40, 40, 40)
+    handle.Parent = gun
 
-   - On Windows, the file is `RobloxStudio.exe`.
-   - On Mac, the file is `RobloxStudio.dmg`.
+    local lastShot = 0
 
-1. After Studio finishes installing, a pop-up confirmation displays. Click the **Launch&nbsp;Studio** button.
+    gun.Activated:Connect(function()
+        local now = os.clock()
+        if now - lastShot < FIRE_RATE then return end
+        lastShot = now
 
-1. Sign in to Studio with your Roblox account (if you don't have an account, create one at [roblox.com](https://www.roblox.com/)).
+        local character = player.Character
+        if not character then return end
 
-## Customization
+        local head = character:FindFirstChild("Head")
+        if not head then return end
 
-You can customize Studio to suit your workflow across various levels:
+        local direction = head.CFrame.LookVector * RANGE
 
-- [Configure the toolbar](../studio/overview.md#toolbar-and-mezzanine) with custom tabs, reorganize tools within custom tabs, hide infrequently used tabs, and more.
-- Customize the [window layout](../studio/overview.md#layout-customization) to best suit your workflows.
-- View/edit Studio shortcuts and bind actions without defaults through **File**&nbsp;⟩ **Customize&nbsp;Shortcuts**.
-- Access a wide array of **Studio Settings** (<kbd>Alt</kbd><kbd>S</kbd> on Windows; <kbd>⌥</kbd><kbd>S</kbd> on Mac). Locate known settings by typing keywords into the search field at the top of the window, for example `theme` to locate the setting for dark theme or light theme.
+        local params = RaycastParams.new()
+        params.FilterType = Enum.RaycastFilterType.Exclude
+        params.FilterDescendantsInstances = {character}
 
-## Updates
+        local result = workspace:Raycast(
+            head.Position,
+            direction,
+            params
+        )
 
-In contrast to certain other engines, every game runs on the latest version of the Roblox engine. You should keep Studio up‑to‑date to utilize the latest APIs and features.
+        if result then
+            local model = result.Instance:FindFirstAncestorOfClass("Model")
+            local humanoid = model and model:FindFirstChildOfClass("Humanoid")
 
-If your current version of Studio is outdated, you'll see an **Update** button in the upper‑right corner. Clicking the button will prompt you to save/close the currently open place so that Studio can automatically update and restart.
+            if humanoid and model ~= character then
+                humanoid:TakeDamage(DAMAGE)
+            end
+        end
+    end)
 
-<img src="../assets/studio/general/Toolbar-Update-Available.png" width="800" alt="Update button in Studio highlighted." />
+    gun.Parent = backpack
+end
 
-## Beta features
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function()
+        task.wait(1)
+        createGun(player)
+    end)
+end)
 
-Many beta features are available through Studio's **File**&nbsp;&rang; **Beta&nbsp;Features** menu. Once you've enabled beta features, click the **Save** button and you'll be prompted to restart Studio for the features to take effect.
+print("SHOOTING GAME STARTED!")
