@@ -285,7 +285,7 @@ local function processReceipt(receiptInfo)
 		-- Gets the handler function associated with the developer product ID and attempts to run it
 		local handler = productFunctions[productId]
 		local success, result = pcall(handler, receiptInfo, player)
-		if success then
+		if success and result then
 			-- The user has received their items
 			-- Returns "PurchaseGranted" to confirm the transaction
 			return Enum.ProductPurchaseDecision.PurchaseGranted
