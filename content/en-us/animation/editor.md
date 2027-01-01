@@ -371,7 +371,8 @@ In the rare cases that your game requires accessing local data, reference the va
 local rig = workspace.Rig
 
 -- Access your local animation data with the value reference in your rig
-local anim = rig.AnimSaves.Value.[SavedAnimation]
+-- Replace "SavedAnimation" with the name of your saved animation
+local anim = rig.AnimSaves.Value.SavedAnimation
 ```
 
 <Alert severity = 'warning'>
