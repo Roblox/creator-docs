@@ -48,7 +48,17 @@ local remoteFunction = Instance.new("RemoteFunction")
 remoteFunction.Name = "TranslateTextFunction"
 remoteFunction.Parent = ReplicatedStorage
 
+-- Max text size in bytes sent for translation
+local MAX_TEXT_LENGTH = 500
+
 remoteFunction.OnServerInvoke = function(player, text, locale, uni)
+    -- Clients can send any values, so check them before using them
+    if typeof(text) ~= "string" or typeof(locale) ~= "string" then
+        return nil
+    end
+    if text == "" or #text > MAX_TEXT_LENGTH then
+        return nil
+    end
 
     print(player.Name .. " requested translation for text: " .. text .. " to locale: " .. locale)
 
