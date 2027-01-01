@@ -123,4 +123,4 @@ All textures use UV mapping, a 3D modeling process to project a 3D model's surfa
 - **Single UV Set** — Use a single UV set for each component, such as a humanoid or accessory. Studio doesn't allow for multiple UV sets.
 - **Coordinates** — All UVs must be created within a 0:1 space.
 - **Overlaps** — Overlapping UVs are allowed.
-- **Maximum Texture Resolution** — Roblox supports up to 1024×1024 pixel spaces for texture maps.
+- **Maximum Texture Resolution** — Roblox supports up to 4096×4096 pixel spaces for texture maps.
