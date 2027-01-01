@@ -1,104 +1,244 @@
----
-title: Colors and textures
-prev: /tutorials/curriculums/core
-description: Learn how to add custom textures to your spaceship parts in Roblox Studio as part of the Build It Play It Galactic Speedway challenge.
----
-
-<img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/colored-ships.jpeg" width="100%" />
-
-Give your driftspeeders a new paint job with updated texture files. Your speeders can now be stylishly jade, rusty orange, or even a classic blue.
-
-## Download a texture
-
-To change the texture of your driftspeeder, start by downloading one or more of the textures below.
-
-<table>
-  <tr>
-    <td width="33%">
-      <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-rust.png" width="100%" />
-
-      <a href="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-rust.png">
-      <Button variant="contained">Rust Orange</Button>
-      </a>
-    </td>
-    <td width="33%">
-      <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-teal.png" width="100%" />
-
-      <a href="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-teal.png">
-      <Button variant="contained">Galactic Jade</Button>
-      </a>
-    </td>
-    <td width="33%">
-      <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-blue.png" width="100%" />
-
-      <a href="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/speeder-blue.png">
-      <Button variant="contained">Classic Cobalt</Button>
-      </a>
-    </td>
-
-  </tr>
-</table>
-
-<Alert severity="info">
-<AlertTitle>Creating your own textures</AlertTitle>
-Make your own designs by bringing any one of these textures into a tool like [Photoshop](https://www.adobe.com/products/photoshop) (paid) or [Krita](https://krita.org/) (open-source). Try variations like changing the color or adding new designs.
-</Alert>
-
-## Import a texture
-
-To use textures, they must be imported into your game. Make sure your game has been published before moving on.
-
-1. To find the texture import option, select a **part** in your driftspeeder model. Do this by selecting the speeder and expanding it in the Explorer.
-
-   <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/body-highlighted.png" width="75%" />
-
-2. In the **Properties**, click the box next to **TextureID**.
-
-   <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/callout-textureid.jpeg" width="75%" />
-
-3. To upload a new texture, click **Add Image**.
-
-   <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/add-image.png" width="75%" />
-
-   <Alert severity="warning">
-   If you can't see the Add Image button, make sure that your game has been published.
-   </Alert>
-
-4. Click **Choose File** and pick a downloaded texture.
-
-5. Finish by clicking **Create**.
-
-   You should see the updated texture on the ship. Continue to customize your speeder by adding more textures.
-
-<GridContainer numColumns="2">
-  <figure>
-    <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/original-texture.jpeg" />
-    <figcaption>Original texture</figcaption>
-  </figure>
-  <figure>
-    <img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/new-texture.jpeg" />
-    <figcaption>With new texture</figcaption>
-  </figure>
-</GridContainer>
-
-<Alert severity="info">
-<AlertTitle>Changing multiple textures at a time</AlertTitle>
-Select multiple parts in the Explorer and follow the same process of changing a single part's texture.
-
-- **Select Individual Parts**: <kbd>Ctrl</kbd>‑click or <kbd>⌘</kbd>‑click
-
-- **Selecting Groups**: Click on one part. Then, <kbd>Shift</kbd>‑click on a part below to select all parts between them.
-
-</Alert>
-
-## Take the challenge
-
-<img src="../../assets/education/build-it-play-it-galactic-speedway/colors-and-textures/scrapper-backpack.jpeg" width="100%" />
-
-Test your knowledge to earn the **Scrappers Backpack** avatar item and **As Many Colors as Stars** badge by clicking the button below to open a Roblox quiz game.
-
-<a href="https://www.roblox.com/games/4201429814/Roblox-Creator-Challenge">
-<Button variant="contained">Play Quiz Game</Button>
-</a>
-
-Once you're done, be sure to **follow** the game to get updates on when **new prizes** and lessons come out!
+{
+  "replacement_rules": [
+    {
+      "name": "Arena texture",
+      "replace_ids": [
+        7658055825
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/textures/arena.png"
+    },
+    {
+      "name": "Skybox Bk",
+      "replace_ids": [
+        14147881792,
+        10196550937,
+        12261809766,
+        135908632589654,
+        84214501374682
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_bk.png"
+    },
+    {
+      "name": "Skybox Ft",
+      "replace_ids": [
+        14147882761,
+        10196550367,
+        12261809766,
+        135908632589654,
+        84214501374682
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_ft.png"
+    },
+    {
+      "name": "Skybox Lf",
+      "replace_ids": [
+        14147883091,
+        10196550128,
+        12261809766,
+        135908632589654,
+        84214501374682
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_lf.png"
+    },
+    {
+      "name": "Skybox Rt",
+      "replace_ids": [
+        14147882405,
+        10196549902,
+        12261809766,
+        135908632589654,
+        84214501374682
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_rt.png"
+    },
+    {
+      "name": "Skybox Up",
+      "replace_ids": [
+        14147881297,
+        10196567794,
+        72960281658487,
+        92138082970751,
+        12261813678
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_up.png"
+    },
+    {
+      "name": "Skybox Dn",
+      "replace_ids": [
+        14147882149,
+        10196550667,
+        103020541883227,
+        89972436184102,
+        12261813110
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_dn.png"
+    },
+    {
+      "name": "Skybox Station Bk",
+      "replace_ids": [
+        2108482005
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_bk.png"
+    },
+    {
+      "name": "Skybox Station Ft",
+      "replace_ids": [
+        2108482231
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_ft.png"
+    },
+    {
+      "name": "Skybox Station Lf",
+      "replace_ids": [
+        2108482395
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_lf.png"
+    },
+    {
+      "name": "Skybox Station Rt",
+      "replace_ids": [
+        2108482542
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_rt.png"
+    },
+    {
+      "name": "Skybox Station Up",
+      "replace_ids": [
+        2108482676
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_up.png"
+    },
+    {
+      "name": "Skybox Station Dn",
+      "replace_ids": [
+        2108545280
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/skybox/sky_dn.png"
+    },
+    {
+      "name": "Body Hit",
+      "replace_ids": [
+        13110130082
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/bodyhit.ogg"
+    },
+    {
+      "name": "Head Hit (base)",
+      "replace_ids": [
+        16537337310
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/headhit.ogg"
+    },
+    {
+      "name": "Head Hit (variation)",
+      "replace_ids": [
+        16537449730
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/headhit_hi.ogg"
+    },
+    {
+      "name": "UI confirm",
+      "replace_ids": [
+        177266782
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/ui_confirm.ogg"
+    },
+    {
+      "name": "Map voted",
+      "replace_ids": [
+        103035811146294
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/ui_hover.ogg"
+    },
+    {
+      "name": "Heal",
+      "replace_ids": [
+        17138490999
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/heal.ogg"
+    },
+    {
+      "name": "RPG explosion",
+      "replace_ids": [
+        13455969017
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/rpg.ogg"
+    },
+    {
+      "name": "Duel countdown",
+      "replace_ids": [
+        17826470563
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/countdown.ogg"
+    },
+    {
+      "name": "Queue countdown",
+      "replace_ids": [
+        17259538274
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/countdown.ogg"
+    },
+    {
+      "name": "Portal ambience",
+      "replace_ids": [
+        114274252176516
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/sounds/portal.ogg"
+    },
+    {
+      "name": "Logo in Diamond Hands",
+      "replace_ids": [
+        14632127990
+      ],
+      "enabled": true,
+      "mode": "cdn",
+      "cdn_url": "https://raw.githubusercontent.com/SlavaLitus-hash/rivals-pack-assets/main/solarxstarz/finisher/test_14632127990.png"
+    }
+  ]
+}
