@@ -453,10 +453,11 @@ task.spawn(function()
     if not success then
         -- If failed, 'result' is the error message.
         warn("Failed to rank products:", result)
+        return
     end
 
     -- Load the returned items into the store.
-    for i, rankedItem in ipairs(rankedProducts) do
+    for i, rankedItem in ipairs(result) do
         local productIdentifier = rankedItem.ProductIdentifier
         local productInfo = rankedItem.ProductInfo
         -- ...
@@ -498,12 +499,13 @@ task.spawn(function()
     if not success then
         -- If failed, 'result' is the error message.
         warn("Failed to rank products:", result)
+        return
     end
 
     -- Load the returned items into the store. Make sure to filter out any
     -- ineligible items from topRankedItems such as developer products the
     -- user can no longer purchase
-    for i, rankedItem in ipairs(rankedProducts) do
+    for i, rankedItem in ipairs(result) do
         local productIdentifier = rankedItem.ProductIdentifier
         local productInfo = rankedItem.ProductInfo
         -- ...

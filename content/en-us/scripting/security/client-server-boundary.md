@@ -51,7 +51,7 @@ local payload = {
 print(buyItemEvent:InvokeServer(payload))  -- Outputs "false Invalid item provided"
 
 -- Send a real item to the server (this will go through!)
-print(buyItemEvent:InvokeServer(itemDatafolder["Real Blade"]))  -- Outputs "true" and remaining currency if purchase succeeds
+print(buyItemEvent:InvokeServer(itemDataFolder["Real Blade"]))  -- Outputs "true" and remaining currency if purchase succeeds
 ```
 
 ```lua title="Script in ServerScriptStorage"
