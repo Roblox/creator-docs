@@ -174,7 +174,7 @@ To compress audio:
 
 1. For further compression configurations:
    1. Increase the **Ratio** to make the effect of volume reduction more pronounced.
-   1. Customize your **Attack** and **Release** times to change how quickly the compressor starts and finishs compressing your audio track.
+   1. Customize your **Attack** and **Release** times to change how quickly the compressor starts and finishes compressing your audio track.
 
 ### Equalize frequencies
 
@@ -254,7 +254,7 @@ While subtle noise reduction may seem unnecessary, when multiple layered sounds 
 To reduce noise:
 
 1. In the **Track Control Panel**, navigate to the audio track that you want to equalize its frequencies, then click the **FX** button. The **Plugins window** displays.
-1. Search for **ReaFir**, short for Reaper Finite Impulse Responser, select the result, then click the **Add** button. A new finite impulse response window displays.
+1. Search for **ReaFir**, short for Reaper Finite Impulse Response, select the result, then click the **Add** button. A new finite impulse response window displays.
 
    <img src="../assets/art/3p-software/reaper/Noise-ReaFir.png" width = "70%" alt="Reaper's Plugins Window with the ReaFir plugin highlighted."/>
 

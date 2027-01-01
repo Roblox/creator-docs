@@ -191,7 +191,7 @@ Both eyes in the example project require full influences on the pupil within the
 
 To add influence to your eye joints:
 
-1. Disable **X-Axis symmetry** so that you are only influecing the **LeftEye** joint.
+1. Disable **X-Axis symmetry** so that you are only influencing the **LeftEye** joint.
 1. Switch to **Object** mode, click any joint to select the armature, then hold <kbd>Shift</kbd> and click the **Head_Geo** mesh.
 1. Switch to **Weight Paint** mode, then in the top right corner of the viewport, enable **Wireframe** mode to better visualize the vertices.
 1. Hold <kbd>Shift</kbd> + <kbd>Ctrl</kbd> and click the **LeftEye** joint to select it. The name of the currently selected joint displays on the top left of the viewport.

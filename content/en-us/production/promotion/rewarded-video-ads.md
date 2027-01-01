@@ -345,7 +345,7 @@ To access your rewarded video ad metrics:
   </tr>
   <tr>
     <td>**Fill Rate**</td>
-    <td>The percentage of requests that had an ad returned as a reponse.</td>
+    <td>The percentage of requests that had an ad returned as a response.</td>
   </tr>
   <tr>
     <td>**EPM (Earnings per Mille)**</td>

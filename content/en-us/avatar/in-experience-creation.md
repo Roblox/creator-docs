@@ -87,7 +87,7 @@ To develop a system where users can edit the `Class.MeshPart` instances on an av
         end
 
         local function setupMeshTexture(meshPart, textureIdToEditableImageMap)
-        	-- If EditableImage already exists for this TextureID, resuse it rather than making a new one
+        	-- If EditableImage already exists for this TextureID, reuse it rather than making a new one
         	if textureIdToEditableImageMap[meshPart.TextureID] then
         		meshPart.TextureContent =
         			Content.fromObject(textureIdToEditableImageMap[meshPart.TextureID])

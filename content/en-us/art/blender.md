@@ -252,7 +252,7 @@ The default layout of this workspace includes the following UI for texture paint
 - [Outliner](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html) - Displays all objects in the scene, comparable to Studio's **Explorer** window.
 - [Properties Editor](https://docs.blender.org/manual/en/latest/editors/properties_editor.html) - Displays editable data for the active object, comparable to Studio's **Properties** window.
 
-The most common Roblox creator use case for this workspace is to create a unique texture for characters, accessories, or important 3D objects that players regualarly interact with in games.
+The most common Roblox creator use case for this workspace is to create a unique texture for characters, accessories, or important 3D objects that players regularly interact with in games.
 
 <Alert severity="info">
 For more information on texture painting, see Blender's official [Texture Paint Introduction](https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html) documentation.

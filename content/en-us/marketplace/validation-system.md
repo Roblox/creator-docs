@@ -820,7 +820,7 @@ When an avatar asset fails validation, Studio returns error messages that descri
   <tr>
     <td>Makeup</td>
     <td>`Failed to load texture field for Decal. Make sure TextureContent exists and is valid and try again.`</td>
-    <td>This error fires when a specific texture field on the `Class.Decal` instance cannot be loaded, such as `Class.Decal.ColorMap|ColorMap` abd`Class.Decal.MetalnessMap|MetalnessMap`.<br /><br />To fix this, verify that the `Class.Decal.TextureContent` property references a valid, uploaded texture asset and that the asset has not been deleted or corrupted.</td>
+    <td>This error fires when a specific texture field on the `Class.Decal` instance cannot be loaded, such as `Class.Decal.ColorMap|ColorMap` and `Class.Decal.MetalnessMap|MetalnessMap`.<br /><br />To fix this, verify that the `Class.Decal.TextureContent` property references a valid, uploaded texture asset and that the asset has not been deleted or corrupted.</td>
     <td>This check validates that all texture maps on a makeup decal can be successfully loaded and read by the system. Makeup assets rely on texture data to render correctly on the avatar's face, so every referenced texture field must point to accessible, valid content.</td>
   </tr>
   <tr>

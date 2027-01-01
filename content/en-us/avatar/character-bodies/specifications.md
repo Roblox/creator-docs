@@ -608,7 +608,7 @@ Roblox supports skinning for rigged meshes. For more details on implementing ski
 
 The following requirements are for skinning character bodies:
 
-- **Max Influences** - A vertex can not be influenced by more than 4 bones or joints.
+- **Max Influences** - A vertex cannot be influenced by more than 4 bones or joints.
 - **No Root Influences** - Do not apply influences to the Root bone or joint.
 - **Symmetry** - When possible, maintain symmetry when applying influences to a rig.
 

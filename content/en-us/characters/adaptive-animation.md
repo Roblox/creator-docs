@@ -49,7 +49,7 @@ When you select your model's `Class.HumanoidRigDescription` or `Class.DigitsRigD
 When using the joint assignment tool, the visual picker displays:
 
 - All 15 standard joint assignments that you are required to assign to your character's rig as a filled-in gray circle.
-- All additonal joint assignments that you are not required to assign to your character's rig as empty circle outlines. If your rig is compatible with these extra joints, you can assign them appropriately to help improve animation quality.
+- All additional joint assignments that you are not required to assign to your character's rig as empty circle outlines. If your rig is compatible with these extra joints, you can assign them appropriately to help improve animation quality.
 
 <GridContainer numColumns="2">
   <figure><img src="../assets/avatar/adaptive-animation/Assign-Joints-B.png" />

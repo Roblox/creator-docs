@@ -221,7 +221,7 @@ The following item attributes only apply if you set your asset as a Limited item
   - Copy limits are based on ownership. If a user owns the maximum limit of copies in their inventory, they can no longer purchase the asset from the original listing. If the user no longer owns the maximum number of copies, they can purchase the copies from the original listing.
   - After publishing, you can only increase, but not decrease, this value.
 - **Free Item**: Sets the selling price of this item to zero. Free Limiteds utilize a [per-unit fee structure](../marketplace/marketplace-fees-and-commissions.md#per-unit-fee).
-- **Resellable**: If enabled, users can resell your Limited item. If resold, you are eligible for [resell commissions](../marketplace/marketplace-fees-and-commissions.md#reselling). You can change the **Resellable status** on a published item. If enabled on an item, it can not be disabled in the future.
+- **Resellable**: If enabled, users can resell your Limited item. If resold, you are eligible for [resell commissions](../marketplace/marketplace-fees-and-commissions.md#reselling). You can change the **Resellable status** on a published item. If enabled on an item, it cannot be disabled in the future.
   - The resellable attribute is not available for accounts based in Japan.
   - Enabling reselling permanently disables [restocking](../marketplace/marketplace-fees-and-commissions.md#limiteds) for the item.
 

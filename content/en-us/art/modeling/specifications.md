@@ -51,7 +51,7 @@ See the following requirements for general rigging and skinning:
 - **Transformations** - All bones (Blender) or joints (Maya) must be frozen and have scale values set to `1`, `1`, `1` and rotation values set to `0`, `0`, `0`.
 - **Symmetry** - When possible, maintain symmetry when applying influences to a rig
 - **Root joint** - The root bone or joint should always be set to `0`, `0`, `0`.
-- **Max influences** - A vertex can not be influenced by more than 4 bones or joints.
+- **Max influences** - A vertex cannot be influenced by more than 4 bones or joints.
 - **No Root influences** - Do not apply influences to the Root bone or joint.
 
 ## Textures
