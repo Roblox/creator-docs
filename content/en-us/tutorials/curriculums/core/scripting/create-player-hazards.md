@@ -231,7 +231,7 @@ lifecycle events:
   the coin count to `0`. `Library.task.spawn()` creates
   a separate thread for handling this, so other aspects of the player life cycle
   can execute.
-- `Class.Player.PlayerRemoved` fires when a player leaves the game to
+- `Class.Players.PlayerRemoving` fires when a player leaves the game to
   clean up player state.
 - This code contains a potential issue where players could collect coins before the `Players.PlayerAdded` event executes and then have their coin counts reset to zero. To mitigate this issue, consider solutions such as code scheduling or freezing the player's character until initialization finishes. However, these solutions involve more complex scripting concepts that are beyond the scope of this tutorial.
 
