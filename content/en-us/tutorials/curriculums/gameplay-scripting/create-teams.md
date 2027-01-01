@@ -26,7 +26,7 @@ The sample laser tag game uses the `Class.Teams` service as a basis for creating
 - Tinting player names in the 3D space to their corresponding team color.
 - Spawning players to distinct spawn locations that only their team can access.
 
-Because of this default functionality, the sample enables the `Class.Teams` service, then uses two distinct `Class.Team` objects with different `Class.Team.Color` properties values to represent each team: **mint** for the team that assembles on one side of the map, and **carnation pink** for the team that assembles on the opposite side of the map. These specific colors are useful because they are complementary, meaning that they contrast each other well, and they enable players to easily scan their surroundings and orient themselves within the building and to other players.
+Because of this default functionality, the sample enables the `Class.Teams` service, then uses two distinct `Class.Team` objects with different `Class.Team.TeamColor` properties values to represent each team: **mint** for the team that assembles on one side of the map, and **carnation pink** for the team that assembles on the opposite side of the map. These specific colors are useful because they are complementary, meaning that they contrast each other well, and they enable players to easily scan their surroundings and orient themselves within the building and to other players.
 
 <GridContainer numColumns="2">
   <figure>
@@ -50,12 +50,12 @@ Because of this default functionality, the sample enables the `Class.Teams` serv
 To learn more about this color theme, see [Select a Color Theme](../user-interface-design/choose-an-art-style.md#select-a-color-theme) from the UI Curriculum.
 </Alert>
 
-It's important to note the exact `Datatype.BrickColor` name for the `Class.Team.Color` property because the game uses this name throughout many scripts in the game to keep track of players as they sort into teams, increment points as players tag out enemy players during a round, and update custom UI elements. For example, when a round begins, **ReplicatedStorage** ⟩ **HUDGuiSetup** requires `startSyncingTeamColor`,and `startSyncingTeamPoints` which both reference `Class.Team.Color` to perform unique actions for each team.
+It's important to note the exact `Datatype.BrickColor` name for the `Class.Team.TeamColor` property because the game uses this name throughout many scripts in the game to keep track of players as they sort into teams, increment points as players tag out enemy players during a round, and update custom UI elements. For example, when a round begins, **ReplicatedStorage** ⟩ **HUDGuiSetup** requires `startSyncingTeamColor`,and `startSyncingTeamPoints` which both reference `Class.Team.TeamColor` to perform unique actions for each team.
 
 <Tabs>
   <TabItem key = "1" label="startSyncingTeamColor">
 
-`startSyncingTeamColor` references `Class.Team.Color` so that it can assign the correct color and icon for the player's team indicator at the bottom-left corner of their screen.
+`startSyncingTeamColor` references `Class.Team.TeamColor` so that it can assign the correct color and icon for the player's team indicator at the bottom-left corner of their screen.
 
 <GridContainer numColumns="2">
   <figure>
@@ -87,7 +87,7 @@ end
   </TabItem>
   <TabItem key = "2" label="startSyncingTeamPoints">
 
-`startSyncingTeamPoints` references `Class.Team.Color` so that it can track team points correctly in the objective UI at the top of the screen.
+`startSyncingTeamPoints` references `Class.Team.TeamColor` so that it can track team points correctly in the objective UI at the top of the screen.
 
 <figure>
   <img src="../../../assets/tutorials/gameplay-scripting/Creating-Teams/Objective-UI.jpg" width="100%" alt="" />
