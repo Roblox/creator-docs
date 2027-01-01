@@ -115,6 +115,8 @@ end
 
 To get all the key-value pairs from the hash map as a single operation, call `Class.MemoryStoreHashMap:ListItemsAsync()` with the desired page size. This function lists all existing keys in a paginated manner. For example, the following code sample retrieves up to 32 items from the hash map.
 
+Listing consumes a request unit for each partition scanned and each item returned, so listing a large hash map can use much of your [request quota](../../cloud-services/memory-stores/index.md#api-request-limits). If you already know which key you need, call `Class.MemoryStoreHashMap:GetAsync()` instead.
+
 ```lua title="Listing items in a Hash Map"
 local MemoryStoreService = game:GetService("MemoryStoreService")
 
