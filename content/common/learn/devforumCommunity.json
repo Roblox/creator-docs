@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "source": "https://devforum.roblox.com/c/resources/71/l/top?period=quarterly",
   "articles": [
     {
@@ -132,6 +132,18 @@
     },
     {
       "audience": "community",
+      "id": "devforum-5010603",
+      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
+      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
+      "author": "Paradox",
+      "date": "2026-11-30",
+      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
+      "hue": 124,
+      "likes": 145,
+      "replies": 209
+    },
+    {
+      "audience": "community",
       "id": "devforum-4998408",
       "title": "Flux - A reactive UI library for Luau",
       "description": "Be lazy. Do more. Go fast. Flux is a reactive UI library for Luau. It’s strictly typed for accurate autocomplete, batches updates once per frame, and keeps syntax terse enough to r…",
@@ -142,18 +154,6 @@
       "likes": 58,
       "replies": 17,
       "tags": ["scripting", "gui"]
-    },
-    {
-      "audience": "community",
-      "id": "devforum-5010603",
-      "title": "Code: a Luau editor for Studio and your game, with live type checking and StyLua",
-      "description": "Code is a script editor that runs inside Studio. It opens your place’s own scripts, checks them with Luau’s real type checker while you type, and formats them with StyLua. It does…",
-      "author": "Paradox",
-      "date": "2026-11-30",
-      "href": "https://devforum.roblox.com/t/code-a-luau-editor-for-studio-and-your-game-with-live-type-checking-and-stylua/5010603",
-      "hue": 124,
-      "likes": 144,
-      "replies": 207
     },
     {
       "audience": "community",
@@ -217,7 +217,7 @@
       "href": "https://devforum.roblox.com/t/r6-r15-240-fantasy-rpg-combat-animations-%E2%80%94-7-weapon-styles-new-r6-release/4994228",
       "hue": 68,
       "likes": 75,
-      "replies": 31,
+      "replies": 32,
       "tags": ["studio", "animations", "animation", "animator", "r15"]
     },
     {
@@ -241,7 +241,7 @@
       "date": "2026-11-07",
       "href": "https://devforum.roblox.com/t/zcheat-%E2%80%94-a-simple-but-powerful-anti-exploit/4980118",
       "hue": 118,
-      "likes": 104,
+      "likes": 105,
       "replies": 41,
       "tags": ["anti-exploit", "exploit", "antihack", "hacking"]
     },
@@ -280,7 +280,7 @@
       "date": "2026-11-26",
       "href": "https://devforum.roblox.com/t/free-39-themed-asset-packs-800-props/5005552",
       "hue": 352,
-      "likes": 25,
+      "likes": 26,
       "replies": 9,
       "tags": ["building", "modeling", "free"]
     },
@@ -331,8 +331,8 @@
       "date": "2026-12-26",
       "href": "https://devforum.roblox.com/t/rift-engine-custom-game-engine-with-a-roblox-style-api/5049237",
       "hue": 236,
-      "likes": 38,
-      "replies": 17,
+      "likes": 43,
+      "replies": 19,
       "tags": ["scripting", "rendering", "game-engine"]
     },
     {
@@ -344,7 +344,7 @@
       "date": "2026-11-10",
       "href": "https://devforum.roblox.com/t/lui-code-in-the-same-language-you-make-games-with-but-for-apps/4985352",
       "hue": 72,
-      "likes": 46,
+      "likes": 47,
       "replies": 33,
       "tags": ["scripting", "opensource"]
     },
@@ -421,7 +421,7 @@
       "date": "2026-10-01",
       "href": "https://devforum.roblox.com/t/engine-v120-extend-roblox-with-custom-services-systems-and-packages/4908183",
       "hue": 304,
-      "likes": 35,
+      "likes": 36,
       "replies": 25,
       "tags": ["scripting", "plugin", "tools", "engine", "framework"]
     },

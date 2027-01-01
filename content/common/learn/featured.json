@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "source": "https://apis.roblox.com/doc-site/v2/feeds?surfaceType=CreatorDocumentation",
   "feedItems": [
     {
@@ -122,7 +122,7 @@
         }
       },
       "likeCount": 102,
-      "commentCount": 7
+      "commentCount": 8
     },
     {
       "id": "friendslop",

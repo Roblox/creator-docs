@@ -1076,6 +1076,7 @@
       "image": "https://img.youtube.com/vi_webp/4kasDMSDvcQ/maxresdefault.webp",
       "links": {
         "/studio/importer": { "kind": "docs", "title": "Importer" },
+        "/assistant/guide": { "kind": "docs", "title": "Assistant for Studio" },
         "/effects/particle-emitters": {
           "kind": "docs",
           "title": "Particle emitters"

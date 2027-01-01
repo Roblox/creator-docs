@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "articles": {
     "devforum-4996848": { "likes": 32, "replies": 2 },
-    "devforum-4974220": { "likes": 100, "replies": 6, "tags": ["scripting"] },
+    "devforum-4974220": { "likes": 100, "replies": 7, "tags": ["scripting"] },
     "devforum-4809143": {
       "likes": 144,
       "replies": 16,
