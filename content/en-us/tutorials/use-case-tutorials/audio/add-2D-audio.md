@@ -72,7 +72,7 @@ To recreate the looping 2D audio in the sample [Gingerbread House - Complete Aud
 
 1. Select the **AudioPlayer**, then in the **Properties** window,
    1. Set **AssetID** to `rbxassetid://1841461968` to play an upbeat audio track.
-   1. Enable **Looping** so that the audio repeats seemlessly.
+   1. Enable **Looping** so that the audio repeats seamlessly.
    1. Set **Volume** to `0.2` to play the audio at a low volume so you can still hear the other audio sources within the game.
 1. Select the **Wire**, then in the **Properties** window,
    1. Set **SourceInstance** to your new **AudioPlayer** to specify that you want the wire to carry audio from this specific audio player.

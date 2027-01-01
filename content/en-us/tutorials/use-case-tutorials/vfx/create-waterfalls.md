@@ -84,7 +84,7 @@ To recreate the cascades for the main drop in the sample [Waterfall Island](http
 
    1. Insert an attachment into both **OutflowStart** and **OutflowStop**, then rotate the attachments until the yellow visual aid points upward.
 
-      <img src="../../../assets/tutorials/creating-waterfalls/Cascades-1D.png" alt="An angled top-down view of the outflow water with two block parts that include attachements where the yellow visual aids point upward." width="80%" />
+      <img src="../../../assets/tutorials/creating-waterfalls/Cascades-1D.png" alt="An angled top-down view of the outflow water with two block parts that include attachments where the yellow visual aids point upward." width="80%" />
 
    1. Insert a **Beam** into the **Outflow** folder, then rename it **OutflowWater**.
    1. Assign each part's attachment to **OutflowWater**.
@@ -156,7 +156,7 @@ To recreate the cascades for the main drop in the sample [Waterfall Island](http
       1. Insert an attachment into **MainDropStart**, then rotate the attachment until the yellow visual aid points away from the cliff.
       1. Insert an attachment into **MainDropStop**, then rotate the attachment until the yellow visual aid points toward from the cliff.
 
-      <img src="../../../assets/tutorials/creating-waterfalls/Cascades-2D.png" alt="An angled side view of the cliff with two block parts that include attachements. The block part at the top of the cliff includes a yellow visual aid that points away from the cliff, and the block part at the bottom of the cliff includes a yellow visual aid that points toward the cliff." width="80%" />
+      <img src="../../../assets/tutorials/creating-waterfalls/Cascades-2D.png" alt="An angled side view of the cliff with two block parts that include attachments. The block part at the top of the cliff includes a yellow visual aid that points away from the cliff, and the block part at the bottom of the cliff includes a yellow visual aid that points toward the cliff." width="80%" />
 
    1. Insert a **Beam** into the **Cascades** folder, then rename it **FastDrop**.
    1. Assign each part's attachment to **FastDrop**.
